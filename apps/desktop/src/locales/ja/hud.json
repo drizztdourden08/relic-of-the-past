@@ -1,4 +1,6 @@
 {
+  "save.done": "セーブしました。",
+  "save.failed": "セーブできませんでした。",
   "preset.arrow-indicator.name": "矢のインジケーター",
   "preset.bomb-indicator.name": "爆弾のインジケーター",
   "preset.dpad-group.name": "十字キーのグループ",

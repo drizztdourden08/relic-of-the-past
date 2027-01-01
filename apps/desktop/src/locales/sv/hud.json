@@ -1,4 +1,6 @@
 {
+  "save.done": "Spelet har sparats.",
+  "save.failed": "Det gick inte att spara spelet.",
   "preset.arrow-indicator.name": "Pilindikator",
   "preset.bomb-indicator.name": "Bombindikator",
   "preset.dpad-group.name": "Riktningsknappsgrupp",

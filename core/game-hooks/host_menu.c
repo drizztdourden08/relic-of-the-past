@@ -209,12 +209,17 @@ void WasmHostMenuSaveAndQuit(void) {
 // path ends in, with the current dungeon's key count put back first, since the running count lives
 // outside the saved block until the dungeon is left. A file that has not started yet is not written.
 EMSCRIPTEN_KEEPALIVE
-void WasmHostMenuSave(void) {
+int WasmHostMenuSave(void) {
   if (!HostMenuGate() || !HostMenu_InPauseModule() || !sram_progress_indicator)
-    return;
+    return 0;
+  if (srm_var1 < 2 || srm_var1 > 6 || (srm_var1 & 1))
+    return 0;
+  if (player_is_indoors)
+    Dungeon_FlagRoomData_Quadrants();
   SaveDungeonKeys();
   SavedPlace_Note();
   SaveGameFile();
+  return 1;
 }
 
 // GATE: ModernControls. The whole of the modern control scheme, on the C side. There is no lane

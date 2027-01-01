@@ -1,4 +1,6 @@
 {
+  "save.done": "Partida guardada.",
+  "save.failed": "No se pudo guardar la partida.",
   "preset.arrow-indicator.name": "Indicador de flechas",
   "preset.bomb-indicator.name": "Indicador de bombas",
   "preset.dpad-group.name": "Grupo de la cruceta",

@@ -1,4 +1,6 @@
 {
+  "save.done": "Jogo salvo.",
+  "save.failed": "Não foi possível salvar o jogo.",
   "preset.arrow-indicator.name": "Indicador de flechas",
   "preset.bomb-indicator.name": "Indicador de bombas",
   "preset.dpad-group.name": "Grupo do direcional",

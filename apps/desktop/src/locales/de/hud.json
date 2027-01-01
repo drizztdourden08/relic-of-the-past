@@ -1,4 +1,6 @@
 {
+  "save.done": "Spiel gespeichert.",
+  "save.failed": "Das Spiel konnte nicht gespeichert werden.",
   "preset.arrow-indicator.name": "Pfeilanzeige",
   "preset.bomb-indicator.name": "Bombenanzeige",
   "preset.dpad-group.name": "Steuerkreuz-Gruppe",

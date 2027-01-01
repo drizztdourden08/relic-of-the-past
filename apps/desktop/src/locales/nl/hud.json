@@ -1,4 +1,6 @@
 {
+  "save.done": "Spel opgeslagen.",
+  "save.failed": "Het spel kon niet worden opgeslagen.",
   "preset.arrow-indicator.name": "Pijlenindicator",
   "preset.bomb-indicator.name": "Bommenindicator",
   "preset.dpad-group.name": "D-padgroep",

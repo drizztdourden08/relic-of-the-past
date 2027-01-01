@@ -1,4 +1,6 @@
 {
+  "save.done": "Game saved.",
+  "save.failed": "Could not save your game.",
   "preset.arrow-indicator.name": "Arrow indicator",
   "preset.bomb-indicator.name": "Bomb indicator",
   "preset.dpad-group.name": "D-pad group",

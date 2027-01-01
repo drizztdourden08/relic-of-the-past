@@ -1,4 +1,6 @@
 {
+  "save.done": "Zapisano grę.",
+  "save.failed": "Nie udało się zapisać gry.",
   "preset.arrow-indicator.name": "Wskaźnik strzał",
   "preset.bomb-indicator.name": "Wskaźnik bomb",
   "preset.dpad-group.name": "Grupa krzyżaka",

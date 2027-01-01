@@ -6,6 +6,7 @@ import { bytesEqual } from './bytes-equal';
 const writeSramChecked = async (profileId: string, image: Uint8Array): Promise<boolean> => {
   const { sram } = portSaveStore.store();
   try {
+    if (bytesEqual(await sram.read(profileId), image)) return true;
     await sram.write(profileId, image);
     return bytesEqual(await sram.read(profileId), image);
   } catch (error) {
