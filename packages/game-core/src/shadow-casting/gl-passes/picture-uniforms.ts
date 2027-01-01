@@ -42,6 +42,7 @@ uniform float u_dusk;
 uniform float u_strength;
 uniform float u_isGone;
 uniform vec3 u_sun;
+uniform vec2 u_rayWay;
 uniform vec3 u_sunColor;
 uniform vec3 u_shadeColor;
 uniform vec4 u_grade;

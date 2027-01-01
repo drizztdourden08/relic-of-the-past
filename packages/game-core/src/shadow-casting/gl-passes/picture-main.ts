@@ -99,8 +99,8 @@ vec3 graded(vec3 color, vec2 frame) {
 }
 
 float shafts(vec2 area, vec2 frame) {
-  vec2 way = normalize(u_sun.xy);
-  float across = dot(area + u_home, vec2(-way.y, way.x));
+  if (u_air.x <= 0.0) return 0.0;
+  float across = dot(area + u_home - vec2(2048.0), u_rayWay) + 6.0 * sin(u_time * 0.09);
   float beam = noise(vec2(across / 34.0, u_time * 0.04)) * 0.7 + noise(vec2(across / 13.0 + 4.0, u_time * 0.07)) * 0.3;
   float fall = clamp(1.0 - dot(frame / u_frame, vec2(0.55, 0.85)), 0.0, 1.0);
   return smoothstep(0.42, 0.95, beam) * fall * fall * u_air.x;
