@@ -13,6 +13,7 @@ const moved = ({ place, sleeper, x, y, part }: ShownRoom, right: number, down: n
 
 const createRoomSides = (core: TrueCore, sleepers: Sleepers): RoomSides => {
   const beside = new Map<number, BesideRoom>(), refused = new Set<number>(), now: { further: readonly ShownRoom[]; seen: readonly ShownRoom[] } = { further: [], seen: [] };
+  let lastPreview = -1;
   const isThere = ({ sleeper, place }: BesideRoom): boolean => sleeper.place === place;
   const free = (room: BesideRoom): void => { if (isThere(room)) room.sleeper.place = null; };
   const near = (): readonly number[] => [...beside.values()].filter(isThere).map(({ place }) => place);
@@ -41,7 +42,7 @@ const createRoomSides = (core: TrueCore, sleepers: Sleepers): RoomSides => {
     const side = sidesNow(core).findIndex(({ state }) => state === SIDE_STATE.shown);
     beside.clear();
     refused.clear();
-    now.further = now.seen.filter((room) => room.sleeper !== left && isThere(room)).map((room) => moved(room, x, y));
+    now.further = side < 0 ? [] : now.seen.filter((room) => room.sleeper !== left && isThere(room)).map((room) => moved(room, x, y));
     if (left?.place && side >= 0) beside.set(side, { place: left.place, sleeper: left, x, y });
   };
 
@@ -62,6 +63,10 @@ const createRoomSides = (core: TrueCore, sleepers: Sleepers): RoomSides => {
       sides.forEach(({ state }, side) => { if (state === SIDE_STATE.none) forget(side); });
       const next = nextSide(sides, { has: (side) => beside.has(side), isRefused: (side) => refused.has(side), mayLoadAhead: sleepers.count >= SPARE_COPIES });
       if (picture.isBusy || next < 0) return false;
+      if (sides[next]?.state === SIDE_STATE.near) {
+        if (lastPreview === picture.frame) return false;
+        lastPreview = picture.frame;
+      }
       forget(next);
       return load(next, picture, covering);
     },

@@ -9,13 +9,13 @@
 
 enum { kCells = 64, kCellPixels = 8, kHalf = 32, kFadeFrames = 20, kLookEvery = 3, kStep = 4, kClose = 10, kFeetDown = 20,
        kDoorFirst = 0x80, kDoorEnd = 0xb0, kWayOutside = 0x8e, kShutFirst = 0xf0, kUpperFloor = 0x1000, kOutside = 0xffff, kSlack = 18,
-       kNear = 160, kNoLongerNear = 224 };
+       kRoomPixels = kCells * kCellPixels };
 
 enum { kSide_None, kSide_Wanted, kSide_Shown, kSide_Near, kSide_Held };
 
 typedef struct {
   bool seen, ready;  // seen from here; the host has the picture of it
-  bool near, held;   // he is close to the way, so the host loads the room ahead; it has it, still under the black
+  bool near, held;   // a way exists, so the host can load the room ahead; it has it, still under the black
   uint8 cell;        // where along the side the way is
   uint32 since;
   FluidRect part;    // what of the room behind may be shown, in pixels of the world
@@ -27,6 +27,11 @@ static uint32 s_quarter_since[4];
 static uint16 s_room;
 
 static const uint8 *Kinds(void) { return dung_bg2_attr_table + (link_is_on_lower_level ? kUpperFloor : 0); }
+
+// The Elder House interiors are separate rooms reached by crossing a doorway.
+static bool IsElderHouse(void) {
+  return dungeon_room_index == 0xf2 || dungeon_room_index == 0xf3;
+}
 
 static bool StopsSight(int x, int y) {
   uint8 kind = Kinds()[(y & (kCells - 1)) * kCells + (x & (kCells - 1))];
@@ -57,26 +62,26 @@ static void NoteSeen(Side *side, uint8 cell) {
   *side = (Side){ .seen = true, .ready = ready, .cell = cell, .since = Fluid_ShownFrames(), .part = side->part };
 }
 
-static void NoteNear(Side *side, int cell, int distance) {
-  if (!side->near && cell >= 0 && distance < kNear) *side = (Side){ .near = true, .cell = (uint8)cell };
-  else if (side->near && distance > kNoLongerNear) memset(side, 0, sizeof(*side));
+static void NoteNear(Side *side, int cell) {
+  if (!side->near && cell >= 0) *side = (Side){ .near = true, .cell = (uint8)cell };
+  else if (side->near && cell < 0) memset(side, 0, sizeof(*side));
 }
 
 static void LookAtSide(int side) {
   const bool across = side == kFluid_Right || side == kFluid_Left;
   const int edge = side == kFluid_Right || side == kFluid_Down ? kCells - 1 : 0;
-  int nearest = kNoLongerNear + 1, cell = -1;
+  int nearest = kRoomPixels, cell = -1;
   for (int i = 1; i < kCells - 1; i++) {
     int x = across ? edge : i, y = across ? i : edge;
     if (!IsWay(x, y) || !IsWay(across ? x : x + 1, across ? y + 1 : y)) continue;
-    if (CanSee(x, y)) {
+    if (!IsElderHouse() && CanSee(x, y)) {
       NoteSeen(&s_side[side], (uint8)i);
       return;
     }
     const int distance = DistanceTo(x, y);
     if (distance < nearest) nearest = distance, cell = i;
   }
-  NoteNear(&s_side[side], cell, nearest);
+  NoteNear(&s_side[side], cell);
 }
 
 static FluidRect QuarterRect(int quarter) {
@@ -124,7 +129,7 @@ void Fluid_SightEnter(int from_side, FluidRect left) {
   memset(s_quarter_seen, 0, sizeof(s_quarter_seen));
   s_room = dungeon_room_index;
   NoteOwnHalf(Fluid_ShownFrames() - (was_seen ? kFadeFrames : 0));
-  if (from_side >= 0) s_side[from_side] = (Side){ .seen = true, .ready = true, .since = Fluid_ShownFrames() - kFadeFrames, .part = left };
+  if (from_side >= 0 && !IsElderHouse()) s_side[from_side] = (Side){ .seen = true, .ready = true, .since = Fluid_ShownFrames() - kFadeFrames, .part = left };
 }
 
 void Fluid_SightFrame(void) {
@@ -152,7 +157,13 @@ static int ShareSince(uint32 since) {
   return passed >= kFadeFrames ? kFluid_Whole : (int)passed * kFluid_Whole / kFadeFrames;
 }
 
-int Fluid_QuarterShare(int quarter) { return s_room == dungeon_room_index && s_quarter_seen[quarter] ? ShareSince(s_quarter_since[quarter]) : 0; }
+int Fluid_QuarterShare(int quarter) {
+  if (IsElderHouse()) {
+    int own = ((link_x_coord >> 8) & 1) + 2 * ((link_y_coord >> 8) & 1);
+    return quarter == own ? kFluid_Whole : 0;
+  }
+  return s_room == dungeon_room_index && s_quarter_seen[quarter] ? ShareSince(s_quarter_since[quarter]) : 0;
+}
 
 FluidRect Fluid_UncoveredPart(void) {
   FluidRect part = Fluid_ShownPart();
