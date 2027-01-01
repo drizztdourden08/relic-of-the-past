@@ -150,7 +150,6 @@ void GameHook_CorrectedTilesBegin(Ppu *ppu) {
   const TileMap map = MapOf(ppu, &ppu->bgLayer[1]);
   LayBorder(&map);
   if (CorrectedTiles_On()) FindPlaces(&map);
-  if (WasmEnvironmentSpriteParts() & 16) BushHeld_Begin(ppu);
   if (s_place_count == 0) return;
   MarkAllUsed(ppu);
   memset(s_number, 0, sizeof(s_number));
@@ -162,7 +161,6 @@ void GameHook_CorrectedTilesBegin(Ppu *ppu) {
 }
 
 void GameHook_CorrectedTilesEnd(Ppu *ppu) {
-  BushHeld_End(ppu);
   while (s_place_count > 0) {
     const Place *place = &s_places[--s_place_count];
     *place->word = place->before;
