@@ -10,6 +10,8 @@
 #include "dsp.h"
 #include "../src/features.h"
 
+extern uint8_t GameHook_FluidMusicGain(void);
+
 #define MY_CHANGES 1
 
 // Per-group-volume enable gate. Kept OUT of the Dsp struct on purpose: it's an audio setting, not SNES DSP
@@ -145,10 +147,13 @@ void dsp_saveload(Dsp *dsp, SaveLoadFunc *func, void *ctx) {
 }
 
 void dsp_cycle(Dsp* dsp) {
+  const uint8_t crossingGain = GameHook_FluidMusicGain();
   int totalL = 0;
   int totalR = 0;
   for(int i = 0; i < 8; i++) {
     dsp_cycleChannel(dsp, i);
+    if (crossingGain < 128 && !((dsp->sfxChannelMask | g_ambientChannelMask) & (1 << i)))
+      dsp->channel[i].sampleOut = (dsp->channel[i].sampleOut * crossingGain) >> 7;
     if (g_perGroupVolumeEnabled) {
       // Apply sub-volume to sampleOut directly so it affects both main mix and echo input
       // Ambient first: the bed's voices are allocated by the effects engine, so the sfx mask

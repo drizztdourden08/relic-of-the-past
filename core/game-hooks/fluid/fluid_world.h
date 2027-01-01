@@ -61,6 +61,7 @@ void Fluid_MergeLight(uint8 *mask, uint8 *entries, int width, int height);
 
 // ─── The sound of the hidden frames (fluid_sound.c) ───
 // True: this frame is hidden and its sound orders are kept. A shown frame gets the kept ones added.
+uint8 GameHook_FluidMusicGain(void);
 bool GameHook_FluidKeepsSound(uint8 *ports);
 
 // ─── The bird (fluid_bird.c) ───
