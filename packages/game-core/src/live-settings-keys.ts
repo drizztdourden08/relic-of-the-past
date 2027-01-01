@@ -37,6 +37,7 @@ const LIVE_SETTING_KEYS = [
   'offscreenAI',
   'widescreenSprites',
   'widescreenVisualFixes',
+  'environmentSpriteToggles',
   'bugFixToggles',
   'autoSkipDialog',
   'prefillFileName',

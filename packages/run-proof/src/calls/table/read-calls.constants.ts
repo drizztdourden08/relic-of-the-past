@@ -33,7 +33,7 @@ const READ_CALLS: readonly string[] = [
   'WasmSetPathView', 'WasmSharedDoorTwin', 'WasmSoundPreviewBank', 'WasmSoundPreviewBuffer', 'WasmSoundPreviewMaxFrames', 'WasmSoundPreviewRate',
   'WasmSoundPreviewReady', 'WasmStreamFrameInfo', 'WasmTellerSees', 'WasmTrapsWaiting', 'WasmWishPondThrowsTaken', 'WasmWorldMapFacts',
   'WasmGetFileSelect', 'WasmGetFileSelectPicture', 'WasmGetFileSelectRunPicture', 'WasmGetHandheldWindow', 'WasmFileSelectRuns', 'WasmGetHeroPose', 'WasmGetNameGrid', 'WasmPathHasSprite', 'WasmPathLayout',
-  'WasmPathRoomSecret', 'WasmBlowFacts', 'WasmCorrectsSprites', 'WasmGetGameTime', 'WasmGetGameTimeSeed', 'WasmNextLands', 'WasmNextLandTiles',
+  'WasmPathRoomSecret', 'WasmBlowFacts', 'WasmEnvironmentSpriteParts', 'WasmCorrectsSprites', 'WasmGetGameTime', 'WasmGetGameTimeSeed', 'WasmNextLands', 'WasmNextLandTiles',
 ];
 
 export { READ_CALLS };

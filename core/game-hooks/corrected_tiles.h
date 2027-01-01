@@ -15,7 +15,8 @@ struct Ppu;
 enum {
   kCorrected_Rows = 50,
   // The rows of the table, then the tiles laid together for the border of the area (seam_pieces.h).
-  kCorrected_AllRows = kCorrected_Rows + 96,
+  kCorrected_Bush = kCorrected_Rows + 96,
+  kCorrected_AllRows = kCorrected_Bush + 4,
   kCorrected_Side = 8,
   kCorrected_Pixels = kCorrected_Side * kCorrected_Side,
   kCorrected_TileWords = 16,
@@ -30,6 +31,7 @@ typedef struct TilesAround {
 
 // Whether the option is on and an area of the outdoors is shown.
 bool CorrectedTiles_On(void);
+int WasmEnvironmentSpriteParts(void);
 // A quick look, before the neighbors of a tile are asked for.
 bool CorrectedTiles_MayBeWrong(uint16 word);
 // The row of the table for a tile and its neighbors, or -1.

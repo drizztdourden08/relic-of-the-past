@@ -4,6 +4,7 @@
 #include "corrected_tiles.h"
 #include "corrected_tiles_table.h"
 #include "seam_pieces.h"
+#include "animated_bush.h"
 #include "shown_area.h"
 
 enum {
@@ -33,7 +34,7 @@ enum {
 };
 
 _Static_assert(countof(kCorrectedRows) == kCorrected_Rows, "the table and its count");
-_Static_assert(kCorrected_AllRows == kCorrected_Rows + kSeam_MaxLaid, "the rows of the table and of the borders");
+_Static_assert(kCorrected_Bush == kCorrected_Rows + kSeam_MaxLaid, "the rows of the table and of the borders");
 
 // A color of the cliff in the palette row of the trees. The grass is the open backdrop in both, and the fringe of the
 // grass has the green of the tree's shade, or in the Dark World a color of its own.
@@ -47,11 +48,17 @@ static uint8 InTree(uint8 ground) {
 EMSCRIPTEN_KEEPALIVE
 int WasmCorrectsSprites(void) { return (enhanced_features2 & kFeatures2_EnvironmentSprites) != 0; }
 
+static unsigned s_sprite_parts = 15;
+EMSCRIPTEN_KEEPALIVE
+void WasmSetEnvironmentSpriteParts(int mask) { s_sprite_parts = (unsigned)mask & 31; }
+EMSCRIPTEN_KEEPALIVE
+int WasmEnvironmentSpriteParts(void) { return WasmCorrectsSprites() ? s_sprite_parts : 0; }
+
 bool CorrectedTiles_On(void) { return WasmCorrectsSprites() && !player_is_indoors && ShownArea() >= 0; }
 
 bool CorrectedTiles_MayBeWrong(uint16 word) {
   const int number = word & kNumberMask;
-  return number < kTreeTiles || number == kEdgeWithShade || number == kEdgeWithRoot || number == kShade || number == kShadeAtFoot;
+  return ((s_sprite_parts & 16) && BushQuarter(word) >= 0) || number < kTreeTiles || number == kEdgeWithShade || number == kEdgeWithRoot || number == kShade || number == kShadeAtFoot;
 }
 
 static uint16 NeighborOf(uint16 word, int side, const TilesAround *around) {
@@ -63,14 +70,24 @@ static uint16 NeighborOf(uint16 word, int side, const TilesAround *around) {
 }
 
 int CorrectedTiles_Find(uint16 word, const TilesAround *around) {
+  if (s_sprite_parts & 16) {
+    int quarter = BushQuarter(word);
+    if (quarter >= 0) return kCorrected_Bush + quarter;
+  }
   for (int i = 0; i < kCorrected_Rows; i++) {
     const CorrectedRow *row = &kCorrectedRows[i];
-    if (row->word == word && NeighborOf(word, row->side, around) == row->neighbor) return i;
+    if (row->word != word || NeighborOf(word, row->side, around) != row->neighbor) continue;
+    const int number = word & kNumberMask;
+    const int part = row->side == kLeft || row->side == kRight ? 4 :
+      (number >= kRoot_First && number <= kRoot_Last) || number == kEdgeWithRoot || number == kEdgeWithShade ? 2 : 1;
+    if (s_sprite_parts & part) return i;
   }
   return -1;
 }
 
-uint16 CorrectedTiles_Word(int row) { return row < kCorrected_Rows ? kCorrectedRows[row].object : SeamLaid_Word(row - kCorrected_Rows); }
+uint16 CorrectedTiles_Word(int row) {
+  if (row >= kCorrected_Bush) return 0x0c00;
+  return row < kCorrected_Rows ? kCorrectedRows[row].object : SeamLaid_Word(row - kCorrected_Rows); }
 
 bool CorrectedTiles_IsWhole(int row) { return row < kCorrected_Rows && kCorrectedRows[row].ground == 0; }
 
@@ -132,6 +149,10 @@ static void ScallopShade(const CorrectedRow *row, const uint16 *pictures, uint8 
 }
 
 void CorrectedTiles_Compose(int index, const uint16 *pictures, uint8 *out) {
+  if (index >= kCorrected_Bush) {
+    BushPixels(index - kCorrected_Bush, 0, false, out);
+    return;
+  }
   if (index >= kCorrected_Rows) {
     SeamLaid_Compose(index - kCorrected_Rows, pictures, out);
     return;

@@ -75,3 +75,4 @@ export { trickLocksOf } from './tricks/trick-locks-of';
 export { withTrickSettings } from './tricks/with-trick-settings';
 export { TRICKS } from './tricks/tricks.constants';
 export { isVanillaSafeLockedSetting } from './vanilla-safe-settings/is-vanilla-safe-locked-setting';
+export type { EnvironmentSpriteId } from './environment-sprite-id.type';

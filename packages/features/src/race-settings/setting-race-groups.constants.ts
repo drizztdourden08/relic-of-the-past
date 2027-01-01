@@ -19,6 +19,7 @@ const SETTING_RACE_GROUPS = {
   miscBugFixes: 'gameplay',
   gameChangingBugFixes: 'gameplay',
   cancelBirdTravel: 'gameplay',
+  environmentSpriteToggles: 'picture',
   bugFixToggles: 'gameplay',
   archeryNeedsBow: 'gameplay',
   wallmastersStayDefeated: 'gameplay',

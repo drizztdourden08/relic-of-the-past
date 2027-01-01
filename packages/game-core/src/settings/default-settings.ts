@@ -81,6 +81,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   carryMoreRupees: false,
   miscBugFixes: false,
   gameChangingBugFixes: false,
+  environmentSpriteToggles: {},
   cancelBirdTravel: false,
 
   enableAudio: true,

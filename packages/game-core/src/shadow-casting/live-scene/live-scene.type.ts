@@ -84,6 +84,7 @@ interface RoomState {
   lampMark: number;
   hasLamps: boolean;
   hasFire: boolean;
+  doorPosts: boolean;
   base: GroundBase | null;
   coming: RoomStep | null;
   isDark: boolean;

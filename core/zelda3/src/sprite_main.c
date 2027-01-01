@@ -7,6 +7,7 @@
 #include "hud.h"
 #include "dungeon.h"
 #include "game_hooks.h"
+#include "animated_bush.h"
 #include "handheld/world.h"
 #include "player.h"
 #include "misc.h"
@@ -9695,6 +9696,7 @@ void Sprite_EC_ThrownItem(int k) {  // 86aae0
       int j = sprite_C[k];
       oam->charnum = kThrowableScenery_Char[j + ((t >= 2) ? 6 : 0)];
       oam->flags = (oam->flags & 0xf0) | kThrowableScenery_Flags[j];
+      if (!player_is_indoors && (j == 2 || j == 4)) BushHeld_Mark(k, oam);
       sprite_oam_flags[k] = (sprite_oam_flags[k] & 0xc0) | (oam->flags & 0xf);
     }
   }

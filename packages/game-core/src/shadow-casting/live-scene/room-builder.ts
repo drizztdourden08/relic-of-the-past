@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { correctsSprites } from '../room-scene/corrects-sprites';
 import { copyTiles } from '../../land-builder/copy-tiles';
 import { requestRoomEdit } from '../room-scene/request-room-edit';
 import { lightSwitches } from '../../light-switches';
@@ -18,7 +19,7 @@ import { roomSources } from './room-sources';
 import { sameRoom } from './same-room';
 import { tilesReady } from './tiles-ready';
 
-const hasNewParts = ({ hasLamps, hasFire }: RoomState): boolean => hasLamps !== lightSwitches.addedLamps || hasFire !== lightSwitches.realFire;
+const hasNewParts = ({ hasLamps, hasFire, doorPosts }: RoomState): boolean => hasLamps !== lightSwitches.addedLamps || hasFire !== lightSwitches.realFire || doorPosts !== correctsSprites();
 
 const goOn = (now: RoomState, step: RoomStep): void => {
   const made = step();
@@ -44,6 +45,7 @@ const roomBuilder = (now: RoomState, renderer: Pick<ShadowRenderer, 'setScenes'>
     now.colors = tiles.cgram.slice();
     now.isDark = room.isDark;
     now.hasLamps = lightSwitches.addedLamps;
+    now.doorPosts = sources.correctsSprites;
     now.hasFire = lightSwitches.realFire;
     now.burnt = null;
     now.added = sources.added;

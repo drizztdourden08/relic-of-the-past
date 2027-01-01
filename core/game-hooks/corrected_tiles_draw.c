@@ -3,6 +3,7 @@
 // (corrected_tiles.h). They stand in tiles that nothing on the two ground layers shows in this frame.
 #include "game_hooks_internal.h"
 #include "corrected_tiles.h"
+#include "animated_bush.h"
 #include "seam_colors.h"
 #include "seam_pieces.h"
 #include "shown_area.h"
@@ -120,7 +121,8 @@ static uint16 LayRow(uint16 *pictures, int row) {
     const int number = FreeTile();
     if (number == 0) return 0;
     uint8 pixels[kCorrected_Pixels];
-    CorrectedTiles_Compose(row, pictures, pixels);
+    if (row >= kCorrected_Bush) BushPixels(row - kCorrected_Bush, frame_counter, false, pixels);
+    else CorrectedTiles_Compose(row, pictures, pixels);
     KeptTile *kept = &s_kept[s_kept_count++];
     kept->at = &pictures[number * kCorrected_TileWords];
     memcpy(kept->words, kept->at, sizeof(kept->words));
@@ -148,6 +150,7 @@ void GameHook_CorrectedTilesBegin(Ppu *ppu) {
   const TileMap map = MapOf(ppu, &ppu->bgLayer[1]);
   LayBorder(&map);
   if (CorrectedTiles_On()) FindPlaces(&map);
+  if (WasmEnvironmentSpriteParts() & 16) BushHeld_Begin(ppu);
   if (s_place_count == 0) return;
   MarkAllUsed(ppu);
   memset(s_number, 0, sizeof(s_number));
@@ -159,7 +162,7 @@ void GameHook_CorrectedTilesBegin(Ppu *ppu) {
 }
 
 void GameHook_CorrectedTilesEnd(Ppu *ppu) {
-  (void)ppu;
+  BushHeld_End(ppu);
   while (s_place_count > 0) {
     const Place *place = &s_places[--s_place_count];
     *place->word = place->before;
