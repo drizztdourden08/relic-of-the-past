@@ -6,7 +6,7 @@ import type { CoreWeather, WeatherKind } from '../../../../packages/game-core/sr
 import { CALM_AIR } from '../../../../packages/game-core/src/hd-weather/wind';
 import { NO_FLAME } from '../../../../packages/game-core/src/shadow-casting/flame-sway';
 
-it.each([null, 'mist', 'canopy'] as const)('fades forest weather with native overlay %s', (kind) => {
+it.each([null, 'mist', 'canopy'] as const)('fades forest weather with native overlay %s', { tags: ['standard'] }, (kind) => {
   const hidden = new Set<WeatherKind>(kind ? [kind] : []);
   const core: CoreWeather = {
     area: 0, around: 0, place: 'open', hidden, stage: 3, brightness: 1, clock: 0, link: [95, 1000],
