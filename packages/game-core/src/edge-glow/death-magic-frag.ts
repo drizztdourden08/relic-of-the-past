@@ -61,7 +61,7 @@ void main() {
   vec3 scene = texture2D(u_game, zoomed).rgb;
   // Replace the flat red backdrop during the native fade.
   float deathRed = step(0.01, scene.r) * (1.0 - step(0.01, max(scene.g, scene.b)));
-  scene *= 1.0 - deathRed * step(4.0, u_stage) * (1.0 - step(5.0, u_stage));
+  scene *= 1.0 - deathRed * step(4.0, u_stage) * (1.0 - step(6.0, u_stage));
   vec2 interior = min(zoomed, 1.0 - zoomed);
   scene *= smoothstep(0.0, 0.015, min(interior.x, interior.y));
   scene *= mix(1.0, 1.0 - smoothstep(0.04, 0.51, radius) * 0.92, strength);
