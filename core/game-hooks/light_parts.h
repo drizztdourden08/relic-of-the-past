@@ -24,6 +24,11 @@ typedef struct LightPart {
   uint8 cast, size, row, flip;
 } LightPart;
 
+// Shared with the shadow anchors so both use the same OAM wrapping and fluid camera shift.
+int LightParts_PictureX(const struct Ppu *ppu, int slot, int low, bool high);
+int LightParts_PictureY(const struct Ppu *ppu, int slot, int low);
+bool LightParts_IsHidden(const struct Ppu *ppu, int slot, int low);
+
 // Between the numbers of the cast and the draw of the frame (light_scene_cast.c).
 void LightParts_Keep(const struct Ppu *ppu);
 

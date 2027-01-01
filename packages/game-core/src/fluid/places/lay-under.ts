@@ -10,7 +10,7 @@ import type { SourceLight } from './shown-source.type';
 const layFigures = (core: TrueCore, { figures }: SourceLight, right: number, down: number): number => {
   const count = Math.min(figures.length / FIGURE_WORDS, core.call('WasmFluidLightRoom')), at = core.call('WasmFluidLightPlane', PLANE.figures);
   const bytes = core.bytes(), to = new Int16Array(bytes.buffer, bytes.byteOffset + at, count * FIGURE_WORDS);
-  for (let i = 0; i < to.length; i += 1) to[i] = movedWord(figures[i] ?? 0, i, right, down);
+  for (let i = 0; i < to.length; i += 1) to[i] = movedWord(figures, i, right, down);
   return count;
 };
 

@@ -65,15 +65,30 @@ int WasmFluidOwnFigures(void) { return LightCast_Own(); }
 
 void Fluid_MergeLight(uint8 *mask, uint8 *entries, int width, int height) {
   bool used = g_zenv.ppu->underPixels != NULL && s_mask != NULL && width == s_width && height == s_height;
-  int first = LightCast_Append(s_casts, used ? s_cast_count : 0);
-  if (!used) return;
-  int last = first + s_cast_count;
+  int first;
+  LightCast_All(&first);
+  // A sleeping camera can contain actors outside the strip taken from its picture.
+  // Give an actor a shadow only when one of its pixels survives compositing.
+  LightCast visible[kLightCast_Max];
+  uint8 numbers[kLightCast_Max + 1] = {0};
+  int count = 0;
+  if (!used) {
+    LightCast_Append(NULL, 0);
+    return;
+  }
   for (int i = 0, n = width * height * kPixelBytes; i < n; i += kPixelBytes) {
     if (mask[i] != kLightLayer_Gap) continue;
     mask[i] = s_mask[i];
-    if (s_mask[i + 1] == kLightCast_Air) mask[i + 1] = kLightCast_Air;
-    else if (mask[i + 1] == kLightCast_None && s_mask[i + 1] != kLightCast_None && s_mask[i + 1] + first <= last)
-      mask[i + 1] = (uint8)(s_mask[i + 1] + first);
+    uint8 source = s_mask[i + 1];
+    if (source == kLightCast_Air) mask[i + 1] = kLightCast_Air;
+    else if (mask[i + 1] == kLightCast_None && source != kLightCast_None && source <= s_cast_count) {
+      if (numbers[source] == 0 && first + count < kLightCast_Max) {
+        visible[count++] = s_casts[source - 1];
+        numbers[source] = (uint8)(first + count);
+      }
+      mask[i + 1] = numbers[source];
+    }
     if (entries != NULL) entries[i] = s_entries[i], entries[i + 1] = s_entries[i + 1];
   }
+  LightCast_Append(visible, count);
 }

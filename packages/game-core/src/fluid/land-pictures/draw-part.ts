@@ -21,7 +21,7 @@ const drawPart = (core: SecondCore, drawing: Drawing, { drawn, flags }: { drawn:
   drawing.hasLight = true;
   keep(light.mask, room.mask, LIGHT_PIXEL);
   shiftNames(room.mask, { across: rect.width, part: { ...part, x: part.x - rect.x, y: part.y - rect.y }, by: figures.length / FIGURE_WORDS });
-  light.figures.forEach((word, i) => figures.push(movedWord(word, i, drawn.x - rect.x, drawn.y - rect.y)));
+  for (let i = 0; i < light.figures.length; i += 1) figures.push(movedWord(light.figures, i, drawn.x - rect.x, drawn.y - rect.y));
   if (light.entries === null) return;
   drawing.hasEntries = true;
   keep(light.entries, room.entries, LIGHT_PIXEL);

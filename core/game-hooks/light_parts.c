@@ -30,23 +30,23 @@ static int LockShift(const Ppu *ppu, int slot, int shift) {
 }
 
 // The place of an entry as the picture unit reads it (ppu_evaluateSpritesWith), in pixels of the picture.
-static int PictureX(const Ppu *ppu, int slot, int low, bool high) {
+int LightParts_PictureX(const Ppu *ppu, int slot, int low, bool high) {
   int x = low + high * 256;
-  if (ppu->extraLeftRight != 0) x += (int8_t)ppu->oamHighX[slot] * 512;
+  if (ppu->extraLeftRight != 0 || ppu->farView) x += (int8_t)ppu->oamHighX[slot] * 512;
   else if (x >= 256) x -= 512;
   return x + LockShift(ppu, slot, ppu->cameraLockShiftX) + ppu->extraLeftRight;
 }
 
-static int PictureY(const Ppu *ppu, int slot, int low) {
-  const int marker = ppu->extraTopBottom != 0 || ppu->cameraLockShiftY ? ppu->oamHighY[slot] : 0;
+int LightParts_PictureY(const Ppu *ppu, int slot, int low) {
+  const int marker = ppu->extraTopBottom != 0 || ppu->farView || ppu->cameraLockShiftY ? ppu->oamHighY[slot] : 0;
   int y = low;
-  if (ppu->extraTopBottom != 0) y += marker != 0 ? (int8_t)(uint8_t)(marker - 0x80) * 256 : 0;
+  if (ppu->extraTopBottom != 0 || ppu->farView) y += marker != 0 ? (int8_t)(uint8_t)(marker - 0x80) * 256 : 0;
   else if (ppu->cameraLockShiftY && y >= kHiddenRow) y = y == kHiddenRow ? -marker : y - 256;
   return y + LockShift(ppu, slot, ppu->cameraLockShiftY) + ppu->extraTopBottom;
 }
 
-static bool IsHidden(const Ppu *ppu, int slot, int low) {
-  const bool has_marker = (ppu->extraTopBottom != 0 || ppu->cameraLockShiftY) && ppu->oamHighY[slot] != 0;
+bool LightParts_IsHidden(const Ppu *ppu, int slot, int low) {
+  const bool has_marker = (ppu->extraTopBottom != 0 || ppu->farView || ppu->cameraLockShiftY) && ppu->oamHighY[slot] != 0;
   return low == kHiddenRow && !has_marker;
 }
 
@@ -54,8 +54,8 @@ static LightPart PartOf(const Ppu *ppu, int slot) {
   const uint16 place = ppu->oam[slot * 2], look = ppu->oam[slot * 2 + 1];
   const int high = ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2);
   return (LightPart){
-    .x = (int16)PictureX(ppu, slot, place & 0xff, high & 1),
-    .y = (int16)PictureY(ppu, slot, place >> 8),
+    .x = (int16)LightParts_PictureX(ppu, slot, place & 0xff, high & 1),
+    .y = (int16)LightParts_PictureY(ppu, slot, place >> 8),
     .tile = look & 0x1ff,
     .cell = (uint16)(((look & 0x100) ? ppu->objTileAdr2 : ppu->objTileAdr1) + (look & 0xff) * 16),
     .cast = LightCast_OfSlot(slot),
@@ -68,7 +68,7 @@ static LightPart PartOf(const Ppu *ppu, int slot) {
 void LightParts_Keep(const Ppu *ppu) {
   int count = 0;
   for (int slot = 0; slot < kSlots; slot++)
-    if (!IsHidden(ppu, slot, ppu->oam[slot * 2] >> 8)) s_part[count++] = PartOf(ppu, slot);
+    if (!LightParts_IsHidden(ppu, slot, ppu->oam[slot * 2] >> 8)) s_part[count++] = PartOf(ppu, slot);
   s_header[kHeader_Parts] = (int32)(uintptr_t)s_part;
   s_header[kHeader_Count] = count;
   s_header[kHeader_Memory] = (int32)(uintptr_t)g_ram;
