@@ -92,12 +92,15 @@ static void RunHiddenRoom(void) {
   s_hidden = true;
   Fluid_RunRoom(&x, &y);
   s_hidden = false;
+  Fluid_ViewMove(x, y);
   Fluid_SoundAfterChange();
   if (!changes) return;
   Fluid_NoteArrival();
   FluidRect left = Fluid_PartBefore();
   left.x += x, left.y += y;
   Fluid_SightEnter(Fluid_WalkedFrom(), left);
+  // A player can back out on the very next input, even before pending shutters run.
+  Fluid_NoteRoomView();
   TellHostOfArrival(x, y);
 }
 

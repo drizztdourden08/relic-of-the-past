@@ -33,7 +33,8 @@ typedef struct {
 static RoomView s_view;
 
 void Fluid_NoteRoomView(void) {
-  if (submodule_index != 0 || (main_module_index != MODULE_DUNGEON && main_module_index != MODULE_OVERWORLD)) return;
+  if (main_module_index != MODULE_DUNGEON && main_module_index != MODULE_OVERWORLD) return;
+  if (submodule_index != 0 && !(main_module_index == MODULE_DUNGEON && submodule_index == 5)) return;
   if (!player_is_indoors) {
     s_view.place = overworld_screen_index;
     return;

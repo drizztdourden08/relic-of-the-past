@@ -37,7 +37,7 @@ typedef struct {
 static Returning s_back[kFluid_Sprites];
 static FluidLeftPlace *s_place;
 static uint32 s_entered_at, s_arrived_at;  // the player changed the place, and he had walked in
-static bool s_drawing;
+static bool s_drawing, s_from_neighbour;
 
 static uint32 Now(void) { return Fluid_ShownFrames(); }
 
@@ -72,7 +72,7 @@ static FluidBody BodyOf(int k, bool hide) {
 static void Begin(int k) {
   Returning *r = &s_back[k];
   *r = (Returning){.step = kStep_Free, .block = Fluid_BlockOf(k), .ignores = sprite_ignore_projectile[k], .smoke = kSmoke_None};
-  if (r->block == kNobody || Fluid_IsThing(sprite_type[k]) || !WasThere(r->block)) return;
+  if (s_from_neighbour || r->block == kNobody || Fluid_IsThing(sprite_type[k]) || !WasThere(r->block)) return;
   const FluidLeftSprite *kept = Kept(r->block);
   int x = 0, y = 0;
   if (kept != NULL && Fluid_WalkHome(kept, (int)(s_entered_at - s_place->left_at), &x, &y)) return;
@@ -164,6 +164,21 @@ void Fluid_NoteArrival(void) {
   Fluid_NoteWholeGround();
   s_place = Fluid_LeftPlace(Fluid_PlaceNow());
   if (s_place == NULL) return;
+  s_from_neighbour = s_place->next_room != 0 && s_place->next_room == Fluid_PlaceBefore();
+  if (s_from_neighbour) {
+    // The native load creates new slots. Match the room spawn number and type
+    // so a survivor resumes from the same place shown by the idle copy.
+    for (int k = 0; k < kFluid_Sprites; k++) {
+      if (sprite_state[k] != kStateAlive || Fluid_IsThing(sprite_type[k])) continue;
+      const FluidLeftSprite *kept = Kept(Fluid_BlockOf(k));
+      if (!kept || kept->type != sprite_type[k]) continue;
+      Sprite_SetX(k, kept->x), Sprite_SetY(k, kept->y);
+      sprite_health[k] = kept->health;
+      sprite_D[k] = kept->facing, sprite_head_dir[k] = kept->head_dir;
+      sprite_graphics[k] = kept->pose;
+      sprite_z[k] = kept->height, sprite_z_vel[k] = kept->z_vel;
+    }
+  }
   s_entered_at = s_arrived_at = Now();
   if (Now() >= s_place->settles_at + kCloudCovers) {
     Forget();
@@ -198,6 +213,7 @@ static void LoadAgain(FluidLeftPlace *p) {
   Sprite_ReloadAll_Overworld();
   memset(s_back, 0, sizeof(s_back));
   s_place = p;
+  s_from_neighbour = false;
   s_entered_at = s_arrived_at = Now();
 }
 

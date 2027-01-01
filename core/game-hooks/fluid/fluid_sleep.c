@@ -85,9 +85,12 @@ bool GameHook_FluidSleeps(void) {
   CameraToView();
   link_x_coord = (uint16)(BG2HOFS_copy2 + kFarAway), link_y_coord = (uint16)(BG2VOFS_copy2 + kFarAway);
   const FluidLeftPlace *left = s_sleep == kSleep_Left && Fluid_SleepFrame() ? Fluid_LeftPlace(Fluid_PlaceNow()) : NULL;
-  flag_unk1 = left == NULL;
+  // A joined dungeon neighbour is still visible. Keep its living actors in the
+  // poses they held at the doorway; running AI here can attack or walk offscreen.
+  bool idle_room = left != NULL && left->next_room != 0;
+  flag_unk1 = left == NULL || idle_room;
   TM_copy &= ~kLayerHud;  // the HUD belongs to the true picture alone
-  if (left != NULL) WalkHome(left);
+  if (left != NULL && !idle_room) WalkHome(left);
   else Sprite_Main();
   NoNewShots();
   return true;

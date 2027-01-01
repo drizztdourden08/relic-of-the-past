@@ -71,7 +71,7 @@ void Fluid_SleepAhead(void);        // it stands there as loaded
 typedef struct {
   uint16 block;  // its starting place outdoors in the game's own numbers, its number in the room indoors
   uint16 x, y, home_x, home_y;
-  uint8 type;
+  uint8 type, health, facing, head_dir, pose, height, z_vel;
 } FluidLeftSprite;
 
 // Ground that is changed for a while: one block of an area, or the four tiles of a pot, in the order of the room.
@@ -82,7 +82,7 @@ typedef struct {
 
 typedef struct {
   bool known;
-  uint16 place;
+  uint16 place, next_room;  // direct indoor doorway destination, or zero
   uint32 left_at, settles_at;  // from |settles_at| on everything is as the game loads it
   int count, cut_count, drop_count;
   FluidLeftSprite sprites[kFluid_Sprites];
