@@ -8,6 +8,19 @@ interface FairyProps {
   paused: boolean;
 }
 
-interface Mote { x: number; y: number; vx: number; vy: number; life: number; }
+interface FairyFoot { x: number; y: number; colors: readonly string[] }
+interface FairyFrame { image: HTMLImageElement; foot: FairyFoot | null }
+interface Mote {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  age: number;
+  duration: number;
+  radius: number;
+  phase: number;
+  twinkle: boolean;
+  color: string;
+}
 
-export type { FairyProps, Mote };
+export type { FairyFoot, FairyFrame, FairyProps, Mote };

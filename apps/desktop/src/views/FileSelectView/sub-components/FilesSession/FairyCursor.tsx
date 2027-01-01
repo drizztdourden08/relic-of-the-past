@@ -2,8 +2,11 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { HudLayerCanvas } from '@app/primitives/HudLayerCanvas';
 import type { FairyProps, Mote } from './FairyCursor.type';
+import { fairyFrame } from './fairy-frame';
+import { dustOrigin } from './dust-origin';
+import { spawnDust } from './spawn-dust';
 import { drawDust } from './fairy-paint';
-import { drawOrb } from './draw-orb';
+import { paintFairy } from './paint-fairy';
 import { useFileSelectStore } from '@app/stores/file-select-store';
 import { useReducedMotion } from '../../../../compounds/HudNodeRenderer';
 
@@ -16,11 +19,7 @@ const FairyCursor = ({ rect, pictures, scale, paused }: FairyProps) => {
   useEffect(() => {
     const el = canvas.current, ctx = el?.getContext('2d');
     if (!el || !ctx || paused) return;
-    const frames = [pictures.fairyUp, pictures.fairyDown].map(src => {
-      const image = new Image();
-      if (src) image.src = src;
-      return image;
-    });
+    const frames = [pictures.fairyUp, pictures.fairyDown].map(fairyFrame);
     const motes: Mote[] = [];
     const extent = 96, ratio = Math.min(3, scale * window.devicePixelRatio);
     el.width = el.height = Math.max(1, Math.ceil(extent * ratio));
@@ -42,21 +41,18 @@ const FairyCursor = ({ rect, pictures, scale, paused }: FairyProps) => {
       ctx.clearRect(0, 0, extent, extent);
       ctx.save();
       ctx.translate(extent / 2, extent / 2);
+      const angle = reduced ? 0 : Math.sin(age * 2.4) * 0.14 + Math.max(-0.35, Math.min(0.35, dy * 0.014));
+      const frame = frames[Math.floor(age * 8) % 2];
       emitted += reduced ? 0 : dt;
-      if (emitted >= 0.075) {
-        emitted %= 0.075;
-        motes.push({ x: fx, y: fy + box.h * 0.15, vx: (Math.random() - 0.5) * 13, vy: 5 + Math.random() * 9, life: 1 });
+      if (emitted >= 0.05) {
+        emitted %= 0.05;
+        const foot = dustOrigin(frame, box, glowing);
+        motes.push(spawnDust(foot, angle, fx, fy));
       }
-      drawDust(ctx, motes, dt, { fx, fy, glowing });
+      drawDust(ctx, motes, dt, { fx, fy });
       ctx.globalAlpha = 1;
-      ctx.rotate(Math.sin(age * 2.4) * 0.14 + Math.max(-0.35, Math.min(0.35, dy * 0.014)));
-      const image = frames[Math.floor(age * 8) % 2];
-      if (!glowing && image?.naturalWidth) {
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(image, -box.w / 2, -box.h / 2, box.w, box.h);
-      } else {
-        drawOrb(ctx, box.w, age);
-      }
+      ctx.rotate(angle);
+      paintFairy(ctx, frame, box, { glowing, age });
       ctx.restore();
       raf = requestAnimationFrame(draw);
     };

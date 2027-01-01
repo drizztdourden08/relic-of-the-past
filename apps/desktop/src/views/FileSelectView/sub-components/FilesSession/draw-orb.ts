@@ -1,6 +1,9 @@
 /* @layer renderer-hud @kind logic */
+import { ORB_COLORS } from './draw-orb.constants';
+import { orbRadius } from './orb-radius';
+
 const drawOrb = (ctx: CanvasRenderingContext2D, width: number, age: number) => {
-  const r = Math.max(1, width * 0.16), flap = 0.6 + 0.35 * Math.cos(age * 23);
+  const r = orbRadius(width), flap = 0.6 + 0.35 * Math.cos(age * 23);
   for (const side of [-1, 1]) {
     ctx.save();
     ctx.scale(side, 1);
@@ -12,9 +15,9 @@ const drawOrb = (ctx: CanvasRenderingContext2D, width: number, age: number) => {
     ctx.restore();
   }
   const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 2);
-  halo.addColorStop(0, '#fff');
-  halo.addColorStop(0.34, '#edffff');
-  halo.addColorStop(0.6, '#81dffa');
+  halo.addColorStop(0, ORB_COLORS[2]);
+  halo.addColorStop(0.34, ORB_COLORS[1]);
+  halo.addColorStop(0.6, ORB_COLORS[0]);
   halo.addColorStop(1, 'transparent');
   ctx.fillStyle = halo;
   ctx.fillRect(-2 * r, -2 * r, 4 * r, 4 * r);
