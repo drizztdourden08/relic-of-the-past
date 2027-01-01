@@ -44,7 +44,49 @@ static bool EdgeClosed(int x0, int y0, int x1, int y1) {
   return false;
 }
 
-static void KeepInOpenLand(int *x, int *y) {
+// The desert touches the grove diagonally. Both side neighbours of the
+// grove are open, so checking those sides alone cannot see this corner.
+static void KeepFromDesertCorner(int *x, int *y, int wide, int tall, int below, bool gliding) {
+  if (savegame_is_darkworld) return;
+  const int desert = 0x30, grove = 0x2a, north_path = 0x28;
+  const int area = Fluid_AreaNow();
+  if (area != desert && area != grove && area != north_path) return;
+  const FluidRect land = Fluid_AreaRect(desert);
+  if (area == grove) {
+    const int overlap_x = land.x + land.w - (*x - wide);
+    const int overlap_y = *y + kBaseHeight + below - land.y;
+    if (overlap_x <= 0 || overlap_y <= 0) return;
+    if (gliding) {
+      // A straight step between views on opposite sides of the corner could
+      // cut across the desert. Stay on the previous side until we clear it.
+      if (s_x - wide >= land.x + land.w) { *x += overlap_x; return; }
+      if (s_y + kBaseHeight + below <= land.y) { *y -= overlap_y; return; }
+    }
+    // Moving both axes by the smaller overlap slides continuously around
+    // the corner, including when the two overlaps exchange order.
+    const int step = IntMin(overlap_x, overlap_y);
+    *x += step;
+    *y -= step;
+    // Arrive at the next side's limit on foot. This matters at the narrow
+    // western grove trail, where the terrace immediately enforces its west wall.
+    if (!gliding) {
+      const int east_of_desert = IntMax(0, (int)link_x_coord + kFeetX - (land.x + land.w));
+      const int north_of_desert = IntMax(0, land.y - ((int)link_y_coord + kFeetY));
+      *x = IntMax(*x, land.x + land.w + wide - north_of_desert);
+      *y = IntMin(*y, land.y - kBaseHeight - below + east_of_desert);
+    }
+    return;
+  }
+  // Only the trail at map8 columns 2 through 8 joins the north path to
+  // the desert. The permitted view tapers across the shoulder of the trail.
+  const int trail_end = land.x + 9 * 8;
+  const int away = IntMax(0, (int)link_x_coord + kFeetX - trail_end);
+  const int allowance = IntMax(0, kRestBottom + kFluid_FeetY + IntMax(tall, below) - away);
+  if (area == north_path) *y = IntMin(*y, land.y - kBaseHeight - below + allowance);
+  else *y = IntMax(*y, land.y + tall - allowance);
+}
+
+static void KeepInOpenLand(int *x, int *y, bool gliding) {
   FluidRect a = Fluid_AreaRect(Fluid_AreaNow());
   int wide = g_zenv.ppu->extraLeftRight, tall = g_zenv.ppu->extraTopBottom;
   int below = tall ? tall : (g_config.extend_y ? kRowsOf240 : 0);
@@ -61,6 +103,7 @@ static void KeepInOpenLand(int *x, int *y) {
   if (north && south && tall_view) *y = a.y + (a.h - kBaseHeight + tall - below) / 2;
   else if (north) *y = IntMax(*y, a.y + tall);
   else if (south) *y = IntMin(*y, a.y + a.h - kBaseHeight - below);
+  KeepFromDesertCorner(x, y, wide, tall, below, gliding);
 }
 
 static int Follow(int at, int feet, int low, int high) {
@@ -100,16 +143,22 @@ void Fluid_ViewGlide(int from_x, int from_y, float t) {
 bool Fluid_MovesView(void) { return Fluid_IsFlying() || Fluid_On(kFluid_Land | kFluid_Doors | kFluid_Rooms | kFluid_Stairs); }
 
 static void FollowOverLand(void) {
+  static int last_player_x, last_player_y;
   if (!s_known) s_x = BG2HOFS_copy2, s_y = BG2VOFS_copy2;
   int x = Follow(s_x, link_x_coord + kFeetX, kRestLeft, kRestRight);
   // A ledge hop moves the ground coordinate to its landing tile before Link descends.
   const int height = allow_scroll_z && link_z_coord != 0xffff ? link_z_coord : 0;
   int y = Follow(s_y, link_y_coord - height + kFeetY, kRestTop, kRestBottom);
-  if (s_known && abs(x - s_x) <= kSnapPixels && abs(y - s_y) <= kSnapPixels) {
+  KeepInOpenLand(&x, &y, false);
+  // A barrier can hold the view over 96px from its resting point even if
+  // the player only took a single step. Snap only for a real relocation.
+  if (s_known && abs(link_x_coord - last_player_x) <= kSnapPixels && abs(link_y_coord - last_player_y) <= kSnapPixels &&
+      (abs(x - s_x) > kGlidePixels || abs(y - s_y) > kGlidePixels)) {
     x = clampi(x, s_x - kGlidePixels, s_x + kGlidePixels);
     y = clampi(y, s_y - kGlidePixels, s_y + kGlidePixels);
+    KeepInOpenLand(&x, &y, true);
   }
-  KeepInOpenLand(&x, &y);
+  last_player_x = link_x_coord, last_player_y = link_y_coord;
   Fluid_ViewSet(x, y);
 }
 

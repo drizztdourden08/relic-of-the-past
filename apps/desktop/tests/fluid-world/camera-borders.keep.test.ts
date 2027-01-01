@@ -13,7 +13,7 @@ const touches = (a: AtlasPlaceRecord, b: AtlasPlaceRecord): boolean => {
     || ((aEndY === by || bEndY === ay) && ax < bEndX && bx < aEndX);
 };
 
-it('keeps every atlas border crossing open and closes adjacent lands without a crossing', () => {
+it('keeps atlas crossings and the grove views open, and hides the mismatched desert corner', () => {
   const closed = new Set<number>();
   for (const world of ['light-world', 'dark-world']) {
     const path = join(REPO_ROOT, 'packages/game-data/data/world-atlas', world + '.json');
@@ -25,5 +25,10 @@ it('keeps every atlas border crossing open and closes adjacent lands without a c
       if (!crosses(a, to) && !crosses(b, from)) closed.add((first << 8) | second);
     }
   }
+  // The grove can see its unwalkable north/east borders. The desert's
+  // northeast corner is visible diagonally from the grove through two open sides.
+  closed.delete(0x222a);
+  closed.delete(0x2a2b);
+  closed.add(0x2a30);
   expect(CLOSED_BORDERS).toEqual(closed);
 });
