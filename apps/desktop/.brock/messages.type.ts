@@ -8919,6 +8919,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:palace.state.off': Record<never, never>;
     'randomizer-rotp:palace.state.vanilla-safe': Record<never, never>;
     'randomizer-rotp:palace.file.files-missing': Record<never, never>;
+    'randomizer-world:option.kakariko_painting': Record<never, never>;
+    'randomizer-world:desc.kakariko_painting': Record<never, never>;
     'randomizer-world:choice.any_world': Record<never, never>;
     'randomizer-world:choice.free': Record<never, never>;
     'randomizer-world:choice.full': Record<never, never>;
