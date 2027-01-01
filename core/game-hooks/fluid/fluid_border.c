@@ -91,8 +91,19 @@ bool GameHook_FluidBorder(void) {
   return false;
 }
 
+// At the woods the mosaic scroll normally carries the player over a strip
+// of impassable canopy. Join the walkable 8px cells of its reciprocal
+// entrances, so stopping, turning, running and collision use the normal walk.
+static bool WoodsTunnelGround(uint16 column, uint16 y) {
+  if (savegame_is_darkworld) return false;
+  if (y >= 1008 && y < 1040)
+    return (column >= 11 && column < 13) || (column >= 47 && column < 49) || (column >= 113 && column < 115);
+  return column >= 125 && column < 130 && y >= 120 && y < 184;
+}
+
 uint8 GameHook_FluidTile(uint16 x, uint16 y, uint8 own) {
   if (!Fluid_OutdoorsInPlay()) return own;
+  if (WoodsTunnelGround(x, y)) return 0;
   int column = (x >> 1) & (kGridCells - 1), row = (y >> 4) & (kGridCells - 1);
   FluidRect a = Fluid_AreaRect(Fluid_AreaNow());
   if (column >= a.x >> 4 && column < (a.x + a.w) >> 4 && row >= a.y >> 4 && row < (a.y + a.h) >> 4) return own;
