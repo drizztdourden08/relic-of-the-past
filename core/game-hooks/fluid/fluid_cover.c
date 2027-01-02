@@ -74,8 +74,11 @@ static uint32 ShareWord(int share, int across, int down) {
   return (uint32)(share | kMost << 8 | (kSamePixel + clampi(across, -kSamePixel, 127)) << 16) | (uint32)(kSamePixel + clampi(down, -kSamePixel, 127)) << 24;
 }
 
-// Where the new picture stays on top. The HUD is marked, so the host does not show a second one from the old picture.
-static uint32 AboveWord(uint16 shown) { return ShareWord(0, 0, 0) | (IsHud(shown) ? (uint32)kHudMark << 16 : 0); }
+// Where the new picture stays on top. The HUD is marked, so the host does not show a second one from the old picture,
+// and so is the player, whom it keeps lit until the new place has its light.
+static uint32 AboveWord(uint16 shown, bool is_player) {
+  return (ShareWord(0, 0, 0) | (IsHud(shown) ? (uint32)kHudMark << 16 : 0)) - (is_player ? 1u << 8 : 0);
+}
 
 void Fluid_CoverStart(const FluidCover *cover) {
   s_now = *cover;
@@ -126,13 +129,14 @@ static uint32 Mix(uint32 own, uint32 old, int share, int dark) {
   return out;
 }
 
-// Both places waver from side to side, most in the middle of the change, and the old one goes over into the new.
-static void WaveLine(uint32 *line, const uint16 *shown, const uint8 *owner, int row, float t) {
+// Both places waver from side to side, most in the middle of the |whole| change, and the old one goes over into the
+// new in the part |t| of it that follows the beat.
+static void WaveLine(uint32 *line, const uint16 *shown, const uint8 *owner, int row, float t, float whole) {
   static uint32 own[kPpuXPixels];
   const uint32 *old = s_cover + (size_t)row * s_width;
   uint32 *shares = s_shares + (size_t)row * s_width;
-  const float swing = kWaveWidth * sinf(t * kPi);
-  const int shift = (int)(swing * sinf(row * 0.11f + t * 21));
+  const float swing = kWaveWidth * sinf(whole * kPi);
+  const int shift = (int)(swing * sinf(row * 0.11f + whole * 21));
   const int share = (int)(kFull * Smooth(t * 1.6f - 0.3f));
   memcpy(own, line, (size_t)s_width * sizeof(uint32));
   for (int i = 0; i < s_width; i++) {
@@ -153,7 +157,7 @@ static void CoverLine(uint32 *line, const uint16 *shown, const uint8 *owner, int
   Fluid_ViewPlace(&view_x, &view_y);
   int passed = (int)(Fluid_ShownFrames() - s_began) - s_now.delay;
   float t = passed < 0 ? 0 : (float)passed / s_now.frames, grown = Smooth(t * 0.95f);
-  float radius = kFirstRing * Smooth(t * 5) + kWholePicture * grown * sqrtf(sqrtf(grown));
+  float radius = kFirstRing * Smooth(t * 5) - kSoftEdge / 2 * (1 - Smooth(t * 5)) + kWholePicture * grown * sqrtf(sqrtf(grown));
   int dark = (int)(kFull * (1 - Smooth(t * 100 / kDarkShare)));
   s_dark = dark;
   float scale = 1 + s_now.zoom / 100.0f * Smooth(t);
@@ -164,7 +168,7 @@ static void CoverLine(uint32 *line, const uint16 *shown, const uint8 *owner, int
   const uint32 *old = s_cover + (size_t)old_row * s_width;
   uint32 *shares = s_shares + (size_t)row * s_width;
   if (s_now.look == kFluidCover_Waves) {
-    WaveLine(line, shown, owner, row, t);
+    WaveLine(line, shown, owner, row, t, (float)(passed + s_now.delay) / (s_now.delay + s_now.frames));
     return;
   }
   for (int i = 0; i < s_width; i++) {
@@ -185,7 +189,7 @@ void GameHook_FluidCoverLine(uint32 *line, const uint16 *shown, int row) {
   const uint8 *owner = g_light_owner_line != NULL ? g_light_owner_line + first : NULL;
   if (row == 0) s_dark = kFull;
   uint32 *shares = Fluid_HostCovers() && row >= 0 && row < s_height ? s_shares + (size_t)row * s_width : NULL;
-  for (int i = 0; shares != NULL && i < s_width; i++) shares[i] = AboveWord(shown[first + i]);
+  for (int i = 0; shares != NULL && i < s_width; i++) shares[i] = AboveWord(shown[first + i], owner != NULL && IsPlayer(owner[i]));
   if (Fluid_VeilIsOn()) Fluid_VeilLine(line, shown + first, owner, row, shares);
   CoverLine(line, shown + first, owner, row);
 }

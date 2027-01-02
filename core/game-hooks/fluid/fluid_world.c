@@ -116,7 +116,7 @@ static void TakeSwitches(void) {
 }
 
 void GameHook_FluidForget(void) {
-  Fluid_BorderForget(), Fluid_LeftForget(), Fluid_ReturnForget(), Fluid_CoverForget(), Fluid_RoomForget();
+  Fluid_BorderForget(), Fluid_LeftForget(), Fluid_ReturnForget(), Fluid_CoverForget(), Fluid_StairsForget(), Fluid_PlacesForget(), Fluid_RoomForget();
   Fluid_ViewForget(), Fluid_SightForget(), Fluid_SoundForget(), Fluid_BirdForget();
   EM_ASM({ if (Module.fluidHost) Module.fluidHost.forget(); });
 }

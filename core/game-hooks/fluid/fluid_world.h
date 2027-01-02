@@ -69,7 +69,8 @@ bool GameHook_FluidKeepsSound(uint8 *ports);
 bool GameHook_FluidFlight(void);
 
 // ─── A sleeping copy (fluid_sleep.c) ───
-// True in a sleeping copy: this frame moved and drew what lives there, and the place's own code must not run.
+// True in a sleeping copy: this frame moved and drew what lives there, and the place's own code must not run. Also
+// true in the true core for the beat in which a warp or the mirror takes hold (fluid_places.c).
 bool GameHook_FluidSleeps(void);
 
 // ─── Coming back (fluid_return.c) ───
@@ -80,6 +81,9 @@ bool GameHook_FluidWaits(int k);
 // True while the controller moves or holds the player in an open doorway.
 bool GameHook_FluidWalksIn(void);
 void GameHook_FluidDoorPad(uint16 pad);
+
+// The direction that led him up a spiral stair, taken out of |inputs| until he lets it go (fluid_stairs.c).
+int GameHook_FluidPad(int inputs);
 
 // ─── The player in the air (fluid_bird.c) ───
 bool GameHook_FluidHidesPlayer(void);

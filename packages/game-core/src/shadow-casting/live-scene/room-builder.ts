@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { correctsSprites } from '../room-scene/corrects-sprites';
+import { TILE_PX } from '../area-tiles';
 import { copyTiles } from '../../land-builder/copy-tiles';
 import { requestRoomEdit } from '../room-scene/request-room-edit';
 import { lightSwitches } from '../../light-switches';
@@ -26,9 +27,8 @@ const goOn = (now: RoomState, step: RoomStep): void => {
     return;
   }
   const embers = now.flames === 1 ? lostLamps(now.scene, made.scene).map((lamp) => ({ lamp, since: now.lastTime })) : [];
-  Object.assign(now, { ...made, embers, coming: null, lampMark: 0 });
+  Object.assign(now, { ...made, embers, coming: null, lampMark: 0, slid: now.slidNext });
 };
-
 
 const editIsCurrent = (now: RoomState, room: CoreRoom, words: Uint16Array): boolean =>
   !hasNewParts(now) && room.isDark === now.isDark && sameRoom(words, room.tiles().words);
@@ -40,6 +40,7 @@ const roomBuilder = (now: RoomState, arrival: Arrival): ((frame: LiveFrame, room
   const build = (room: CoreRoom, project: ShadowCastingProject): void => {
     const tiles = room.tiles(), sources = roomSources(project, room);
     now.words = tiles.words.slice();
+    now.slidNext = Math.round((room.slide()?.shift ?? 0) / TILE_PX) * TILE_PX;
     now.colors = tiles.cgram.slice();
     now.isDark = room.isDark;
     now.hasLamps = lightSwitches.addedLamps;

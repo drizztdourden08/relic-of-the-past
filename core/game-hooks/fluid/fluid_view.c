@@ -93,7 +93,7 @@ static int Follow(int at, int feet, int low, int high) {
 void Fluid_ViewSet(int x, int y) { s_x = x, s_y = y, s_known = true; }
 
 void Fluid_ViewPlace(int *x, int *y) {
-  if (s_known && (player_is_indoors || overworld_screen_index < kFirstPacked || !Fluid_On(kFluid_Land))) *x = s_x, *y = s_y;
+  if (s_known) *x = s_x, *y = s_y;
   else Fluid_RestingPlace(x, y);
 }
 
@@ -167,7 +167,7 @@ void Fluid_ViewArrived(void) { s_place = Fluid_PlaceNow(); }
 
 // After a change of place the view comes to rest where the game's camera stands, and is the game's own again.
 static void SettleOnCamera(void) {
-  if (!s_known || Fluid_IsWalkingIn()) return;
+  if (!s_known || Fluid_IsWalkingIn() || Fluid_IsClimbing()) return;
   bool played = main_module_index == MODULE_DUNGEON || main_module_index == MODULE_OVERWORLD || main_module_index == kModule_SpecialArea;
   int x, y;
   Fluid_RestingPlace(&x, &y);
@@ -220,7 +220,8 @@ static bool IsMapShown(void) { return main_module_index == MODULE_MENU && (BGMOD
 
 void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom) {
   if (IsMapShown()) return;
-  if (Fluid_On(kFluid_Land) && !player_is_indoors && overworld_screen_index >= kFirstPacked && (module == MODULE_OVERWORLD || module == kModule_SpecialArea)) {
+  // In an area beside the map it stands at rest, once it has come there from where the player walked in.
+  if (Fluid_On(kFluid_Land) && !s_known && !player_is_indoors && overworld_screen_index >= kFirstPacked && (module == MODULE_OVERWORLD || module == kModule_SpecialArea)) {
     KeepToCameraRange(&g_zenv.ppu->bgLayer[1]);
     Fluid_LockToPicture(left, right, top, bottom);
     return;
