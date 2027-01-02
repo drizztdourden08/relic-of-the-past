@@ -22,7 +22,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
 
   const keepCover = (picture: PictureNow): void => {
     if (now.cover === null) return;
-    if (picture.isCovered && picture.place < ROOM_PLACES && areLandsReady()) core.call('WasmFluidPlaceDrawn');
+    if (picture.isCovered && picture.place < ROOM_PLACES && areLandsReady([picture.place])) core.call('WasmFluidPlaceDrawn');
     if (picture.isCovered) return drawCover(core, picture, now.cover, flags());
     now.cover.sleeper.place = null;
     now.cover = null;

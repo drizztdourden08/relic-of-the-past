@@ -2,8 +2,8 @@
 import { layersReady } from './layers-ready';
 import { placeSources } from './place-sources';
 
-const areLandsReady = (): boolean => {
-  const seen = placeSources.around(0);
+const areLandsReady = (played: readonly number[] = []): boolean => {
+  const seen = [...played, ...placeSources.around(0)];
   return [...layersReady.values()].every((isReady) => seen.every(isReady));
 };
 
