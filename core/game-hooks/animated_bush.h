@@ -1,8 +1,24 @@
 /* @layer core-game-hooks @kind native */
+// A bush of the outdoors whose single leaves move. The game's picture is cut into its ten leaves: one in the middle,
+// nine around it. A leaf that moves goes one pixel its own way, over the dark line beside it, so the bush keeps its
+// outline, its leaves and its colors.
 #ifndef GAME_HOOKS_ANIMATED_BUSH_H
 #define GAME_HOOKS_ANIMATED_BUSH_H
 #include "src/types.h"
+
+enum {
+  kBush_WindPoses = 8,
+  // Two for each of the four ways the hero can push.
+  kBush_TouchPoses = 8,
+  kBush_Poses = kBush_WindPoses + kBush_TouchPoses,
+  kBush_Quarters = 4,
+  kBush_Families = 2,
+  kBush_Still = -1,
+};
+
 int BushQuarter(uint16 word);
-int BushBend(int x, int y, int dx, int dy, int direction, int tick);
-void BushGroundPixels(const uint16 *pictures, uint16 word, int bend, uint8 *out);
+// The pose of the bush at (x, y), in tiles, with the hero at (-dx, -dy) from its middle, or kBush_Still.
+int BushPose(int x, int y, int dx, int dy, int direction, int tick);
+bool BushPoseMoves(int pose, int quarter);
+void BushGroundPixels(const uint16 *pictures, uint16 word, int pose, uint8 *out);
 #endif

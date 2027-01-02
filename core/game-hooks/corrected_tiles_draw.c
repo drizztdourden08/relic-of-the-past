@@ -3,7 +3,6 @@
 // (corrected_tiles.h). They stand in tiles that nothing on the two ground layers shows in this frame.
 #include "game_hooks_internal.h"
 #include "corrected_tiles.h"
-#include "animated_bush.h"
 #include "seam_colors.h"
 #include "seam_pieces.h"
 #include "shown_area.h"
@@ -85,11 +84,10 @@ static int BushRow(const TileMap *map, uint16 word, int quarter, int x, int y, i
     dx = ((dx + w / 2) & (w - 1)) - w / 2;
     dy = ((dy + h / 2) & (h - 1)) - h / 2;
   }
-  const int bend = BushBend(bx, by, dx, dy, direction, frame_counter);
-  if (!bend || (quarter >= 2 && abs(bend) < 2)) return kNoRow;
-  const int family = (word & 0x3ff) == 0x183 || (word & 0x3ff) == 0x193;
-  const int pose = bend < 0 ? bend + 2 : bend + 1;
-  return kCorrected_Bush + family * 16 + pose * 4 + quarter;
+  const int pose = BushPose(bx, by, dx, dy, direction, frame_counter);
+  if (pose == kBush_Still || !BushPoseMoves(pose, quarter)) return kNoRow;
+  const int family = (word & kNumberMask) == 0x183 || (word & kNumberMask) == 0x193;
+  return kCorrected_Bush + (family * kBush_Poses + pose) * kBush_Quarters + quarter;
 }
 
 static void FindPlaces(const TileMap *map, const BgLayer *layer) {
@@ -147,10 +145,7 @@ static uint16 LayRow(uint16 *pictures, int row, uint16 before) {
     const int number = FreeTile();
     if (number == 0) return 0;
     uint8 pixels[kCorrected_Pixels];
-    if (row >= kCorrected_Bush) {
-      const int pose = ((row - kCorrected_Bush) / 4) & 3;
-      BushGroundPixels(pictures, before, pose < 2 ? pose - 2 : pose - 1, pixels);
-    }
+    if (row >= kCorrected_Bush) BushGroundPixels(pictures, before, (row - kCorrected_Bush) / kBush_Quarters % kBush_Poses, pixels);
     else CorrectedTiles_Compose(row, pictures, pixels);
     KeptTile *kept = &s_kept[s_kept_count++];
     kept->at = &pictures[number * kCorrected_TileWords];

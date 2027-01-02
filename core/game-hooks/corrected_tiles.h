@@ -9,6 +9,7 @@
 #define GAME_HOOKS_CORRECTED_TILES_H
 
 #include "src/types.h"
+#include "animated_bush.h"
 
 struct Ppu;
 
@@ -16,7 +17,7 @@ enum {
   kCorrected_Rows = 50,
   // The rows of the table, then the tiles laid together for the border of the area (seam_pieces.h).
   kCorrected_Bush = kCorrected_Rows + 96,
-  kCorrected_AllRows = kCorrected_Bush + 32,
+  kCorrected_AllRows = kCorrected_Bush + kBush_Families * kBush_Poses * kBush_Quarters,
   kCorrected_Side = 8,
   kCorrected_Pixels = kCorrected_Side * kCorrected_Side,
   kCorrected_TileWords = 16,
