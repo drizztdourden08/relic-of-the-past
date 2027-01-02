@@ -13185,6 +13185,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:sprite.doorPosts.description': Record<never, never>;
     'settings-graphics:sprite.animatedBush.label': Record<never, never>;
     'settings-graphics:sprite.animatedBush.description': Record<never, never>;
+    'settings-graphics:sprite.slidingTrap.label': Record<never, never>;
+    'settings-graphics:sprite.slidingTrap.description': Record<never, never>;
     'settings-graphics:section.rendering.title': Record<never, never>;
     'settings-graphics:section.rendering-engine.title': Record<never, never>;
     'settings-graphics:new-renderer.label': Record<never, never>;

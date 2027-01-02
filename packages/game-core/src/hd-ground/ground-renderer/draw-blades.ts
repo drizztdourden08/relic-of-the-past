@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { paletteTexture } from '../../hd-water/water-renderer/palette-texture';
 import { LARGE_TRAP, SHADE_REACH, SPARK_REACH, sparkList } from '../ground-blades';
 import type { Point } from '../ground-blades';
 import { lampList } from '../ground-spikes';
@@ -7,6 +8,7 @@ import type { GroundGl, GroundScene, PictureSize } from './ground-renderer.type'
 const drawBlades = ({ gl, blades, textures }: GroundGl, scene: GroundScene, size: PictureSize): void => {
   const { mask: { width, height }, colors, blades: found } = scene;
   if (!found) return;
+  paletteTexture(gl, colors.palette, textures.palette);
   const { view } = found, zoom = [size.width / width, size.height / height] as const;
   const shared = { target: { framebuffer: null, ...size }, box: [0, 0, width, height] as const, isFlipped: true, floats: { u_bright: colors.brightness } };
   const boxAt = ([x, y]: Point, wide: number): [number, number, number, number] =>

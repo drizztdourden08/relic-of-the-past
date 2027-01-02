@@ -13,6 +13,8 @@
   "sprite.doorPosts.description": "Extend the posts down to the doorway threshold.",
   "sprite.animatedBush.label": "Breeze-blown bush",
   "sprite.animatedBush.description": "Let the bush sway in the breeze and bend when you brush past it.",
+  "sprite.slidingTrap.label": "Sliding spike trap",
+  "sprite.slidingTrap.description": "The trap keeps its square core and its spines, lit by the room, and strikes sparks at the wall. Needs HD ground.",
   "section.rendering.title": "Rendering",
   "section.rendering-engine.title": "Engine",
   "new-renderer.label": "Optimized PPU",

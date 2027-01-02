@@ -1,4 +1,6 @@
 {
+  "sprite.slidingTrap.label": "Glidande spikfälla",
+  "sprite.slidingTrap.description": "Fällan behåller sin fyrkantiga kärna och sina spikar, i rummets ljus, och slår gnistor mot väggen. Kräver HD-marken.",
   "section.rendering.title": "Rendering",
   "section.rendering-engine.title": "Motor",
   "new-renderer.label": "Optimerad PPU",

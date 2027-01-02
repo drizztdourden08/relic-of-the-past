@@ -3,7 +3,7 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ScreenMeta, SectionDef } from '@drizztdourden08/brock-react';
 import { ENVIRONMENT_SPRITES } from '@app/game/environment-sprites/environment-sprites.constants';
 
-const meta: ScreenMeta = { title: msg('settings-graphics:enhanced-sprites.title'), icon: 'image', order: 4, keywords: ['sprites', 'bush', 'trees', 'environment', 'doors'] };
+const meta: ScreenMeta = { title: msg('settings-graphics:enhanced-sprites.title'), icon: 'image', order: 4, keywords: ['sprites', 'bush', 'trees', 'environment', 'doors', 'trap', 'spikes'] };
 
 const sections: SectionDef[] = [{
   id: 'environment-art',

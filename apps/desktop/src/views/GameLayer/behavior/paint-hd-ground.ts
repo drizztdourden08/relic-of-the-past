@@ -17,7 +17,7 @@ const paintHdGround = ({ renderer, live, picture, pace, time }: GroundFrame): Gr
   if (!core || !colors || !viewport || picture.width === 0 || picture.height === 0) return null;
   const { viewLeft, viewTop } = viewOrigin(viewport);
   const scene = live.follow({
-    core, colors, parts: wish.parts, hasShades: wish.hasShades, isStill, time, left: viewLeft, top: viewTop + FIRST_GROUND_ROW,
+    core, colors, parts: wish.parts, hasShades: wish.hasShades, hasTraps: wish.hasTraps, isStill, time, left: viewLeft, top: viewTop + FIRST_GROUND_ROW,
     project: useLightStudioStore.getState().project, hour: useDayClockStore.getState().hour,
   });
   if (!scene || !renderer.render(picture, scene)) return null;

@@ -2,18 +2,18 @@
 const HUB_STEEL = `
 uniform usampler2D u_hub;
 const uint HUB_OUTLINE = 1u;
-const uint HUB_SPIKE = 2u;
-const uint HUB_RIM = 3u;
+const uint HUB_SPINE = 2u;
+const uint HUB_BODY = 3u;
 const uint HUB_FACE = 4u;
 
 struct Steel { vec3 dark; vec3 low; vec3 middle; vec3 bright; };
 
 vec3 steelAt(Steel steel, uint part, float lit, float far) {
   if (part == HUB_OUTLINE) return inkOf(0xcd);
-  if (part == HUB_SPIKE) return lit > 0.0 ? mix(steel.middle, steel.bright, smoothstep(4.5, 7.5, far)) : mix(steel.dark, steel.low, 0.45 + 0.4 * smoothstep(4.5, 7.5, far));
-  if (part == HUB_RIM) return lit > 0.0 ? mix(steel.middle, steel.bright, lit) : mix(steel.middle, steel.low, min(1.0, -lit * 1.4));
-  if (part == HUB_FACE) return mix(steel.dark, steel.low, 0.3 - 0.3 * lit);
-  return mix(inkOf(0xcf), inkOf(0xce), 0.5 + 0.5 * lit);
+  if (part == HUB_SPINE) return mix(mix(steel.low, steel.middle, 0.75 + 0.25 * lit), steel.bright, smoothstep(3.5, 7.0, far) * (0.8 + 0.2 * lit));
+  if (part == HUB_BODY) return mix(steel.dark, steel.low, 0.62 + 0.38 * lit);
+  if (part == HUB_FACE) return mix(steel.middle, steel.bright, 0.3);
+  return lit > 0.0 ? steel.bright : mix(steel.middle, steel.low, min(1.0, -lit * 1.1));
 }
 
 vec3 hubAt(Steel steel, uint code, vec2 from, vec2 light) {

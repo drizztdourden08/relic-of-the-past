@@ -22,6 +22,10 @@ const ENVIRONMENT_SPRITES = [
     id: 'animatedBush', label: msg('settings-graphics:sprite.animatedBush.label'), bit: 16, enabled: false,
     before: 'environment-sprites/animatedBush-before.png', after: 'environment-sprites/animatedBush-after.gif',
   },
+  {
+    id: 'slidingTrap', label: msg('settings-graphics:sprite.slidingTrap.label'), bit: 0, enabled: true,
+    before: 'environment-sprites/slidingTrap-before.png', after: 'environment-sprites/slidingTrap-after.png',
+  },
 ] as const;
 
 export { ENVIRONMENT_SPRITES };

@@ -11,7 +11,8 @@ const EnvironmentSpriteRow = ({ settings, onChange, disabled, sprite }: ControlC
   const t = useT();
   const { id, before, after } = sprite;
   const enabled = settings.environmentSpriteToggles?.[id] ?? sprite.enabled;
-  const locked = disabled || !(settings.bugFixToggles?.environmentSprites ?? settings.miscBugFixes);
+  const waitsForGround = id === 'slidingTrap' && !settings.hdGround;
+  const locked = disabled || waitsForGround || !(settings.bugFixToggles?.environmentSprites ?? settings.miscBugFixes);
   const choices = [
     { value: 'original', label: t('settings-improvements:preset.original'), preview: <Image src={publicAsset(before)} alt="" width={112} height={80} /> },
     { value: 'enhanced', label: t('settings-graphics:enhanced-sprites.enhanced'), preview: <Image src={publicAsset(after)} alt="" width={112} height={80} /> },

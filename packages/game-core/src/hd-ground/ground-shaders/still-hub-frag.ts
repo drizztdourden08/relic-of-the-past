@@ -11,7 +11,6 @@ uniform usampler2D u_entries;
 uniform sampler2D u_palette;
 uniform vec2 u_view;
 uniform float u_bright;
-uniform float u_restStep;
 const float DIMMED = 0.8;
 const ivec2 BESIDE[4] = ivec2[4](ivec2(0, -3), ivec2(3, 0), ivec2(-3, 0), ivec2(0, 3));
 ${LAMP_LIGHT}
@@ -55,9 +54,9 @@ void main() {
     if (!isDrawn(shown, entry) && !isLifted(owner, shown)) discard;
     ivec2 corner = cornerOf(at, entry);
     vec2 middle = vec2(corner) + 7.5, from = vec2(at) - middle, light = lightAt(middle);
-    uint code = texelFetch(u_hub, at - corner + ivec2(0, int(u_restStep) * 16), 0).r;
+    uint code = texelFetch(u_hub, at - corner, 0).r;
     if (code > 0u) {
-      o_color = vec4(hubAt(Steel(inkOf(0x31), inkOf(0x32), inkOf(0x33), inkOf(0x34)), code, from, light) * u_bright * (code >> 4 == HUB_SPIKE ? 1.0 : DIMMED), 1.0);
+      o_color = vec4(hubAt(Steel(inkOf(0x31), inkOf(0x32), inkOf(0x33), inkOf(0x34)), code, from, light) * u_bright * (code >> 4 == HUB_SPINE ? 1.0 : DIMMED), 1.0);
       return;
     }
     shade = max(hubShade(from, light), shadeBeside(at));

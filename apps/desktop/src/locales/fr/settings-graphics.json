@@ -1,4 +1,6 @@
 {
+  "sprite.slidingTrap.label": "Piège à piques glissant",
+  "sprite.slidingTrap.description": "Le piège garde son cœur carré et ses piques, sous la lumière de la pièce, et jette des étincelles contre le mur. Nécessite le sol HD.",
   "section.rendering.title": "Rendu",
   "section.rendering-engine.title": "Moteur",
   "new-renderer.label": "PPU optimisé",

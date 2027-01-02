@@ -1,4 +1,6 @@
 {
+  "sprite.slidingTrap.label": "すべるトゲの仕掛け",
+  "sprite.slidingTrap.description": "四角い芯とトゲの形はそのままに、部屋の光を受け、壁に当たると火花が散ります。HDの地面が必要です。",
   "section.rendering.title": "描画",
   "section.rendering-engine.title": "エンジン",
   "new-renderer.label": "最適化PPU",

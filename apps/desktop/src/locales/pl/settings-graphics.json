@@ -1,4 +1,6 @@
 {
+  "sprite.slidingTrap.label": "Ruchoma pułapka z kolcami",
+  "sprite.slidingTrap.description": "Pułapka zachowuje kwadratowy rdzeń i kolce, w świetle pomieszczenia, i krzesze iskry przy ścianie. Wymaga podłoża HD.",
   "section.rendering.title": "Renderowanie",
   "section.rendering-engine.title": "Silnik",
   "new-renderer.label": "Zoptymalizowany PPU",
