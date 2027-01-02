@@ -30462,13 +30462,13 @@
       "name": "Lamp of Link",
       "color": "#ffb05a",
       "strength": 1.25,
-      "reach": 92,
-      "height": 16,
+      "reach": 120,
+      "height": 20,
       "flicker": {
         "amount": 0.08,
         "speed": 1.1
       },
-      "lean": 0.9,
+      "lean": 0.7,
       "castsShadows": true,
       "isFire": true
     },
