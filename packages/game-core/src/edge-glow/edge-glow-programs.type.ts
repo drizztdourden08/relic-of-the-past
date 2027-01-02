@@ -26,9 +26,15 @@ interface EdgeGlowSettings {
   blurPasses: number;
 }
 
+interface ShownWidth {
+  now: () => number;
+  stop: () => void;
+}
+
 interface EdgeGlowPipeline {
   gl: WebGLRenderingContext;
   glCanvas: HTMLCanvasElement;
+  shownWidth: ShownWidth;
   progs: EdgeGlowPrograms;
   uniforms: EdgeGlowUniforms;
   quadBuffer: WebGLBuffer;
@@ -60,4 +66,5 @@ export type {
   EdgeGlowPipeline,
   EdgeGlowState,
   CleanFrame,
+  ShownWidth,
 };

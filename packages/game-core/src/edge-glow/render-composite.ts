@@ -3,7 +3,7 @@ import { drawQuad } from '../webgl/gl-helpers';
 import type { EdgeGlowPipeline, EdgeGlowState } from './edge-glow-programs.type';
 
 const renderComposite = (pipe: EdgeGlowPipeline, state: EdgeGlowState, timeSeconds: number): void => {
-  const { gl, glCanvas, progs, uniforms, quadBuffer, gameTexture, draw, settings } = pipe;
+  const { gl, shownWidth, progs, uniforms, quadBuffer, gameTexture, draw, settings } = pipe;
   const { width, height, black, max } = state;
   const u = uniforms.composite;
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -36,7 +36,7 @@ const renderComposite = (pipe: EdgeGlowPipeline, state: EdgeGlowState, timeSecon
   gl.uniform1f(u.dynBottom, black.bottom);
   gl.uniform1f(u.dynTop, black.top);
   gl.uniform1f(u.effectOpacity, state.effectOpacity);
-  const pixelSize = glCanvas.clientWidth > 0 ? (glCanvas.clientWidth / width) * state.pixelSizeMultiplier : state.pixelSizeMultiplier;
+  const pixelSize = shownWidth.now() > 0 ? (shownWidth.now() / width) * state.pixelSizeMultiplier : state.pixelSizeMultiplier;
   gl.uniform1f(u.pixelSize, pixelSize);
   gl.uniform1f(u.pixelDivisor, state.pixelDivisor);
   gl.uniform1f(u.pixelExponent, state.pixelExponent);

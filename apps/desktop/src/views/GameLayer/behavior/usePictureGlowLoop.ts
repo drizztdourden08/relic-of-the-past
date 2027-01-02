@@ -34,7 +34,7 @@ const usePictureGlowLoop = (params: EdgeGlowLoopParams, source: GlowSource): voi
     edgeGlowFade.stepFadeOpacity(fade, dt);
     renderer.setEffectOpacity(fade.fadeOpacity);
 
-    const cleanFrameWithoutHud = vp?.isGameplay && renderer.isEnabled() ? source.cleanFrame() : null;
+    const cleanFrameWithoutHud = vp?.isGameplay && renderer.hasGlow() ? source.cleanFrame() : null;
     const death = source.isPulled ? deathMagicFrame(vp, deathClock.current, time) : null;
     renderer.render(gameCanvas, time, cleanFrameWithoutHud, death);
 

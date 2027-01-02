@@ -16,6 +16,7 @@ import { renderMirrorBlur } from './render-mirror-blur';
 import { renderComposite } from './render-composite';
 import { resizeEdgeGlow } from './resize-edge-glow';
 import { uploadEdgeGlowFrames } from './upload-edge-glow-frames';
+import { watchShownWidth } from './watch-shown-width';
 
 const createEdgeGlowRenderer = (glCanvas: HTMLCanvasElement, options: EdgeGlowOptions = {}): EdgeGlowRenderer | null => {
   const glOrNull = glCanvas.getContext('webgl', {
@@ -46,7 +47,7 @@ const createEdgeGlowRenderer = (glCanvas: HTMLCanvasElement, options: EdgeGlowOp
 
   const state = createEdgeGlowState(gl, glCanvas.width, glCanvas.height);
   const pipe: EdgeGlowPipeline = {
-    gl, glCanvas, progs, uniforms, quadBuffer,
+    gl, glCanvas, shownWidth: watchShownWidth(glCanvas), progs, uniforms, quadBuffer,
     gameTexture: createTexture(gl, gl.NEAREST),
     cleanTexture: createTexture(gl, gl.NEAREST),
     draw: { mode: gl.TRIANGLES, count: QUAD_TRIANGLE_VERTICES },
@@ -73,6 +74,7 @@ const createEdgeGlowRenderer = (glCanvas: HTMLCanvasElement, options: EdgeGlowOp
 
   const dispose = (): void => {
     deathMagic.dispose();
+    pipe.shownWidth.stop();
     disposeEdgeGlow(pipe, state);
   };
 
