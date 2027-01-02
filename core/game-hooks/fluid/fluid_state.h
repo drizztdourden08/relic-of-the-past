@@ -148,6 +148,7 @@ typedef struct {
 
 void Fluid_CoverStart(const FluidCover *cover);
 bool Fluid_IsCovered(void);
+bool Fluid_OldIsSeen(void);  // the old place has not sunk into black yet
 
 // fluid_door.c
 bool Fluid_DoorBegins(void);

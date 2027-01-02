@@ -10,12 +10,12 @@ import { notePicture } from './note-picture';
 import { pictureNow } from './picture-now';
 import { MOST_AT_ONCE, ROOM_PLACES, SPECIAL_PLACES } from './places.constants';
 import { tellPlaceSources } from './tell-place-sources';
-import type { Cover, FluidHost, Left, PictureNow } from './places.type';
+import type { FluidHost, Left, PictureNow } from './places.type';
 
 const createPlaces = (options: PlacesOptions): FluidHost => {
   const { core, seconds, pictures, below, flags, flight } = options, sleepers = createSleepers(core, seconds), neighbours = createNeighbours({ ...options, sleepers }), sides = createRoomSides(core, sleepers);
   const drawBeside = createBesidePainter({ ...options, sleepers, neighbours, sides });
-  const now: { isDark: boolean; isNew: boolean; left: Left | null; cover: Cover | null } = { isDark: true, isNew: false, left: null, cover: null };
+  const now: { isDark: boolean; isNew: boolean; left: Left | null; cover: Left | null } = { isDark: true, isNew: false, left: null, cover: null };
 
   tellPlaceSources({ ...options, sleepers }, neighbours, flight);
 
@@ -61,7 +61,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
 
   const arrived = (place: number, x: number, y: number): void => {
     sleepers.release(place);
-    now.cover = now.left !== null && pictureNow(core).isCovered ? { ...now.left, x, y } : null;
+    now.cover = now.left !== null && pictureNow(core).isCovered ? now.left : null;
     if (place >= ROOM_PLACES && now.cover === null) sides.enter(now.left?.sleeper ?? null, x, y);
     else sides.leave();
     now.left = null;

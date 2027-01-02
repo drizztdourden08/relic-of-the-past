@@ -19,8 +19,6 @@ type FluidHost = { leaving: (place: number) => void; arrived: (place: number, x:
 
 type Left = { sleeper: Sleeper; from: Rect };
 
-type Cover = Left & { x: number; y: number };
-
 type Frame = { under: number; isLit: boolean };
 
-export type { Cover, FluidHost, Frame, Left, PictureNow, Rect, Sleeper, TrueCore };
+export type { FluidHost, Frame, Left, PictureNow, Rect, Sleeper, TrueCore };

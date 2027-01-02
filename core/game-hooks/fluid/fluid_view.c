@@ -108,9 +108,17 @@ bool Fluid_ViewIsKnown(void) { return s_known; }
 
 static uint32 s_moved_at;
 
+static uint16 s_place;
+static bool s_waits;  // for the place he left to be gone, before the view goes to its rest
+
+static bool IsBesideMap(uint16 place) { return place >= kFirstPacked && place < kFluid_RoomPlace; }
+
+// A door lies on itself in both places, so the view waits there. An area beside the map has its picture far from his
+// own, and the view goes to it under the old one.
 void Fluid_ViewMove(int x, int y) {
   if (!s_known) return;
   s_moved_at = Fluid_ShownFrames();
+  s_waits = !IsBesideMap(s_place) && !IsBesideMap(Fluid_PlaceNow());
   Fluid_ViewSet(s_x + x, s_y + y);
 }
 
@@ -129,8 +137,14 @@ void Fluid_ViewGlide(int from_x, int from_y, float t) {
 // The parts that ever draw a place from another corner than the game's camera.
 bool Fluid_MovesView(void) { return Fluid_IsFlying() || Fluid_On(kFluid_Land | kFluid_Doors | kFluid_Rooms | kFluid_Stairs); }
 
+static int s_last_player_x, s_last_player_y;
+
+static void NotePlayer(void) { s_last_player_x = link_x_coord, s_last_player_y = link_y_coord; }
+
+// Away from a place that was just left it starts as gently as it does indoors.
+static int GlideNow(void) { return FluidMin(kGlidePixels, 1 + (int)(Fluid_ShownFrames() - s_moved_at) / 3); }
+
 static void FollowOverLand(void) {
-  static int last_player_x, last_player_y;
   if (!s_known) s_x = BG2HOFS_copy2, s_y = BG2VOFS_copy2;
   int x = Follow(s_x, link_x_coord + kFeetX, kRestLeft, kRestRight);
   // A ledge hop moves the ground coordinate to its landing tile before Link descends.
@@ -139,12 +153,12 @@ static void FollowOverLand(void) {
   KeepInOpenLand(&x, &y, false);
   // A barrier can hold the view over 96px from its resting point even if
   // the player only took a single step. Snap only for a real relocation.
-  if (s_known && abs(link_x_coord - last_player_x) <= kSnapPixels && abs(link_y_coord - last_player_y) <= kSnapPixels && (abs(x - s_x) > kGlidePixels || abs(y - s_y) > kGlidePixels)) {
-    x = clampi(x, s_x - kGlidePixels, s_x + kGlidePixels);
-    y = clampi(y, s_y - kGlidePixels, s_y + kGlidePixels);
+  if (s_known && abs(link_x_coord - s_last_player_x) <= kSnapPixels && abs(link_y_coord - s_last_player_y) <= kSnapPixels && (abs(x - s_x) > GlideNow() || abs(y - s_y) > GlideNow())) {
+    x = clampi(x, s_x - GlideNow(), s_x + GlideNow());
+    y = clampi(y, s_y - GlideNow(), s_y + GlideNow());
     KeepInOpenLand(&x, &y, true);
   }
-  last_player_x = link_x_coord, last_player_y = link_y_coord;
+  NotePlayer();
   Fluid_ViewSet(x, y);
 }
 
@@ -160,8 +174,6 @@ static int KeepNear(int view, int goal, int player, int size) {
   const int least = FluidMin(goal, player + kMargin - size), most = FluidMax(goal, player - kMargin / 2);
   return clampi(view, least, most);
 }
-
-static uint16 s_place;
 
 void Fluid_ViewArrived(void) { s_place = Fluid_PlaceNow(); }
 
@@ -186,6 +198,11 @@ void Fluid_ViewFollow(void) {
     return;
   }
   if (main_module_index == MODULE_MENU) return;
+  if (s_known && s_waits && Fluid_OldIsSeen()) {
+    s_moved_at = Fluid_ShownFrames();
+    NotePlayer();
+    return;
+  }
   if (Fluid_OutdoorsInPlay()) FollowOverLand();
   else SettleOnCamera();
 }

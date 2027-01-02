@@ -19,6 +19,7 @@ enum { kSoftEdge = 46,
        kHudMark = 0xffff,
        kMost = 255,
        kHost_WithLight = 2 };
+enum { kFirstBesideMap = 0x80 };
 #define kPi 3.14159265f
 
 static uint32 *s_cover, *s_shares;
@@ -94,6 +95,10 @@ bool Fluid_IsCovered(void) {
   return !s_open;
 }
 
+bool Fluid_OldIsSeen(void) {
+  return Fluid_IsCovered() && ((int)(Fluid_ShownFrames() - s_began) - s_now.delay) * 100 < s_now.frames * kDarkShare;
+}
+
 static float Smooth(float t) {
   t = t < 0 ? 0 : t > 1 ? 1
                         : t;
@@ -149,6 +154,9 @@ static void WaveLine(uint32 *line, const uint16 *shown, const uint8 *owner, int 
   }
 }
 
+// An area beside the map is a small picture with nothing around it. There the old place stays until it is dark.
+static bool IsNothing(uint32 pixel) { return !player_is_indoors && overworld_screen_index >= kFirstBesideMap && (pixel & 0xffffff) == 0; }
+
 static void CoverLine(uint32 *line, const uint16 *shown, const uint8 *owner, int row) {
   if (s_open || Fluid_IsSleeping() || s_cover == NULL || row < 0 || row >= s_height) return;
   const Ppu *ppu = g_zenv.ppu;
@@ -175,7 +183,7 @@ static void CoverLine(uint32 *line, const uint16 *shown, const uint8 *owner, int
     if (Fluid_StandsAbove(shown[i], owner != NULL ? &owner[i] : NULL)) continue;
     float dx = (float)(i - middle_x);
     int from = middle_x + (int)(dx / scale);
-    int share = (int)(kFull * Smooth((radius - sqrtf(dx * dx + dy * dy)) / kSoftEdge + 0.5f));
+    int share = IsNothing(line[i]) ? 0 : (int)(kFull * Smooth((radius - sqrtf(dx * dx + dy * dy)) / kSoftEdge + 0.5f));
     if (share >= kFull) continue;
     from = clampi(from, 0, s_width - 1);
     shares[i] = (shares[i] & kMost << 8) | (ShareWord((kFull - share) * kMost / kFull, from - i, old_row - row) & ~(uint32)(kMost << 8));

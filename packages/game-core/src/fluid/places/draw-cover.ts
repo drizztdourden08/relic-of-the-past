@@ -6,10 +6,10 @@ import { lendUnder } from './lend-under';
 import { liveSource } from './live-source';
 import { paintSleeper } from './paint-sleeper';
 import { PIXEL } from './places.constants';
-import type { Cover, PictureNow, TrueCore } from './places.type';
+import type { Left, PictureNow, TrueCore } from './places.type';
 
-const drawCover = (core: TrueCore, picture: PictureNow, cover: Cover, flags: number): void => {
-  const { rect } = picture, { sleeper, x, y } = cover;
+const drawCover = (core: TrueCore, picture: PictureNow, cover: Left, flags: number): void => {
+  const { rect } = picture, { sleeper, from } = cover, x = rect.x - from.x, y = rect.y - from.y;
   handOverClimb(core, sleeper.core);
   lendUnder(core, cover, rect);
   paintSleeper(sleeper, picture, { x, y, flags });
