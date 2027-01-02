@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useRef } from 'react';
 import { createSnowPicture } from './create-snow-picture';
+import { hideCanvas } from './hide-canvas';
 import { paintSnow } from './paint-snow';
 import { picturePull } from './picture-pull';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
@@ -17,7 +18,7 @@ const useSeasonSnow = ({ status, isWanted, canvasKey, canvasRef, shadowCanvasRef
     const { frame } = picturePull;
     if (shownRef.current.time !== time || shownRef.current.frame !== frame) {
       const isDrawn = paintSnow({ ...snow, picture, fallCanvas, time, isLit: shadowCanvasRef.current?.hidden === false });
-      canvas.hidden = !isDrawn;
+      hideCanvas(canvas, !isDrawn);
       shownRef.current = { time, frame, canvas: isDrawn ? canvas : picture };
     }
     return shownRef.current.canvas;

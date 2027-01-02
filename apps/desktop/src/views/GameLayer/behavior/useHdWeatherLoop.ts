@@ -9,6 +9,7 @@ import { useDayClockStore } from '@app/stores/day-clock-store';
 import { createWeatherPicture } from './create-weather-picture';
 import { drawWeatherPicture } from './draw-weather-picture';
 import { flameNow } from './flame-now';
+import { hideCanvas } from './hide-canvas';
 import { keepPace } from './keep-pace';
 import { rainVolumes } from './rain-volumes';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
@@ -55,7 +56,7 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
       if (effectsRest()) {
         weather.sound.stop();
         arm(null);
-        fxCanvas.hidden = true;
+        hideCanvas(fxCanvas, true);
         return;
       }
       const pace = paceRef.current, step = PICTURE_STEPS[pace.step], picture = pictureBelow(waterCanvasRef.current, pictureNow(time));
@@ -63,7 +64,7 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
         if (isAsked()) keepPace(pace, time);
         arm(null);
         weather.sound.stop();
-        fxCanvas.hidden = true;
+        hideCanvas(fxCanvas, true);
         return;
       }
       arm(weatherLayersNow());
@@ -73,7 +74,7 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
       weatherNow.setParts(weatherPartsNow());
       weatherNow.setHour(useDayClockStore.getState().hour);
       const isDrawn = drawWeatherPicture({ weather, picture, longestSide: step.longestSide, time });
-      fxCanvas.hidden = !isDrawn;
+      hideCanvas(fxCanvas, !isDrawn);
       weather.sound.follow(rainVolumes(liveSettingsNow()));
       if (isDrawn) keepPace(pace, time);
     },

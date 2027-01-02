@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useRef } from 'react';
 import { createGroundPicture } from './create-ground-picture';
+import { hideCanvas } from './hide-canvas';
 import { paintHdGround } from './paint-hd-ground';
 import { pullPicture } from './pull-picture';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
@@ -15,7 +16,7 @@ const useHdGround = ({ status, isWanted, canvasKey, canvasRef, fxCanvasRef, grou
     if (!ground || !canvas || !picture) return picture;
     if (shownRef.current.time !== time || shownRef.current.frame !== frame) {
       const scene = paintHdGround({ ...ground, picture, time });
-      canvas.hidden = scene === null;
+      hideCanvas(canvas, scene === null);
       shownRef.current = { time, frame, canvas: scene ? canvas : picture, scene };
     }
     return shownRef.current.canvas;

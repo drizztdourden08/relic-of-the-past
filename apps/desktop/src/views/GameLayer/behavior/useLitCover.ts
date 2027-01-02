@@ -2,6 +2,7 @@
 import { useRef } from 'react';
 import { createLitCover, oldGivesWay } from '@rotp/game-core';
 import type { LitCover } from '@rotp/game-core';
+import { hideCanvas } from './hide-canvas';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
 import type { LitCoverParams } from './useLitCover.type';
 
@@ -20,7 +21,7 @@ const useLitCover = (params: LitCoverParams): void => {
     rendererRef: coverRef,
     createRenderer: createLitCover,
     onFrame: ({ renderer: cover, fxCanvas }) => {
-      fxCanvas.hidden = !cover.draw();
+      hideCanvas(fxCanvas, !cover.draw());
       if (oldGivesWay()) return;
       const drawn = [groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, waterCanvasRef, shadowCanvasRef, snowfallCanvasRef, weatherCanvasRef, coverCanvasRef]
         .map(({ current }) => current).filter((canvas) => canvas !== null).filter(({ hidden, width }) => !hidden && width > 0);

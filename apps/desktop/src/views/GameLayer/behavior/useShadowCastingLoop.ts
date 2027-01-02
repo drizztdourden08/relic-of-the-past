@@ -8,6 +8,7 @@ import { loadLightProject } from '@app/light-project';
 import { useLightStudioStore } from '@app/stores/light-studio-store';
 import { createLitPicture } from './create-lit-picture';
 import { drawLitPicture } from './draw-lit-picture';
+import { hideCanvas } from './hide-canvas';
 import { keepPace } from './keep-pace';
 import { litRecord } from './lit-record';
 import { roomPicture } from './room-picture';
@@ -44,7 +45,7 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
         arm('off');
         lit.sword.rest();
         lit.fire.rest();
-        fxCanvas.hidden = true;
+        hideCanvas(fxCanvas, true);
         return;
       }
       const { project } = useLightStudioStore.getState();
@@ -56,14 +57,14 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
         lit.fire.rest();
         tellDayClock(true);
         lit.live.rest();
-        fxCanvas.hidden = true;
+        hideCanvas(fxCanvas, true);
         return;
       }
       Object.assign(lightSwitches, lightPartsNow());
       if (armedRef.current === 'off') arm('recordAll');
       const where = drawLitPicture({ lit, project, picture, isClean: picture !== fxCanvasRef.current, roomWater: roomPicture(roomWaterRef.current, plainNow), step: pace.step, time });
       tellDayClock(true, lit.live.hour());
-      fxCanvas.hidden = where === 'none';
+      hideCanvas(fxCanvas, where === 'none');
       lit.fire.after(where);
       arm(where === 'none' ? 'recordAll' : litRecord());
       if (where !== 'none') keepPace(pace, time);

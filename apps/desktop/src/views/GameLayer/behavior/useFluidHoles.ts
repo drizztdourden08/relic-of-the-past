@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useRef } from 'react';
 import { createHolePicture } from './create-hole-picture';
+import { hideCanvas } from './hide-canvas';
 import { paintHoles } from './paint-holes';
 import { picturePull } from './picture-pull';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
@@ -18,7 +19,7 @@ const useFluidHoles = (params: FluidHolesParams): HdGround => {
     const { frame } = picturePull;
     if (shownRef.current.time !== time || shownRef.current.frame !== frame) {
       const scene = paintHoles({ ...holes, picture, time });
-      canvas.hidden = scene === null;
+      hideCanvas(canvas, scene === null);
       shownRef.current = { time, frame, canvas: scene ? canvas : picture, scene };
     }
     return shownRef.current.canvas;

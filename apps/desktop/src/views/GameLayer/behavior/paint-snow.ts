@@ -5,6 +5,7 @@ import { wasmGetViewportInfo } from '@app/game';
 import { askedSeason } from './asked-season';
 import { drawnPart } from './drawn-part';
 import { hasWinter } from './has-winter';
+import { hideCanvas } from './hide-canvas';
 import { landGoesOn } from './land-goes-on';
 import { snowViewNow } from './snow-view-now';
 import { tellCold } from './tell-cold';
@@ -32,7 +33,7 @@ const paintSnow = (frame: SnowFrame): boolean => {
   armLightScene(SNOW_USER, isAsked ? 'recordWithEntries' : 'off');
   const view = isAsked ? snowViewNow(setting, frame) : null, shown = view && hasWinter(view.core.area) ? drawSnow(frame, view) : null;
   tellCold(view);
-  fallCanvas.hidden = !shown || !fall.draw(shown.fall, zoomOf(fallCanvas, shown.scene.mask.width), fallPart(shown.scene.mask));
+  hideCanvas(fallCanvas, !shown || !fall.draw(shown.fall, zoomOf(fallCanvas, shown.scene.mask.width), fallPart(shown.scene.mask)));
   return shown !== null;
 };
 

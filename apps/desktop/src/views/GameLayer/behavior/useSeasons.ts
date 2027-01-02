@@ -2,6 +2,7 @@
 import { useCallback, useRef } from 'react';
 import { loadLightProject } from '@app/light-project';
 import { createSeasonPicture } from './create-season-picture';
+import { hideCanvas } from './hide-canvas';
 import { paintSeason } from './paint-season';
 import { picturePull } from './picture-pull';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
@@ -18,7 +19,7 @@ const useSeasons = ({ status, isWanted, canvasKey, canvasRef, seasonCanvasRef, p
     const { frame } = picturePull;
     if (shownRef.current.time !== time || shownRef.current.frame !== frame) {
       const isDrawn = paintSeason({ ...season, picture, time });
-      canvas.hidden = !isDrawn;
+      hideCanvas(canvas, !isDrawn);
       shownRef.current = { time, frame, canvas: isDrawn ? canvas : picture };
     }
     return shownRef.current.canvas;
