@@ -88,8 +88,14 @@ interface LampPicture {
   data: Uint8Array;
 }
 
+interface SceneHalves {
+  surface: Uint16Array;
+  plan: Uint16Array;
+}
+
 interface LightScene {
   pieces?: readonly ScenePiece[];
+  halves?: SceneHalves | null;
   width: number;
   height: number;
   surface: Float32Array;
@@ -225,6 +231,6 @@ type LaidLip = Pick<GroundBase, 'heights' | 'normalX' | 'normalY'> & { faces: Fl
 
 export type {
   BuiltFrom,
-  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DeckSpan, DrawnObjects, FaceLooks, GroundBase, GroundScreen, LaidGround, LaidLip, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DeckSpan, DrawnObjects, FaceLooks, GroundBase, GroundScreen, LaidGround, LaidLip, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft, SceneHalves,
   SceneWindow, SceneStep, SeenLevel, StairCells, SteppedPoint, SurfacePoint, TierEdge, WallInk,
 };

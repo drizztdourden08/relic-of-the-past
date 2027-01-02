@@ -10,6 +10,8 @@ export { faceSteps } from './face-steps';
 export { flatDecks } from './flat-decks';
 export { groundHeights } from './ground-heights';
 export { groundMemory } from './ground-memory';
+export { halvesAround } from './halves-around';
+export { halvesOf } from './halves-of';
 export { hangBridges } from './hang-bridges';
 export { hangDeck } from './hang-deck';
 export { MARK_CHANNELS, PLAN_CHANNELS, TINT_CHANNELS } from './height-scene.constants';

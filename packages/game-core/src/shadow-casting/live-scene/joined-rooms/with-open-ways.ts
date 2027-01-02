@@ -2,7 +2,7 @@
 import { TILE_PX } from '../../area-tiles';
 import { SCREEN_TILES } from '../../core-frame/core-frame.constants';
 import type { LightScene } from '../../height-scene';
-import { PLAN_CHANNELS } from '../../height-scene';
+import { halvesAround, PLAN_CHANNELS } from '../../height-scene';
 import { LINTEL_PX, OVER_LINTEL_PX } from './joined-rooms.constants';
 import type { RoomWay } from './joined-rooms.type';
 
@@ -33,7 +33,7 @@ const withOpenWays = (scene: LightScene, ways: readonly RoomWay[]): LightScene =
     const floor = Math.min(...before.map(cell => scene.plan[pixel(cell, 4, 4)] ?? 0));
     for (const cell of cells) paintCell(cell, floor, vertical, shutterCells.includes(cell));
   }
-  return { ...scene, plan, marks, surface };
+  return { ...scene, halves: halvesAround(scene, { plan, surface }, ways.flatMap(({ cells }) => cells)), plan, marks, surface };
 };
 
 export { withOpenWays };

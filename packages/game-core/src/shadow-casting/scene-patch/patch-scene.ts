@@ -54,7 +54,7 @@ const patchScene = ({ project, screen, scene, area, changed }: PatchInput): Scen
   const part = drawPart({ project, screen, area, base: built.base }, plan);
   const { raw, lamps, panes } = patchLights({ ...built, scene }, { screen, area, objects }, part, plan);
   pasteScene(scene, part.scene, plan);
-  const next = { ...scene, lamps, panes, highest: Math.max(scene.highest, part.scene.highest) };
+  const next = { ...scene, halves: null, lamps, panes, highest: Math.max(scene.highest, part.scene.highest) };
   sceneMemory.set(next, { ...built, objects, lamps: raw });
   return { scene: next, box: plan.inner };
 };

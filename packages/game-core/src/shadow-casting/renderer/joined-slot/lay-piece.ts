@@ -7,7 +7,7 @@ import type { JoinedSources } from './joined-slot.type';
 const bytesOf = (land: Uint8ClampedArray | null): Uint8Array | null => land && new Uint8Array(land.buffer);
 
 const layPiece = (gl: WebGL2RenderingContext, sources: JoinedSources, piece: ScenePiece, part: Rect): void => {
-  const { left, top, scene } = piece, { surface, plan, marks, land, tint, glass, added } = scene;
+  const { left, top, scene } = piece, { surface, plan, marks, land, tint, glass, added, halves } = scene;
   const cut = rectShared(part, { left, top, right: left + scene.width, bottom: top + scene.height });
   if (!cut) return;
   const put = (texture: WebGLTexture | undefined, type: number, data: ArrayBufferView | null, down = 0): void => {
@@ -20,8 +20,8 @@ const layPiece = (gl: WebGL2RenderingContext, sources: JoinedSources, piece: Sce
   gl.pixelStorei(gl.UNPACK_ROW_LENGTH, scene.width);
   gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, cut.left - left);
   gl.pixelStorei(gl.UNPACK_SKIP_ROWS, cut.top - top);
-  put(sources.surface.texture, gl.FLOAT, surface);
-  put(sources.plan.texture, gl.FLOAT, plan);
+  put(sources.surface.texture, halves ? gl.HALF_FLOAT : gl.FLOAT, halves?.surface ?? surface);
+  put(sources.plan.texture, halves ? gl.HALF_FLOAT : gl.FLOAT, halves?.plan ?? plan);
   if (sources.marks) {
     const nothing = glass && added ? null : new Uint8Array(marks.length);
     put(sources.marks.texture, gl.UNSIGNED_BYTE, marks);
