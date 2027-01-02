@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind logic */
-import type { FairyFoot } from './FairyCursor.type';
+import type { FairyFoot } from '../FairyCursor.type';
 
 const fairyFoot = ({ data, width, height }: ImageData): FairyFoot | null => {
   let bottom = -1, left = 0, right = 0;

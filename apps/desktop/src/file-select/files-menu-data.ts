@@ -6,12 +6,11 @@ import { chosenFile } from './chosen-file';
 import { fileEntries } from './file-entries';
 import { nameListsOf } from './name-lists-of';
 import { startEntries } from './start-entries';
-import type { FilesView } from './file-select.type';
+import type { FilesPageId, FilesView } from './file-select.type';
 
 const cursorLine = ({ page, frame }: FilesView): number => (START_PAGES.has(page) ? frame.startChoice : frame.cursor);
 
-const asksNewGame = (page: FilesView['page']): number =>
-  (page === NEW_GAME_PAGES.question || page === NEW_GAME_PAGES.refused ? 1 : 0);
+const asksNewGame = (page: FilesPageId): number => (page === NEW_GAME_PAGES.question || page === NEW_GAME_PAGES.refused ? 1 : 0);
 
 const filesMenuData = (view: FilesView, size: Size, scope: Readonly<Record<string, number>>): HudMenuData => {
   const { page, frame, pictures } = view;

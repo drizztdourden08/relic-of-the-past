@@ -494,7 +494,7 @@ static void ConfigurePpuSideSpace() {
       // The game-over module never scrolls, whatever its submodule reads, so it holds this lock too. It
       // only reaches this branch through GameHook_GameOverViewModule, which leaves it out with the gate off.
       if (submodule_index == 0 || main_module_index == 14 || isSpecialArea || main_module_index == 18
-          || GameHook_SpotlightCoversScreen() || GameHook_InterruptedSceneCoversScreen()) {
+          || GameHook_SpotlightCoversScreen() || GameHook_InterruptedSceneCoversScreen() || GameHook_StepStaysOnMap()) {
         if (enhanced_features0 & kFeatures0_CameraLockToViewport) {
           // Render-level camera lock: clamp the RENDERED view to the area so its edges rest on the
           // boundary (no out-of-area black), then shift the world fetch (below) + sprites (ppu eval) by

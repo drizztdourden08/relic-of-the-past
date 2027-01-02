@@ -1,24 +1,23 @@
 /* @layer bridge-wasm @kind logic */
+import { fluidNow } from '../../fluid/fluid-now';
 import { isPreparing } from '../../fluid/place-tiles';
-import { nextLands } from '../../next-land';
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
-import { areaHome } from '../../shadow-casting/live-scene/area-home';
 import { isLoading } from '../../shadow-casting/live-scene/is-loading';
-import { LOOK_AHEAD_FRAMES, NO_AREA } from '../../shadow-casting/live-scene/live-scene.constants';
+import { NO_AREA, PAUSE_MODULE } from '../../shadow-casting/live-scene/live-scene.constants';
 import { createCuts } from '../ground-cuts';
 import { NO_SHADE, shadeAt } from '../ground-shade';
 import type { GroundPlace } from '../ground-bake';
 import type { GroundScene } from '../ground-renderer';
 import type { GroundParts } from '../ground-surfaces';
+import { createGroundAhead } from './create-ground-ahead';
 import { createGroundLife } from './create-ground-life';
 import { createBladeLife } from './create-blade-life';
 import { createSpikeLife } from './create-spike-life';
 import { createGroundStore } from './create-ground-store';
 import { createJoinedScenes } from './create-joined-scenes';
 import { landNow } from './land-now';
-import { ENTRY_BYTES, LEFT_ALONE, ROOM_KEYS } from './live-ground.constants';
+import { ENTRY_BYTES, LEFT_ALONE, ROOM_KEYS, STEP_BUDGET_MS, UNSEEN_BUDGET_MS } from './live-ground.constants';
 import type { GroundLook, LandNow, LiveGround } from './live-ground.type';
-import { shownTiles } from './shown-tiles';
 
 const inView = ({ home: [x, y], ground }: GroundPlace, { left, top, core: { mask } }: GroundLook): boolean =>
   x < left + mask.width && y < top + mask.height && x + ground.width > left && y + ground.height > top;
@@ -33,8 +32,8 @@ const canShow = ({ core, colors, parts, hasTraps }: GroundLook): boolean =>
 const shadeOf = ({ core: { room, area }, hasShades, project, hour }: GroundLook): GroundScene['shade'] => (room || !hasShades ? NO_SHADE : shadeAt(project, area, hour));
 
 const createLiveGround = (): LiveGround => {
-  const lifeAt = createGroundLife(), store = createGroundStore(), cuts = createCuts(), spikesAt = createSpikeLife(), bladesAt = createBladeLife(), joined = createJoinedScenes({ store, cuts, lifeAt, spikesAt, bladesAt });
-  const now: { ahead: readonly number[]; from: number; area: number; sinceAhead: number } = { ahead: [], from: NO_AREA, area: NO_AREA, sinceAhead: 0 };
+  const lifeAt = createGroundLife(), store = createGroundStore(), ahead = createGroundAhead(store), cuts = createCuts(), spikesAt = createSpikeLife(), bladesAt = createBladeLife(), joined = createJoinedScenes({ store, cuts, lifeAt, spikesAt, bladesAt });
+  const now = { from: NO_AREA, area: NO_AREA };
 
   const look = (core: CoreLightFrame, land: LandNow, time: number): void => {
     if (!land.isRoom && isLoading(core)) return;
@@ -43,41 +42,47 @@ const createLiveGround = (): LiveGround => {
     else if (tiles) store.build({ ...land, tiles });
   };
 
-  const lookAhead = (core: CoreLightFrame, key: number): void => {
-    if (core.submodule !== 0 || store.isBuilding() || !store.find(key)) return;
-    if (now.sinceAhead === 0) now.ahead = nextLands(core).map(({ area }) => area);
-    now.sinceAhead = (now.sinceAhead + 1) % LOOK_AHEAD_FRAMES;
-    const next = now.ahead.find((area) => !store.find(area));
-    if (next === undefined) return;
-    const tiles = shownTiles(core.nextTiles(next));
-    if (tiles) store.build({ key: next, isRoom: false, home: areaHome(next), tiles });
-    else now.ahead = now.ahead.filter((area) => area !== next);
+  const coming = (): readonly GroundPlace[] => store.places().filter(({ key }) => ahead.keys().includes(key));
+
+  const goOnUnseen = (core: CoreLightFrame, parts: GroundParts): void => {
+    store.take(parts);
+    if (store.isBuilding()) store.goOn(core.room ? STEP_BUDGET_MS : UNSEEN_BUDGET_MS);
+    ahead.look(core);
+  };
+
+  const move = (core: CoreLightFrame, land: LandNow): void => {
+    if (land.isRoom && land.key !== now.from) ahead.forget();
+    if (core.submodule === 0) now.from = land.key;
+    store.keep([land.key, now.from, ...ahead.keys()]);
   };
 
   return {
     rest: () => {
+      ahead.forget();
       store.clear();
-      Object.assign(now, { ahead: [], from: NO_AREA, sinceAhead: 0 });
       joined.rest();
     },
+    coming,
     isLeftAlone: () => LEFT_ALONE.has(now.area),
     follow: (wanted) => {
       now.area = outdoorsAt(wanted.core);
       if (isPreparing()) return joined.prepare(wanted);
-      const { core, colors, parts, isStill, left, top, time } = wanted, land = canShow(wanted) ? landNow(core) : null;
-      if (!land) return null;
+      const { core, colors, parts, isStill, left, top, time } = wanted, land = canShow(wanted) ? landNow(core) : null, isUnseen = core.mainModule === PAUSE_MODULE;
+      if (!land) {
+        if (fluidNow.parts === 0) goOnUnseen(core, parts);
+        return null;
+      }
       const all = joined.follow(wanted, land);
       if (all) return all;
-      if (core.submodule === 0 && now.from !== land.key) Object.assign(now, { ahead: [], from: land.key, sinceAhead: 0 });
       store.take(parts);
-      store.keep([land.key, now.from, ...now.ahead]);
-      if (store.isBuilding()) store.goOn();
+      move(core, land);
+      if (store.isBuilding()) store.goOn(isUnseen ? UNSEEN_BUDGET_MS : STEP_BUDGET_MS);
       else look(core, land, time);
-      lookAhead(core, land.key);
-      const places = store.places();
-      const shown = places.filter((place) => place.key === land.key || (core.submodule !== 0 && (place.key >= ROOM_KEYS) === land.isRoom && inView(place, wanted)));
+      if (store.find(land.key)) ahead.look(core);
+      const places = store.places().filter(({ key }) => (key >= ROOM_KEYS) === land.isRoom);
+      const shown = places.filter((place) => place.key === land.key || (core.submodule !== 0 && inView(place, wanted)));
       return {
-        shown, ahead: now.ahead.flatMap((key) => places.filter((place) => place.key === key && !shown.includes(place))), mask: core.mask, colors, left, top, time, isStill, cuts: cuts.at(time), ...lifeAt(wanted),
+        shown, ahead: coming(), isUnseen, mask: core.mask, colors, left, top, time, isStill, cuts: cuts.at(time), ...lifeAt(wanted),
         spikes: spikesAt(wanted, shown), blades: bladesAt(wanted, shown.find(({ key }) => key === land.key)),
         shade: shadeOf(wanted),
       };

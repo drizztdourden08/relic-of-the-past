@@ -47,6 +47,11 @@ int GameHook_SpotlightViewModule(int effectiveModule);
 // True on those frames, so the caller holds the view still and the circle widens with the picture.
 bool GameHook_SpotlightCoversScreen(void);
 
+// True while a scene of the outdoors runs on the map that is already loaded: Link comes out of a door, a big door
+// opens, he is pulled out of the water, the weathervane bursts. The caller reads the wide view from the whole map
+// then, as in play (step_on_map.c).
+bool GameHook_StepStaysOnMap(void);
+
 // The indoor measure of the view, noted on every frame the room's bounds are its own, and handed back on
 // the frames of a closing circle drawn over a room whose bounds already hold the destination area's. False
 // with the gate off, outdoors, and on every other frame, where the caller measures as before.
@@ -67,6 +72,10 @@ void GameHook_IrisTableLines(uint16 upper_line, uint16 lower_line, uint16 word);
 // built, else the pair the game wrote, both moved by the camera-lock shift so the circle follows the
 // shifted scene. False on any other frame, and the renderer keeps the register values.
 bool GameHook_IrisWideWindow(int row, int shift_x, int shift_y, int *left, int *right);
+
+// The circle of a door as it stands in the drawn picture: its middle, half its width and half its height. All 0 while
+// there is none or the gate is off. For the host, which draws land beside the map and has to end it at the circle too.
+void IrisCircle_InPicture(int32 circle[4]);
 
 // ─── Scanline effects in a tall view (view_gates.c) ───
 

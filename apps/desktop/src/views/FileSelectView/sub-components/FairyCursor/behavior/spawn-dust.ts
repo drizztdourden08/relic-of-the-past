@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind logic */
-import type { FairyFoot, Mote } from './FairyCursor.type';
+import type { FairyFoot, Mote } from '../FairyCursor.type';
 
 const spawnDust = (foot: FairyFoot, angle: number, fx: number, fy: number): Mote => {
   const twinkle = Math.random() < 0.36;

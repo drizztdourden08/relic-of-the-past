@@ -15,6 +15,7 @@ interface StandingCast {
   base: number;
   lift: number;
   isRound: boolean;
+  isHidden: boolean;
 }
 
 interface LampSpot {

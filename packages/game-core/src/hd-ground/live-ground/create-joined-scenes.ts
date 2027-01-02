@@ -17,7 +17,7 @@ const createJoinedScenes = ({ store, cuts, lifeAt, spikesAt, bladesAt }: GroundL
 
   const shared = (wanted: GroundLook): Omit<GroundScene, 'shade' | 'spikes' | 'blades'> => {
     const { core: { mask }, colors, isStill, left, top, time } = wanted;
-    return { shown: [], ahead: [], mask, colors, left, top, time, isStill, cuts: cuts.at(time), ...lifeAt(wanted) };
+    return { shown: [], ahead: [], isUnseen: false, mask, colors, left, top, time, isStill, cuts: cuts.at(time), ...lifeAt(wanted) };
   };
 
   const outside = (wanted: GroundLook): GroundScene => {

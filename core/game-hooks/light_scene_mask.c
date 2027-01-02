@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 // The mask of the light picture, written line by line while the frame is drawn (light_scene_mask.h).
 #include "game_hooks_internal.h"
+#include "light_hidden.h"
 #include "light_scene.h"
 #include "light_scene_entries.h"
 #include "light_scene_mask.h"
@@ -82,6 +83,18 @@ static uint8 LayerOf(PpuZbufType z) {
   }
 }
 
+// Whose pixel it is. The hidden player stands behind every sprite that is drawn there.
+static uint8 OwnerOf(int x, uint8 owner, const uint8 *hidden) {
+  const uint8 cast = LightCast_OfSlot(owner - 1);
+  return cast == kLightCast_None && hidden != NULL && hidden[x] ? LightCast_Hidden() : cast;
+}
+
+// Sprites of priority p lie in the layer 4p + 2, between the ground's own.
+static bool IsCovered(uint8 layer, PpuZbufType z, uint8 hidden) {
+  if (hidden) return (z >> 12) > (hidden - 1) * 4 + 2;
+  return layer == kLightLayer_Ground || layer == kLightLayer_GroundOver;
+}
+
 void GameHook_LightSceneLine(const Ppu *ppu, int y) {
   if (!s_recording) return;
   const int row = y - 1 + ppu->extraTopBottom;
@@ -89,11 +102,13 @@ void GameHook_LightSceneLine(const Ppu *ppu, int y) {
   const int first = kPpuExtraLeftRight - ppu->extraLeftRight;
   const PpuZbufType *z = ppu->bgBuffers[0].data + first;
   LightEntries_Line(ppu, &s_mask, row);
+  const uint8 *hidden = LightCast_Hidden() != kLightCast_None ? LightHidden_Row(ppu, row) : NULL;
   uint8 *out = s_mask.data + (size_t)row * s_mask.width * 2;
   for (int x = 0; x < s_mask.width; x++, out += 2) {
-    const uint8 cast = LightCast_OfSlot(s_owner_line[first + x] - 1);
+    const uint8 cast = OwnerOf(x, s_owner_line[first + x], hidden);
     out[0] = LayerOf(z[x]);
     out[1] = cast;
-    if (cast != kLightCast_None && cast != kLightCast_Air) LightCast_Grow(cast, x, row, out[0] == kLightLayer_Ground || out[0] == kLightLayer_GroundOver);
+    if (cast != kLightCast_None && cast != kLightCast_Air)
+      LightCast_Grow(cast, x, row, IsCovered(out[0], z[x], cast == LightCast_Hidden() && hidden != NULL ? hidden[x] : 0));
   }
 }

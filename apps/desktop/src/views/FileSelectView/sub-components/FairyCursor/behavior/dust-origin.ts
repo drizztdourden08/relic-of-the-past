@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind logic */
-import type { FairyFoot, FairyFrame, FairyProps } from './FairyCursor.type';
-import { ORB_COLORS } from './draw-orb.constants';
+import type { FairyFoot, FairyFrame, FairyProps } from '../FairyCursor.type';
+import { ORB_COLORS } from '../FairyCursor.constants';
 import { orbRadius } from './orb-radius';
 
 const dustOrigin = (frame: FairyFrame | undefined, box: FairyProps['rect'], glowing: boolean): FairyFoot => {
