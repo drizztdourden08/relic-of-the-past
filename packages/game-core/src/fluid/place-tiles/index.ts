@@ -8,6 +8,7 @@ export { isFlying } from './is-flying';
 export { isLandLoading } from './is-land-loading';
 export { isPreparing } from './is-preparing';
 export { joinsLands } from './joins-lands';
+export { landingNow } from './landing-now';
 export { landsAround } from './lands-around';
 export { layersReady } from './layers-ready';
 export { openBeside } from './open-beside';

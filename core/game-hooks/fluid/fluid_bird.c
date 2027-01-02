@@ -158,7 +158,7 @@ bool GameHook_FluidFlight(void) {
     s_state = kBird_Asks;
     some_menu_ctr |= kButton_Cancel | kInTheAir;
   }
-  if (s_state != kBird_Flies || overworld_map_state != kState_FadeIn) return false;
+  if (s_state != kBird_Flies || overworld_map_state != kState_FadeIn) return s_state == kBird_Rests && FluidLanding_Waits();
   if (s_at < s_count) FlyOn();
   return true;
 }

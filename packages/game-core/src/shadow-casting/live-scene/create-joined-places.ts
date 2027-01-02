@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { isPreparing, landsAround, layersReady } from '../../fluid/place-tiles';
+import { isPreparing, landingNow, landsAround, layersReady } from '../../fluid/place-tiles';
 import type { LandBuilder } from '../../land-builder';
 import { joinedScene, SEEN_BESIDE, windowInTime } from '../joined-land';
 import type { LandReach, Rect } from '../joined-land';
@@ -32,8 +32,7 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
   };
 
   const clear = (): void => {
-    layersReady.delete('light');
-    layersReady.delete('lightLaid');
+    if (landingNow.area < 0) ['light', 'lightLaid'].forEach((name) => layersReady.delete(name));
     if (now.scene) renderer.setJoined(null);
     Object.assign(now, { window: null, wished: null, scene: null, laid: [] });
   };

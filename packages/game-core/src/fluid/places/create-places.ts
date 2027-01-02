@@ -10,6 +10,7 @@ import { handOverGround } from './hand-over-ground';
 import { notePicture } from './note-picture';
 import { pictureNow } from './picture-now';
 import { MOST_AT_ONCE, ROOM_PLACES, SPECIAL_PLACES } from './places.constants';
+import { tellLanding } from './tell-landing';
 import { tellPlaceSources } from './tell-place-sources';
 import type { Cover, FluidHost, Left, PictureNow } from './places.type';
 
@@ -40,6 +41,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
 
   const beforePicture = (): void => {
     const picture = pictureNow(core), isFirst = notePicture(core, picture, flight) || now.isDark || now.isNew;
+    tellLanding(core);
     keepCover(picture);
     if (picture.place < 0) {
       if (!now.isDark) core.call('WasmFluidUnderReady', 0);

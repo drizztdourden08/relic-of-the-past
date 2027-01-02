@@ -160,6 +160,9 @@ int Fluid_FlightAt(void);     // the entry of the way
 void Fluid_BirdFrame(void);
 void Fluid_BirdForget(void);  // in a copy made in the air
 
+// fluid_landing.c
+bool FluidLanding_Waits(void);
+
 // core/wasm-build/emscripten_view.c
 void Fluid_ShrinkView(void);  // the view of play again, after the flight
 
