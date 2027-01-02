@@ -10,14 +10,15 @@ const isOpen = (kind = 0): boolean => kind >= WAY_KINDS.first && kind < WAY_KIND
 const laneOf = (kinds: Uint8Array, lane: DoorLane, cross: number): RoomWay[] => {
   const { edge, depth, sign, vertical, stride, shutter, floor } = lane;
   const cellAt = (axis: number): number => cross + (axis - depth) * stride;
-  const cells: number[] = [];
+  const cells: number[] = [], behind: number[] = [];
   const throughShutter = (axis: number): boolean => shutter && (axis - (sign < 0 ? depth + 1 : depth)) * sign >= 0;
   for (let axis = edge; Math.abs(edge - axis) < DOOR.maxDepth; axis -= sign) {
     const cell = cellAt(axis);
     if (!isOpen(kinds[floor + cell]) && !throughShutter(axis)) break;
     cells.push(cell);
+    if ((axis - depth) * sign > DOOR.shownDepth) behind.push(cell);
   }
-  return cells.length ? [{ cells, before: [cellAt(edge - cells.length * sign)], vertical, shutterCells: shutter ? [cross, cross + stride] : [] }] : [];
+  return cells.length ? [{ cells, behind, before: [cellAt(edge - cells.length * sign)], vertical, shutterCells: shutter ? [cross, cross + stride] : [] }] : [];
 };
 
 const isShutter = (type: number): boolean => type === DOOR.twoWayShutter || type === DOOR.shutter;

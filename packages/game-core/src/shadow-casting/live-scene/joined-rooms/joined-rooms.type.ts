@@ -36,6 +36,7 @@ interface DoorLane {
 
 interface RoomWay {
   vertical: boolean;
+  behind: readonly number[];
   shutterCells: readonly number[];
   cells: readonly number[];
   before: readonly number[];
