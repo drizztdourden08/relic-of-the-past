@@ -16,7 +16,7 @@ import { liftShores } from './lift-shores';
 import { openDoorways } from './open-doorways';
 import { steepFalls } from './steep-falls';
 
-const tileLevels = (area: AreaPixels, { screenId, grid, levels, bridges = [], doorways }: GroundScreen, waterLevel: number): LevelCell[] => {
+const tileLevels = (area: AreaPixels, { screenId, grid, lifts, levels, bridges = [], doorways }: GroundScreen, waterLevel: number): LevelCell[] => {
   const ground = grid ?? groundNowOf(screenId, area.attributes);
   if (ground?.size !== area.cols) return handLevels(area, levels, waterLevel);
   const decks = bridgeCells(bridges, area.cols), isDeck = new Set(decks);
@@ -25,7 +25,7 @@ const tileLevels = (area: AreaPixels, { screenId, grid, levels, bridges = [], do
     return typeof cell === 'number' ? cell - ground.base : cell;
   }), area));
   const open = steepFalls(fullBrims(known, area), area).map((cell, at) => (isDeck.has(at) ? null : cell));
-  const out = easeShores(area, easeSteps(area, liftShores(levelWaters(open, area), area)));
+  const out = easeShores(area, easeSteps(area, liftShores(levelWaters(open, area), area), lifts));
   for (const deck of decks) out[deck] = known[deck] ?? null;
   buildRuns(out, area, levels);
   return openDoorways(out, area, doorways);

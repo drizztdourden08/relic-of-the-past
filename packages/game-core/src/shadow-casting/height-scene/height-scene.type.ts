@@ -162,7 +162,7 @@ interface GroundBase {
 
 type ObjectTint = readonly [red: number, green: number, blue: number];
 
-type GroundScreen = ScreenShadowData & { grid?: GroundLevels };
+type GroundScreen = ScreenShadowData & { grid?: GroundLevels; lifts?: Float32Array };
 
 interface BuiltFrom {
   isRimmed?: boolean;

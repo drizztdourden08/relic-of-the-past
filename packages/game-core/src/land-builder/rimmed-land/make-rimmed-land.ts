@@ -3,7 +3,7 @@ import type { ShadowCastingProject } from '../../shadow-casting-types';
 import { areaColors } from '../../shadow-casting/area-tiles';
 import type { AreaPixels } from '../../shadow-casting/area-tiles';
 import {
-  cleanEdges, cliffSteps, drawMoreObjects, flatDecks, groundHeights, openDraft, packScene, sceneLamps, sceneMemory, screenGround, tileLevels, withSlopes,
+  cleanEdges, cliffSteps, drawMoreObjects, flatDecks, groundHeights, layStairs, openDraft, packScene, sceneLamps, sceneMemory, screenGround, tileLevels, withSlopes,
 } from '../../shadow-casting/height-scene';
 import type { GroundBase, GroundScreen, LightScene } from '../../shadow-casting/height-scene';
 import { lightSpots, sceneWindows } from '../../shadow-casting/windows';
@@ -13,6 +13,7 @@ import { croppedBase } from './cropped-base';
 import { croppedScene } from './cropped-scene';
 import { RIM_PX } from './rimmed-land.constants';
 import { landParts } from './land-parts';
+import { meetBorders } from './meet-borders';
 import { rimLook } from './rim-look';
 import { rimmedGrid } from './rimmed-grid';
 import { rimmedObjects } from './rimmed-objects';
@@ -23,14 +24,14 @@ const groundOf = (area: AreaPixels, screen: GroundScreen, { waterLevel, ground }
   const tiles = tileLevels(area, screen, waterLevel);
   let made = cliffSteps(area, withSlopes(area, tiles, groundHeights(area, tiles)), new Set(ground))();
   while (typeof made === 'function') made = made();
-  return flatDecks(made, screen.bridges ?? [], area);
+  return layStairs(flatDecks(made, screen.bridges ?? [], area), screen.stairs ?? [], area);
 };
 
 const makeRimmedLand = (order: LandOrder): { scene: LightScene; pixels: AreaPixels } | null => {
   const { project } = order, parts = landParts(order);
   if (!parts) return null;
   const [{ screen, pixels }] = parts, look = rimLook(parts), area = rimmedPixels(parts[0], look), grid = rimmedGrid(parts, look), wide = rimmedScreen(parts, grid);
-  const ownBase = groundOf(area, wide, project), base = grid ? liftGround(ownBase, grid) : ownBase, draft = openDraft(area, wide, project), objects = rimmedObjects(project, parts, area), ground = screenGround(project, screen);
+  const ownBase = groundOf(area, wide, project), base = grid ? meetBorders(liftGround(ownBase, grid), grid) : ownBase, draft = openDraft(area, wide, project), objects = rimmedObjects(project, parts, area), ground = screenGround(project, screen);
   drawMoreObjects({ draft, objects: objects.map((found) => ({ ...found, x: found.x + RIM_PX, y: found.y + RIM_PX })), ground, done: 0 }, area, objects.length);
   cleanEdges(draft, area, ground);
   const own = objects.filter(({ x, y }) => x > -RIM_PX && y > -RIM_PX), spots = lightSpots(screen.screenId, own, pixels);

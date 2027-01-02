@@ -11,6 +11,7 @@ import { groundHeights } from './ground-heights';
 import { groundMemory } from './ground-memory';
 import { OBJECTS_A_STEP } from './height-scene.constants';
 import type { BaseStep, GroundBase, LightScene, ObjectWork, SceneStep } from './height-scene.type';
+import { layStairs } from './lay-stairs';
 import { packScene } from './pack-scene';
 import { sceneLamps } from './scene-lamps';
 import { sceneMemory } from './scene-memory';
@@ -38,7 +39,7 @@ const sceneInSteps = (project: ShadowCastingProject, screen: ScreenShadowData, a
   const begin = (base: GroundBase): SceneStep => () => objects(startObjects(project, screen, area), base);
   const cliffs = (step: BaseStep): SceneStep => () => {
     const made = step();
-    return typeof made === 'function' ? cliffs(made) : begin(groundMemory.keep(screen.levels, flatDecks(made, screen.bridges ?? [], area)));
+    return typeof made === 'function' ? cliffs(made) : begin(groundMemory.keep(screen.levels, layStairs(flatDecks(made, screen.bridges ?? [], area), screen.stairs ?? [], area)));
   };
   const ground: SceneStep = () => {
     const tiles = tileLevels(area, screen, project.waterLevel), known = groundMemory.find(screen.levels, tiles);

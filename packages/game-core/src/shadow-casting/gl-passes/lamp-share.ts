@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind data */
+import { LAMP_FALL } from './lamp-fall.constants';
+
 const LAMP_SHARE = `
 #ifndef TORCH_STEPS
 #define TORCH_STEPS 30
@@ -35,12 +37,17 @@ float ownWall(vec3 from, vec3 normal, vec3 lamp, float reach) {
   return reach < 0.0 ? 0.94 * smoothstep(0.35, 0.75, normal.y) * step(from.y, lamp.y + 1.0) : 0.0;
 }
 
+float fallAt(float away, float reach) {
+  float share = away * away / (reach * reach), left = 1.0 - share;
+  return left * left / (1.0 + float(${LAMP_FALL}) * share);
+}
+
 float glowShare(vec3 from, vec3 normal, vec3 lamp, float reach) {
   vec3 toLamp = lamp - from;
   float away = length(toLamp);
   if (away >= reach) return 0.0;
-  float fall = 1.0 - away * away / (reach * reach), ahead = dot(normal, toLamp / max(away, 0.01));
-  return fall * fall * clamp((ahead + 0.35) / 1.35, 0.0, 1.0) * smoothstep(-0.3, 0.04, ahead);
+  float ahead = dot(normal, toLamp / max(away, 0.01));
+  return fallAt(away, reach) * clamp((ahead + 0.35) / 1.35, 0.0, 1.0) * smoothstep(-0.3, 0.04, ahead);
 }
 
 float lampShare(vec3 from, vec3 normal, vec3 lamp, float reach) {

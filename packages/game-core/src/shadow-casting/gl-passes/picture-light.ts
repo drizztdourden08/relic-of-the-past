@@ -101,6 +101,7 @@ Spot groundSpot(vec2 area, vec2 frame) {
     spot.lit = 1.0;
     spot.corner = 1.0;
     spot.feet = 0.0;
+    spot.lamps = vec3(0.0);
   }
   return spot;
 }
