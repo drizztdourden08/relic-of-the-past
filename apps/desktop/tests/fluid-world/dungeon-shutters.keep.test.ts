@@ -40,7 +40,7 @@ test.skipIf(!assetBlobPath()).each(original)('the original pause at the door sta
   core.call('WasmSetSmoothShutters', enabled);
   core.setGateWord(3, vanillaSafe);
   let paused = 0;
-  for (let i = 0; i < 170 && (core.get16(0x22) & 511) > 202; i++) {
+  for (let i = 0; i < 170; i++) {
     core.call('WasmFluidFrame', 64);
     if (core.get8(0x11) === 5) paused++;
   }
