@@ -208,7 +208,7 @@ void Fluid_ViewArrived(void) { s_place = Fluid_PlaceNow(); }
 
 // After a change of place the view comes to rest where the game's camera stands, and is the game's own again.
 static void SettleOnCamera(void) {
-  if (!s_known || Fluid_IsWalkingIn()) return;
+  if (!s_known || Fluid_IsWalkingIn() || Fluid_IsClimbing()) return;
   bool played = main_module_index == MODULE_DUNGEON || main_module_index == MODULE_OVERWORLD || main_module_index == kModule_SpecialArea;
   int x, y;
   Fluid_RestingPlace(&x, &y);

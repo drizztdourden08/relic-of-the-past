@@ -81,7 +81,7 @@ static void WalkHome(const FluidLeftPlace *left) {
 }
 
 bool GameHook_FluidSleeps(void) {
-  if (s_sleep == kSleep_No) return false;
+  if (s_sleep == kSleep_No) return Fluid_HoldFrame();
   CameraToView();
   link_x_coord = (uint16)(BG2HOFS_copy2 + kFarAway), link_y_coord = (uint16)(BG2VOFS_copy2 + kFarAway);
   const FluidLeftPlace *left = s_sleep == kSleep_Left && Fluid_SleepFrame() ? Fluid_LeftPlace(Fluid_PlaceNow()) : NULL;
@@ -93,6 +93,7 @@ bool GameHook_FluidSleeps(void) {
   if (left != NULL && !idle_room) WalkHome(left);
   else Sprite_Main();
   NoNewShots();
+  Fluid_ClimbOnOldFloor();
   return true;
 }
 

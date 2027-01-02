@@ -153,7 +153,7 @@ void Fluid_SightFrame(void) {
     if (!(own & (1u << q)) && !Meets(picture, QuarterRect(q))) s_quarter_seen[q] = false;
   for (int i = 0; i < kFluid_Sides; i++)
     if (s_side[i].ready && !Meets(picture, s_side[i].part)) s_side[i].seen = s_side[i].ready = false;
-  if (Fluid_ShownFrames() % kLookEvery || (hdr_dungeon_dark_with_lantern && !Fluid_LightDrawsDark()) || Fluid_IsWalkingIn()) return;
+  if (Fluid_ShownFrames() % kLookEvery || (hdr_dungeon_dark_with_lantern && !Fluid_LightDrawsDark()) || Fluid_IsWalkingIn() || Fluid_IsClimbing()) return;
   for (int i = 0; i < kFluid_Sides; i++)
     if (!s_side[i].seen) LookAtSide(i);
   LookAtHalves();

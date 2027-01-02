@@ -22,6 +22,8 @@ void Fluid_BorderForget(void);
 void Fluid_LeftForget(void);
 void Fluid_ReturnForget(void);
 void Fluid_CoverForget(void);
+void Fluid_StairsForget(void);
+void Fluid_PlacesForget(void);
 void Fluid_RoomForget(void);
 void Fluid_ViewForget(void);
 void Fluid_SightForget(void);
@@ -165,10 +167,14 @@ void Fluid_ShrinkView(void);  // the view of play again, after the flight
 // fluid_stairs.c
 bool Fluid_StairsBegin(void);
 bool Fluid_RunStairs(int *shift_x, int *shift_y);
+bool Fluid_IsClimbing(void);
+bool Fluid_ClimbFrame(void);       // the true core's frame while he is on a spiral stair or falls
+void Fluid_ClimbOnOldFloor(void);  // the same in the sleeping copy of the floor he comes from
 
 // fluid_places.c
 bool Fluid_PlaceBegins(void);
 bool Fluid_RunPlace(int *shift_x, int *shift_y);
+bool Fluid_HoldFrame(void);  // the beat before the new place shows: everything stands still
 
 // fluid_player.c
 enum { kFluid_PoseBytes = 0x50 };
@@ -179,6 +185,7 @@ void Fluid_KeepPose(FluidPose *pose);
 void Fluid_DrawPose(const FluidPose *pose);  // draws the player as he stood then
 void Fluid_HidePlayer(bool hidden);
 void Fluid_RedrawPlayer(void);  // after his place was changed outside the game's own frame
+void Fluid_RemovePlayer(void);  // out of the list the last frame drew
 
 // fluid_room_view.c
 bool Fluid_LayRoom(void);

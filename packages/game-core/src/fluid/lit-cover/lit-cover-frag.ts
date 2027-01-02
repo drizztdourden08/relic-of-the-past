@@ -30,11 +30,18 @@ vec3 oldAt(vec2 step) {
   ivec2 kept = clamp(ivec2(floor(v_at * scale) + round((step + u_moved) * scale)), ivec2(0), textureSize(u_lit, 0) - 1);
   return mix(color, texelFetch(u_lit, kept, 0).rgb, keptAt(was, size));
 }
+vec4 linkAt(vec4 shares) {
+  vec2 size = vec2(textureSize(u_plain, 0)), was = v_at + u_moved;
+  if (u_hasOld < 0.5 || shares.r > 0.5 || sharesAt(was).b > 254.5 || any(lessThan(was, vec2(0.0))) || any(greaterThanEqual(was, size))) return vec4(0.0);
+  float stays = (1.0 - keptAt(was, size)) * smoothstep(0.55, 0.95, u_bright);
+  return vec4(textureLod(u_lit, was / size, 0.0).rgb * stays, stays);
+}
 void main() {
   vec4 shares = sharesAt(v_at);
   float old = u_hasOld * shares.r / 255.0, seen = shares.b > 254.5 ? 1.0 : seenAt(v_at);
   vec3 color = old > 0.0 ? oldAt(shares.ba - 128.0) * u_bright * old : vec3(0.0);
-  o_color = vec4(color, 1.0 - seen * (1.0 - old));
+  vec4 link = shares.b > 254.5 ? vec4(0.0) : linkAt(shares);
+  o_color = vec4(color, 1.0 - seen * (1.0 - old)) * (1.0 - link.a) + link;
 }`;
 
 export { litCoverFrag };

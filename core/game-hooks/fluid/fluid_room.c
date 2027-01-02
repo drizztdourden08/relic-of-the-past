@@ -77,6 +77,7 @@ static int Between(int from, int to, int part, int whole) { return from + (to - 
 
 bool GameHook_FluidWalksIn(void) {
   if (Fluid_IsHidden() || Fluid_IsSleeping()) return false;
+  if (Fluid_ClimbFrame()) return true;
   if (!Fluid_IsWalkingIn()) {
     if (Fluid_On(kFluid_Rooms) && submodule_index == 0 && is_standing_in_doorway)
       force_move_any_direction &= 0xf0;
