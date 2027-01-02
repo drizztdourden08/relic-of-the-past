@@ -5,7 +5,8 @@
 #include "src/overworld.h"
 #include "fluid_sight.h"
 
-enum { kCrossCap = 400, kScreensAcross = 8 };
+enum { kCrossCap = 400,
+       kScreensAcross = 8 };
 
 static uint32 s_wanted, s_parts, s_shown_frames;
 static bool s_hidden;
@@ -26,7 +27,7 @@ int Fluid_AreaAt(int x, int y) {
 
 FluidRect Fluid_AreaRect(int head) {
   int size = kOverworldMapIsSmall[head & 0x3f] ? kFluid_AreaPixels : 2 * kFluid_AreaPixels;
-  return (FluidRect){ kOverworld_OffsetBaseX[head & 0x3f], kOverworld_OffsetBaseY[head & 0x3f], size, size };
+  return (FluidRect){kOverworld_OffsetBaseX[head & 0x3f], kOverworld_OffsetBaseY[head & 0x3f], size, size};
 }
 
 bool Fluid_OutdoorsInPlay(void) {
@@ -77,7 +78,7 @@ static void RunHiddenCover(bool (*run)(int *x, int *y)) {
   if (!through) return;
   Fluid_NoteArrival();
   Fluid_ViewMove(x, y);
-  if (player_is_indoors) Fluid_SightEnter(-1, (FluidRect){ 0 });
+  if (player_is_indoors) Fluid_SightEnter(-1, (FluidRect){0});
   TellHostOfArrival(x, y);
 }
 

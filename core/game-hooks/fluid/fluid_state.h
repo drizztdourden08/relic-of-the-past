@@ -6,8 +6,14 @@
 #include "fluid_world.h"
 #include "smoke.h"
 
-enum { kFluid_AreaPixels = 512, kFluid_WorldPixels = 4096, kFluid_FeetX = 8, kFluid_FeetY = 16, kFluid_Sprites = 16,
-       kFluid_OutdoorBlocks = 0x1000, kFluid_RoomPlace = 0x1000, kFluid_Cuts = 128,
+enum { kFluid_AreaPixels = 512,
+       kFluid_WorldPixels = 4096,
+       kFluid_FeetX = 8,
+       kFluid_FeetY = 16,
+       kFluid_Sprites = 16,
+       kFluid_OutdoorBlocks = 0x1000,
+       kFluid_RoomPlace = 0x1000,
+       kFluid_Cuts = 128,
        kFluid_TwoCrossings = 103 };  // frames a way over a border and back takes in the original
 
 typedef struct {
@@ -129,7 +135,8 @@ FluidBody Fluid_DrawnBody(int k, bool hide);  // right after sprite |k| has draw
 int Fluid_Puff(int kind, int floor, const FluidBody *body);
 
 // fluid_cover.c
-enum { kFluidCover_Opens, kFluidCover_Waves };
+enum { kFluidCover_Opens,
+       kFluidCover_Waves };
 typedef struct {
   int x, y;           // the new place opens around this point of the world
   int delay, frames;  // how long the old one stays whole, and how long it takes to give way

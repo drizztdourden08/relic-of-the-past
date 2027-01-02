@@ -5,7 +5,11 @@
 
 #include "fluid_state.h"
 
-enum { kFluid_Right, kFluid_Left, kFluid_Down, kFluid_Up, kFluid_Sides };
+enum { kFluid_Right,
+       kFluid_Left,
+       kFluid_Down,
+       kFluid_Up,
+       kFluid_Sides };
 enum { kFluid_Whole = 256 };
 
 void Fluid_SightFrame(void);

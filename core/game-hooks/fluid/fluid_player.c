@@ -7,7 +7,9 @@
 #include "src/sprite.h"
 #include "fluid_state.h"
 
-enum { kPoseStart = 0x20, kOamBuffer = 0x800, kOamBytes = 0x220 };  // where he stands, how he turns, what his arms and legs do
+enum { kPoseStart = 0x20,
+       kOamBuffer = 0x800,
+       kOamBytes = 0x220 };  // where he stands, how he turns, what his arms and legs do
 
 static bool s_hidden, s_posing;
 

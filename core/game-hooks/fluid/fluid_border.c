@@ -5,7 +5,14 @@
 #include "src/overworld.h"
 #include "fluid_state.h"
 
-enum { kGridCells = 256, kUnknownGround = 0xffff, kStickPixels = 4, kStrange = 64, kFarTrigger = 484, kFarExtraX = 4, kSlopeFirst = 0x10, kSlopeEnd = 0x1c };
+enum { kGridCells = 256,
+       kUnknownGround = 0xffff,
+       kStickPixels = 4,
+       kStrange = 64,
+       kFarTrigger = 484,
+       kFarExtraX = 4,
+       kSlopeFirst = 0x10,
+       kSlopeEnd = 0x1c };
 
 typedef struct {
   uint16 x, y;
@@ -32,10 +39,7 @@ static int SideLeft(void) {
 }
 
 static void KeepPose(void) {
-  s_pose = (BorderPose){ .x = link_x_coord, .y = link_y_coord, .x_vel = link_x_vel, .y_vel = link_y_vel,
-                        .facing = link_direction_facing, .direction = link_direction, .last_direction = link_direction_last,
-                        .running = link_is_running, .speed = link_speed_setting, .sword = button_mask_b_y,
-                        .sword_frames = button_b_frames, .handler = link_player_handler_state };
+  s_pose = (BorderPose){.x = link_x_coord, .y = link_y_coord, .x_vel = link_x_vel, .y_vel = link_y_vel, .facing = link_direction_facing, .direction = link_direction, .last_direction = link_direction_last, .running = link_is_running, .speed = link_speed_setting, .sword = button_mask_b_y, .sword_frames = button_b_frames, .handler = link_player_handler_state};
 }
 
 static void RestorePose(void) {
