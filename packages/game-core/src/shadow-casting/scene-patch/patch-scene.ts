@@ -12,6 +12,8 @@ import { planPatch } from './plan-patch';
 import { PATCHED_VALUES, SKY_CHANNEL } from './scene-patch.constants';
 import type { PatchInput, PatchPlan, ScenePatch, TileBox } from './scene-patch.type';
 
+const SMALL_EDIT_CELLS = 4;
+
 const hasSky = ({ marks, width }: LightScene, crop: TileBox): boolean => {
   const { left, top, right, bottom } = inPixels(crop, TILE_PX);
   for (let y = top; y < bottom; y += 1) for (let x = left; x < right; x += 1) if ((marks[(y * width + x) * MARK_CHANNELS + SKY_CHANNEL] ?? 0) > 0) return true;
@@ -32,7 +34,8 @@ const keepsGround = ({ isRimmed, base }: BuiltFrom, { project, screen, area, cha
 const patchScene = ({ project, screen, scene, area, changed }: PatchInput): ScenePatch | null => {
   const built = sceneMemory.get(scene);
   if (!built || changed.length === 0 || !keepsGround(built, { project, screen, area, changed })) return null;
-  let objects = screenObjects(project, screen, area);
+  const local = built.isRimmed && changed.length <= SMALL_EDIT_CELLS;
+  let objects = screenObjects(project, screen, area, local ? changed : undefined);
   if (built.isRimmed) {
     const cells = changed.map((cell) => ({ left: cell % area.cols, top: Math.floor(cell / area.cols) }));
     const touched = (found: typeof objects[number]): boolean => {

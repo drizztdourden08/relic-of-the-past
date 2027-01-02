@@ -47,11 +47,11 @@ const roomBuilder = (now: RoomState, arrival: Arrival): ((frame: LiveFrame, room
     now.hasFire = lightSwitches.realFire;
     now.burnt = null;
     now.added = sources.added;
-    if (!now.scene || typeof Worker === 'undefined') {
-      now.coming = roomSceneInSteps({ ...tiles, words: now.words }, sources, now.base);
+    const snapshot = copyTiles(tiles), words = now.words;
+    if (typeof Worker === 'undefined') {
+      now.coming = roomSceneInSteps(snapshot, sources, now.base);
       return;
     }
-    const snapshot = copyTiles(tiles), words = now.words;
     pending = words;
     void requestRoomEdit({ tiles: snapshot, sources, project: null }).catch(() => null).then((made) => {
       if (pending === words) pending = null;
