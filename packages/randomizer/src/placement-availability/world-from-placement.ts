@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import { buildFillWorld } from '../world/fill/fill-world';
+import { askForSmiths } from '../world/rules/story-gate-rules/ask-for-smiths';
 import { placementPondSpots } from './placement-pond-spots';
 import type { World } from '../world/world.type';
 import type { ActToken } from '../world/events/event-gate.type';
@@ -41,7 +42,7 @@ const worldFromPlacement = (
   for (const [location, item] of Object.entries(placement.locations)) {
     world.placedItems.set(location as LocationKey, item);
   }
-  return world;
+  return askForSmiths(world);
 };
 
 export { worldFromPlacement };

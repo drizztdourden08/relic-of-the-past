@@ -630,16 +630,16 @@
     },
     "check-266": {
       "currency": "item",
-      "itemName": "Progressive Shield"
+      "itemName": "Progressive Bow"
     },
     "check-267": {
       "currency": "bottle",
       "amount": 1,
-      "content": "blue-potion"
+      "content": "green-potion"
     },
     "slot-pond-cursed-3": {
       "currency": "item",
-      "itemName": "Ice Rod"
+      "itemName": "Progressive Glove"
     },
     "slot-pond-cursed-4": {
       "currency": "bottle",
@@ -661,17 +661,17 @@
     },
     "slot-pond-cursed-8": {
       "currency": "item",
-      "itemName": "Fire Rod"
+      "itemName": "Progressive Mail"
     },
     "slot-pond-cursed-9": {
       "currency": "bottle",
       "amount": 2,
-      "content": "green-potion"
+      "content": "fairy"
     },
     "slot-pond-cursed-10": {
       "currency": "bottle",
       "amount": 2,
-      "content": "fairy"
+      "content": "green-potion"
     }
   },
   "spheres": [
@@ -784,14 +784,11 @@
         "check-021",
         "check-022",
         "kakariko-shop-shelf_left-slot_2",
-        "kakariko-shop-shelf_center-slot_1",
         "kakariko-shop-shelf_center-slot_2",
         "check-040",
         "check-041",
         "check-045",
         "check-046",
-        "cave-shop-lake-hylia-shelf_left-slot_2",
-        "cave-shop-lake-hylia-shelf_center-slot_1",
         "cave-shop-lake-hylia-shelf_center-slot_2",
         "cave-shop-dark-death-mountain-shelf_left-slot_1",
         "cave-shop-dark-death-mountain-shelf_left-slot_2",
@@ -799,7 +796,6 @@
         "cave-shop-dark-death-mountain-shelf_center-slot_2",
         "cave-shop-dark-death-mountain-shelf_right-slot_1",
         "cave-shop-dark-death-mountain-shelf_right-slot_2",
-        "light-world-death-mountain-shop-shelf_center-slot_2",
         "big-bomb-shop-shelf_center-slot_1",
         "big-bomb-shop-shelf_center-slot_2",
         "check-084",
@@ -810,7 +806,6 @@
         "dark-lake-hylia-shop-shelf_left-slot_1",
         "dark-lake-hylia-shop-shelf_left-slot_2",
         "dark-lake-hylia-shop-shelf_center-slot_1",
-        "dark-lake-hylia-shop-shelf_center-slot_2",
         "dark-lake-hylia-shop-shelf_right-slot_1",
         "dark-lake-hylia-shop-shelf_right-slot_2",
         "dark-world-lumberjack-shop-shelf_left-slot_2",
@@ -831,7 +826,6 @@
         "red-shield-shop-shelf_left-slot_2",
         "red-shield-shop-shelf_center-slot_1",
         "red-shield-shop-shelf_center-slot_2",
-        "red-shield-shop-shelf_right-slot_1",
         "red-shield-shop-shelf_right-slot_2",
         "check-091",
         "check-092",
@@ -863,15 +857,21 @@
       "locations": [
         "check-008",
         "check-272",
+        "kakariko-shop-shelf_center-slot_1",
         "kakariko-shop-shelf_right-slot_1",
+        "cave-shop-lake-hylia-shelf_left-slot_2",
+        "cave-shop-lake-hylia-shelf_center-slot_1",
         "light-world-death-mountain-shop-shelf_left-slot_2",
+        "light-world-death-mountain-shop-shelf_center-slot_2",
         "village-of-outcasts-shop-shelf_left-slot_1",
         "village-of-outcasts-shop-shelf_left-slot_2",
         "village-of-outcasts-shop-shelf_center-slot_1",
         "village-of-outcasts-shop-shelf_center-slot_2",
         "village-of-outcasts-shop-shelf_right-slot_1",
         "village-of-outcasts-shop-shelf_right-slot_2",
+        "dark-lake-hylia-shop-shelf_center-slot_2",
         "check-271",
+        "red-shield-shop-shelf_right-slot_1",
         "check-075",
         "check-112",
         "check-137",

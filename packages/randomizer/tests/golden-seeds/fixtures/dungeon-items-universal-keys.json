@@ -757,7 +757,6 @@
     {
       "index": 6,
       "locations": [
-        "kakariko-shop-shelf_left-slot_2",
         "kakariko-shop-shelf_center-slot_1",
         "check-041"
       ]
@@ -765,6 +764,7 @@
     {
       "index": 7,
       "locations": [
+        "kakariko-shop-shelf_left-slot_2",
         "check-060",
         "check-061",
         "check-062",

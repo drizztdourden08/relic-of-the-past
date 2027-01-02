@@ -2047,6 +2047,10 @@ The climb runs over every rung, because a rung this world does not sell still ha
 
 Every priced check and passage, read off the records that carry a price. The reference generator assumes an unbounded, farmable wallet and carries no price rows; with a wallet ladder that can start at 0 a price is a real gate, so each record's own vanilla price is AND-composed onto the reference rules. A wallet must hold the price at once. A shelf is left out on purpose: a shop slot carries a price like any other record, but the shop overlay applies it, because a seed may have rolled a different price and currency for that slot. Keeping shelves out also keeps `MAX_PRICE` meaning the dearest gate on the way to the goal: the wallet rung the fill must be able to reach. One priced target has no record: the cursed fairy's passage, which is an exit and never a location; it takes the price the reference's shop table lists for a fairy slot. The capacity fairy's own price is read where her shop is.
 
+## packages/randomizer/src/world/fill/world-game/check-as-played.ts
+
+The last look at a finished local seed. It is played through once more from the stored placement alone, in the world the tracker builds from it. When that play through cannot reach the goal, or leaves a check shut that the chosen accessibility promises, the attempt fails and the next one starts.
+
 ## packages/randomizer/src/world/rules/bottled-finds/
 
 Where a bottled fairy or bee comes from when a price asks for it. The price needs the bottles and one source that never runs dry. A bottle that came out of the pool with something in it is only a vessel here, because what it holds can be spent.
@@ -2057,6 +2061,10 @@ Where a bottled fairy or bee comes from when a price asks for it. The price need
 - A shelf that sells the thing and is not shuffled is a source too, without the Net.
 
 The Archipelago world of this version has no way to take such a rule from a player's file. A player's file therefore never asks for a bottled fairy or bee (`archipelago/pre-rolled/without-bottled-finds.ts`), and the world file stays the same.
+
+## packages/randomizer/src/world/rules/story-gate-rules/ask-for-smiths.ts
+
+The big bomb is sold only once the smiths are together again, unless the seed waives them. The exported rule of the big bomb asks for the two crystals alone, and it has to stay as it is, because it is part of the world file. So the smiths are added where a world is built from a finished placement: for the tracker, and for the last look at a local seed (`fill/world-game/check-as-played.ts`). A local seed that needs the bomb before the smiths is refused and made again. A room is filled by Archipelago with the exported rule and does not know about the smiths.
 
 ## packages/randomizer/src/world/rules/prices/
 

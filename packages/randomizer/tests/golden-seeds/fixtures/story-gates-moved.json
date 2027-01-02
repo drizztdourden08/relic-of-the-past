@@ -630,11 +630,11 @@
     },
     "check-266": {
       "currency": "item",
-      "itemName": "Progressive Shield"
+      "itemName": "Progressive Bow"
     },
     "check-267": {
       "currency": "item",
-      "itemName": "Progressive Bow"
+      "itemName": "Lamp"
     },
     "slot-pond-cursed-3": {
       "currency": "item",
@@ -642,7 +642,7 @@
     },
     "slot-pond-cursed-4": {
       "currency": "item",
-      "itemName": "Ice Rod"
+      "itemName": "Moon Pearl"
     },
     "slot-pond-cursed-5": {
       "currency": "item",
@@ -654,19 +654,19 @@
     },
     "slot-pond-cursed-7": {
       "currency": "item",
-      "itemName": "Cape"
+      "itemName": "Hookshot"
     },
     "slot-pond-cursed-8": {
       "currency": "item",
-      "itemName": "Progressive Mail"
+      "itemName": "Cape"
     },
     "slot-pond-cursed-9": {
       "currency": "item",
-      "itemName": "Cane of Somaria"
+      "itemName": "Cane of Byrna"
     },
     "slot-pond-cursed-10": {
       "currency": "item",
-      "itemName": "Cane of Byrna"
+      "itemName": "Progressive Mail"
     }
   },
   "spheres": [
@@ -757,7 +757,6 @@
         "kakariko-shop-shelf_left-slot_1",
         "kakariko-shop-shelf_right-slot_1",
         "check-041",
-        "cave-shop-lake-hylia-shelf_left-slot_2",
         "cave-shop-lake-hylia-shelf_center-slot_2",
         "cave-shop-lake-hylia-shelf_right-slot_1",
         "cave-shop-lake-hylia-shelf_right-slot_2",
@@ -768,6 +767,7 @@
     {
       "index": 7,
       "locations": [
+        "cave-shop-lake-hylia-shelf_left-slot_2",
         "check-060",
         "check-061",
         "check-062",
@@ -782,8 +782,7 @@
         "light-world-death-mountain-shop-shelf_center-slot_2",
         "light-world-death-mountain-shop-shelf_right-slot_1",
         "light-world-death-mountain-shop-shelf_right-slot_2",
-        "check-069",
-        "check-112"
+        "check-069"
       ]
     },
     {
@@ -791,7 +790,7 @@
       "locations": [
         "check-071",
         "kakariko-shop-shelf_left-slot_2",
-        "check-113",
+        "check-112",
         "check-135",
         "check-136"
       ]
@@ -799,17 +798,23 @@
     {
       "index": 9,
       "locations": [
-        "check-114"
+        "check-113"
       ]
     },
     {
       "index": 10,
       "locations": [
-        "check-115"
+        "check-114"
       ]
     },
     {
       "index": 11,
+      "locations": [
+        "check-115"
+      ]
+    },
+    {
+      "index": 12,
       "locations": [
         "check-076",
         "check-077",
@@ -858,7 +863,7 @@
       ]
     },
     {
-      "index": 12,
+      "index": 13,
       "locations": [
         "check-008",
         "check-019",
@@ -891,7 +896,7 @@
       ]
     },
     {
-      "index": 13,
+      "index": 14,
       "locations": [
         "check-020",
         "check-042",
@@ -911,7 +916,7 @@
       ]
     },
     {
-      "index": 14,
+      "index": 15,
       "locations": [
         "check-059",
         "check-039",
@@ -935,7 +940,7 @@
       ]
     },
     {
-      "index": 15,
+      "index": 16,
       "locations": [
         "check-010",
         "village-of-outcasts-shop-shelf_left-slot_1",
@@ -964,7 +969,7 @@
       ]
     },
     {
-      "index": 16,
+      "index": 17,
       "locations": [
         "check-072",
         "check-074",
@@ -980,7 +985,7 @@
       ]
     },
     {
-      "index": 17,
+      "index": 18,
       "locations": [
         "check-163",
         "check-164",
@@ -991,7 +996,7 @@
       ]
     },
     {
-      "index": 18,
+      "index": 19,
       "locations": [
         "check-161",
         "check-162",
@@ -1004,7 +1009,7 @@
       ]
     },
     {
-      "index": 19,
+      "index": 20,
       "locations": [
         "check-266",
         "check-267",
@@ -1022,7 +1027,7 @@
       ]
     },
     {
-      "index": 20,
+      "index": 21,
       "locations": [
         "check-121",
         "check-122",
@@ -1034,7 +1039,7 @@
       ]
     },
     {
-      "index": 21,
+      "index": 22,
       "locations": [
         "check-033",
         "check-148",
@@ -1043,7 +1048,7 @@
       ]
     },
     {
-      "index": 22,
+      "index": 23,
       "locations": [
         "check-023",
         "check-044",
@@ -1058,7 +1063,7 @@
       ]
     },
     {
-      "index": 23,
+      "index": 24,
       "locations": [
         "check-070",
         "check-080",
@@ -1081,7 +1086,7 @@
       ]
     },
     {
-      "index": 24,
+      "index": 25,
       "locations": [
         "check-134",
         "check-211",
@@ -1096,7 +1101,7 @@
       ]
     },
     {
-      "index": 25,
+      "index": 26,
       "locations": [
         "check-128",
         "check-129",
@@ -1108,7 +1113,7 @@
       ]
     },
     {
-      "index": 26,
+      "index": 27,
       "locations": [
         "check-208",
         "check-218",
@@ -1117,19 +1122,19 @@
       ]
     },
     {
-      "index": 27,
+      "index": 28,
       "locations": [
         "check-210"
       ]
     },
     {
-      "index": 28,
+      "index": 29,
       "locations": [
         "check-219"
       ]
     },
     {
-      "index": 29,
+      "index": 30,
       "locations": [
         "check-213",
         "check-214"
@@ -1436,6 +1441,6 @@
       "seed": "golden-story-gates"
     },
     "locationCount": 315,
-    "sphereCount": 30
+    "sphereCount": 31
   }
 }
