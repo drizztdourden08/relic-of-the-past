@@ -35,7 +35,8 @@ Laid capLaid(ivec2 at, vec2 world, uint number, vec4 body) {
   for (int up = 1; float(up) - 0.5 <= deep && up < 9; up += 1) {
     uvec2 above = texelFetch(u_mask, clamp(at - ivec2(0, up), ivec2(0), textureSize(u_mask, 0) - 1), 0).rg;
     if (above.r == BODY && above.g == number) continue;
-    int tone = min(3, (up + 1) / 2 + (chance(ivec2(world), 63) > 0.72 ? 1 : 0));
+    bool isRim = float(up) + 0.5 > deep;
+    int tone = isRim ? 4 : min(3, up / 2 + (chance(ivec2(world), 63) > 0.72 ? 1 : 0));
     return snowLaid(tone, toneColor(tone));
   }
   return bare();
