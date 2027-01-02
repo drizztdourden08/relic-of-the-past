@@ -19,9 +19,9 @@ const liveLights = (part: ShownPlace, moving: readonly FrameLight[], { quality, 
   picks.lights = strongestIds(strongestOf(bodies.flatMap(({ reached }) => reached)), SHADOW_LIGHTS[quality], (id) => picks.lights.has(id));
   const casting = [...picks.lights], fades = new Map<string, number>();
   const pairs = bodies.flatMap(({ cast, reached }): CastPair[] => {
-    const wanted = strongestIds(reached, CASTS_PER_BODY[quality], (id) => (picks.pairs.get(`${cast.number}:${id}`) ?? 0) > 0);
+    const wanted = strongestIds(reached, CASTS_PER_BODY[quality], (id) => (picks.pairs.get(`${cast.figure}:${id}`) ?? 0) > 0);
     return reached.flatMap(({ light }): CastPair[] => {
-      const key = `${cast.number}:${light.id}`, channel = casting.indexOf(light.id);
+      const key = `${cast.figure}:${light.id}`, channel = casting.indexOf(light.id);
       const isWanted = wanted.has(light.id) && channel >= 0;
       const share = Math.min(1, Math.max(0, (picks.pairs.get(key) ?? 0) + (isWanted ? step : -step)));
       if (share === 0) return [];

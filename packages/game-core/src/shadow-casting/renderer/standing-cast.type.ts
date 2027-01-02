@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind types */
 interface StandingCast {
   number: number;
+  figure: string;
   x: number;
   foot: number;
   ground: number;
