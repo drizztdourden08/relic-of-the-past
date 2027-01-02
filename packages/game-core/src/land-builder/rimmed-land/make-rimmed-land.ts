@@ -3,7 +3,7 @@ import type { ShadowCastingProject } from '../../shadow-casting-types';
 import { areaColors } from '../../shadow-casting/area-tiles';
 import type { AreaPixels } from '../../shadow-casting/area-tiles';
 import {
-  cleanEdges, cliffSteps, drawMoreObjects, emptyDraft, flatDecks, groundHeights, hangBridges, markSky, markWater, packScene, sceneLamps, sceneMemory, screenGround, tileLevels, TINT_CHANNELS, withSlopes,
+  cleanEdges, cliffSteps, drawMoreObjects, emptyDraft, flatDecks, groundHeights, hangBridges, layStairs, markSky, markWater, packScene, sceneLamps, sceneMemory, screenGround, tileLevels, TINT_CHANNELS, withSlopes,
 } from '../../shadow-casting/height-scene';
 import type { GroundBase, GroundScreen, LightScene, SceneDraft } from '../../shadow-casting/height-scene';
 import { lightSpots, sceneWindows } from '../../shadow-casting/windows';
@@ -23,7 +23,7 @@ const groundOf = (area: AreaPixels, screen: GroundScreen, { waterLevel, ground }
   const tiles = tileLevels(area, screen, waterLevel);
   let made = cliffSteps(area, withSlopes(area, tiles, groundHeights(area, tiles)), new Set(ground))();
   while (typeof made === 'function') made = made();
-  return flatDecks(made, screen.bridges ?? [], area);
+  return layStairs(flatDecks(made, screen.bridges ?? [], area), screen.stairs ?? [], area);
 };
 
 const openDraft = (area: AreaPixels, screen: GroundScreen, { skyColors }: ShadowCastingProject): SceneDraft => {

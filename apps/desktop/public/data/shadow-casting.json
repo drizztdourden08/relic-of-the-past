@@ -19505,7 +19505,36 @@
           "id": "part-4",
           "x": 62,
           "y": 0,
-          "width": 116,
+          "width": 50,
+          "height": 63,
+          "shape": "block",
+          "outline": "box",
+          "material": "solid",
+          "front": 0,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 60
+        },
+        {
+          "id": "part-20",
+          "x": 112,
+          "y": 0,
+          "width": 16,
+          "height": 63,
+          "shape": "block",
+          "outline": "box",
+          "material": "solid",
+          "front": 0,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 26,
+          "gap": 24
+        },
+        {
+          "id": "part-21",
+          "x": 128,
+          "y": 0,
+          "width": 50,
           "height": 63,
           "shape": "block",
           "outline": "box",
@@ -19673,7 +19702,21 @@
           "id": "part-16",
           "x": 48,
           "y": 64,
-          "width": 144,
+          "width": 64,
+          "height": 48,
+          "shape": "block",
+          "outline": "box",
+          "material": "solid",
+          "front": 48,
+          "rise": 0,
+          "flatTop": 0,
+          "lift": 0
+        },
+        {
+          "id": "part-19",
+          "x": 128,
+          "y": 64,
+          "width": 64,
           "height": 48,
           "shape": "block",
           "outline": "box",
@@ -33966,6 +34009,12 @@
     "94": {
       "screenId": 94,
       "isFinished": true,
+      "stairs": [
+        {"x": 106, "y": 3, "width": 2, "height": 5, "top": 34, "bottom": 34},
+        {"x": 106, "y": 8, "width": 2, "height": 5, "top": 34, "bottom": 14},
+        {"x": 106, "y": 13, "width": 2, "height": 3, "top": 14, "bottom": 14},
+        {"x": 106, "y": 16, "width": 2, "height": 4, "top": 14, "bottom": 0}
+      ],
       "ground": [
         54,
         39

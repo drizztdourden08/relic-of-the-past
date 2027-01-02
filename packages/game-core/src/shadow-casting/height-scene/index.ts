@@ -11,6 +11,7 @@ export { flatDecks } from './flat-decks';
 export { groundHeights } from './ground-heights';
 export { groundMemory } from './ground-memory';
 export { hangBridges } from './hang-bridges';
+export { layStairs } from './lay-stairs';
 export { hangDeck } from './hang-deck';
 export { MARK_CHANNELS, PLAN_CHANNELS, TINT_CHANNELS } from './height-scene.constants';
 export type { BaseStep, BuiltFrom, GroundBase, GroundScreen, LampPicture, LevelCell, LightScene, SceneDraft, SceneWindow } from './height-scene.type';

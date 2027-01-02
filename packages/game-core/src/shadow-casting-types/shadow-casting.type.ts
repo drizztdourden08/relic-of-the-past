@@ -30,7 +30,13 @@ interface CellBox {
   height: number;
 }
 
+interface StairBox extends CellBox {
+  top: number;
+  bottom: number;
+}
+
 interface ScreenShadowData {
+  stairs?: StairBox[];
   bridges?: CellBox[];
   doorways?: CellBox[];
   screenId: number;
@@ -59,4 +65,4 @@ interface ShadowCastingProject {
   rooms: RoomSettings;
 }
 
-export type { CellBox, GroundLevel, LevelValue, PlacedObject, ScreenShadowData, ShadowCastingProject, TileRun };
+export type { CellBox, GroundLevel, LevelValue, PlacedObject, ScreenShadowData, ShadowCastingProject, StairBox, TileRun };
