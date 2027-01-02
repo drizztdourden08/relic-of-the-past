@@ -9,6 +9,7 @@
 // he then comes back to are the same.
 #include "../game_hooks_internal.h"
 #include "src/sprite.h"
+#include "src/tile_detect.h"
 #include "fluid_state.h"
 
 enum {
@@ -90,10 +91,19 @@ static bool SeesPlayer(int k) {
   return abs((int16)(link_x_coord - Sprite_GetX(k))) < kInSight && abs((int16)(link_y_coord + 8 - Sprite_GetY(k))) < kInSight;
 }
 
+// The way home is a straight line, and a statue or a wall can lie on it. There it goes on.
+static bool StandsOnGround(int k) {
+  for (int i = 0; i < 4; i++) {
+    const uint8 kind = Overworld_GetTileAttributeAtLocation((uint16)(Sprite_GetX(k) + (i & 1 ? 12 : 4)) >> 3, (uint16)(Sprite_GetY(k) + (i & 2 ? 14 : 6)));
+    if (kind >= 1 && kind <= 3) return false;
+  }
+  return true;
+}
+
 // The same way home as in the sleeping copy, a pixel a frame. Its own code moves its legs and can be hurt.
 static void WalkOn(int k, Returning *r) {
   const int x = Sprite_GetX(k), y = Sprite_GetY(k), way_x = r->home_x - x, way_y = r->home_y - y;
-  if (sprite_state[k] != kStateAlive || sprite_hit_timer[k] || SeesPlayer(k) || (way_x == 0 && way_y == 0)) {
+  if (sprite_state[k] != kStateAlive || sprite_hit_timer[k] || (SeesPlayer(k) && StandsOnGround(k)) || (way_x == 0 && way_y == 0)) {
     r->step = kStep_Free;
     return;
   }
@@ -148,6 +158,16 @@ static void LeaveDrops(void) {
     if (Fluid_IsPassingDrop(k)) sprite_state[k] = 0;
 }
 
+// The game loads what has its place near the camera. One that is seen on its way from farther off is loaded as well.
+static void LoadFarOnes(void) {
+  for (int i = 0; i < s_place->count; i++) {
+    const FluidLeftSprite *s = &s_place->sprites[i];
+    int x, y;
+    if (!Fluid_IsThing(s->type) && !Fluid_WalkHome(s, (int)(Now() - s_place->left_at), &x, &y))
+      Sprite_Overworld_ProximityMotivatedLoad(s->home_x, s->home_y);
+  }
+}
+
 static void Forget(void) {
   s_place->known = false;
   s_place = NULL;
@@ -180,6 +200,7 @@ void Fluid_NoteArrival(void) {
     Forget();
     return;
   }
+  if (!player_is_indoors) LoadFarOnes();
   Fluid_RefreshCuts(s_place);
   Fluid_RegrowBegin(s_place, true);
   PuffDrops();
