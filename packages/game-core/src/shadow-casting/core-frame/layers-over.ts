@@ -2,7 +2,7 @@
 import type { CastCover, CoreCast, CoreLightFrame } from './core-frame.type';
 import { FEET_ROWS, FEET_SHARE, FEWEST_COVERED, FLOOR_LAYERS, LOOKS_BELOW, SPRITE_LAYER } from './core-frame.constants';
 
-const layersOver = ({ data, width, height }: CoreLightFrame['mask'], { left, right, top, bottom, isUnder }: CoreCast, number: number): CastCover => {
+const layersOver = ({ data, width, height }: CoreLightFrame['mask'], { left, right, top, bottom, isUnder, isHidden }: CoreCast, number: number): CastCover => {
   const layerAt = (x: number, y: number): number => data[(y * width + x) * 2] ?? SPRITE_LAYER;
   const counts = { feet: 0, feetCovered: 0, covered: 0 };
   let layers = 0;
@@ -10,7 +10,7 @@ const layersOver = ({ data, width, height }: CoreLightFrame['mask'], { left, rig
     const isFeet = y > bottom - FEET_ROWS;
     for (let x = Math.max(0, left); x <= right; x += 1) {
       if (data[(y * width + x) * 2 + 1] !== number) continue;
-      const over = layerAt(x, y) === SPRITE_LAYER ? 0 : 1 << layerAt(x, y);
+      const over = isHidden || layerAt(x, y) === SPRITE_LAYER ? 0 : 1 << layerAt(x, y);
       counts.feet += Number(isFeet);
       counts.feetCovered += Number(isFeet && over !== 0);
       counts.covered += Number(over !== 0);

@@ -33,9 +33,9 @@ const createGroundStore = (): GroundStore => {
       const rest = now.known.filter(({ place }) => !wanted.includes(place.key)).slice(-KEPT_GROUNDS);
       if (rest.length > 0) now.known = now.known.filter((known) => rest.includes(known) || wanted.includes(known.place.key));
     },
-    goOn: () => {
+    goOn: (budgetMs = STEP_BUDGET_MS) => {
       if (!now.coming) return;
-      const { land: { key, home }, mark, next } = now.coming, end = performance.now() + STEP_BUDGET_MS;
+      const { land: { key, home }, mark, next } = now.coming, end = performance.now() + budgetMs;
       let ground = next();
       while (!ground && performance.now() < end) ground = next();
       if (!ground) return;

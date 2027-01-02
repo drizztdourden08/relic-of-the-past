@@ -61,6 +61,7 @@ void GameHook_GroundTilesEnd(void);
 enum {
   kNinth_Cursor = 8,  // its place in the order of the bird map
   kNinth_Place = 16,  // its number for the host, behind the eight places of both worlds
+  kNinth_Area = 0x07,
 };
 
 /** Whether the bird of the Light World goes to Turtle Rock. */

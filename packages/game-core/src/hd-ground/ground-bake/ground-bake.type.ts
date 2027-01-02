@@ -56,7 +56,7 @@ interface KeptBake {
 }
 
 interface BakeKeeper {
-  prepare: (places: readonly GroundPlace[]) => void;
+  prepare: (places: readonly GroundPlace[], isUnseen: boolean) => void;
   shown: (place: GroundPlace) => Pick<KeptBake, 'ground' | 'bake'> | null;
   dispose: () => void;
 }

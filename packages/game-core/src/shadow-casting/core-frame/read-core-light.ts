@@ -2,6 +2,7 @@
 import { callPtr } from '../../bridge/wasm-call';
 import { FULL_BRIGHTNESS, HEADER, HEADER_WORDS, MIST_OVERLAYS, OVERLAY_BYTE, RAIN_OVERLAY } from './core-frame.constants';
 import type { CoreLightFrame } from './core-frame.type';
+import { circleOf } from './circle-of';
 import { isBlackPicture } from './is-black-picture';
 import { landsOf } from './lands-of';
 import { readCasts } from './read-casts';
@@ -35,6 +36,7 @@ const readCoreLight = (): CoreLightFrame | null => callPtr<CoreLightFrame>('Wasm
     room: readCoreRoom(heap, at),
     facing: at('facing'),
     hasLinkLight: at('linkLight') !== 0,
+    circle: circleOf(header),
   };
 });
 
