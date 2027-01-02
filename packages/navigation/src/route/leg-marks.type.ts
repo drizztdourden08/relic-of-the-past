@@ -4,10 +4,17 @@ type HiddenWay =
   | 'defeat' | 'switch' | 'torches' | 'block' | 'boss' | 'pot' | 'enemy' | 'dig' | 'throw'
   | 'some';
 
-interface LegMarks {
-  free: number;
-  hiddenAt: number | null;
-  hiddenBy: HiddenWay | null;
+interface LegKey {
+  at: number;
+  kind: 'small-key' | 'big-key';
 }
 
-export type { HiddenWay, LegMarks };
+interface LegMarks {
+  free: number;
+  stops: readonly number[];
+  hiddenAt: number | null;
+  hiddenBy: HiddenWay | null;
+  key: LegKey | null;
+}
+
+export type { HiddenWay, LegKey, LegMarks };

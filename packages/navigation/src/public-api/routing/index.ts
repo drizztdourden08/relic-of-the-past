@@ -36,5 +36,5 @@ export { classifyTile, resolveRoomContext, roomTypeLabel } from '../../pathfindi
 export type { TileClassification, TileInteractable } from '../../pathfinding/tile-classification';
 export { GRID_SIZE, STAIRS_TRAVERSAL_STATE, TRAVERSAL_DIR_OFFSET } from '../../pathfinding/types/grid.constants';
 export { connectionCrossingId, midOf, takeableCrossing, usableCrossings } from '../../usable-crossings';
-export { checkNodes, findRoute, lackOf, legMarks, legWork, lockOf, nearestNode, possessionsOfSave, trickOf } from '../../route';
-export type { HiddenWay, LegMarks, Possessions, Route, RouteAnswer, RouteLeg, RouteLock, RouteQuery } from '../../route';
+export { checkNodes, findRoute, isRoomDoor, lackOf, legMarks, legWork, lockOf, nearestNode, possessionsOfSave, trickOf } from '../../route';
+export type { HiddenWay, LegKey, LegMarks, LegWork, Possessions, Route, RouteAnswer, RouteLeg, RouteLock, RouteQuery } from '../../route';

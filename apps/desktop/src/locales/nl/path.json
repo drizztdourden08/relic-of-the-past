@@ -54,6 +54,9 @@
   "news.key": "Je hebt eerst een sleutel nodig.",
   "news.work": "De weg is hier dicht. Hij kan open.",
   "news.work-ahead": "De weg is verderop dicht. Hij kan open.",
+  "news.pegs": "Deze blokken staan omhoog. Sla op een kristalschakelaar.",
+  "news.switch": "Een vloerschakelaar opent de weg.",
+  "news.room": "Iets in deze kamer opent de weg.",
   "news.small-key": "Op deze weg ontbreekt een kleine sleutel: {place}.",
   "news.big-key": "Op deze weg ontbreekt de grote sleutel: {place}."
 }

@@ -3,9 +3,9 @@ import type { HiddenWay } from '@rotp/navigation';
 import type { LogicTrickId } from '@rotp/randomizer';
 
 type PathNews =
-  | 'none' | 'looking' | 'shown' | 'trick' | 'fly' | 'hidden' | 'work' | 'work-ahead' | 'key' | 'small-key' | 'big-key' | 'money' | 'not-yet' | 'here' | 'step' | 'no-stand' | 'unknown';
+  | 'none' | 'looking' | 'shown' | 'trick' | 'fly' | 'hidden' | 'work' | 'work-ahead' | 'pegs' | 'switch' | 'room' | 'key' | 'small-key' | 'big-key' | 'money' | 'not-yet' | 'here' | 'step' | 'no-stand' | 'unknown';
 
-type PathStep = 'whirlpool' | 'warp' | 'hole' | 'hookshot' | 'mirror';
+type PathStep = 'whirlpool' | 'warp' | 'hole' | 'hookshot' | 'mirror' | 'small-key' | 'big-key';
 
 interface PathNewsFacts {
   screens: number;
