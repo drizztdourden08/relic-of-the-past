@@ -20,7 +20,9 @@ enum { kSub_FatStairs = 0x06,
        kStepLandingFromLand = 4,
        kStepLoaded = 3,
        kGoesDown = 4,
-       kUnseen = 12 };
+       kUnseen = 12,
+       kPose_FallLook = 0x5a - 0x20,  // link_this_controls_sprite_oam
+       kFallsWhole = 6 };
 enum { kStairsCap = 900,
        kMostPoses = 320,
        kSpiralShown = 64,
@@ -87,6 +89,14 @@ static bool IsOnNewFloor(Way way, uint8 submodule) {
   return !IsUnderWay(way, submodule) || subsubmodule_index >= kFirstStep[way];
 }
 
+// The game draws the last of his shrinking into the hole as the first of the landing. Here he drops in whole.
+static void ShowWhole(void) {
+  for (int i = 0; i < s_climb.count; i++) {
+    uint8 *look = &s_climb.poses[i].bytes[kPose_FallLook];
+    if (*look != 0 && *look < kFallsWhole) *look = kFallsWhole;
+  }
+}
+
 // The game's frames up to the end of the change. True when it ended in play.
 static bool RunThrough(Way way) {
   const uint8 submodule = submodule_index;
@@ -97,6 +107,7 @@ static bool RunThrough(Way way) {
     const bool is_new = IsOnNewFloor(way, submodule);
     if (is_new || way == kWay_Spiral) NoteStep(is_new);
   }
+  if (way == kWay_Fall || way == kWay_FallFromLand) ShowWhole();
   return main_module_index == MODULE_DUNGEON && !IsUnderWay(way, submodule);
 }
 

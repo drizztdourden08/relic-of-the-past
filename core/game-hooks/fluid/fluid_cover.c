@@ -74,8 +74,11 @@ static uint32 ShareWord(int share, int across, int down) {
   return (uint32)(share | kMost << 8 | (kSamePixel + clampi(across, -kSamePixel, 127)) << 16) | (uint32)(kSamePixel + clampi(down, -kSamePixel, 127)) << 24;
 }
 
-// Where the new picture stays on top. The HUD is marked, so the host does not show a second one from the old picture.
-static uint32 AboveWord(uint16 shown) { return ShareWord(0, 0, 0) | (IsHud(shown) ? (uint32)kHudMark << 16 : 0); }
+// Where the new picture stays on top. The HUD is marked, so the host does not show a second one from the old picture,
+// and so is the player, whom it keeps lit until the new place has its light.
+static uint32 AboveWord(uint16 shown, bool is_player) {
+  return (ShareWord(0, 0, 0) | (IsHud(shown) ? (uint32)kHudMark << 16 : 0)) - (is_player ? 1u << 8 : 0);
+}
 
 void Fluid_CoverStart(const FluidCover *cover) {
   s_now = *cover;
@@ -186,7 +189,7 @@ void GameHook_FluidCoverLine(uint32 *line, const uint16 *shown, int row) {
   const uint8 *owner = g_light_owner_line != NULL ? g_light_owner_line + first : NULL;
   if (row == 0) s_dark = kFull;
   uint32 *shares = Fluid_HostCovers() && row >= 0 && row < s_height ? s_shares + (size_t)row * s_width : NULL;
-  for (int i = 0; shares != NULL && i < s_width; i++) shares[i] = AboveWord(shown[first + i]);
+  for (int i = 0; shares != NULL && i < s_width; i++) shares[i] = AboveWord(shown[first + i], owner != NULL && IsPlayer(owner[i]));
   if (Fluid_VeilIsOn()) Fluid_VeilLine(line, shown + first, owner, row, shares);
   CoverLine(line, shown + first, owner, row);
 }

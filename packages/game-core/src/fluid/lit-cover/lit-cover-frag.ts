@@ -32,7 +32,7 @@ vec3 oldAt(vec2 step) {
 }
 vec4 linkAt(vec4 shares) {
   vec2 size = vec2(textureSize(u_plain, 0)), was = v_at + u_moved;
-  if (u_hasOld < 0.5 || shares.r > 0.5 || sharesAt(was).b > 254.5 || any(lessThan(was, vec2(0.0))) || any(greaterThanEqual(was, size))) return vec4(0.0);
+  if (u_hasOld < 0.5 || shares.r > 0.5 || abs(shares.g - 254.0) > 0.5 || sharesAt(was).b > 254.5 || any(lessThan(was, vec2(0.0))) || any(greaterThanEqual(was, size))) return vec4(0.0);
   float stays = (1.0 - keptAt(was, size)) * smoothstep(0.55, 0.95, u_bright);
   return vec4(textureLod(u_lit, was / size, 0.0).rgb * stays, stays);
 }
