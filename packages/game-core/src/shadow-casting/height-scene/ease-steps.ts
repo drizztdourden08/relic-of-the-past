@@ -4,7 +4,7 @@ import type { AreaPixels } from '../area-tiles';
 import { EASE_CELLS, LOWEST_CLIFF } from './height-scene.constants';
 import type { LevelCell } from './height-scene.type';
 
-const easeSteps = ({ cols, attributes }: AreaPixels, tiles: readonly LevelCell[]): LevelCell[] => {
+const easeSteps = ({ cols, attributes }: AreaPixels, tiles: readonly LevelCell[], lifts?: Float32Array): LevelCell[] => {
   const isWet = (cell: number): boolean => attributes[cell] === DEEP_WATER_ATTRIBUTE || attributes[cell] === SHALLOW_WATER_ATTRIBUTE;
   const plainAt = (cell: number): number | null => {
     const tile = tiles[cell];
@@ -12,7 +12,7 @@ const easeSteps = ({ cols, attributes }: AreaPixels, tiles: readonly LevelCell[]
   };
   const isStep = (cell: number, next: number): boolean => {
     const here = plainAt(cell), there = plainAt(next);
-    return here !== null && there !== null && Math.abs(here - there) >= LOWEST_CLIFF;
+    return here !== null && there !== null && Math.abs(here + (lifts?.[cell] ?? 0) - there - (lifts?.[next] ?? 0)) >= LOWEST_CLIFF;
   };
   const steps = tiles.flatMap((_, cell) => ((cell % cols < cols - 1 && isStep(cell, cell + 1)) || isStep(cell, cell + cols) ? [cell] : []));
   const out = tiles.slice();

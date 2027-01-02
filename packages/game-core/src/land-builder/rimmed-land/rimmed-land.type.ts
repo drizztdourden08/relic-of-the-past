@@ -33,6 +33,12 @@ interface KnownCell {
   isSolved: boolean;
 }
 
+interface BorderLine {
+  start: number;
+  along: number;
+  inward: number;
+}
+
 type RimLook = (col: number, row: number) => RimSource;
 
-export type { AreaLevels, KnownCell, LandPart, RimLook, RimSource };
+export type { AreaLevels, BorderLine, KnownCell, LandPart, RimLook, RimSource };

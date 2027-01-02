@@ -16,7 +16,7 @@ const rimmedScreen = (parts: readonly [LandPart, ...LandPart[]], grid: WideLevel
     level,
     runs: runs.map(([row, from, to]): TileRun => [row + down + RIM_TILES, Math.max(0, from + across + RIM_TILES), Math.min(size - 1, to + across + RIM_TILES)]).filter(([row, from, to]) => row >= 0 && row < size && to >= from),
   })));
-  return { ...screen, bridges: boxes('bridges'), doorways: boxes('doorways'), stairs, levels, placed: [], lamps: [], ...(grid ? { grid: { size: grid.size, base: 0, cells: [...grid.cells] } } : {}) };
+  return { ...screen, bridges: boxes('bridges'), doorways: boxes('doorways'), stairs, levels, placed: [], lamps: [], ...(grid ? { grid: { size: grid.size, base: 0, cells: [...grid.cells] }, lifts: grid.lifts } : {}) };
 };
 
 export { rimmedScreen };
