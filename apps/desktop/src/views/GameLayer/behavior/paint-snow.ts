@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import { armLightScene, snowNow } from '@rotp/game-core';
+import { armLightScene, seasonNow, snowNow } from '@rotp/game-core';
 import type { SnowShown, SnowView } from '@rotp/game-core';
 import { wasmGetViewportInfo } from '@app/game';
 import { askedSeason } from './asked-season';
@@ -32,6 +32,7 @@ const paintSnow = (frame: SnowFrame): boolean => {
   armLightScene(SNOW_USER, isAsked ? 'recordWithEntries' : 'off');
   const view = isAsked ? snowViewNow(setting, frame) : null, shown = view && hasWinter(view.core.area) ? drawSnow(frame, view) : null;
   tellCold(view);
+  seasonNow.tell({ cover: shown?.scene.amount ?? 0 });
   fallCanvas.hidden = !shown || !fall.draw(shown.fall, zoomOf(fallCanvas, shown.scene.mask.width), fallPart(shown.scene.mask));
   return shown !== null;
 };

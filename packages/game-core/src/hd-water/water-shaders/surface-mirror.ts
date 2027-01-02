@@ -52,7 +52,7 @@ vec3 mirrored(vec3 color, vec2 area, vec2 frame, vec4 field) {
   if (far > 0.5) {
     uint entry = uint(round(texelFetch(u_mirror, ivec2(near) - ivec2(0, int(far)), 0).b * 255.0));
     float fade = (1.0 - smoothstep(0.25, 1.0, far / 104.0)) * found.a;
-    if (entry > 0u) color = inWater(color, texelFetch(u_palette, ivec2(int(entry), 0), 0).rgb, striped(at, calm * fade));
+    if (entry > 0u) color = inWater(color, mirroredThing(entry, frame + near - area, far), striped(at, calm * fade));
   }
   vec4 body = bodyAt(frame, sway);
   return body.a > 0.0 ? inWater(color, body.rgb, striped(at, min(calm * 1.1, 0.9) * body.a)) : color;

@@ -35,7 +35,7 @@ vec4 reliefAt(vec2 area, float share) {
 
 vec3 groundUnder(vec2 area) {
   uint entry = uint(round(texelFetch(u_mirror, ivec2(area), 0).b * 255.0));
-  return colorOf(entry);
+  return isSeasoned() ? seasoned(colorOf(entry) / max(u_bright, 0.1)) * u_bright : colorOf(entry);
 }
 
 void leave() {
