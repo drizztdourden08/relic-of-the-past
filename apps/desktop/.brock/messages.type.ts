@@ -8066,6 +8066,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'path:news.big-key': { place: string | number };
     'path:news.work': Record<never, never>;
     'path:news.work-ahead': Record<never, never>;
+    'path:news.pegs': Record<never, never>;
+    'path:news.switch': Record<never, never>;
+    'path:news.room': Record<never, never>;
     'path:price': { price: string | number };
     'path:news.hidden': Record<never, never>;
     'path:news.hidden.bomb': Record<never, never>;
