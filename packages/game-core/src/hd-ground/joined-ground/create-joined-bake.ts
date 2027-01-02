@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { layersReady } from '../../fluid/place-tiles';
 import { rectAround, rectHolds, rectMoved, rectShared, rectsWithout } from '../../shadow-casting/joined-land';
 import type { Rect } from '../../shadow-casting/joined-land';
 import type { GroundBake, GroundPasses } from '../ground-bake';
@@ -60,7 +61,9 @@ const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): Joi
   return {
     rest: (keepsFirst) => {
       now.idle += 1;
-      if (now.idle === IDLE_PICTURES) drop(keepsFirst);
+      if (now.idle !== IDLE_PICTURES) return;
+      drop(keepsFirst);
+      if (keepsFirst) layersReady.delete('groundLaid');
     },
     follow: (joined) => {
       now.idle = 0;
@@ -71,10 +74,14 @@ const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): Joi
       if (now.jobs.length === 0 && !isAllLaid(now, shown)) place(bake, shown);
       bake.hasSand = joined.parts.some(({ ground }) => ground.surface.hasSand);
       runJobs({ gl, passes }, now, JOB_PIXELS_PER_PICTURE);
+      if (!joined.isRoom) layersReady.set('groundLaid', () => now.isWhole && now.jobs.length === 0 && isAllLaid(now, shown));
       now.isWhole ||= now.jobs.length === 0;
       return now.isWhole ? { bake, window } : null;
     },
-    dispose: () => { drop(false); },
+    dispose: () => {
+      drop(false);
+      layersReady.delete('groundLaid');
+    },
   };
 };
 

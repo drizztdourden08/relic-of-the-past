@@ -8,15 +8,15 @@
 #include <stdlib.h>
 #include "fluid_sight.h"
 
-enum { kSoftEdge = 46, kFirstRing = 12, kWholePicture = 420, kDarkShare = 62, kFull = 256, kLinkSlots = 12, kWaveWidth = 14, kSamePixel = 128, kHudMark = 0xffff, kMost = 255, kHost_WithLight = 2 };
+enum { kSoftEdge = 46, kFirstRing = 12, kWholePicture = 420, kDarkShare = 62, kFull = 256, kLinkSlots = 12, kWaveWidth = 14, kSamePixel = 128, kHudMark = 0xffff, kMost = 255, kHost_WithLight = 2, kMostHold = 45 };
 #define kPi 3.14159265f
 
 static uint32 *s_cover, *s_shares;
 static bool s_by_host, s_is_lit;
 static int s_width, s_height;
 static FluidCover s_now;
-static uint32 s_began;
-static bool s_open = true;
+static uint32 s_began, s_laid;
+static bool s_open = true, s_is_drawn = true;
 static int s_dark;
 static uint8 s_owner[kPpuXPixels];
 
@@ -69,14 +69,27 @@ static uint32 AboveWord(uint16 shown) { return ShareWord(0, 0, 0) | (IsHud(shown
 
 void Fluid_CoverStart(const FluidCover *cover) {
   s_now = *cover;
-  s_began = Fluid_ShownFrames();
+  s_began = s_laid = Fluid_ShownFrames();
+  s_is_drawn = !cover->waits || !s_by_host;
   s_open = false;
   if (s_cover != NULL) memset(s_cover, 0, (size_t)s_width * s_height * sizeof(uint32));
+}
+
+// The host's layers have the new place ready. Until then the old one stays whole, for kMostHold frames at most.
+EMSCRIPTEN_KEEPALIVE
+void WasmFluidPlaceDrawn(void) { s_is_drawn = true; }
+
+static void HoldOld(void) {
+  const uint32 now = Fluid_ShownFrames();
+  if (s_is_drawn) return;
+  if (now - s_laid < kMostHold) s_began = now;
+  else s_is_drawn = true;
 }
 
 // A sleeping copy was taken with the cover in it, and never draws it.
 bool Fluid_IsCovered(void) {
   if (Fluid_IsSleeping()) return false;
+  if (!s_open) HoldOld();
   if (!s_open && Fluid_ShownFrames() - s_began  >= (uint32)(s_now.delay + s_now.frames)) s_open = true;
   return !s_open;
 }

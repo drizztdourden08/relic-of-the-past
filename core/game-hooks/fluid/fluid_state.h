@@ -135,6 +135,7 @@ typedef struct {
   int delay, frames;  // how long the old one stays whole, and how long it takes to give way
   int zoom;           // by how many percent the old one grows (or shrinks) meanwhile
   int look;           // it opens around that point, or both waver and the old one goes over into the new
+  bool waits;         // the old one stays whole until the host has drawn the new one, but not for long
 } FluidCover;
 
 void Fluid_CoverStart(const FluidCover *cover);

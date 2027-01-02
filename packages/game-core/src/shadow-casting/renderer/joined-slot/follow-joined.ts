@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { layersReady } from '../../../fluid/place-tiles';
 import type { Rect } from '../../joined-land';
 import { rectGrown, rectHolds, rectShared } from '../../joined-land';
 import { bakeLamps } from '../bake-lamps';
@@ -27,6 +28,7 @@ const followJoined = (renderer: Renderer, slot: JoinedSlot, frame: LightFrame, s
   lightJoined(renderer, slot, sun, { seen, into: 'light' });
   if (slot.changed.length > 0) slot.lit.flash = null;
   slot.changed = [];
+  if (!slot.isInside) layersReady.set('lightLaid', () => slot.waiting.length === 0);
 };
 
 export { followJoined };

@@ -42,6 +42,6 @@ bool Fluid_RunPlace(int *shift_x, int *shift_y) {
   for (int i = 0; i < kPlaceCap && !IsThrough(); i++) ZeldaRunFrame(0);
   if (!IsThrough()) return false;
   *shift_x = link_x_coord - x, *shift_y = link_y_coord - y;
-  if (way->frames) Fluid_CoverStart(&(FluidCover){ .x = link_x_coord + kFluid_FeetX, .y = link_y_coord + kFeetY, .frames = way->frames, .look = way->look });
+  if (way->frames) Fluid_CoverStart(&(FluidCover){ .x = link_x_coord + kFluid_FeetX, .y = link_y_coord + kFeetY, .frames = way->frames, .look = way->look, .waits = way->module == MODULE_OVERWORLD });
   return true;
 }
