@@ -33,7 +33,7 @@ enum { kState_Choose = 5,
        kBirdKind = 0x27,
        kCallFrames = 40,
        kCall = 0x1e,
-       kWhole = 256,
+       kWhole = 1 << 20,
        kAncillas = 10,
        kMostWait = 40 };
 
@@ -81,13 +81,12 @@ static bool CanFly(void) {
   return place != kMountainPlace && !IsMountain(overworld_screen_index) && StaysInWorld();
 }
 
-// Where the view stands once he has landed: around him while the land has no borders, else the game's own corner.
+// Where the view stands once he has landed: where the walk goes on from without a step of its own, else the game's corner.
 static void RestingView(int place, int x, int y, int *view_x, int *view_y) {
-  const Ppu *ppu = g_zenv.ppu;
   *view_x = kBirdTravel_ScrollX[place], *view_y = kBirdTravel_ScrollY[place];
   if (!Fluid_On(kFluid_Land)) return;
-  *view_x = clampi(x + 8 - 128, ppu->extraLeftRight, kFluid_WorldPixels - 256 - ppu->extraLeftRight);
-  *view_y = clampi(y + 12 - 120, ppu->extraTopBottom, kFluid_WorldPixels - 240 - ppu->extraTopBottom);
+  *view_x = x + 8 - 128, *view_y = y + 12 - 120;
+  Fluid_KeepInBounds(x + kFluid_FeetX, y + kFluid_FeetY, view_x, view_y);
 }
 
 // Where he stands and where he comes down, with the views there. A |choice| is only the place under the cursor.

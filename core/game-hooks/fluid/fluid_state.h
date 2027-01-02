@@ -57,6 +57,9 @@ void Fluid_Arrived(void);                              // tells the host that an
 uint32 Fluid_ShownFrames(void);  // frames of the game a player has seen
 void Fluid_PassFrames(int frames);  // the sleeping copy's part of them
 
+// fluid_bounds.c
+void Fluid_KeepInBounds(int feet_x, int feet_y, int *x, int *y);  // moves the view off what must not be seen from there
+
 // fluid_view.c
 bool Fluid_BorderIsOpen(int from, int to);
 void Fluid_ViewPlace(int *x, int *y);  // top left corner of the 256 x 224 picture in the world: the player's own view, or the game's
@@ -149,6 +152,9 @@ typedef struct {
 void Fluid_CoverStart(const FluidCover *cover);
 bool Fluid_IsCovered(void);
 
+// fluid_under.c
+void Fluid_MarkFront(uint32 *line, const uint16 *shown);  // in a sleeping copy, for GameHook_FluidFront
+
 // fluid_door.c
 bool Fluid_DoorBegins(void);
 bool Fluid_RunDoor(int *shift_x, int *shift_y);
@@ -162,7 +168,7 @@ bool Fluid_IsWalkingIn(void);
 
 // fluid_bird.c
 bool Fluid_IsFlying(void);
-int Fluid_FlightShown(void);  // the part of the picture that is shown, 256 for all of it
+int Fluid_FlightShown(void);  // the part of the picture that is shown, 1 << 20 for all of it
 int Fluid_FlightCloud(void);  // 0 to 256
 int Fluid_FlightAt(void);     // the entry of the way
 void Fluid_BirdFrame(void);

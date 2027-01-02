@@ -1,7 +1,7 @@
 /* @layer core-game-hooks @kind native */
 // The way back into a place that is still in the picture. The game has put everything to its starting place, as
-// it always does. What had not walked home vanishes in a cloud where it stands and comes out of one at its place.
-// A killed enemy the game brings back comes the same way. Nothing comes back on or right beside the player: it waits
+// it always does. What had not walked home goes on from where the player saw it, and turns to him when he comes near.
+// A killed enemy the game brings back comes out of a cloud at its place. Nothing comes back on or right beside the player: it waits
 // until he has gone on. None of it counts, hits or drops before a change there and back would have ended in the
 // original, so nothing is quicker to win than it was.
 //
@@ -9,6 +9,7 @@
 // he then comes back to are the same.
 #include "../game_hooks_internal.h"
 #include "src/sprite.h"
+#include "src/tile_detect.h"
 #include "fluid_state.h"
 
 enum {
@@ -18,13 +19,14 @@ enum {
   kStateAlive = 9,
   kStateSpawning = 8,
   kNearPlayer = 36,
+  kInSight = 96,
   kDropFades = 80,
   kNobody = 0xffff,
 };
 
 typedef enum { kStep_Unseen,
                kStep_Free,
-               kStep_Vanishing,
+               kStep_Walking,
                kStep_Away,
                kStep_Coming } ReturnStep;
 
@@ -77,24 +79,36 @@ static void Begin(int k) {
   int x = 0, y = 0;
   if (kept != NULL && Fluid_WalkHome(kept, (int)(s_entered_at - s_place->left_at), &x, &y)) return;
   r->home_x = Sprite_GetX(k), r->home_y = Sprite_GetY(k);
-  r->step = kept != NULL ? kStep_Vanishing : kStep_Away;
-  if (kept == NULL) return;
+  r->step = kept != NULL && kept->type == sprite_type[k] ? kStep_Walking : kStep_Away;
+  if (r->step == kStep_Away) return;
   Sprite_SetX(k, (uint16)x), Sprite_SetY(k, (uint16)y);
+  sprite_health[k] = kept->health;
+  sprite_D[k] = kept->facing, sprite_head_dir[k] = kept->head_dir;
+  if (player_is_indoors) r->step = kStep_Free;  // the walls of a room stand between it and its place
 }
 
-static void GoHome(int k, Returning *r) {
-  r->step = kStep_Away;
-  Sprite_SetX(k, r->home_x), Sprite_SetY(k, r->home_y);
+static bool SeesPlayer(int k) {
+  return abs((int16)(link_x_coord - Sprite_GetX(k))) < kInSight && abs((int16)(link_y_coord + 8 - Sprite_GetY(k))) < kInSight;
 }
 
-static void Vanish(int k, Returning *r) {
-  FluidBody body = BodyOf(k, false);
-  if (r->smoke == kSmoke_None) {
-    r->smoke = Fluid_Puff(kSmoke_Gone, sprite_floor[k], &body);
-    if (r->smoke == kSmoke_None) GoHome(k, r);
+// The way home is a straight line, and a statue or a wall can lie on it. There it goes on.
+static bool StandsOnGround(int k) {
+  for (int i = 0; i < 4; i++) {
+    const uint8 kind = Overworld_GetTileAttributeAtLocation((uint16)(Sprite_GetX(k) + (i & 1 ? 12 : 4)) >> 3, (uint16)(Sprite_GetY(k) + (i & 2 ? 14 : 6)));
+    if (kind >= 1 && kind <= 3) return false;
+  }
+  return true;
+}
+
+// The same way home as in the sleeping copy, a pixel a frame. Its own code moves its legs and can be hurt.
+static void WalkOn(int k, Returning *r) {
+  const int x = Sprite_GetX(k), y = Sprite_GetY(k), way_x = r->home_x - x, way_y = r->home_y - y;
+  if (sprite_state[k] != kStateAlive || sprite_hit_timer[k] || (SeesPlayer(k) && StandsOnGround(k)) || (way_x == 0 && way_y == 0)) {
+    r->step = kStep_Free;
     return;
   }
-  if (Smoke_Covers(r->smoke)) GoHome(k, r);
+  sprite_D[k] = sprite_head_dir[k] = abs(way_x) > abs(way_y) ? way_x < 0 : 2 + (way_y < 0);
+  Sprite_SetX(k, (uint16)(x + clampi(way_x, -1, 1))), Sprite_SetY(k, (uint16)(y + clampi(way_y, -1, 1)));
 }
 
 static bool PlayerIsAt(const Returning *r) {
@@ -119,17 +133,9 @@ bool GameHook_FluidWaits(int k) {
   if (!IsHere() || s_drawing || Fluid_IsHidden() || sprite_state[k] < kStateSpawning) return false;
   Returning *r = &s_back[k];
   if (r->step == kStep_Unseen || r->block != Fluid_BlockOf(k)) Begin(k);
-  if (r->step == kStep_Free) return false;
+  if (r->step <= kStep_Walking) return false;
   sprite_ignore_projectile[k] = 1;
-  if (Fluid_IsWalkingIn()) {
-    if (r->step == kStep_Vanishing) DrawStill(k);
-    return true;
-  }
-  if (r->step == kStep_Vanishing) {
-    Vanish(k, r);
-    return true;
-  }
-  if (!Come(k, r)) return true;
+  if (Fluid_IsWalkingIn() || !Come(k, r)) return true;
   sprite_ignore_projectile[k] = r->ignores;
   return false;
 }
@@ -150,6 +156,16 @@ static void PuffDrops(void) {
 static void LeaveDrops(void) {
   for (int k = 0; k < kFluid_Sprites; k++)
     if (Fluid_IsPassingDrop(k)) sprite_state[k] = 0;
+}
+
+// The game loads what has its place near the camera. One that is seen on its way from farther off is loaded as well.
+static void LoadFarOnes(void) {
+  for (int i = 0; i < s_place->count; i++) {
+    const FluidLeftSprite *s = &s_place->sprites[i];
+    int x, y;
+    if (!Fluid_IsThing(s->type) && !Fluid_WalkHome(s, (int)(Now() - s_place->left_at), &x, &y))
+      Sprite_Overworld_ProximityMotivatedLoad(s->home_x, s->home_y);
+  }
 }
 
 static void Forget(void) {
@@ -184,6 +200,7 @@ void Fluid_NoteArrival(void) {
     Forget();
     return;
   }
+  if (!player_is_indoors) LoadFarOnes();
   Fluid_RefreshCuts(s_place);
   Fluid_RegrowBegin(s_place, true);
   PuffDrops();
@@ -197,7 +214,10 @@ void Fluid_ReturnFrame(void) {
     return;
   }
   bool waits = Fluid_RegrowFrame(s_place);
-  for (int k = 0; k < kFluid_Sprites; k++) waits |= s_back[k].step > kStep_Free && sprite_state[k] != 0;
+  for (int k = 0; k < kFluid_Sprites; k++) {
+    if (s_back[k].step == kStep_Walking && s_back[k].block == Fluid_BlockOf(k)) WalkOn(k, &s_back[k]);
+    waits |= s_back[k].step > kStep_Free && sprite_state[k] != 0;
+  }
   if (!waits && Now() >= BackAt()) Forget();
 }
 

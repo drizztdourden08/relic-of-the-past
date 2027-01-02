@@ -32,6 +32,10 @@ With light, drawn ground or a season on, a canvas above all layers does this ins
 
 The game's camera stays clamped to the area, because enemies wake by it. The drawn view follows Link freely and is only a shift of what is drawn (`fluid_view.c`). Sprites are kept as far beside the original picture as the widest shift needs.
 
+Some land must not be seen from other land: the desert, the castle from the north, the foot of the mountain from above. What may be seen follows from the place Link stands on (`fluid_bounds.c`), so a limit grows with each step and never begins at a border line. At a hidden corner the picture turns around the corner as he does, at most twice as fast as he walks. `CLOSED_BORDERS` in the app names the pairs of areas.
+
+A pixel of a sleeping place that stands in front of figures carries a mark in its unused byte. The true core hides its own figures there, so Link walks below a crown that belongs to the next area.
+
 ## What Link has not seen
 
 A room is divided where the game's own camera stops at a wall (`Fluid_JoinedQuarters`, from the room's layout). Inside a building the next room and the other half of a divided room are black until Link can see through the way there (`fluid_sight.c`). The sight is a straight line over the room's own walking kinds, so it ends at walls, shut doors and cracked walls, and a hidden way shows nothing before the game has opened it. Then the black goes from all of it within 20 frames (`fluid_veil.c`), and it stays uncovered as long as any of it is in the picture. A copy walks through that door by the game's own rules to load the room (`WasmFluidSleepInRoom`).

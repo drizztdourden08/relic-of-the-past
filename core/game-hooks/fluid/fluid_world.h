@@ -41,6 +41,8 @@ void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom
 int GameHook_FluidShiftBudget(bool vertical, int budget);
 // The most the view may stand away from the game's camera on an axis.
 int GameHook_FluidMostShift(int budget);
+// How far a shake of the screen moves this picture of the land.
+int GameHook_FluidShake(bool vertical);
 
 // ─── The place that was left, over the new one (fluid_cover.c) ───
 void GameHook_FluidCoverBegin(void);
@@ -51,6 +53,8 @@ void GameHook_FluidCoverEnd(void);
 
 // ─── The sleeping places under the picture (fluid_under.c) ───
 void GameHook_FluidUnder(void);
+// Takes the figures of a line away where the land beside stands in front of them.
+void GameHook_FluidFront(uint16 *shown, int y);
 // A row of that picture as bright as the screen is now, for ppu.c.
 struct Ppu;
 const uint32 *GameHook_FluidUnderRow(const struct Ppu *ppu, const uint32 *row);

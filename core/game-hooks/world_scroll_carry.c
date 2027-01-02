@@ -46,8 +46,9 @@ void GameHook_WorldFetchFollowsScroll(bool frameDone) {
     off_camera = bg->hScroll != (BG2HOFS_copy2 & kScrollMask);
   }
   // A line swung past the end of the map has no tiles to show there. The stock fetch wrapped onto the
-  // far side of the area, so the original never showed a hole; here the edge column repeats.
-  bg->worldRepeatColumns = off_camera;
+  // far side of the area, so the original never showed a hole; here the edge column repeats. In the fluid
+  // world the land beside lies under the picture and shows there.
+  bg->worldRepeatColumns = off_camera && g_zenv.ppu->underPixels == NULL;
   bg->worldOffX += carry_x - s_carry_x;
   bg->worldOffY += carry_y - s_carry_y;
   s_carry_x = carry_x;

@@ -1,10 +1,8 @@
 /* @layer core-game-hooks @kind native */
 // The view that follows the player over the borders. The game's own camera stays inside its area, because the
 // enemies wake by it. The picture is drawn from another corner: the rest position the game gives the player in
-// the open, without the stop at the area's edge. It stops where the next area does not fit the picture and at
-// the end of the world.
+// the open, without the stop at the area's edge. What must not be seen holds it back (fluid_bounds.c).
 #include "../game_hooks_internal.h"
-#include "fluid_corners.h"
 #include "fluid_sight.h"
 
 enum { kRestLeft = 127,
@@ -15,13 +13,11 @@ enum { kRestLeft = 127,
        kFeetY = 12,
        kSnapPixels = 96,
        kGlidePixels = 5,
-       kBaseWidth = 256,
-       kBaseHeight = 224,
+       kFastest = 2,
        kMostClosed = 128,
        kLeastBudgetX = 176,
        kLeastBudgetY = 160,
        kDarkPair = 0x4000,
-       kEdgePoints = 4,
        kSettleShare = 7,
        kMostShift = 1024,
        kRowsOf240 = 16,
@@ -52,37 +48,6 @@ EMSCRIPTEN_KEEPALIVE
 void WasmFluidCloseBorder(int from, int to, int dark) {
   if (from < 0) s_closed_count = 0;
   else if (s_closed_count < kMostClosed) s_closed[s_closed_count++] = PairOf(from, to, dark != 0);
-}
-
-static bool ClosedAt(int x, int y) {
-  int head = Fluid_AreaAt(x, y), own = Fluid_AreaNow();
-  return head < 0 || (head != own && !Fluid_BorderIsOpen(own, head));
-}
-
-static bool EdgeClosed(int x0, int y0, int x1, int y1) {
-  for (int i = 0; i <= kEdgePoints; i++)
-    if (ClosedAt(x0 + (x1 - x0) * i / kEdgePoints, y0 + (y1 - y0) * i / kEdgePoints)) return true;
-  return false;
-}
-
-static void KeepInOpenLand(int *x, int *y, bool gliding) {
-  FluidRect a = Fluid_AreaRect(Fluid_AreaNow());
-  int wide = g_zenv.ppu->extraLeftRight, tall = g_zenv.ppu->extraTopBottom;
-  int below = tall ? tall : (g_config.extend_y ? kRowsOf240 : 0);
-  int top = clampi(*y - tall, a.y, a.y + a.h - 1), bottom = clampi(*y + kBaseHeight + below - 1, a.y, a.y + a.h - 1);
-  int left = clampi(*x - wide, a.x, a.x + a.w - 1), right = clampi(*x + kBaseWidth + wide - 1, a.x, a.x + a.w - 1);
-  bool wide_view = kBaseWidth + 2 * wide > a.w, tall_view = kBaseHeight + tall + below > a.h;
-  bool west = (wide_view || *x - wide < a.x) && EdgeClosed(a.x - 1, top, a.x - 1, bottom);
-  bool east = (wide_view || *x + kBaseWidth + wide > a.x + a.w) && EdgeClosed(a.x + a.w, top, a.x + a.w, bottom);
-  bool north = (tall_view || *y - tall < a.y) && EdgeClosed(left, a.y - 1, right, a.y - 1);
-  bool south = (tall_view || *y + kBaseHeight + below > a.y + a.h) && EdgeClosed(left, a.y + a.h, right, a.y + a.h);
-  if (west && east && wide_view) *x = a.x + (a.w - kBaseWidth) / 2;
-  else if (west) *x = IntMax(*x, a.x + wide);
-  else if (east) *x = IntMin(*x, a.x + a.w - kBaseWidth - wide);
-  if (north && south && tall_view) *y = a.y + (a.h - kBaseHeight + tall - below) / 2;
-  else if (north) *y = IntMax(*y, a.y + tall);
-  else if (south) *y = IntMin(*y, a.y + a.h - kBaseHeight - below);
-  Fluid_KeepFromCorners(x, y, (FluidCornerView){wide, tall, below, gliding, s_x, s_y});
 }
 
 static int Follow(int at, int feet, int low, int high) {
@@ -129,23 +94,30 @@ void Fluid_ViewGlide(int from_x, int from_y, float t) {
 // The parts that ever draw a place from another corner than the game's camera.
 bool Fluid_MovesView(void) { return Fluid_IsFlying() || Fluid_On(kFluid_Land | kFluid_Doors | kFluid_Rooms | kFluid_Stairs); }
 
+// The view that only follows him, before the bounds move it. Whoever else has placed the view since is followed from there.
+static int s_free_x, s_free_y, s_kept_x, s_kept_y;
+
 static void FollowOverLand(void) {
   static int last_player_x, last_player_y;
   if (!s_known) s_x = BG2HOFS_copy2, s_y = BG2VOFS_copy2;
-  int x = Follow(s_x, link_x_coord + kFeetX, kRestLeft, kRestRight);
+  if (!s_known || s_x != s_kept_x || s_y != s_kept_y) s_free_x = s_x, s_free_y = s_y;
   // A ledge hop moves the ground coordinate to its landing tile before Link descends.
-  const int height = allow_scroll_z && link_z_coord != 0xffff ? link_z_coord : 0;
-  int y = Follow(s_y, link_y_coord - height + kFeetY, kRestTop, kRestBottom);
-  KeepInOpenLand(&x, &y, false);
-  // A barrier can hold the view over 96px from its resting point even if
-  // the player only took a single step. Snap only for a real relocation.
-  if (s_known && abs(link_x_coord - last_player_x) <= kSnapPixels && abs(link_y_coord - last_player_y) <= kSnapPixels && (abs(x - s_x) > kGlidePixels || abs(y - s_y) > kGlidePixels)) {
-    x = clampi(x, s_x - kGlidePixels, s_x + kGlidePixels);
-    y = clampi(y, s_y - kGlidePixels, s_y + kGlidePixels);
-    KeepInOpenLand(&x, &y, true);
+  const int height = allow_scroll_z && (uint8)link_z_coord != 0xff ? link_z_coord : 0;
+  const int player_x = link_x_coord, player_y = link_y_coord - height;
+  s_free_x = Follow(s_free_x, player_x + kFeetX, kRestLeft, kRestRight);
+  s_free_y = Follow(s_free_y, player_y + kFeetY, kRestTop, kRestBottom);
+  int x = s_free_x, y = s_free_y;
+  Fluid_KeepInBounds(player_x + kFluid_FeetX, player_y + kFluid_FeetY, &x, &y);
+  const int step_x = abs(player_x - last_player_x), step_y = abs(link_y_coord - last_player_y);
+  // Only a real relocation moves the view at once.
+  if (s_known && step_x <= kSnapPixels && step_y <= kSnapPixels) {
+    const int most = IntMax(kGlidePixels, kFastest * IntMax(step_x, step_y));
+    x = clampi(x, s_x - most, s_x + most);
+    y = clampi(y, s_y - most, s_y + most);
   }
   last_player_x = link_x_coord, last_player_y = link_y_coord;
   Fluid_ViewSet(x, y);
+  s_kept_x = x, s_kept_y = y;
 }
 
 // Slowly at first: behind a door the old place still lies there, and it was drawn for the view it was left in.
@@ -193,6 +165,12 @@ void Fluid_ViewFollow(void) {
 int GameHook_FluidShiftBudget(bool vertical, int budget) {
   if (!Fluid_MovesView()) return budget;
   return FluidMax(budget, vertical ? kLeastBudgetY : kLeastBudgetX);
+}
+
+// A blow shakes the loaded place by its scroll alone. What lies beside it and over it has to shake along.
+int GameHook_FluidShake(bool vertical) {
+  if (!Fluid_On(kFluid_Land) || player_is_indoors) return 0;
+  return (int16)(vertical ? BG2VOFS_copy - BG2VOFS_copy2 : BG2HOFS_copy - BG2HOFS_copy2);
 }
 
 int GameHook_FluidMostShift(int budget) { return Fluid_MovesView() ? kMostShift : budget; }

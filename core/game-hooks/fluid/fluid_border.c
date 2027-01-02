@@ -17,6 +17,8 @@ enum { kGridCells = 256,
 typedef struct {
   uint16 x, y;
   uint8 x_vel, y_vel, facing, direction, last_direction, running, speed, sword, sword_frames, handler;
+  uint8 dash_wait, dash_speed, dash_side, keeps_facing;
+  uint8 held_high, held_low, held_high_before, held_low_before;
 } BorderPose;
 
 static bool s_crossing;
@@ -39,15 +41,28 @@ static int SideLeft(void) {
 }
 
 static void KeepPose(void) {
-  s_pose = (BorderPose){.x = link_x_coord, .y = link_y_coord, .x_vel = link_x_vel, .y_vel = link_y_vel, .facing = link_direction_facing, .direction = link_direction, .last_direction = link_direction_last, .running = link_is_running, .speed = link_speed_setting, .sword = button_mask_b_y, .sword_frames = button_b_frames, .handler = link_player_handler_state};
+  s_pose = (BorderPose){.x = link_x_coord, .y = link_y_coord, .x_vel = link_x_vel, .y_vel = link_y_vel, .facing = link_direction_facing, .direction = link_direction, .last_direction = link_direction_last, .running = link_is_running, .speed = link_speed_setting, .sword = button_mask_b_y, .sword_frames = button_b_frames, .handler = link_player_handler_state, .dash_wait = link_countdown_for_dash, .dash_speed = link_dash_ctr, .dash_side = link_some_direction_bits, .keeps_facing = link_cant_change_direction, .held_high = joypad1H_last, .held_low = joypad1L_last, .held_high_before = joypad1H_last2, .held_low_before = joypad1L_last2};
+}
+
+// The hidden frames run without a button. A button that is still held must not count as let go or pressed anew.
+static void RestoreHeld(void) {
+  joypad1H_last = s_pose.held_high, joypad1L_last = s_pose.held_low;
+  joypad1H_last2 = s_pose.held_high_before, joypad1L_last2 = s_pose.held_low_before;
+}
+
+static void RestoreDash(void) {
+  link_is_running = s_pose.running, link_player_handler_state = s_pose.handler;
+  link_countdown_for_dash = s_pose.dash_wait, link_dash_ctr = s_pose.dash_speed;
+  link_some_direction_bits = s_pose.dash_side, link_cant_change_direction = s_pose.keeps_facing;
 }
 
 static void RestorePose(void) {
+  RestoreHeld();
   link_x_coord = link_x_coord_prev = s_pose.x, link_y_coord = link_y_coord_prev = s_pose.y;
   link_x_vel = s_pose.x_vel, link_y_vel = s_pose.y_vel;
   link_direction_facing = s_pose.facing, link_direction = s_pose.direction, link_direction_last = s_pose.last_direction;
   link_speed_setting = s_pose.speed;
-  if (s_pose.running) link_is_running = s_pose.running, link_player_handler_state = s_pose.handler;
+  if (s_pose.running) RestoreDash();
   button_mask_b_y = s_pose.sword, button_b_frames = s_pose.sword_frames;
 }
 

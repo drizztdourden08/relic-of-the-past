@@ -6,7 +6,6 @@
 #include "seam_pieces_foot.h"
 #include "seam_pieces_land.h"
 #include "seam_pieces_ledge.h"
-#include "seam_pieces_mire.h"
 #include "seam_pieces_mountain.h"
 #include "seam_pieces_skull.h"
 #include "seam_pieces_woods.h"
@@ -68,8 +67,6 @@ static const SeamArea kSeamAreas[] = {
   {0x69, countof(kPieces69), 0, kPieces69, NULL},
   {0x6e, countof(kPieces2E), 0, kPieces2E, NULL},
   {0x6f, countof(kPieces2F), 0, kPieces2F, NULL},
-  {0x70, countof(kPieces70), 0, kPieces70, NULL},
-  {0x72, countof(kPieces72), 0, kPieces72, NULL},
   {0x74, countof(kPieces74), 0, kPieces74, NULL},
   {0x7a, countof(kPieces3A), 0, kPieces3A, NULL},
 };

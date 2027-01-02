@@ -6,6 +6,14 @@
 #include <stdlib.h>
 #include "fluid_state.h"
 
+// A pixel of a sleeping place that stands in front of figures, a tree's crown for example, says so in the byte no
+// color uses. The true core hides its own figures there, as the place itself would.
+enum { kInFront = 1 << 24,
+       kFrontOfLayer = 0xb1,
+       kFigure = 0x400,
+       kLayerBits = 0x500,
+       kGap = 0x0501 };
+
 static uint32 *s_under;
 static int s_width, s_height;
 static bool s_filled, s_lent;
@@ -30,18 +38,41 @@ void WasmFluidUnderReady(int filled) { s_filled = filled != 0; }
 EMSCRIPTEN_KEEPALIVE
 void WasmFluidSleepUnder(uint32 *pixels) { s_under = pixels, s_lent = true; }
 
-// The sleeping places are drawn in full light. Under a screen that fades they fade with it.
+// The sleeping places are drawn in full light. Under a screen that fades they fade with it. What a pixel says about
+// figures is taken off here: whoever reads the finished picture takes that byte for its opacity.
 const uint32 *GameHook_FluidUnderRow(const Ppu *ppu, const uint32 *row) {
   enum { kFull = 15,
          kRedAndBlue = 0xff00ff,
          kGreen = 0xff00 };
   static uint32 s_line[kPpuXPixels];
-  if (ppu->brightness >= kFull) return row;
-  const uint32 share = ppu->brightness * 256 / kFull;
+  const uint32 share = ppu->brightness >= kFull ? 256 : ppu->brightness * 256 / kFull;
   const int from = kPpuExtraLeftRight - ppu->extraLeftRight, end = from + 256 + 2 * ppu->extraLeftRight;
   for (int i = from; i < end; i++)
     s_line[i] = (((row[i] & kRedAndBlue) * share >> 8) & kRedAndBlue) | (((row[i] & kGreen) * share >> 8) & kGreen);
   return s_line;
+}
+
+void Fluid_MarkFront(uint32 *line, const uint16 *shown) {
+  if (!Fluid_IsSleeping() || player_is_indoors) return;
+  const int width = 256 + 2 * g_zenv.ppu->extraLeftRight;
+  for (int i = 0; i < width; i++)
+    if (shown[i] >> 8 == kFrontOfLayer) line[i] |= kInFront;
+}
+
+// |shown| names the layer of each pixel, |y| is the line of the original picture.
+void GameHook_FluidFront(uint16 *shown, int y) {
+  const Ppu *ppu = g_zenv.ppu;
+  const int row = y - 1 + ppu->extraTopBottom;
+  if (ppu->underPixels == NULL || row < 0 || row >= ppu->underHeight || Fluid_IsSleeping() || !Fluid_OutdoorsInPlay()) return;
+  const FluidRect own = Fluid_AreaRect(Fluid_AreaNow());
+  const int left = BG2HOFS_copy - ppu->cameraLockShiftX - ppu->extraLeftRight, down = BG2VOFS_copy - ppu->cameraLockShiftY + y;
+  const bool is_beside = down < own.y || down >= own.y + own.h;
+  const uint32 *under = ppu->underPixels + (size_t)row * ppu->underWidth;
+  shown += kPpuExtraLeftRight - ppu->extraLeftRight;
+  for (int i = 0; i < ppu->underWidth; i++) {
+    const bool is_own = !is_beside && left + i >= own.x && left + i < own.x + own.w;
+    if (!is_own && under[i] & kInFront && (shown[i] & kLayerBits) == kFigure && shown[i] >> 8 < kFrontOfLayer) shown[i] = kGap;
+  }
 }
 
 void GameHook_FluidUnder(void) {
