@@ -11,7 +11,7 @@ typedef struct FluidWayEntry {
   int32 view_x, view_y;
   int32 ground_x, ground_y;
   int32 height;
-  int32 shown;  // how much of the picture is shown, 256 for all of it
+  int32 shown;  // how much of the picture is shown, 1 << 20 for all of it: in coarser steps the land would tremble
   int32 cloud;  // 0 to 256
 } FluidWayEntry;
 

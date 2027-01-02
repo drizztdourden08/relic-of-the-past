@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { areasIn } from '../places/areas-in';
 import { pictureNow } from '../places/picture-now';
-import { WHOLE_VIEW, WORLD_BIT } from '../places/places.constants';
+import { WHOLE_CLOUD, WHOLE_VIEW, WORLD_BIT } from '../places/places.constants';
 import type { PictureNow } from '../places/places.type';
 import type { Flight, FlightOptions } from './create-flight.type';
 import { FRAME_STEP, FRAMES_AHEAD, HEIGHT_PX } from './create-flight.constants';
@@ -33,7 +33,7 @@ const createFlight = ({ core, spots }: FlightOptions): Flight => {
       now.lands = landsOnWay(now.frames, rect, play.place);
       now.soon = [];
       const words = now.frames.flatMap(({ camera, player: ground, rise, scale, cloud }) =>
-        [camera.x - rect.width / 2 + beside, camera.y - rect.height / 2 + above, ground.x, ground.y, rise * HEIGHT_PX, (scale / high) * WHOLE_VIEW, cloud * WHOLE_VIEW].map(Math.round));
+        [camera.x - rect.width / 2 + beside, camera.y - rect.height / 2 + above, ground.x, ground.y, rise * HEIGHT_PX, (scale * play.rect.width * WHOLE_VIEW) / rect.width, cloud * WHOLE_CLOUD].map(Math.round));
       const at = core.call('WasmFluidWayBuffer'), memory = core.bytes();
       new Int32Array(memory.buffer, memory.byteOffset + at, words.length).set(words);
       return now.frames.length;

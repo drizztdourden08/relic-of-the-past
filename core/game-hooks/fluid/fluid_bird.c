@@ -20,7 +20,7 @@
 
 enum { kState_Choose = 5, kState_LoadLand = 7, kState_FadeIn = 9, kSubmodule_BirdMap = 10, kButton_Cancel = 0x40, kInTheAir = 0x20, kMountainPlace = 0,
        kMostEntries = 480, kFullLight = 15, kHurry = 4, kLandingCap = 400, kHudLayer = 4, kBirdKind = 0x27,
-       kCallFrames = 40, kCall = 0x1e, kWhole = 256, kAncillas = 10, kMostWait = 40 };
+       kCallFrames = 40, kCall = 0x1e, kWhole = 1 << 20, kAncillas = 10, kMostWait = 40 };
 
 typedef enum { kBird_Rests,
                kBird_Asks,

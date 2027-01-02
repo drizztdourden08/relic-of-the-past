@@ -156,7 +156,7 @@ bool Fluid_IsWalkingIn(void);
 
 // fluid_bird.c
 bool Fluid_IsFlying(void);
-int Fluid_FlightShown(void);  // the part of the picture that is shown, 256 for all of it
+int Fluid_FlightShown(void);  // the part of the picture that is shown, 1 << 20 for all of it
 int Fluid_FlightCloud(void);  // 0 to 256
 int Fluid_FlightAt(void);     // the entry of the way
 void Fluid_BirdFrame(void);
