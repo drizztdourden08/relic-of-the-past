@@ -86,6 +86,7 @@ import app_pt_tools from '../../src/locales/pt/tools.json';
 import app_pt_tricks from '../../src/locales/pt/tricks.json';
 import app_pt_updater from '../../src/locales/pt/updater.json';
 import app_pt_views_bug_report_recordings from '../../src/locales/pt/views-bug-report-recordings.json';
+import app_pt_views_bug_report_section from '../../src/locales/pt/views-bug-report-section.json';
 import app_pt_views_cheats from '../../src/locales/pt/views-cheats.json';
 import app_pt_views_checks from '../../src/locales/pt/views-checks.json';
 import app_pt_views_data_home from '../../src/locales/pt/views-data-home.json';
@@ -195,6 +196,7 @@ const layers: readonly Layer[] = [
   { locale: 'pt', namespace: 'tricks', kind: 'app', messages: app_pt_tricks },
   { locale: 'pt', namespace: 'updater', kind: 'app', messages: app_pt_updater },
   { locale: 'pt', namespace: 'views-bug-report-recordings', kind: 'app', messages: app_pt_views_bug_report_recordings },
+  { locale: 'pt', namespace: 'views-bug-report-section', kind: 'app', messages: app_pt_views_bug_report_section },
   { locale: 'pt', namespace: 'views-cheats', kind: 'app', messages: app_pt_views_cheats },
   { locale: 'pt', namespace: 'views-checks', kind: 'app', messages: app_pt_views_checks },
   { locale: 'pt', namespace: 'views-data-home', kind: 'app', messages: app_pt_views_data_home },

@@ -1,0 +1,11 @@
+{
+  "public.title": "Je melding is openbaar",
+  "public.text": "Iedereen kan die op GitHub lezen: de titel, de tekst en de debuginformatie, samen met de naam die je hier opgeeft.",
+  "platform.label": "Platform",
+  "platform.other": "Anders",
+  "name.label": "Je naam daar",
+  "name.hint": "Optioneel. Laat je dit leeg, dan staat je accountnaam er: {account}",
+  "name.email": "Dit lijkt op een e-mailadres. Het zou openbaar zijn, dus vul een naam in.",
+  "name.tooLong": "Een naam heeft hoogstens {max} tekens.",
+  "name.hidden": "Deze naam bevat tekens die niet getoond kunnen worden."
+}

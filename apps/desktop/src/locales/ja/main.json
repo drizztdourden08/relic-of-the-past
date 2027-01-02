@@ -16,6 +16,7 @@
   "sanctuary.report.signedOut": "アプリからレポートを送るには、設定の「貢献」でSanctuaryにサインインしてください。",
   "sanctuary.report.fileFailed": "レポートを提出できませんでした。",
   "sanctuary.report.badContact": "連絡先のメールアドレスが正しくありません。",
+  "sanctuary.report.badName": "この名前は使えません。直すか、空欄にしてください。",
   "sanctuary.report.noUploadUrl": "アップロードを開始できませんでした。",
   "sanctuary.report.tooLarge": "デバッグファイルが大きすぎて添付できませんでした。",
   "sanctuary.report.retryGone": "デバッグファイルはもう利用できません。レポートをもう一度送ってください。",

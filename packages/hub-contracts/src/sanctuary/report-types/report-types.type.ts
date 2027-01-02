@@ -1,5 +1,6 @@
 /* @layer shared-sanctuary @kind types */
 import type { ControllerReportPayload } from '../../github-issue';
+import type { ReporterName } from '../reporter-name/reporter-name.type';
 
 type ReportKind = 'player' | 'controller';
 
@@ -43,6 +44,7 @@ type SubmitReportRequest = {
   contactEmail: string | null;
   attachment: ReportZip | null;
   controllerReport?: ControllerReportPayload;
+  reporterName?: ReporterName;
 };
 
 type SubmitReportResult = {

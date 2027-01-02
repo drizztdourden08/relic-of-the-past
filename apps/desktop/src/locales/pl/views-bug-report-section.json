@@ -1,0 +1,11 @@
+{
+  "public.title": "Twoje zgłoszenie jest publiczne",
+  "public.text": "Każdy może je przeczytać na GitHubie: tytuł, tekst i informacje debugowania, razem z podanym tu imieniem lub nickiem.",
+  "platform.label": "Platforma",
+  "platform.other": "Inna",
+  "name.label": "Twoja nazwa tam",
+  "name.hint": "Opcjonalne. Jeśli zostawisz puste, pojawi się nazwa twojego konta: {account}",
+  "name.email": "To wygląda na adres e-mail. Byłby publiczny, więc wpisz nazwę.",
+  "name.tooLong": "Nazwa ma najwyżej {max} znaków.",
+  "name.hidden": "Ta nazwa zawiera znaki, których nie da się wyświetlić."
+}

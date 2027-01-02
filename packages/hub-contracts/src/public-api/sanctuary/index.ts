@@ -4,6 +4,10 @@ export { FILE_TYPES, FILE_TYPE_LABELS, FILE_TYPE_SHELF_LABELS } from '../../sanc
 export type { FileOwner, FileType, FileUpload, FileVersion, SanctuaryFile } from '../../sanctuary/file-types/file-types.type';
 export { LIMITS } from '../../sanctuary/limits';
 export type { Report, ReportContents, ReportContext, ReportIssue, ReportKind, ReportReporter, ReportZip, SubmitReportRequest, SubmitReportResult } from '../../sanctuary/report-types/report-types.type';
+export { readReporterName } from '../../sanctuary/reporter-name/read-reporter-name';
+export { reporterNameProblem } from '../../sanctuary/reporter-name/reporter-name-problem';
+export { MAX_REPORTER_NAME_CHARS, REPORTER_PLATFORMS } from '../../sanctuary/reporter-name/reporter-name.constants';
+export type { ReporterName, ReporterNameProblem, ReporterPlatform } from '../../sanctuary/reporter-name/reporter-name.type';
 export { canSeeReports } from '../../sanctuary/sanctuary-rights/can-see-reports';
 export { canSeeType } from '../../sanctuary/sanctuary-rights/can-see-type';
 export { filePermission } from '../../sanctuary/sanctuary-rights/file-permission';

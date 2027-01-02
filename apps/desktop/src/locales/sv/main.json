@@ -16,6 +16,7 @@
   "sanctuary.report.signedOut": "Logga in på Sanctuary under Inställningar, Bidra, för att skicka en rapport från appen.",
   "sanctuary.report.fileFailed": "Rapporten kunde inte registreras.",
   "sanctuary.report.badContact": "Kontaktadressen är inte en giltig e-postadress.",
+  "sanctuary.report.badName": "Namnet godtogs inte. Rätta det eller lämna fältet tomt.",
   "sanctuary.report.noUploadUrl": "Uppladdningen kunde inte starta.",
   "sanctuary.report.tooLarge": "Felsökningsfilerna var för stora för att bifogas.",
   "sanctuary.report.retryGone": "Felsökningsfilerna finns inte längre kvar. Skicka rapporten igen.",

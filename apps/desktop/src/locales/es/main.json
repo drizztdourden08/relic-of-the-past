@@ -16,6 +16,7 @@
   "sanctuary.report.signedOut": "Inicia sesión en el Sanctuary en Ajustes, Contribuir, para enviar un informe desde la app.",
   "sanctuary.report.fileFailed": "No se pudo registrar el informe.",
   "sanctuary.report.badContact": "El correo de contacto no es una dirección válida.",
+  "sanctuary.report.badName": "El nombre no se aceptó. Corrígelo o déjalo vacío.",
   "sanctuary.report.noUploadUrl": "No se pudo iniciar la subida.",
   "sanctuary.report.tooLarge": "Los archivos de depuración eran demasiado grandes para adjuntarlos.",
   "sanctuary.report.retryGone": "Los archivos de depuración ya no están disponibles. Envía el informe de nuevo.",

@@ -1,19 +1,20 @@
 /* @layer electron-main @kind logic */
 import type { MainBugReportTransport } from '@drizztdourden08/brock-electron/main';
-import { submitReportSchema } from '@rotp/hub-contracts';
 import { readToken } from '../../hub/token-store';
 import { fileReport, messageOf } from '../submit-report';
 import { mainText } from '../../lib/main-text';
-import { BAD_CONTACT_ERROR, FILE_FAILED_ERROR, SIGNED_OUT_ERROR } from './bug-report.constants';
+import { FILE_FAILED_ERROR, SIGNED_OUT_ERROR } from './bug-report.constants';
 import { attachmentHold } from './held-attachment';
 import { packageAttachment } from './package-attachment';
 import { receiptWithAttachment } from './receipt-with-attachment';
+import { refusalOf } from './refusal-of';
 import { reportRequest } from './report-request';
 import { reportSnapshotOf } from './report-snapshot-of';
 
 const sanctuaryBugReportTransport: MainBugReportTransport = async (payload, ctx) => {
   if (!(await readToken())) return { success: false, error: mainText(SIGNED_OUT_ERROR) };
-  if (!submitReportSchema.shape.contactEmail.safeParse(payload.contact ?? null).success) return { success: false, error: mainText(BAD_CONTACT_ERROR) };
+  const refusal = refusalOf(payload);
+  if (refusal !== null) return { success: false, error: mainText(refusal) };
   await attachmentHold.release();
   const snapshot = reportSnapshotOf(payload);
   const { built, error } = await packageAttachment(ctx, { ...payload, extras: undefined }, snapshot);

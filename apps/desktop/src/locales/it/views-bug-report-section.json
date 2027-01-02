@@ -1,0 +1,11 @@
+{
+  "public.title": "La tua segnalazione è pubblica",
+  "public.text": "Chiunque può leggerla su GitHub: il titolo, il testo e le informazioni di debug, insieme al nome che indichi qui.",
+  "platform.label": "Piattaforma",
+  "platform.other": "Altro",
+  "name.label": "Il tuo nome lì",
+  "name.hint": "Facoltativo. Se lo lasci vuoto, viene mostrato il nome del tuo account: {account}",
+  "name.email": "Sembra un indirizzo e-mail. Sarebbe pubblico, quindi inserisci un nome.",
+  "name.tooLong": "Un nome ha al massimo {max} caratteri.",
+  "name.hidden": "Questo nome contiene caratteri che non si possono mostrare."
+}

@@ -3,9 +3,13 @@
 
 Facts about `apps/desktop/src/views/` that the code cannot say on its own. Each heading names a file or folder by its path from the repository root.
 
+## apps/desktop/src/views/BugReportSection/
+
+Brock's dialog has room for one section (`rotpBugReport.section`), and each `setExtras` call replaces the one before. This view holds both parts of the game, the public name and the recordings, and joins what they report. Signed out the dialog opens a GitHub issue under the player's own GitHub name, so the section is not there.
+
 ## apps/desktop/src/views/BugReportRecordings/
 
-The recordings section of Brock's bug report dialog (`rotpBugReport.section`). It draws nothing unless debug logging is on, a profile is active and a game session has registered the report snapshot, since the main process attaches recordings only in that case. Recordings not yet sent start ticked, and the ticked keys go to the transport as `captureSessions` in the report's extras. Only the recordings on screen count, so one ticked and then hidden by turning off Show sent is not sent. The recordings are an ItemList: a click on a row, or its check button, includes or leaves out the recording. Delete runs at once with an 8 s Undo and no question, and removes the recording from disk (`debug-capture:deleteSession`) when the time is up or the dialog closes. A recording waiting out its Undo stays in the ticked set until then.
+The recordings part of the bug report dialog, inside `BugReportSection`. It draws nothing unless debug logging is on, a profile is active and a game session has registered the report snapshot, since the main process attaches recordings only in that case. Recordings not yet sent start ticked, and the ticked keys go to the transport as `captureSessions` in the report's extras. Only the recordings on screen count, so one ticked and then hidden by turning off Show sent is not sent. The recordings are an ItemList: a click on a row, or its check button, includes or leaves out the recording. Delete runs at once with an 8 s Undo and no question, and removes the recording from disk (`debug-capture:deleteSession`) when the time is up or the dialog closes. A recording waiting out its Undo stays in the ticked set until then.
 
 ## apps/desktop/src/views/ChecksWidget/behavior/useStickyHeader.ts
 

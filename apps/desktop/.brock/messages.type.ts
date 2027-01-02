@@ -7456,6 +7456,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'main:sanctuary.report.signedOut': Record<never, never>;
     'main:sanctuary.report.fileFailed': Record<never, never>;
     'main:sanctuary.report.badContact': Record<never, never>;
+    'main:sanctuary.report.badName': Record<never, never>;
     'main:sanctuary.report.noUploadUrl': Record<never, never>;
     'main:sanctuary.report.tooLarge': Record<never, never>;
     'main:sanctuary.report.retryGone': Record<never, never>;
@@ -14075,6 +14076,15 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-bug-report-recordings:github.label': Record<never, never>;
     'views-bug-report-recordings:github.opened': Record<never, never>;
     'views-bug-report-recordings:github.noRepo': Record<never, never>;
+    'views-bug-report-section:public.title': Record<never, never>;
+    'views-bug-report-section:public.text': Record<never, never>;
+    'views-bug-report-section:platform.label': Record<never, never>;
+    'views-bug-report-section:platform.other': Record<never, never>;
+    'views-bug-report-section:name.label': Record<never, never>;
+    'views-bug-report-section:name.hint': { account: string | number };
+    'views-bug-report-section:name.email': Record<never, never>;
+    'views-bug-report-section:name.tooLong': { max: string | number };
+    'views-bug-report-section:name.hidden': Record<never, never>;
     'views-cheats:tabs.player': Record<never, never>;
     'views-cheats:tabs.items': Record<never, never>;
     'views-cheats:tabs.rules': Record<never, never>;

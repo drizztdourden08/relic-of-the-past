@@ -1,0 +1,11 @@
+{
+  "public.title": "Din rapport är offentlig",
+  "public.text": "Alla kan läsa den på GitHub: titeln, texten och felsökningsinformationen, tillsammans med namnet du anger här.",
+  "platform.label": "Plattform",
+  "platform.other": "Annan",
+  "name.label": "Ditt namn där",
+  "name.hint": "Valfritt. Lämnar du det tomt visas ditt kontonamn i stället: {account}",
+  "name.email": "Det här ser ut som en e-postadress. Den skulle bli offentlig, så ange ett namn.",
+  "name.tooLong": "Ett namn har högst {max} tecken.",
+  "name.hidden": "Namnet innehåller tecken som inte kan visas."
+}

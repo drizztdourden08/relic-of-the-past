@@ -16,6 +16,7 @@
   "sanctuary.report.signedOut": "Melde dich in den Einstellungen unter Mitwirken im Sanctuary an, um einen Bericht aus der App zu senden.",
   "sanctuary.report.fileFailed": "Der Bericht konnte nicht abgelegt werden.",
   "sanctuary.report.badContact": "Die Kontakt-E-Mail ist keine gültige Adresse.",
+  "sanctuary.report.badName": "Der Name wurde nicht angenommen. Ändere ihn oder lass das Feld leer.",
   "sanctuary.report.noUploadUrl": "Der Upload konnte nicht gestartet werden.",
   "sanctuary.report.tooLarge": "Die Debug-Dateien waren zu groß zum Anhängen.",
   "sanctuary.report.retryGone": "Die Debug-Dateien sind nicht mehr verfügbar. Sende den Bericht erneut.",

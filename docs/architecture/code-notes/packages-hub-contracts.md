@@ -186,6 +186,14 @@ Each folder is one concept of the package's public surface, and the package `ind
 
 - The Sanctuary keeps one saved view surface per list page. The API refuses any surface name outside this list.
 
+## packages/hub-contracts/src/sanctuary/reporter-name/
+
+The name a player gives with a report, for one platform. The rule is the one of the service: a service drops a name it cannot use and keeps the report, so the form has to refuse it with a reason first.
+
+- A Mastodon name has the shape `@name@server`, which reads like an e-mail address. It passes for that platform only, and only with the leading @.
+- `HIDDEN_CHARS` are control characters, line separators and the marks that turn the direction of text around.
+- `readReporterName` returns null for an empty name, so the field is not sent at all. An unknown platform counts as other.
+
 ## packages/hub-contracts/src/store/api-contract.ts
 
 - The store's own routes. The account routes it also serves (sign in, me, devices, views) are `HUB_ROUTES` in `packages/hub-contracts/src/hub/api-contract`.

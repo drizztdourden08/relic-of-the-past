@@ -1,7 +1,7 @@
 /* @layer renderer-app @kind logic */
 import type { BrockAppBugReport } from '@drizztdourden08/brock-react';
-import { BugReportRecordings } from '@app/views/BugReportRecordings';
+import { BugReportSection } from '@app/views/BugReportSection';
 
-const rotpBugReport: BrockAppBugReport = { section: BugReportRecordings };
+const rotpBugReport: BrockAppBugReport = { section: BugReportSection };
 
 export { rotpBugReport };
