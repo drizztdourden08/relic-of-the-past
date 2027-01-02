@@ -3,6 +3,7 @@ import type { FrameMask } from '../../shadow-casting/renderer';
 import type { LandEnd, ShoreBox } from '../../land-end';
 import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
 import type { GrovePasses } from '../grove';
+import type { CrownRoof } from '../crown-roof';
 import type { Foot } from '../mist';
 import type { GroundTexture } from '../rain-ground';
 import type { PuddleInputs } from '../puddles';
@@ -54,6 +55,7 @@ interface WeatherGl {
   gl: WebGL2RenderingContext;
   quad: WebGLBuffer;
   passes: WeatherPasses;
+  crowns: CrownRoof;
   grove: { isAsked: boolean; passes: GrovePasses | null };
   picture: WebGLTexture;
   mask: WebGLTexture;
