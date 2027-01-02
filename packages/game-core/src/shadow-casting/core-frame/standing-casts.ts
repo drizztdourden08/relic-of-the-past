@@ -46,6 +46,7 @@ const standingCasts = (casts: readonly CoreCast[], view: CastView, scene: LightS
     return [{
       number: at + 1, x, foot, ground: standsOn, neverOn, halfWidth: Math.max(middle - left, right + 1 - middle), girth: (to - from + 1) / 2, lowest: view.top + lowestOf(cast), height, top: view.top + top,
       upright: howUpright(cast, isInWater), base: view.top + feetOf(cast), lift: liftOf(cast, isInWater), isRound: cast.kind === WORLD_CAST && ROUND_SPRITES.has(cast.id),
+      isHidden: cast.isHidden,
     }];
   });
 

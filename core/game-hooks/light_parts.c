@@ -30,9 +30,9 @@ static int LockShift(const Ppu *ppu, int slot, int shift) {
 }
 
 // The place of an entry as the picture unit reads it (ppu_evaluateSpritesWith), in pixels of the picture.
-static int PictureX(const Ppu *ppu, int slot, int low, bool high) {
-  int x = low + high * 256;
-  if (ppu->extraLeftRight != 0) x += (int8_t)ppu->oamHighX[slot] * 512;
+static int PictureX(const Ppu *ppu, int slot, const LightEntry *entry) {
+  int x = entry->low_x + (entry->high & 1) * 256;
+  if (ppu->extraLeftRight != 0) x += (int8_t)entry->wide * 512;
   else if (x >= 256) x -= 512;
   return x + LockShift(ppu, slot, ppu->cameraLockShiftX) + ppu->extraLeftRight;
 }
@@ -50,19 +50,25 @@ static bool IsHidden(const Ppu *ppu, int slot, int low) {
   return low == kHiddenRow && !has_marker;
 }
 
-static LightPart PartOf(const Ppu *ppu, int slot) {
-  const uint16 place = ppu->oam[slot * 2], look = ppu->oam[slot * 2 + 1];
-  const int high = ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2);
+LightPart LightParts_Of(const Ppu *ppu, int slot, LightEntry entry) {
+  const uint16 look = entry.look;
   return (LightPart){
-    .x = (int16)PictureX(ppu, slot, place & 0xff, high & 1),
-    .y = (int16)PictureY(ppu, slot, place >> 8),
+    .x = (int16)PictureX(ppu, slot, &entry),
+    .y = (int16)PictureY(ppu, slot, entry.low_y),
     .tile = look & 0x1ff,
     .cell = (uint16)(((look & 0x100) ? ppu->objTileAdr2 : ppu->objTileAdr1) + (look & 0xff) * 16),
-    .cast = LightCast_OfSlot(slot),
-    .size = (high & 2) ? 16 : 8,
+    .size = (entry.high & 2) ? 16 : 8,
     .row = (look >> 9) & 7,
     .flip = (uint8)(((look & 0x4000) ? kLightPart_FlipX : 0) | ((look & 0x8000) ? kLightPart_FlipY : 0)),
   };
+}
+
+static LightPart PartOf(const Ppu *ppu, int slot) {
+  const uint16 place = ppu->oam[slot * 2];
+  const uint8 high = (ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2)) & 3;
+  LightPart part = LightParts_Of(ppu, slot, (LightEntry){place & 0xff, place >> 8, high, ppu->oamHighX[slot], ppu->oam[slot * 2 + 1]});
+  part.cast = LightCast_OfSlot(slot);
+  return part;
 }
 
 void LightParts_Keep(const Ppu *ppu) {

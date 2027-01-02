@@ -8,6 +8,7 @@
 #include "game_hooks_internal.h"
 #include "handheld/looks.h"
 #include "light_blades.h"
+#include "light_hidden.h"
 #include "light_parts.h"
 #include "light_scene.h"
 #include "light_scene_bodies.h"
@@ -44,6 +45,7 @@ static uint16 s_hidden_word[kSlots];
 static uint8 s_hidden_high[kSlots];
 static uint8 s_hidden[kSlots];
 static int s_hidden_count;
+static uint8 s_hidden_player;
 
 const LightCast *LightCast_All(int *count) {
   *count = s_count;
@@ -53,6 +55,8 @@ const LightCast *LightCast_All(int *count) {
 uint8 LightCast_OfSlot(int slot) {
   return slot < 0 || slot >= kOwners ? kLightCast_None : s_of_slot[slot];
 }
+
+uint8 LightCast_Hidden(void) { return s_hidden_player; }
 
 void LightCast_Grow(uint8 cast, int x, int y, bool is_covered) {
   LightCast *c = &s_cast[cast - 1];
@@ -221,6 +225,8 @@ void LightCast_Begin(Ppu *ppu) {
     if ((g_light_scene_flags & kLightScene_OwnFire) && IsCampfire(owner)) Hide(ppu, slot);
     s_of_slot[slot] = number;
   }
+  s_hidden_player = LightHidden_Begin(ppu) ? NumberOf(kLightCast_Link, 0, 0, kLightBody_Whole) : kLightCast_None;
+  if (s_hidden_player != kLightCast_None) s_cast[s_hidden_player - 1].hidden = 1;
   AddOthers(ppu);
   LightParts_Keep(ppu);
 }
