@@ -19,7 +19,8 @@ const OWN_ROW_KEYS: ReadonlySet<string> = new Set<string>([
 ]);
 
 const HAPTICS_PREFIX = 'haptics.';
+const SPRITE_PREFIX = 'environmentSpriteToggles.';
 
-const OWN_ROW_PREFIXES: readonly string[] = [HAPTICS_PREFIX, ...GBA_STORES.map((store) => `${store}.`)];
+const OWN_ROW_PREFIXES: readonly string[] = [HAPTICS_PREFIX, SPRITE_PREFIX, ...GBA_STORES.map((store) => `${store}.`)];
 
 export { OWN_ROW_KEYS, OWN_ROW_PREFIXES };
