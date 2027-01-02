@@ -7,7 +7,7 @@ In this version a mod cannot:
 
 - run without a box. The level `"full"` is planned.
 - change the pages of the app itself, or draw over the picture of the game other than with a HUD piece.
-- bring its own items, its own sprite types with a picture, or a new map outdoors.
+- bring a new map outdoors, or put an item of its own into the menu of the game.
 - put a new door outdoors, a door between two rooms of its own, or a new kind of floor or wall into a room.
 - ask a question with a choice in the text box, or put a number or a name into a line.
 - draw with a rule. A rule changes memory and values. The game draws.

@@ -15,6 +15,11 @@ my-mod/
   packs/names.rnames    a pack, field "adds.content[].file"
   lines/en.json         words for the text box of the game, one file for each language in "lines"
   rooms/shop.json       a room, one file for each name in "rooms"
+  people/host.json      a person or an enemy, two files for each name in "people"
+  people/host.png
+  items/charm.json      an item, two files for each name in "items"
+  items/charm.png
+  tables/prices.json    a table, one file for each name in "tables"
   picture.png           field "picture"
   texts/en.json         the texts, one file for each language in "texts"
   texts/de.json

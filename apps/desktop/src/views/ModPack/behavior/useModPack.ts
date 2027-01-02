@@ -7,6 +7,7 @@ import { filesOfMod } from '@app/mods/pack/files-of-mod';
 import type { PickedMod } from '@app/mods/pack/picked-mod.type';
 import { savePacked } from '@app/mods/pack/save-packed';
 import { writtenAbout } from '@app/mods/pack/written-about';
+import { reasonText } from '@app/mods/text/reason-text';
 import { EMPTY_FORM, PICTURE_ENDINGS } from '../ModPack.constants';
 import type { PackForm } from '../ModPack.type';
 import { usePackResult } from './usePackResult';
@@ -19,7 +20,7 @@ const useModPack = () => {
   const result = usePackResult(picked, form);
 
   const failed = useCallback((error: unknown) => {
-    setProblem(text(msg('mods-pack:failed', { reason: error instanceof Error ? error.message : String(error) })));
+    setProblem(text(msg('mods-pack:failed', { reason: text(reasonText(error)) })));
   }, [text]);
 
   const take = useCallback(async (reading: Promise<PickedMod | null>) => {

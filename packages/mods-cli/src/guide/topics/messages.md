@@ -12,7 +12,7 @@ Faults that no check finds:
 | What you see | What it is |
 |---|---|
 | A counter begins again after a load | It stood in a plain variable. Keep it in `memory` |
-| `game.give`, `game.say` or `game.enter` does nothing | The player was not free. Wait for `game.free` in the event `frame` |
+| `game.give`, `game.say` or `game.enter` does nothing | The player was not free. Wait for `game.free` in the event `frame`, or ask in an event whose wishes wait, see "Rules in the game" |
 | The same gift comes again and again | The rule asks in every frame. Note in `memory` that it is done |
 | The page stays empty | `app.js` sent nothing yet, or the page waits for another page name. Both sides need the `id` from `mod.json` |
 | The page shows nothing after a message | `page.on` was called after an `await` that never came back. Call it first |

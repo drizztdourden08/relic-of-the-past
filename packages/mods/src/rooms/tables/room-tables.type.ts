@@ -1,5 +1,5 @@
 /* @layer packages @kind types */
-import type { ModRoom } from '../mod-room.type';
+import type { ModRoom, RoomPlace } from '../mod-room.type';
 import type { ENTRANCE_TABLES, ROOM_TABLES } from './room-tables.constants';
 
 type EntranceTable = (typeof ENTRANCE_TABLES)[number];
@@ -8,9 +8,18 @@ type TableName = (typeof ROOM_TABLES)[number] | EntranceTable;
 
 type RoomTables = Record<TableName, Uint8Array>;
 
+interface PlacedPerson {
+  type: number;
+  at: RoomPlace;
+  below: boolean;
+  code: number;
+}
+
 interface PlacedRoom {
   number: number;
   room: ModRoom;
+  people?: readonly PlacedPerson[];
+  items?: Readonly<Record<string, number>>;
 }
 
 interface ChestInRoom {
@@ -30,4 +39,4 @@ interface BuiltTables {
   unseen: readonly UnseenPeople[];
 }
 
-export type { BuiltTables, ChestInRoom, PlacedRoom, RoomTables, TableName, UnseenPeople };
+export type { BuiltTables, ChestInRoom, PlacedPerson, PlacedRoom, RoomTables, TableName, UnseenPeople };

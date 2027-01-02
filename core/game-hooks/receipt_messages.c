@@ -8,6 +8,7 @@
 // silently drop every arm made in the same burst); kFeatures3_ReceiptMessages is
 // enforced at the application site alone.
 #include "game_hooks_internal.h"
+#include "mods/mod_items.h"
 #include "session_marks.h"
 
 // The armed one-shot: a dialogue message index, or -1 for none. Consumed by every
@@ -104,6 +105,7 @@ int GameHook_ReceiptMessageOverride(uint8 item_id, int vanilla_msg) {
   int armed = g_next_receipt_msg;
   g_next_receipt_msg = -1;
   g_receipt_msg_claimed = false;
+  if (ModItems_StandsIn(item_id)) return ModItems_LineOf(item_id);
   if (armed < 0) return vanilla_msg;
   if (!(enhanced_features3 & kFeatures3_ReceiptMessages)) return vanilla_msg;
   // Quiet receipts: the silent line keeps the pickup's own message, the game's nothing for these.
@@ -129,8 +131,9 @@ void WasmSetNextReceiptMessage(int msg_id) {
 
 // The vendored receipt says nothing in a shop room. A chest there speaks, and so does a grant
 // whose line still waits (an item of another player); a purchase took its own line already
-// (GameHook_TakeReceiptMessage), so it stays silent here.
+// (GameHook_TakeReceiptMessage), so it stays silent here. An item of a mod always says its line.
 bool GameHook_ReceiptSpeaksInShop(int k) {
+  if (ModItems_LineOf(ancilla_item_to_link[k]) >= 0) return true;
   uint32 needed = kFeatures3_ItemOverrides | kFeatures3_ReceiptMessages;
   if ((enhanced_features3 & needed) != needed) return false;
   bool line_waits = g_receipt_msg_claimed && g_next_receipt_msg >= 0 && g_next_receipt_msg != kReceiptMsg_Silent;

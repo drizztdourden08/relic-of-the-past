@@ -25,7 +25,7 @@ const snesSrcs = [
 ].map((f) => z('snes', `${f}.c`));
 
 const hookSrcs = [
-  'mods/mod_gate', 'mods/mod_hooks', 'mods/mod_lines', 'mods/missing_room', 'mods/mod_tables', 'mods/mod_enter', 'mods/mod_moves', 'mods/mod_shop', 'song_banks', 'session_marks', 'calculation', 'companions', 'minigames/seed_runs', 'room_change_end', 'area_graphics', 'corrected_tiles', 'corrected_tiles_draw', 'corrected_tiles_area', 'original_quirks', 'message_items', 'palace_way_out', 'room_change_step', 'dead_end_guard', 'room_in_play',
+  'mods/mod_gate', 'mods/mod_hooks', 'mods/mod_lines', 'mods/missing_room', 'mods/mod_tables', 'mods/mod_enter', 'mods/mod_people', 'mods/mod_enemy', 'mods/mod_items', 'mods/mod_answers', 'mods/mod_spoken_prices', 'mods/mod_cauldrons', 'mods/mod_moves', 'mods/mod_shop', 'song_banks', 'session_marks', 'calculation', 'companions', 'minigames/seed_runs', 'room_change_end', 'area_graphics', 'corrected_tiles', 'corrected_tiles_draw', 'corrected_tiles_area', 'original_quirks', 'message_items', 'palace_way_out', 'room_change_step', 'dead_end_guard', 'room_in_play',
   'stream_frame',
   'game_hooks', 'state_queries', 'state_queries_sprites', 'state_queries_grids',
   'state_queries_room_grid', 'state_queries_progress',

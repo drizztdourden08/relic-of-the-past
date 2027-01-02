@@ -5,13 +5,13 @@ import { useModsStore } from '@app/stores/mods-store';
 import { modsOffReason } from '../run/mods-off-reason';
 import type { ModsSettings } from '../run/mods-off-reason.type';
 import { readMods } from '../run/read-mods';
-import { roomsOfProfile } from './rooms-of-profile';
-import { roomsToGive } from './rooms-to-give';
+import { worldOfProfile } from './world-of-profile';
+import { worldToGive } from './world-to-give';
 
-const prepareRooms = async (profile: Profile, settings: ModsSettings): Promise<void> => {
+const prepareWorld = async (profile: Profile, settings: ModsSettings): Promise<void> => {
   const waits = (profile.mods ?? []).length > 0 && modsOffReason(profile, settings) === null && !useModsStore.getState().read;
   if (waits) await readMods().catch((error: unknown) => { log.app(`The mods could not be read: ${String(error)}`, 'error'); });
-  roomsToGive.current = roomsOfProfile(profile, settings);
+  worldToGive.current = worldOfProfile(profile, settings);
 };
 
-export { prepareRooms };
+export { prepareWorld };

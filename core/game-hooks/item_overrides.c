@@ -8,6 +8,7 @@
 // room with identical vanilla contents carry two different overrides.
 #include "game_hooks_internal.h"
 #include "mods/mod_hooks.h"
+#include "mods/mod_items.h"
 #include "seed_refusal.h"
 
 #define MAX_OVERRIDES 256
@@ -25,7 +26,7 @@ static ItemOverride g_overrides[MAX_OVERRIDES];
 static int g_override_count = 0;
 
 uint8 GameHook_OverrideChestItem(uint16 room_id, int slot, uint8 original_item) {
-  original_item = Mods_ChestItem(room_id, slot, original_item);
+  original_item = Mods_ChestItem(room_id, slot, ModItems_FromChest(original_item));
   // Neutral (the untouched item) when the gate is off, not a bare return, so a populated override
   // table left over from a prior session can never silently substitute an item while disabled.
   if (!(enhanced_features3 & kFeatures3_ItemOverrides)) return original_item;

@@ -1019,6 +1019,9 @@ importers:
       '@rotp/mods':
         specifier: workspace:*
         version: link:../mods
+      '@rotp/packs':
+        specifier: workspace:*
+        version: link:../packs
       zod:
         specifier: 'catalog:'
         version: 3.25.76

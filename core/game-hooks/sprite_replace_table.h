@@ -14,6 +14,8 @@ enum {
   // The sheet number that stands for an item's own picture, wherever its tiles were streamed to: tiles 0
   // to 3 are its quarters, left to right and top to bottom. A narrow item has only 0 and 2.
   kReplaceSheet_Item = 0xfe,
+  // The sheet number that stands for a person of a mod: the tile is the number the draw wrote, 0 to 0xff.
+  kReplaceSheet_Person = 0xfd,
   // How many targets one table may hold; a target number above it means none.
   kReplaceMaxTargets = 1024,
   kReplaceNoTarget = 0xffff,
@@ -32,6 +34,8 @@ typedef struct ReplaceGroup {
   bool item;
   // A whole scene of the credits or of the opening story: the player may be among those it draws.
   bool scene;
+  // A person of a mod, whose tiles are its own (mods/mod_people.c).
+  bool person;
   uint8 first_tile;
 } ReplaceGroup;
 

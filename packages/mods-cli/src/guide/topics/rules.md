@@ -75,33 +75,44 @@ Then a loaded save does not count anything twice. Do not work it out from a coun
 
 ## Moves
 
-`game.give`, `game.say`, `game.spawn`, `game.openDoor` and `game.enter` are wishes. The game does them right after the event `frame`, and drops them when the player is not free at that moment: in a menu, a scene, a text box. So ask first, and note what is still to do:
+`game.give`, `game.say`, `game.spawn`, `game.openDoor`, `game.enter` and `game.place` are wishes. The game does them when the player is free: not in a menu, a scene or a text box. When that is depends on the event:
+
+- In `room`, `item`, `killed`, `talk` and `found` a wish waits until he is free. The game does them one after the other, each when the one before is over. A person can say a line and give something after it, all in one call of `talk`.
+- In all other events, also `frame`, the game does a wish at the end of the same frame, and drops it when he is not free then. So ask `game.free` first.
 
 ```js
 defineRules({
-  killed: ({ memory }) => { memory.gifts = (memory.gifts ?? 0) + 1; },
+  killed: ({ game, memory }) => {
+    memory.defeated = (memory.defeated ?? 0) + 1;
+    if (memory.defeated % 10 === 0) game.give(0x34);
+  },
+  hurt: ({ memory }) => { memory.isHurt = true; },
   frame: ({ game, memory }) => {
-    if (!memory.gifts || !game.free) return;
-    memory.gifts -= 1;
-    game.give(0x34);
+    if (!memory.isHurt || !game.free) return;
+    memory.isHurt = false;
+    game.spawn(0xd8, game.x + 24, game.y);
   },
 });
 ```
 
-`game.give` has no answer. A bottle is lost when the player has four already, also empty ones, so look at the four bottles in memory first, see "Items" and "Places in memory".
+A wish that waits is not part of a save state. What must not get lost, such as the reward of a task, goes into `memory` first, and `frame` gives it when `game.free` is true. The example `quest` shows it.
 
-One gift for each frame is right here, because the scene of the first one makes the player busy.
+{{limit waiting}} at most for all mods together. What is too much is left out, and the log of the app names the mod.
+
+`game.give` has no answer. A bottle is lost when the player has four already, also empty ones, so look at the four bottles in memory first, see "Items" and "Places in memory".
 
 What happens after a call of `game.give` or `game.say`, frame by frame:
 
 | Frame | `game.give(0x28)` | `game.say('hello')` |
 |---|---|---|
-| the same | The rule `frame` ends. The scene begins, and the event `item` is called. Bombs, arrows and tools are the player's at once | The box opens |
+| the same | The rule `frame` ends. The scene begins, and the event `item` is called. For an item of your own `found` comes first and `item` after it. Bombs, arrows and tools are the player's at once | The box opens |
 | the next | `game.free` is false. `game.inPlay` stays true | `game.free` and `game.inPlay` are false, `0x10` is 14 and `0x11` is 2 |
 | about 95 later | Most items open a text box now, which sets `game.inPlay` to false. Rupees open none: they are counted now, and the player is free | |
 | after the box | `game.free` is true one frame after `game.inPlay` | Both are true |
 
-So a line after a gift waits for `game.free` too. When two mods ask for something in the same frame, the second wish is lost, and no rule can see that beforehand. It is rare.
+So in `frame` a line after a gift waits for `game.free` too. In an event whose wishes wait, write `game.give(0x28)` and then `game.say('hello')`, and the game does the one after the other.
+
+When two mods ask for something in the same `frame`, the second wish is lost, and no rule can see that beforehand. It is rare.
 
 When the player is defeated and goes on without loading, `memory` goes on as it is, as the rupees do.
 

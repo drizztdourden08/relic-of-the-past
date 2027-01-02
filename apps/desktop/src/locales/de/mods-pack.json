@@ -56,6 +56,7 @@
   "finding.text-language": "Die App hat keine Sprache {detail}.",
   "finding.text-not-listed": "mod.json nennt die Sprache {detail} nicht.",
   "finding.line-unused": "Keine Regel nennt die Zeile {detail}.",
+  "finding.off-floor": "Der Platz {detail} liegt nicht auf dem Boden des Raums.",
   "music.file": "Das Paket hat keine Tondatei {detail}.",
   "music.sound": "{detail} ist keine Tondatei.",
   "music.track": "Das Spiel hat kein Lied {detail}.",
@@ -68,6 +69,8 @@
   "key.text": "texts/en.json hat keinen Text {detail}.",
   "key.line": "lines/en.json hat keine Zeile {detail}.",
   "key.room": "Der Mod hat keinen neuen Raum {detail}.",
+  "key.person": "mod.json hat keine Person {detail}.",
+  "key.item": "mod.json hat keinen Gegenstand {detail}.",
   "finding.palette-fault": "Die Palette {detail} von {target} muss eine Liste von 15 Farben sein.",
   "finding.spawn-refused": "Das Spiel weigert sich, das Sprite {detail} hinzustellen."
 }

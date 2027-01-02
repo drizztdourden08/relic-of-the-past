@@ -6,9 +6,9 @@ import { BIG_ROCK, ARRIVE_PX } from '../hand-play.constants';
 import { heldBy } from '../held-by';
 import type { Pad, WalkOutcome, WalkStop } from '../hand-play.type';
 import { linkHurt } from '../link-hurt';
+import { liveName } from '../live-name';
 import { pixelGap } from '../pixel-gap';
 import { screenKey } from '../screen-key';
-import { spriteName } from '../sprite-name';
 import { barredCells } from './barred-cells';
 import { groundNow } from './ground-now';
 import { linkAir } from './link-air';
@@ -17,8 +17,8 @@ import { walkPlan } from './walk-plan';
 import { DETOUR_PX, REPLANS, SWIM_ARRIVE_PX } from './walk.constants';
 import type { WalkOrder, WalkPlan, WalkRun } from './walk.type';
 
-const blockerText = (sprite: LiveSprite | null): string | null =>
-  (sprite ? `${spriteName(sprite.type) ?? `sprite 0x${sprite.type.toString(16)}`} at ${sprite.world.x},${sprite.world.y}` : null);
+const blockerText = (core: DevCore, sprite: LiveSprite | null): string | null =>
+  (sprite ? `${liveName(core, sprite) ?? `sprite 0x${sprite.type.toString(16)}`} at ${sprite.world.x},${sprite.world.y}` : null);
 
 const outcomeOf = (order: WalkOrder, run: WalkRun, plan: WalkPlan, stop: WalkStop | null): WalkOutcome => {
   const { world: end, layer }: TeleportReport = devTeleport.playState(order.core);
@@ -67,7 +67,7 @@ const walkToPoint = async (order: WalkOrder): Promise<WalkOutcome> => {
   for (let turn = 0; ; turn += 1) {
     const { stop, leg } = await runLegs(run, plan.legs);
     if (stop !== 'blocked' && stop !== 'strayed') return { ...outcomeOf(order, run, plan, stop), ...holderOf(core, stop) };
-    if (stop === 'blocked' && leg) by = blockerText(barred.learn(leg)) ?? by;
+    if (stop === 'blocked' && leg) by = blockerText(core, barred.learn(leg)) ?? by;
     const next = mayTurn(pad, turn) ? detour(order, first, barred.test) : null;
     if (!next) return { ...outcomeOf(order, run, plan, endOf(pad)), by };
     plan = next;

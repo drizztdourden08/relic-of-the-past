@@ -8,6 +8,7 @@
 #include "game_hooks_internal.h"
 #include "sprite_replace.h"
 #include "sprite_replace_table.h"
+#include "mods/mod_items.h"
 
 enum { kNotAnItem = -1,
        kNoRow = 0xff };
@@ -21,6 +22,10 @@ void GameHook_ReplaceItemOam(int item, const OamEnt *from, const OamEnt *to) {
 }
 
 void GameHook_ReplaceHoldUpOam(uint8 item, const OamEnt *from, const OamEnt *to) {
+  if (ModItems_StandsIn(item)) {
+    SpriteReplace_TagItem(ModItems_PictureOf(item), from, to);
+    return;
+  }
   bool borrowed = GameHook_ReceiptPalette(item, kNoRow) != kNoRow;
   GameHook_ReplaceItemOam(borrowed ? kNotAnItem : item, from, to);
 }

@@ -24,11 +24,11 @@ void WasmSetSellerPrices(int king_zora, int bottle_merchant) {
     g_price_plus_one[i] = price[i] >= 0 && price[i] <= kMostRupees ? price[i] + 1 : 0;
 }
 
-static uint16 PriceOfSeed(int seller, uint16 vendored) {
+uint16 GameHook_SeedSellerPrice(int seller, uint16 vendored) {
   if (!(enhanced_features4 & kSeedTables_Gate) || g_price_plus_one[seller] == 0) return vendored;
   return g_price_plus_one[seller] - 1;
 }
 
 uint16 GameHook_SellerPrice(int seller, uint16 vendored) {
-  return Mods_Price(seller, PriceOfSeed(seller, vendored));
+  return Mods_Price(seller, GameHook_SeedSellerPrice(seller, vendored));
 }
