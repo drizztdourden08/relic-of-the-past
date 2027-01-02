@@ -17,8 +17,8 @@ const useHubSessionStore = create<HubSessionStore>((set, get) => ({
 
   refresh: async () => {
     if (get().state === 'waiting') return;
-    const me = await fetchHubMe();
-    set({ me, state: me ? 'signed-in' : 'signed-out' });
+    const { me, notice } = await fetchHubMe();
+    set({ me, state: me ? 'signed-in' : 'signed-out', ...(notice === null ? {} : { lastError: notice }) });
   },
 
   signIn: async (site = 'sanctuary') => {
@@ -34,8 +34,8 @@ const useHubSessionStore = create<HubSessionStore>((set, get) => ({
       set({ state: 'signed-out', userCode: null, lastError: signIns().entries[site]?.lastError ?? null });
       return;
     }
-    const me = await fetchHubMe();
-    set({ me, state: me ? 'signed-in' : 'signed-out', userCode: null, lastError: me ? null : LOOKUP_FAILED });
+    const { me, notice } = await fetchHubMe();
+    set({ me, state: me ? 'signed-in' : 'signed-out', userCode: null, lastError: me ? null : notice ?? LOOKUP_FAILED });
   },
 
   cancel: async () => {

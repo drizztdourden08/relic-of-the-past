@@ -6,6 +6,7 @@
   "documents.tooLarge": "Het bestand is groter dan een pakket mag zijn",
   "hub.signIn.cannotStore": "Dit systeem kan een aanmelding niet versleuteld bewaren.",
   "hub.token.noContext": "De aanmeldopslag is nog niet gereed.",
+  "hub.moved": "Deze dienst is verhuisd. Werk Relic of the Past bij om hem te blijven gebruiken: kies \"Controleren op updates\" in het app-menu.",
   "hub.requestFailed": "Aanvraag mislukt ({status})",
   "msu.optimize.noManifest": "Niets in dit pakket is aan een slot gekoppeld, dus er valt niets om te zetten.",
   "msu.optimize.toolMissing": "De audiotool is niet geïnstalleerd, dus er kan niets worden gemeten of omgezet.",

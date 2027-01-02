@@ -7,9 +7,14 @@ type HubMe = {
   deviceLabel: string;
 };
 
+type HubLookup = {
+  me: HubMe | null;
+  notice: string | null;
+};
+
 interface HubInvokeContract {
   'hub:signOut': () => Promise<void>;
-  'hub:me': () => Promise<HubMe | null>;
+  'hub:me': () => Promise<HubLookup>;
 }
 
-export type { HubInvokeContract, HubMe };
+export type { HubInvokeContract, HubLookup, HubMe };

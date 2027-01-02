@@ -9,7 +9,7 @@ const sanctuaryBugReport: BugReportOptions = {
   contact: true,
   attachments: true,
   afterSend: 'view',
-  identity: async () => (await fetchMe(SANCTUARY_API))?.user.displayName,
+  identity: async () => (await fetchMe(SANCTUARY_API)).me?.user.displayName,
 };
 
 export { sanctuaryBugReport };

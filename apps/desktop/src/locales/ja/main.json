@@ -6,6 +6,7 @@
   "documents.tooLarge": "ファイルがパックの上限を超えています",
   "hub.signIn.cannotStore": "このシステムではサインイン情報を暗号化して保持できません。",
   "hub.token.noContext": "サインインストアの準備がまだできていません。",
+  "hub.moved": "このサービスは移転しました。引き続き使うには、アプリのメニューの「アップデートを確認」から Relic of the Past を更新してください。",
   "hub.requestFailed": "リクエストに失敗しました ({status})",
   "msu.optimize.noManifest": "このパックにはスロットに割り当てられたものがないため、変換するものがありません。",
   "msu.optimize.toolMissing": "オーディオツールがインストールされていないため、測定も変換もできません。",

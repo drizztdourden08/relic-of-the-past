@@ -4,10 +4,12 @@ import { mainText } from '../../lib/main-text';
 import { apiUrl } from '../endpoints';
 import type { HubApi } from '../endpoints';
 import { apiError } from './api-error';
+import { MOVED_STATUS, SERVICE_MOVED } from './client.constants';
 import type { ApiCall } from './client.type';
 import { reachHub } from './reach-hub';
 
 const messageOf = async (res: Response): Promise<string> => {
+  if (res.status === MOVED_STATUS) return mainText(SERVICE_MOVED);
   const parsed = await res.json().catch(() => null) as { error?: string; message?: string } | null;
   return parsed?.error ?? parsed?.message ?? mainText(msg('main:hub.requestFailed', { status: String(res.status) }));
 };
