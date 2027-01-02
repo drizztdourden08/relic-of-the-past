@@ -31,6 +31,7 @@ interface HudSettings {
   movesMapWater: boolean;
   hidesUnseenMap: boolean;
   mapPins: readonly WorldMapPin[];
+  isBirdByNumber: boolean;
 }
 
 interface HudSettingsStore extends HudSettings {

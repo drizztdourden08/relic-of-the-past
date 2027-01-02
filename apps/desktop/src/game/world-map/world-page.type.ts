@@ -12,7 +12,15 @@ interface WorldNumbersInput {
   side: WorldMapSide;
   zoom: number;
   hasCursor: boolean;
+  isByNumber: boolean;
   landings: BirdLandings | null;
 }
 
-export type { WorldNumbersInput, WorldPage };
+interface LandingAim {
+  places: readonly { x: number; y: number }[];
+  offered: readonly number[];
+  landing: number;
+  heading: readonly [number, number];
+}
+
+export type { LandingAim, WorldNumbersInput, WorldPage };

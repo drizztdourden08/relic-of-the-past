@@ -124,6 +124,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   worldMapWater: true,
   worldMapClouds: false,
   worldMapPins: [],
+  birdMapByNumber: false,
   minimap: 'off',
   minimapShape: 'hud',
   minimapCorner: 'bottom-right',

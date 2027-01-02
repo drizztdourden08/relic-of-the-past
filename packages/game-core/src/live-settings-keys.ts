@@ -154,6 +154,7 @@ const LIVE_SETTING_KEYS = [
   'worldMapWater',
   'worldMapClouds',
   'worldMapPins',
+  'birdMapByNumber',
   'minimap',
   'minimapShape',
   'minimapCorner',

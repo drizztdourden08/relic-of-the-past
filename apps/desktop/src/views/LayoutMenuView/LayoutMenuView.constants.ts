@@ -43,7 +43,7 @@ const OPTIONS_PAGE = 'game/picture';
 const NO_LANDINGS: BirdLandings = { light: [], dark: [] };
 
 const MAP_EFFECTS: ReadonlySet<HudMenuEffect['do']> = new Set([
-  'step-floor', 'show-floor', 'step-zoom', 'set-pin', 'other-world', 'step-landing', 'fly',
+  'step-floor', 'show-floor', 'step-zoom', 'set-pin', 'other-world', 'step-landing', 'fly', 'landing-order',
 ]);
 
 const STEER: WayPresses = { up: 'up', down: 'down', left: 'left', right: 'right' };

@@ -24,8 +24,8 @@ type HudMapEffect =
   | { do: 'show-floor'; floor: string };
 
 type HudWorldEffect =
-  | { do: 'set-pin' | 'other-world' | 'fly' }
-  | { do: 'step-landing'; by: 1 | -1 };
+  | { do: 'set-pin' | 'other-world' | 'fly' | 'landing-order' }
+  | { do: 'step-landing'; by: 1 | -1; way: HudMenuPress };
 
 type HudFilesEffect =
   | { do: 'file-line'; line: number }

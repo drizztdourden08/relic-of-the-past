@@ -41,6 +41,7 @@ const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'worldMapWater',
   'worldMapClouds',
   'worldMapPins',
+  'birdMapByNumber',
   'minimap',
   'minimapShape',
   'minimapCorner',
