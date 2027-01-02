@@ -194,11 +194,9 @@ void Fluid_ViewFollow(void) {
   // camera at once.
   if (s_place != Fluid_PlaceNow()) s_known = false;
   Fluid_ViewArrived();
-  if (s_glided) {
-    s_glided = false;
-    return;
-  }
-  if (main_module_index == MODULE_MENU) return;
+  const bool has_glided = s_glided;
+  s_glided = false;
+  if (has_glided || main_module_index == MODULE_MENU) return;
   if (s_known && s_waits && Fluid_OldIsSeen()) {
     s_moved_at = Fluid_ShownFrames();
     NotePlayer();
