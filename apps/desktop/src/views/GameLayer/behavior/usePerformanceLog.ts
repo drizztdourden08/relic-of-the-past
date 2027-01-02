@@ -6,6 +6,7 @@ import { outdoorScreenOf, resolveCurrentScreen } from '@rotp/game-data';
 import { liveSettingsNow } from '@app/game/live-settings';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import { effectsWanted } from './effects-wanted';
+import { performanceGpu } from './performance-gpu';
 import { performanceOverlays } from './performance-overlays';
 import { performanceQueue } from './performance-queue';
 import { performanceWindow } from './performance-window';
@@ -38,7 +39,7 @@ const usePerformanceLog = (status: string, enabled: boolean, profileId: string |
     const sessionId = crypto.randomUUID();
     const queue = performanceQueue(records => api.appendPerformanceLog({ profileId, records }));
     const add = (record: object) => queue.add({ ts: new Date().toISOString(), sessionId, ...record });
-    const sample = performanceWindow(add);
+    const sample = performanceWindow(add, () => ({ overlayGpuMs: performanceGpu.take() }));
     let resetGap = true;
     let closed = false;
     const visibility = () => {
@@ -62,7 +63,7 @@ const usePerformanceLog = (status: string, enabled: boolean, profileId: string |
       performanceOverlays.clear();
     };
     mod.ccall('WasmSetPerformanceLogging', null, ['number'], [1]);
-    add({ kind: 'session-start', schemaVersion: 1, hidden: document.hidden, picture: picture(canvas.current) });
+    add({ kind: 'session-start', schemaVersion: 2, hidden: document.hidden, picture: picture(canvas.current) });
     void queue.flush();
     const timer = window.setInterval(() => { void queue.flush(); }, 2000);
     const stop = () => {

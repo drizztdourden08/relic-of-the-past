@@ -50,9 +50,9 @@ const useCanvasOverlayLoop = <R extends Disposable>(config: CanvasOverlayLoopCon
         }
         if (state === 'ready' && (!effect || needsPicture(time))) {
           rendererRef.current = renderer;
-          const began = performanceOverlays.start();
+          const name = effect ?? 'picture', began = performanceOverlays.start(name, fxCanvas);
           onFrame({ renderer, gameCanvas, fxCanvas, time });
-          performanceOverlays.end(effect ?? 'picture', began);
+          performanceOverlays.end(name, fxCanvas, began);
         }
         if (isLast) timer = setTimeout(() => { rafId = requestAnimationFrame(loop); }, 0);
         else rafId = requestAnimationFrame(loop);

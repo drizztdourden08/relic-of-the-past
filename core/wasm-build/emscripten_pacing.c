@@ -46,6 +46,13 @@ static double g_timer_due = 0.0;
 // panel still gets its ten steps.
 #define MAX_STEPS_PER_TICK 2
 
+// Refreshes are counted in quarters of a console frame, which fits screens of 60, 120 and 240 Hz. A
+// wait this close to a whole number of quarters is taken as exactly that number.
+#define REFRESH_QUARTER_MS (FRAME_INTERVAL_MS / 4.0)
+#define REFRESH_SNAP_MS 0.5
+// Sums of quarters are not exact in binary, so a frame counts as due this much early.
+#define STEP_DUE_SLACK_MS 0.01
+
 #define TURBO_MIN_PERCENT 100
 #define TURBO_MAX_PERCENT 1000
 
@@ -107,6 +114,23 @@ static int TimerStepsOwed(double factor) {
   return steps;
 }
 
+// The moment of the refresh this tick belongs to. The clock itself tells when the callback got its
+// turn, which wanders by a millisecond or more; measured with that, a 120 Hz screen showed some
+// frames for three refreshes and the next for one. Outside a page the clock has to do.
+static double RefreshTime(void) {
+  return EM_ASM_DOUBLE({
+    return typeof document !== 'undefined' && document.timeline && document.timeline.currentTime || performance.now();
+  });
+}
+
+// The time between two refreshes, rounded to whole quarters of a console frame when it is close to
+// one. The game then runs at 60 frames a second on such a screen, each shown equally long.
+static double SnappedToRefresh(double elapsed) {
+  double whole = (int)(elapsed / REFRESH_QUARTER_MS + 0.5) * REFRESH_QUARTER_MS;
+  double off = whole - elapsed;
+  return off > -REFRESH_SNAP_MS && off < REFRESH_SNAP_MS ? whole : elapsed;
+}
+
 // How many game steps this tick owes. On the timer schedule that is 1, or the turbo factor while
 // the shortcut is held. On the display schedule the elapsed time decides: usually 0 on a 144 Hz panel,
 // 1 on 60 Hz, 2 on 30 Hz, and turbo scales the elapsed time before it is banked. Returning 0
@@ -116,14 +140,14 @@ int StepsOwedThisTick(void) {
   if (!g_vsync)
     return TimerStepsOwed(factor);
 
-  double now = emscripten_get_now();
+  double now = RefreshTime();
   if (g_last_frame_time == 0.0) {
     // First tick after start or a mode switch, so run one step and start measuring from here.
     g_last_frame_time = now;
     return 1;
   }
 
-  g_frame_accumulator += (now - g_last_frame_time) * factor;
+  g_frame_accumulator += SnappedToRefresh(now - g_last_frame_time) * factor;
   g_last_frame_time = now;
 
   // Drop anything owed past the catch-up ceiling, so a stall is absorbed instead of replayed.
@@ -133,7 +157,7 @@ int StepsOwedThisTick(void) {
     g_frame_accumulator = ceiling;
 
   int steps = 0;
-  while (g_frame_accumulator >= FRAME_INTERVAL_MS && steps < max_steps) {
+  while (g_frame_accumulator >= FRAME_INTERVAL_MS - STEP_DUE_SLACK_MS && steps < max_steps) {
     g_frame_accumulator -= FRAME_INTERVAL_MS;
     steps++;
   }

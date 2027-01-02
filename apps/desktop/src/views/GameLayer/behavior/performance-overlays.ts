@@ -1,14 +1,22 @@
 /* @layer renderer-components @kind logic */
+import { performanceGpu } from './performance-gpu';
+
 let durations: Record<string, number> | undefined;
 
 const observeOverlays = (enabled: boolean): void => {
   durations = enabled ? {} : undefined;
 };
 
-const overlayStart = (): number => durations ? performance.now() : -1;
+const overlayStart = (name: string, canvas: HTMLCanvasElement): number => {
+  if (!durations) return -1;
+  performanceGpu.start(name, canvas);
+  return performance.now();
+};
 
-const overlayEnd = (name: string, start: number): void => {
-  if (durations && start >= 0) durations[name] = (durations[name] ?? 0) + performance.now() - start;
+const overlayEnd = (name: string, canvas: HTMLCanvasElement, start: number): void => {
+  if (!durations || start < 0) return;
+  performanceGpu.end(canvas);
+  durations[name] = (durations[name] ?? 0) + performance.now() - start;
 };
 
 const overlayTimes = (): Record<string, number> => durations ?? {};

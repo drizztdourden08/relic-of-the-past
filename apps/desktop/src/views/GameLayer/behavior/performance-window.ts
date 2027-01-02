@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-const performanceWindow = (add: (record: object) => void) => {
+const performanceWindow = (add: (record: object) => void, gpuTimes: () => object = () => ({})) => {
   let gaps: number[] = [];
   let longest = 0;
   let slow = 0;
@@ -9,7 +9,7 @@ const performanceWindow = (add: (record: object) => void) => {
     if (!gaps.length) return;
     const samples = gaps.length;
     gaps.sort((a, b) => a - b);
-    add({ ...worst, kind: 'sample', samples, fps: 1000 * samples / elapsed, p95Ms: gaps[Math.ceil(samples * 0.95) - 1], slowFrames: slow });
+    add({ ...worst, kind: 'sample', ...gpuTimes(), samples, fps: 1000 * samples / elapsed, p95Ms: gaps[Math.ceil(samples * 0.95) - 1], slowFrames: slow });
     if (slow) add({ ...worst, kind: 'frame-drop', slowFrames: slow });
     gaps = [];
     worst = undefined;
