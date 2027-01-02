@@ -1,12 +1,10 @@
 /* @layer renderer-lib @kind logic */
 import { wasmGetWorldMapFacts } from '@rotp/game-core';
-import type { HudWorldEffect } from '@rotp/hud';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
 import { landingToward } from './landing-toward';
 import { nextLanding } from './next-landing';
+import type { LandingStep } from './stepped-landing.type';
 import { WAYS } from './world-page.constants';
-
-type LandingStep = Extract<HudWorldEffect, { do: 'step-landing' }>;
 
 const steppedLanding = (offered: readonly number[], landing: number, { by, way }: LandingStep): number => {
   const heading = WAYS[way];
