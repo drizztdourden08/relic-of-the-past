@@ -5,7 +5,7 @@ import { REPO_ROOT } from '../repo-root';
 import { Core } from '../story-events/core-harness/core';
 import { assetBlobPath } from '../story-events/core-harness/asset-blob-path';
 
-test.skipIf(!assetBlobPath())('switches individual outdoor artwork on the running core', async () => {
+test.skipIf(!assetBlobPath())('switches individual outdoor artwork on the running core', { tags: ['standard'] }, async () => {
   const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'environment-sprites');
   core.loadFixture('test-sanctuary-grounds');
   core.frames(90);

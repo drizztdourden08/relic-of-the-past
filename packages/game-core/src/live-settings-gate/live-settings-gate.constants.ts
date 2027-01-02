@@ -7,7 +7,7 @@ const RAW_FEATURE_KEYS = [
   'widescreenSprites', 'widescreenVisualFixes', 'cameraLockToViewport', 'smoothTransitions',
   'perGroupVolume', 'autoSkipDialog',
   'prefillFileName', 'extendedLetters',
-  'coloredRupees', 'itemSheen', 'archeryNeedsBow', 'quickFloorSwitches', 'wallmastersStayDefeated', 'groveGames',
+  'coloredRupees', 'itemSheen', 'archeryNeedsBow', 'quickFloorSwitches', 'smoothShutters', 'wallmastersStayDefeated', 'groveGames',
   'clearOldRoomEnemies', 'spriteReplacement',
   'mapMemory',
   'langMenuScreens', 'langPauseWords', 'langMapLabels', 'langEndingCredits',

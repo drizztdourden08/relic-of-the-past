@@ -5,7 +5,11 @@
 
 #include "fluid_state.h"
 
-enum { kFluid_Right, kFluid_Left, kFluid_Down, kFluid_Up, kFluid_Sides };
+enum { kFluid_Right,
+       kFluid_Left,
+       kFluid_Down,
+       kFluid_Up,
+       kFluid_Sides };
 enum { kFluid_Whole = 256 };
 
 void Fluid_SightFrame(void);
@@ -18,6 +22,7 @@ bool Fluid_SeesBeyond(void);  // something besides the game's own picture of the
 int Fluid_WayOf(int side);    // the cell along this side where the way out was seen
 
 FluidRect Fluid_RoomRect(uint16 room);
+FluidRect Fluid_QuarterRect(int quarter);  // of the loaded room
 FluidRect Fluid_ShownPart(void);  // what the game's camera may show of the loaded room
 uint32 Fluid_JoinedQuarters(int quarter);  // it and all that no wall divides from it, one bit each
 FluidRect Fluid_JoinedPart(void);          // the same for the quarter the player is in, where it makes one rectangle

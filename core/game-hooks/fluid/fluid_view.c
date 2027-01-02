@@ -4,11 +4,32 @@
 // the open, without the stop at the area's edge. It stops where the next area does not fit the picture and at
 // the end of the world.
 #include "../game_hooks_internal.h"
+#include "fluid_corners.h"
 #include "fluid_sight.h"
 
-enum { kRestLeft = 127, kRestRight = 129, kRestTop = 119, kRestBottom = 121, kFeetX = 8, kFeetY = 12, kSnapPixels = 96,
-       kGlidePixels = 5, kBaseWidth = 256, kBaseHeight = 224, kMostClosed = 128, kLeastBudgetX = 176, kLeastBudgetY = 160,
-       kDarkPair = 0x4000, kEdgePoints = 4, kSettleShare = 7, kMostShift = 1024, kRowsOf240 = 16, kModule_SpecialArea = 11, kPictureWidth = 256, kPictureHeight = 224, kFirstPacked = 0x80, kMargin = 40 };
+enum { kRestLeft = 127,
+       kRestRight = 129,
+       kRestTop = 119,
+       kRestBottom = 121,
+       kFeetX = 8,
+       kFeetY = 12,
+       kSnapPixels = 96,
+       kGlidePixels = 5,
+       kBaseWidth = 256,
+       kBaseHeight = 224,
+       kMostClosed = 128,
+       kLeastBudgetX = 176,
+       kLeastBudgetY = 160,
+       kDarkPair = 0x4000,
+       kEdgePoints = 4,
+       kSettleShare = 7,
+       kMostShift = 1024,
+       kRowsOf240 = 16,
+       kModule_SpecialArea = 11,
+       kPictureWidth = 256,
+       kPictureHeight = 224,
+       kFirstPacked = 0x80,
+       kMargin = 40 };
 
 static int s_x, s_y, s_closed_count;
 static bool s_known, s_glided;
@@ -44,67 +65,6 @@ static bool EdgeClosed(int x0, int y0, int x1, int y1) {
   return false;
 }
 
-// The desert touches the grove diagonally. Both side neighbours of the
-// grove are open, so checking those sides alone cannot see this corner.
-static void KeepFromDesertCorner(int *x, int *y, int wide, int tall, int below, bool gliding) {
-  if (savegame_is_darkworld) return;
-  const int desert = 0x30, grove = 0x2a, north_path = 0x28;
-  const int area = Fluid_AreaNow();
-  if (area != desert && area != grove && area != north_path) return;
-  const FluidRect land = Fluid_AreaRect(desert);
-  if (area == grove) {
-    const int overlap_x = land.x + land.w - (*x - wide);
-    const int overlap_y = *y + kBaseHeight + below - land.y;
-    if (overlap_x <= 0 || overlap_y <= 0) return;
-    if (gliding) {
-      // A straight step between views on opposite sides of the corner could
-      // cut across the desert. Stay on the previous side until we clear it.
-      if (s_x - wide >= land.x + land.w) { *x += overlap_x; return; }
-      if (s_y + kBaseHeight + below <= land.y) { *y -= overlap_y; return; }
-    }
-    // Moving both axes by the smaller overlap slides continuously around
-    // the corner, including when the two overlaps exchange order.
-    const int step = IntMin(overlap_x, overlap_y);
-    *x += step;
-    *y -= step;
-    // Arrive at the next side's limit on foot. This matters at the narrow
-    // western grove trail, where the terrace immediately enforces its west wall.
-    if (!gliding) {
-      const int east_of_desert = IntMax(0, (int)link_x_coord + kFeetX - (land.x + land.w));
-      const int north_of_desert = IntMax(0, land.y - ((int)link_y_coord + kFeetY));
-      *x = IntMax(*x, land.x + land.w + wide - north_of_desert);
-      *y = IntMin(*y, land.y - kBaseHeight - below + east_of_desert);
-    }
-    return;
-  }
-  // Only the trail at map8 columns 2 through 8 joins the north path to
-  // the desert. The permitted view tapers across the shoulder of the trail.
-  const int trail_end = land.x + 9 * 8;
-  const int away = IntMax(0, (int)link_x_coord + kFeetX - trail_end);
-  const int allowance = IntMax(0, kRestBottom + kFluid_FeetY + IntMax(tall, below) - away);
-  if (area == north_path) *y = IntMin(*y, land.y - kBaseHeight - below + allowance);
-  else *y = IntMax(*y, land.y + tall - allowance);
-}
-
-// The pond's east and south paths both open, but the east path's southern
-// wall hides the castle beyond their shared corner. Start following that
-// wall as soon as the viewport reaches it, before Link enters the east path.
-static void KeepFromCastleCorner(int *x, int *y, int wide, int below, bool gliding) {
-  if (Fluid_AreaNow() != 0x12) return;
-  const FluidRect pond = Fluid_AreaRect(0x12);
-  const int east = pond.x + pond.w, south = pond.y + pond.h;
-  if (Fluid_BorderIsOpen(Fluid_AreaAt(east, south - 1), Fluid_AreaAt(east, south))) return;
-  const int max_x = east - kBaseWidth - wide, max_y = south - kBaseHeight - below;
-  const int across = *x - max_x, down = *y - max_y;
-  if (across <= 0 || down <= 0) return;
-  if (gliding && s_x <= max_x) { *x = max_x; return; }
-  if (gliding && s_y <= max_y) { *y = max_y; return; }
-  // Taper the movement on the free axis. By the time Link crosses into
-  // the east path, the camera already tracks X at his walking speed.
-  *x -= IntMin(across, IntMax(0, 2 * down - across));
-  *y -= IntMin(down, IntMax(0, 2 * across - down));
-}
-
 static void KeepInOpenLand(int *x, int *y, bool gliding) {
   FluidRect a = Fluid_AreaRect(Fluid_AreaNow());
   int wide = g_zenv.ppu->extraLeftRight, tall = g_zenv.ppu->extraTopBottom;
@@ -122,12 +82,12 @@ static void KeepInOpenLand(int *x, int *y, bool gliding) {
   if (north && south && tall_view) *y = a.y + (a.h - kBaseHeight + tall - below) / 2;
   else if (north) *y = IntMax(*y, a.y + tall);
   else if (south) *y = IntMin(*y, a.y + a.h - kBaseHeight - below);
-  KeepFromDesertCorner(x, y, wide, tall, below, gliding);
-  KeepFromCastleCorner(x, y, wide, below, gliding);
+  Fluid_KeepFromCorners(x, y, (FluidCornerView){wide, tall, below, gliding, s_x, s_y});
 }
 
 static int Follow(int at, int feet, int low, int high) {
-  return feet - at < low ? feet - low : feet - at > high ? feet - high : at;
+  return feet - at < low ? feet - low : feet - at > high ? feet - high
+                                                         : at;
 }
 
 void Fluid_ViewSet(int x, int y) { s_x = x, s_y = y, s_known = true; }
@@ -179,8 +139,7 @@ static void FollowOverLand(void) {
   KeepInOpenLand(&x, &y, false);
   // A barrier can hold the view over 96px from its resting point even if
   // the player only took a single step. Snap only for a real relocation.
-  if (s_known && abs(link_x_coord - last_player_x) <= kSnapPixels && abs(link_y_coord - last_player_y) <= kSnapPixels &&
-      (abs(x - s_x) > kGlidePixels || abs(y - s_y) > kGlidePixels)) {
+  if (s_known && abs(link_x_coord - last_player_x) <= kSnapPixels && abs(link_y_coord - last_player_y) <= kSnapPixels && (abs(x - s_x) > kGlidePixels || abs(y - s_y) > kGlidePixels)) {
     x = clampi(x, s_x - kGlidePixels, s_x + kGlidePixels);
     y = clampi(y, s_y - kGlidePixels, s_y + kGlidePixels);
     KeepInOpenLand(&x, &y, true);
@@ -262,8 +221,7 @@ static bool IsMapShown(void) { return main_module_index == MODULE_MENU && (BGMOD
 void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom) {
   if (IsMapShown()) return;
   // In an area beside the map it stands at rest, once it has come there from where the player walked in.
-  if (Fluid_On(kFluid_Land) && !s_known && !player_is_indoors && overworld_screen_index >= kFirstPacked &&
-      (module == MODULE_OVERWORLD || module == kModule_SpecialArea)) {
+  if (Fluid_On(kFluid_Land) && !s_known && !player_is_indoors && overworld_screen_index >= kFirstPacked && (module == MODULE_OVERWORLD || module == kModule_SpecialArea)) {
     KeepToCameraRange(&g_zenv.ppu->bgLayer[1]);
     Fluid_LockToPicture(left, right, top, bottom);
     return;

@@ -66,6 +66,8 @@
   "allow-diving.description": "Press B while swimming to duck under for a moment, out of reach of anything that would hit you.",
   "floor-switches.label": "Keep moving on floor switches",
   "floor-switches.description": "Pressure plates open or close their shutters as you walk. A small shake and the switch sound mark each press.",
+  "smooth-shutters.label": "Smooth shutters",
+  "smooth-shutters.description": "Shutters in dungeons slide shut in more steps, and only the one Link came through makes him wait. Off, they move as in the game.",
   "walk-speed.label": "Walking Speed",
   "walk-speed.description": "How fast you walk. Dashing, swimming and the rest of the world keep their pace.",
   "walk-speed.normal": "Normal",

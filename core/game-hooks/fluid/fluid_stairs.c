@@ -10,10 +10,28 @@
 #include "src/sprite.h"
 #include "fluid_sight.h"
 
-enum { kSub_FatStairs = 0x06, kSub_Fall = 0x07, kSub_Spiral = 0x0e, kSub_StraightUp = 0x12, kSub_StraightDown = 0x13, kModule_HoleInLand = 17,
-       kStepLanding = 0x10, kStepLandingFromLand = 4, kStepLoaded = 3, kGoesDown = 4, kUnseen = 12 };
-enum { kStairsCap = 900, kMostPoses = 320, kSpiralShown = 64, kOpenFrames = 30, kZoom = 14, kFeetY = 16, kPadWays = 0xf0, kInside = 32, kQuick = 3,
-       kGapSpiral = 8, kGapFall = 12 };  // frames until the new floor has opened far enough to show him on it
+enum { kSub_FatStairs = 0x06,
+       kSub_Fall = 0x07,
+       kSub_Spiral = 0x0e,
+       kSub_StraightUp = 0x12,
+       kSub_StraightDown = 0x13,
+       kModule_HoleInLand = 17,
+       kStepLanding = 0x10,
+       kStepLandingFromLand = 4,
+       kStepLoaded = 3,
+       kGoesDown = 4,
+       kUnseen = 12 };
+enum { kStairsCap = 900,
+       kMostPoses = 320,
+       kSpiralShown = 64,
+       kOpenFrames = 30,
+       kZoom = 14,
+       kFeetY = 16,
+       kPadWays = 0xf0,
+       kInside = 32,
+       kQuick = 3,
+       kGapSpiral = 8,
+       kGapFall = 12 };  // frames until the new floor has opened far enough to show him on it
 
 typedef struct {
   int count, turn;               // poses, and the first one on the new floor
@@ -48,10 +66,15 @@ static void NoteStep(bool is_new) {
   Fluid_KeepPose(&s_climb.poses[s_climb.count++]);
 }
 
-typedef enum { kWay_Stairs, kWay_Spiral, kWay_Fall, kWay_FallFromLand } Way;
+typedef enum { kWay_Stairs,
+               kWay_Spiral,
+               kWay_Fall,
+               kWay_FallFromLand } Way;
 
 static Way WayNow(void) {
-  return IsHoleInLand() ? kWay_FallFromLand : IsFall() ? kWay_Fall : submodule_index == kSub_Spiral ? kWay_Spiral : kWay_Stairs;
+  return IsHoleInLand() ? kWay_FallFromLand : IsFall()                     ? kWay_Fall
+                                          : submodule_index == kSub_Spiral ? kWay_Spiral
+                                                                           : kWay_Stairs;
 }
 
 static bool IsUnderWay(Way way, uint8 submodule) {
@@ -60,7 +83,7 @@ static bool IsUnderWay(Way way, uint8 submodule) {
 
 // Whether the other floor is there: he comes out of the wall on it, or drops from its ceiling.
 static bool IsOnNewFloor(Way way, uint8 submodule) {
-  static const uint8 kFirstStep[] = { [kWay_Spiral] = kStepLoaded, [kWay_Fall] = kStepLanding, [kWay_FallFromLand] = kStepLandingFromLand };
+  static const uint8 kFirstStep[] = {[kWay_Spiral] = kStepLoaded, [kWay_Fall] = kStepLanding, [kWay_FallFromLand] = kStepLandingFromLand};
   return !IsUnderWay(way, submodule) || subsubmodule_index >= kFirstStep[way];
 }
 
@@ -80,9 +103,11 @@ static bool RunThrough(Way way) {
 static void OpenAround(int x, int y, int delay, bool is_down) {
   // A straight stair begins below the wall, where the new floor has nothing to show yet.
   const FluidRect part = Fluid_ShownPart();
-  Fluid_CoverStart(&(FluidCover){ .x = clampi(x + kFluid_FeetX, part.x + kInside, part.x + part.w - kInside),
-                                  .y = clampi(y + kFeetY, part.y + kInside, part.y + part.h - kInside),
-                                  .delay = delay, .frames = kOpenFrames, .zoom = is_down ? kZoom : -kZoom });
+  Fluid_CoverStart(&(FluidCover){.x = clampi(x + kFluid_FeetX, part.x + kInside, part.x + part.w - kInside),
+                                 .y = clampi(y + kFeetY, part.y + kInside, part.y + part.h - kInside),
+                                 .delay = delay,
+                                 .frames = kOpenFrames,
+                                 .zoom = is_down ? kZoom : -kZoom});
 }
 
 // |shift|: from the step he just took to the first one on the new floor, or from the hole to the spot he lands on.

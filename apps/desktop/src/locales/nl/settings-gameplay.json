@@ -53,6 +53,10 @@
   "cancel-bird-travel.description": "Annuleer een lopende eendenvlucht met de X-knop",
   "allow-diving.label": "Duiken met zwemvliezen toestaan",
   "allow-diving.description": "Druk tijdens het zwemmen op B om even onder te duiken, buiten bereik van alles wat je zou raken.",
+  "floor-switches.label": "Doorlopen op vloerschakelaars",
+  "floor-switches.description": "Drukplaten openen of sluiten hun deuren terwijl je doorloopt. Een kleine trilling en het geluid van de schakelaar geven elke druk aan.",
+  "smooth-shutters.label": "Soepele valdeuren",
+  "smooth-shutters.description": "Valdeuren in dungeons sluiten in meer stappen, en alleen de deur waar Link doorheen kwam laat hem wachten. Uit: ze bewegen zoals in het spel.",
   "walk-speed.label": "Loopsnelheid",
   "walk-speed.description": "Hoe snel je loopt. Sprinten, zwemmen en de rest van de wereld houden hun tempo.",
   "walk-speed.normal": "Normaal",
@@ -214,5 +218,16 @@
   "tracker-hides.label": "Onontdekte voorwerpen verbergen",
   "tracker-hides.description": "De tracker toont een voorwerp zodra het spel je erover heeft verteld. Uit toont hij wat er in elke check van een seed ligt.",
   "tracker-hides-to.label": "Wat zichtbaar blijft",
-  "tracker-hides-to.description": "Hoeveel de tracker vertelt terwijl hij onontdekte voorwerpen verbergt."
+  "tracker-hides-to.description": "Hoeveel de tracker vertelt terwijl hij onontdekte voorwerpen verbergt.",
+  "preset.on-quit": "Bij afsluiten",
+  "preset.five-minutes": "Elke 5 min",
+  "preset.one-minute": "Elke minuut",
+  "preset.announce": "Berichten tonen",
+  "preset.quiet": "Stil",
+  "preset.off": "Uit",
+  "preset.outdoors": "Alleen buiten",
+  "preset.all": "Alle overgangen",
+  "preset.normal": "Normaal",
+  "preset.fast": "Snel",
+  "preset.instant": "Direct"
 }

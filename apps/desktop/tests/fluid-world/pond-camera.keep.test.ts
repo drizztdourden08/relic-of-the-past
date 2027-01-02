@@ -13,7 +13,7 @@ const view = (core: Core) => {
   return { x, y, right: x + fields.getInt32(16, true), bottom: y + fields.getInt32(20, true) };
 };
 
-test.skipIf(!assetBlobPath()).each([0, 85])('keeps the castle out of both directions of the pond crossing with %i extra pixels', async (wide) => {
+test.skipIf(!assetBlobPath()).each([0, 85])('keeps the castle out of both directions of the pond crossing with %i extra pixels', { tags: ['standard'] }, async (wide) => {
   const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'pond-camera');
   core.loadFixture('test-sanctuary-grounds');
   core.frames(90);

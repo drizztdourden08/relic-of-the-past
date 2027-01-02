@@ -1098,5 +1098,7 @@
   "block.tracker.tells.kinds.help": "Gli oggetti trovati per nome. Ciò che hai visto o saputo solo come importante, utile o altro.",
   "block.tracker.tells.places.help": "I check e se sono aperti o fatti, mai un oggetto.",
   "block.tracker.tells.counts.help": "Quanti check restano in ogni zona. Nessun nome e nemmeno cosa è raggiungibile.",
-  "block.tracker.preview.locked": "Il registro degli spoiler resta chiuso finché l'obiettivo non è raggiunto."
+  "block.tracker.preview.locked": "Il registro degli spoiler resta chiuso finché l'obiettivo non è raggiunto.",
+  "option.kakariko_painting": "Quadro di Kakariko",
+  "desc.kakariko_painting": "Tira il quadro nella casa a nord-est di Kakariko per ottenere un oggetto casuale."
 }

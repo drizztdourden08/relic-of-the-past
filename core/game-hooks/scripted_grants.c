@@ -195,8 +195,7 @@ void WasmSetCapacityGrantOverride(int kind, int new_item, int msg, int fire_id) 
 
 // Both village houses use room 0x101 and the same pull sprite. Only the eastern entrance owns the check.
 bool GameHook_PaintingGrant(void) {
-  if (!(enhanced_features3 & kFeatures3_ScriptedGrants) || !g_scripted_slots[3].armed ||
-      !player_is_indoors || dungeon_room_index != 0x101 || which_entrance != 0x3e)
+  if (!(enhanced_features3 & kFeatures3_ScriptedGrants) || !g_scripted_slots[3].armed || !player_is_indoors || dungeon_room_index != 0x101 || which_entrance != 0x3e)
     return false;
   if (!GameHook_SubstitutedGiftTaken(0xf3)) GrantScriptedSlot(&g_scripted_slots[3], 0xf3);
   return true;

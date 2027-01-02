@@ -3,7 +3,11 @@
 #include "src/sprite.h"
 #include "oam_by_sprite.h"
 
-enum { kTurn = 256, kMiddle = 8, kHidden = 0xf0, kReach = 40, kBig = 2 };
+enum { kTurn = 256,
+       kMiddle = 8,
+       kHidden = 0xf0,
+       kReach = 40,
+       kBig = 2 };
 
 static bool s_is_on;
 

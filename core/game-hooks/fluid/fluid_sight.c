@@ -7,11 +7,28 @@
 #include "src/dungeon.h"
 #include "fluid_sight.h"
 
-enum { kCells = 64, kCellPixels = 8, kHalf = 32, kFadeFrames = 20, kLookEvery = 3, kStep = 4, kClose = 10, kFeetDown = 20,
-       kDoorFirst = 0x80, kDoorEnd = 0xb0, kWayOutside = 0x8e, kShutFirst = 0xf0, kUpperFloor = 0x1000, kOutside = 0xffff, kSlack = 18,
+enum { kCells = 64,
+       kCellPixels = 8,
+       kHalf = 32,
+       kFadeFrames = 20,
+       kLookEvery = 3,
+       kStep = 4,
+       kClose = 10,
+       kFeetDown = 20,
+       kDoorFirst = 0x80,
+       kDoorEnd = 0xb0,
+       kWayOutside = 0x8e,
+       kShutFirst = 0xf0,
+       kUpperFloor = 0x1000,
+       kOutside = 0xffff,
+       kSlack = 18,
        kRoomPixels = kCells * kCellPixels };
 
-enum { kSide_None, kSide_Wanted, kSide_Shown, kSide_Near, kSide_Held };
+enum { kSide_None,
+       kSide_Wanted,
+       kSide_Shown,
+       kSide_Near,
+       kSide_Held };
 
 typedef struct {
   bool seen, ready;  // seen from here; the host has the picture of it
@@ -59,11 +76,11 @@ static int DistanceTo(int cell_x, int cell_y) {
 
 static void NoteSeen(Side *side, uint8 cell) {
   const bool ready = side->held && side->cell == cell;
-  *side = (Side){ .seen = true, .ready = ready, .cell = cell, .since = Fluid_ShownFrames(), .part = side->part };
+  *side = (Side){.seen = true, .ready = ready, .cell = cell, .since = Fluid_ShownFrames(), .part = side->part};
 }
 
 static void NoteNear(Side *side, int cell) {
-  if (!side->near && cell >= 0) *side = (Side){ .near = true, .cell = (uint8)cell };
+  if (!side->near && cell >= 0) *side = (Side){.near = true, .cell = (uint8)cell};
   else if (side->near && cell < 0) memset(side, 0, sizeof(*side));
 }
 
@@ -82,11 +99,6 @@ static void LookAtSide(int side) {
     if (distance < nearest) nearest = distance, cell = i;
   }
   NoteNear(&s_side[side], cell);
-}
-
-static FluidRect QuarterRect(int quarter) {
-  FluidRect room = Fluid_RoomRect(dungeon_room_index);
-  return (FluidRect){ room.x + (quarter & 1) * 256, room.y + (quarter >> 1) * 256, 256, 256 };
 }
 
 static bool Meets(FluidRect a, FluidRect b) {
@@ -116,16 +128,16 @@ static FluidRect Picture(void) {
   int x, y;
   Fluid_ViewPlace(&x, &y);
   const Ppu *ppu = g_zenv.ppu;
-  return (FluidRect){ x - ppu->extraLeftRight, y - ppu->extraTopBottom, 256 + 2 * ppu->extraLeftRight, 240 + 2 * ppu->extraTopBottom };
+  return (FluidRect){x - ppu->extraLeftRight, y - ppu->extraTopBottom, 256 + 2 * ppu->extraLeftRight, 240 + 2 * ppu->extraTopBottom};
 }
 
 // The half he stands in, and whatever the game's own frame shows: in two rooms it stands across both halves. Gives
 // back the quarters.
 static uint32 NoteOwnHalf(uint32 since) {
   uint32 own = 0;
-  const FluidRect shown = Fluid_ShownPart(), frame = { BG2HOFS_copy2 + kSlack, BG2VOFS_copy2 + kSlack, 256 - 2 * kSlack, 224 - 2 * kSlack };
+  const FluidRect shown = Fluid_ShownPart(), frame = {BG2HOFS_copy2 + kSlack, BG2VOFS_copy2 + kSlack, 256 - 2 * kSlack, 224 - 2 * kSlack};
   for (int q = 0; q < 4; q++)
-    if (Meets(shown, QuarterRect(q)) || Meets(frame, QuarterRect(q))) own |= Uncover(q, since);
+    if (Meets(shown, Fluid_QuarterRect(q)) || Meets(frame, Fluid_QuarterRect(q))) own |= Uncover(q, since);
   return own;
 }
 
@@ -136,7 +148,7 @@ void Fluid_SightEnter(int from_side, FluidRect left) {
   memset(s_quarter_seen, 0, sizeof(s_quarter_seen));
   s_room = dungeon_room_index;
   NoteOwnHalf(Fluid_ShownFrames() - (was_seen ? kFadeFrames : 0));
-  if (from_side >= 0 && !IsElderHouse()) s_side[from_side] = (Side){ .seen = true, .ready = true, .since = Fluid_ShownFrames() - kFadeFrames, .part = left };
+  if (from_side >= 0 && !IsElderHouse()) s_side[from_side] = (Side){.seen = true, .ready = true, .since = Fluid_ShownFrames() - kFadeFrames, .part = left};
 }
 
 void Fluid_SightFrame(void) {
@@ -145,12 +157,12 @@ void Fluid_SightFrame(void) {
     s_room = kOutside;
     return;
   }
-  if (s_room != dungeon_room_index) Fluid_SightEnter(-1, (FluidRect){ 0 });
+  if (s_room != dungeon_room_index) Fluid_SightEnter(-1, (FluidRect){0});
   if (main_module_index != MODULE_DUNGEON || submodule_index != 0) return;
   const FluidRect picture = Picture();
   const uint32 own = NoteOwnHalf(Fluid_ShownFrames());
   for (int q = 0; q < 4; q++)
-    if (!(own & (1u << q)) && !Meets(picture, QuarterRect(q))) s_quarter_seen[q] = false;
+    if (!(own & (1u << q)) && !Meets(picture, Fluid_QuarterRect(q))) s_quarter_seen[q] = false;
   for (int i = 0; i < kFluid_Sides; i++)
     if (s_side[i].ready && !Meets(picture, s_side[i].part)) s_side[i].seen = s_side[i].ready = false;
   if (Fluid_ShownFrames() % kLookEvery || (hdr_dungeon_dark_with_lantern && !Fluid_LightDrawsDark()) || Fluid_IsWalkingIn() || Fluid_IsClimbing()) return;
@@ -176,7 +188,7 @@ FluidRect Fluid_UncoveredPart(void) {
   FluidRect part = Fluid_ShownPart();
   for (int q = 0; q < 4; q++) {
     if (!Fluid_QuarterShare(q)) continue;
-    const FluidRect r = QuarterRect(q);
+    const FluidRect r = Fluid_QuarterRect(q);
     const int right = FluidMax(part.x + part.w, r.x + r.w), bottom = FluidMax(part.y + part.h, r.y + r.h);
     part.x = FluidMin(part.x, r.x), part.y = FluidMin(part.y, r.y);
     part.w = right - part.x, part.h = bottom - part.y;
@@ -195,7 +207,7 @@ bool Fluid_SeesBeyond(void) {
     if (s_side[i].ready) return true;
   FluidRect own = Fluid_ShownPart();
   for (int q = 0; q < 4; q++)
-    if (s_quarter_seen[q] && !Meets(own, QuarterRect(q))) return true;
+    if (s_quarter_seen[q] && !Meets(own, Fluid_QuarterRect(q))) return true;
   return false;
 }
 
@@ -207,7 +219,10 @@ int WasmFluidSides(void) {
   static int32 out[kFluid_Sides][6];
   for (int i = 0; i < kFluid_Sides; i++) {
     const Side *side = &s_side[i];
-    out[i][0] = side->ready ? kSide_Shown : side->seen ? kSide_Wanted : side->held ? kSide_Held : side->near ? kSide_Near : kSide_None;
+    out[i][0] = side->ready ? kSide_Shown : side->seen ? kSide_Wanted
+                                        : side->held   ? kSide_Held
+                                        : side->near   ? kSide_Near
+                                                       : kSide_None;
     out[i][1] = side->part.x, out[i][2] = side->part.y, out[i][3] = side->part.w, out[i][4] = side->part.h;
     out[i][5] = side->ready ? ShareSince(side->since) : 0;
   }
@@ -227,7 +242,7 @@ int WasmFluidUncovered(void) {
 EMSCRIPTEN_KEEPALIVE
 void WasmFluidUncover(int side, int x, int y, int width, int height) {
   if (side < 0 || side >= kFluid_Sides || (!s_side[side].seen && !s_side[side].near)) return;
-  s_side[side].part = (FluidRect){ x, y, width, height };
+  s_side[side].part = (FluidRect){x, y, width, height};
   s_side[side].since = Fluid_ShownFrames();
   s_side[side].ready = s_side[side].seen, s_side[side].held = !s_side[side].seen;
 }

@@ -5,10 +5,19 @@
 #include "../game_hooks_internal.h"
 #include "fluid_sight.h"
 
-enum { kRoomTiles = 64, kScrollBlock = 1024, kTilePixels = 8, kPictureWidth = 256, kPictureHeight = 240 };
+enum { kRoomTiles = 64,
+       kScrollBlock = 1024,
+       kTilePixels = 8,
+       kPictureWidth = 256,
+       kPictureHeight = 240 };
 
 FluidRect Fluid_RoomRect(uint16 room) {
-  return (FluidRect){ (room & 15) * kFluid_AreaPixels, (room >> 4) * kFluid_AreaPixels, kFluid_AreaPixels, kFluid_AreaPixels };
+  return (FluidRect){(room & 15) * kFluid_AreaPixels, (room >> 4) * kFluid_AreaPixels, kFluid_AreaPixels, kFluid_AreaPixels};
+}
+
+FluidRect Fluid_QuarterRect(int quarter) {
+  const FluidRect room = Fluid_RoomRect(dungeon_room_index);
+  return (FluidRect){room.x + (quarter & 1) * room.w / 2, room.y + (quarter >> 1) * room.h / 2, room.w / 2, room.h / 2};
 }
 
 // A wall can divide a room into halves that are strange to each other. On the way in from another room only the half
@@ -21,7 +30,7 @@ FluidRect Fluid_ShownPart(void) {
   const int left = clampi(room_bounds_x.v[across], room.x, room.x + room.w), top = clampi(room_bounds_y.v[down], room.y, room.y + room.h);
   const int right = clampi(room_bounds_x.v[across + 2] + kPictureWidth, left, room.x + room.w);
   const int bottom = clampi(room_bounds_y.v[down + 2] + kPictureHeight, top, room.y + room.h);
-  return (FluidRect){ left, top, right - left, bottom - top };
+  return (FluidRect){left, top, right - left, bottom - top};
 }
 
 // Whether the game's camera goes from this quarter into the one beside it (or above or below it): no wall stands
@@ -48,9 +57,12 @@ FluidRect Fluid_JoinedPart(void) {
   const FluidRect room = Fluid_RoomRect(dungeon_room_index);
   const uint32 joined = Fluid_JoinedQuarters(link_quadrant_x | link_quadrant_y);
   const int left = joined & 0x5 ? 0 : 1, right = joined & 0xa ? 2 : 1, top = joined & 0x3 ? 0 : 1, bottom = joined & 0xc ? 2 : 1;
-  const uint32 boxed = (left ? 0xa : right == 1 ? 0x5 : 0xf) & (top ? 0xc : bottom == 1 ? 0x3 : 0xf);
+  const uint32 boxed = (left ? 0xa : right == 1 ? 0x5
+                                                : 0xf)
+                     & (top ? 0xc : bottom == 1 ? 0x3
+                                                : 0xf);
   if (boxed != joined) return Fluid_ShownPart();
-  return (FluidRect){ room.x + left * room.w / 2, room.y + top * room.h / 2, (right - left) * room.w / 2, (bottom - top) * room.h / 2 };
+  return (FluidRect){room.x + left * room.w / 2, room.y + top * room.h / 2, (right - left) * room.w / 2, (bottom - top) * room.h / 2};
 }
 
 typedef struct {
@@ -69,7 +81,7 @@ void Fluid_NoteRoomView(void) {
     s_view.place = overworld_screen_index;
     return;
   }
-  s_view = (RoomView){ .place = Fluid_PlaceNow(), .x = room_bounds_x, .y = room_bounds_y, .across = quadrant_fullsize_x, .down = quadrant_fullsize_y, .floor = link_is_on_lower_level, .palace = cur_palace_index_x2, .part = Fluid_UncoveredPart() };
+  s_view = (RoomView){.place = Fluid_PlaceNow(), .x = room_bounds_x, .y = room_bounds_y, .across = quadrant_fullsize_x, .down = quadrant_fullsize_y, .floor = link_is_on_lower_level, .palace = cur_palace_index_x2, .part = Fluid_UncoveredPart()};
 }
 
 uint8 Fluid_DoorLayerChanges(void) {
@@ -95,7 +107,7 @@ static bool Lay(BgLayer *bg, const uint16 *words, FluidRect room) {
   memset(bg->world, 0, kRoomTiles * kRoomTiles * sizeof(uint16));
   LayPart(bg, words, Fluid_ShownPart(), room);
   for (int q = 0; q < 4; q++)
-    if (Fluid_QuarterShare(q)) LayPart(bg, words, (FluidRect){ room.x + (q & 1) * room.w / 2, room.y + (q >> 1) * room.h / 2, room.w / 2, room.h / 2 }, room);
+    if (Fluid_QuarterShare(q)) LayPart(bg, words, Fluid_QuarterRect(q), room);
   bg->worldW = bg->worldH = kRoomTiles;
   bg->worldOffX = ((int)BG2HOFS_copy2 & ~(kScrollBlock - 1)) - room.x;
   bg->worldOffY = ((int)BG2VOFS_copy2 & ~(kScrollBlock - 1)) - room.y;

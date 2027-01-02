@@ -1,6 +1,4 @@
 /* @layer bridge-wasm @kind constants */
-// Packed area pairs whose artwork cannot share a viewport. The light-world
-// grove can show its north/east neighbours, but never the diagonal desert.
 const CLOSED_BORDERS: ReadonlySet<number> = new Set([
   0x000a, 0x0313, 0x0314, 0x050f, 0x0515, 0x0516, 0x070f, 0x1011,
   0x131b, 0x141b, 0x161e, 0x171e, 0x181a, 0x1a22, 0x1b1d, 0x1b22,

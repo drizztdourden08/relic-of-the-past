@@ -8,7 +8,7 @@ const fill = (values: Record<string, boolean>) => buildFillWorld(fillOptionsFrom
 ));
 
 describe('Kakariko Painting', () => {
-  it('adds one reachable village location and one filler only for seeds with the option enabled', () => {
+  it('adds one reachable village location and one filler only for seeds with the option enabled', { tags: ['standard'] }, () => {
     const legacy = fill({});
     const off = fill({ kakariko_painting: false });
     const on = fill({ kakariko_painting: true });

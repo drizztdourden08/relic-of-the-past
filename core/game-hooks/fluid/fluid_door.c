@@ -5,7 +5,11 @@
 #include "../game_hooks_internal.h"
 #include "fluid_state.h"
 
-enum { kDoorCap = 900, kOpenFrames = 30, kToRoom = 6, kToLand = 8, kFeetY = 16 };
+enum { kDoorCap = 900,
+       kOpenFrames = 30,
+       kToRoom = 6,
+       kToLand = 8,
+       kFeetY = 16 };
 
 bool Fluid_DoorBegins(void) {
   return Fluid_On(kFluid_Doors) && main_module_index == MODULE_SPOTLIGHT_CLOSE && submodule_index == 0
@@ -25,6 +29,6 @@ bool Fluid_RunDoor(int *shift_x, int *shift_y) {
   for (int i = 0; i < kDoorCap && !IsThrough(); i++) ZeldaRunFrame(0);
   if (!IsThrough()) return false;
   *shift_x = link_x_coord - x, *shift_y = link_y_coord - y;
-  Fluid_CoverStart(&(FluidCover){ .x = link_x_coord + kFluid_FeetX, .y = link_y_coord + kFeetY, .frames = kOpenFrames });
+  Fluid_CoverStart(&(FluidCover){.x = link_x_coord + kFluid_FeetX, .y = link_y_coord + kFeetY, .frames = kOpenFrames});
   return true;
 }

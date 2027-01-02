@@ -12,5 +12,4 @@ export { landsAround } from './lands-around';
 export { layersReady } from './layers-ready';
 export { openBeside } from './open-beside';
 export { placeSources } from './place-sources';
-export { placeTiles } from './place-tiles';
 export { waitsForBeside } from './waits-for-beside';

@@ -32,7 +32,9 @@ void WasmFluidSleepUnder(uint32 *pixels) { s_under = pixels, s_lent = true; }
 
 // The sleeping places are drawn in full light. Under a screen that fades they fade with it.
 const uint32 *GameHook_FluidUnderRow(const Ppu *ppu, const uint32 *row) {
-  enum { kFull = 15, kRedAndBlue = 0xff00ff, kGreen = 0xff00 };
+  enum { kFull = 15,
+         kRedAndBlue = 0xff00ff,
+         kGreen = 0xff00 };
   static uint32 s_line[kPpuXPixels];
   if (ppu->brightness >= kFull) return row;
   const uint32 share = ppu->brightness * 256 / kFull;
@@ -45,7 +47,7 @@ const uint32 *GameHook_FluidUnderRow(const Ppu *ppu, const uint32 *row) {
 void GameHook_FluidUnder(void) {
   Ppu *ppu = g_zenv.ppu;
   bool used = s_filled && s_under != NULL && Fluid_On(kFluid_All) && (s_lent || !Fluid_IsSleeping())
-      && s_width == 256 + 2 * ppu->extraLeftRight;
+           && s_width == 256 + 2 * ppu->extraLeftRight;
   ppu->underPixels = used ? s_under : NULL;
   ppu->underWidth = s_width, ppu->underHeight = s_height;
   ppu->farView = Fluid_MovesView();

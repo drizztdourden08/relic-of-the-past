@@ -5,14 +5,10 @@ import { REPO_ROOT } from '../repo-root';
 import { assetBlobPath } from '../story-events/core-harness/asset-blob-path';
 import { Core } from '../story-events/core-harness/core';
 
-const stairs = [[97, 66, 0, 0, 81], [81, 410, 1, 1, 97]] as const;
+const stairs = [[97, 66, 0, 0, 81], [81, 410, 1, 1, 97]]
+  .map(([room = 0, y = 0, facing = 0, lower = 0, destination = 0]) => ({ room, y, facing, lower, destination }));
 
-const isCovered = (core: Core): boolean => {
-  const info = core.heap(core.call('WasmFluidInfo'), 44);
-  return new DataView(info.buffer, info.byteOffset).getInt32(40, true) !== 0;
-};
-
-test.skipIf(!assetBlobPath()).each(stairs)('walking from floor %i at y=%i facing %i on level %i arrives at %i', async (room, y, facing, lower, destination) => {
+const standAtStairs = async ({ room, y, facing, lower }: (typeof stairs)[number]): Promise<Core> => {
   const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'stairs');
   core.loadFixture('test-dam-lever');
   core.frames(90);
@@ -21,51 +17,56 @@ test.skipIf(!assetBlobPath()).each(stairs)('walking from floor %i at y=%i facing
   core.set8(0x476, lower);
   core.call('WasmFluidSet', 8);
   core.call('WasmFluidFrame', 0);
-  const screen = (): number[] => {
-    const bytes = core.heap(core.call('WasmFluidInfo'), 32);
-    const info = new DataView(bytes.buffer, bytes.byteOffset);
-    return [core.get16(0x22) - info.getInt32(24, true), core.get16(0x20) - info.getInt32(28, true)];
-  };
-  let before = screen();
+  return core;
+};
+
+const onScreen = (core: Core): { x: number; y: number } => {
+  const bytes = core.heap(core.call('WasmFluidInfo'), 32), info = new DataView(bytes.buffer, bytes.byteOffset);
+  return { x: core.get16(0x22) - info.getInt32(24, true), y: core.get16(0x20) - info.getInt32(28, true) };
+};
+
+const hold = (core: Core, pad: number, frames: number): number => {
+  for (let i = 0; i < frames; i += 1) core.call('WasmFluidFrame', pad);
+  return core.get16(0x20);
+};
+
+const climb = (core: Core, pad: number, room: number): { x: number; y: number } => {
+  let before = onScreen(core);
   for (let i = 0; i < 80 && core.get16(0xa0) === room; i += 1) {
-    before = screen();
-    core.call('WasmFluidFrame', 16 << facing);
+    before = onScreen(core);
+    hold(core, pad, 1);
   }
-  const arrival = screen();
-  expect(Math.abs((arrival[0] ?? 0) - (before[0] ?? 0))).toBeLessThanOrEqual(3);
-  expect(Math.abs((arrival[1] ?? 0) - (before[1] ?? 0))).toBeLessThanOrEqual(3);
-  expect(core.get16(0xa0)).toBe(destination);
-  expect(core.get8(0x11)).toBe(0);
-  expect(core.call('WasmFluidClimbSize')).toBe(0);
+  return before;
+};
+
+test.skipIf(!assetBlobPath()).each(stairs)('walking from floor $room at y=$y facing $facing on level $lower arrives at $destination', { tags: ['standard'] }, async (stair) => {
+  const { room, facing, destination } = stair, core = await standAtStairs(stair), pad = 16 << facing;
+  const before = climb(core, pad, room), arrival = onScreen(core);
+  expect(Math.abs(arrival.x - before.x)).toBeLessThanOrEqual(3);
+  expect(Math.abs(arrival.y - before.y)).toBeLessThanOrEqual(3);
+  expect([core.get16(0xa0), core.get8(0x11), core.call('WasmFluidClimbSize')]).toEqual([destination, 0, 0]);
   const at = core.get16(0x20);
-  for (let i = 0; i < 10; i += 1) core.call('WasmFluidFrame', 0);
-  expect(core.get16(0x20)).toBe(at);
-  const moveAway = destination === 81 ? 16 : 32;
-  for (let i = 0; i < 10; i += 1) core.call('WasmFluidFrame', moveAway);
-  expect(Math.abs(core.get16(0x20) - at)).toBeGreaterThan(0);
+  expect(hold(core, 0, 10)).toBe(at);
+  expect(hold(core, destination === 81 ? 16 : 32, 10)).not.toBe(at);
 });
 
-test.skipIf(!assetBlobPath())('a spiral stair shows his steps through the wall and hands him back below it', async () => {
-  const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'spiral');
-  core.loadFixture('test-dam-lever');
-  core.frames(90);
-  expect(core.call('WasmDevTeleportRoom', 1, 4, 248, 104, 0, 3)).toBe(0);
-  core.set8(0xee, 1);
-  core.set8(0x476, 1);
-  core.call('WasmFluidSet', 8);
-  core.call('WasmFluidFrame', 0);
-  for (let i = 0; i < 80 && core.get16(0xa0) === 1; i += 1) core.call('WasmFluidFrame', 16);
+const isCovered = (core: Core): boolean => {
+  const info = core.heap(core.call('WasmFluidInfo'), 44);
+  return new DataView(info.buffer, info.byteOffset).getInt32(40, true) !== 0;
+};
+
+test.skipIf(!assetBlobPath())('a spiral stair shows his steps through the wall and hands him back below it', { tags: ['standard'] }, async () => {
+  const core = await standAtStairs({ room: 1, y: 104, facing: 0, lower: 1, destination: 114 });
+  climb(core, 16, 1);
   expect(core.get16(0xa0)).toBe(114);
   expect(core.call('WasmFluidClimbSize')).toBeGreaterThan(0);
   const landing = core.get16(0x20);
-  for (let i = 0; i < 80; i += 1) core.call('WasmFluidFrame', 16);
-  expect(core.get16(0xa0), 'the held direction does not lead him back up').toBe(114);
-  expect(core.get16(0x20)).toBe(landing);
-  for (let i = 0; i < 10; i += 1) core.call('WasmFluidFrame', 32);
-  expect(core.get16(0x20)).toBeGreaterThan(landing);
+  expect(hold(core, 16, 80), 'the held direction does not lead him back up').toBe(landing);
+  expect(core.get16(0xa0)).toBe(114);
+  expect(hold(core, 32, 10)).toBeGreaterThan(landing);
 });
 
-test.skipIf(!assetBlobPath())('a fall loads between two pictures and lands from the ceiling as the game lands him', async () => {
+test.skipIf(!assetBlobPath())('a fall loads between two pictures and lands from the ceiling as the game lands him', { tags: ['standard'] }, async () => {
   const path = join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js');
   const [original, fluid] = await Promise.all([Core.load(path, 'native-fall'), Core.load(path, 'fluid-fall')]);
   for (const core of [original, fluid]) {
@@ -83,7 +84,7 @@ test.skipIf(!assetBlobPath())('a fall loads between two pictures and lands from 
   expect(isCovered(fluid)).toBe(true);
 });
 
-test.skipIf(!assetBlobPath())('opens the overworld around Link behind the Dam exit while he already has his control', async () => {
+test.skipIf(!assetBlobPath())('opens the overworld around Link behind the Dam exit while he already has his control', { tags: ['standard'] }, async () => {
   const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'building-door');
   core.loadFixture('test-dam-lever');
   core.frames(90);
@@ -99,7 +100,7 @@ test.skipIf(!assetBlobPath())('opens the overworld around Link behind the Dam ex
   expect(core.get16(0x20)).toBe(y);
 });
 
-test.skipIf(!assetBlobPath())('opens the forest clearing around Link like a doorway', async () => {
+test.skipIf(!assetBlobPath())('opens the forest clearing around Link like a doorway', { tags: ['standard'] }, async () => {
   const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'special-area');
   core.loadFixture('test-sanctuary-grounds');
   core.frames(90);

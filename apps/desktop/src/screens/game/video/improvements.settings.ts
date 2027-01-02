@@ -115,6 +115,13 @@ const sections: SectionDef[] = [
     ],
   },
   {
+    id: 'improvements-enemies',
+    title: msg('settings-improvements:section.enemies'),
+    items: [
+      { key: 'enemyBurn', label: msg('settings-improvements:enemy-burn.label'), description: msg('settings-improvements:enemy-burn.description'), keywords: 'enemy enemies defeat death burn fire embers ash puff' },
+    ],
+  },
+  {
     id: 'improvements-edge',
     title: msg('settings-improvements:section.edge'),
     items: [

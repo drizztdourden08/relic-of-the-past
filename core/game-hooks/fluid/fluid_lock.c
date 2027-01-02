@@ -5,8 +5,7 @@
 #include "fluid_state.h"
 
 static bool LocksPicture(void) {
-  return !player_is_indoors && ((enhanced_features0 & kFeatures0_CameraLockToViewport) ||
-      (Fluid_On(kFluid_Land) && overworld_screen_index >= 0x80));
+  return !player_is_indoors && ((enhanced_features0 & kFeatures0_CameraLockToViewport) || (Fluid_On(kFluid_Land) && overworld_screen_index >= 0x80));
 }
 
 static int Inside(int camera, int start, int end, int before, int after) {

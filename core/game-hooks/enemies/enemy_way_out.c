@@ -10,7 +10,8 @@
 #include "../game_hooks_internal.h"
 #include "enemy_way_out.h"
 
-enum { kSides = 4, kLooksForAWay = 0 };
+enum { kSides = 4,
+       kLooksForAWay = 0 };
 
 static int s_enemy = -1, s_blocked;
 

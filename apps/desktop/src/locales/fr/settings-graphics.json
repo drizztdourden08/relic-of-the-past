@@ -68,5 +68,19 @@
   "link-sprite.label": "Sprite du joueur",
   "link-sprite.description": "Choisissez un sprite de joueur personnalisé dans votre bibliothèque.",
   "sprite-replacement.label": "Packs de sprites",
-  "sprite-replacement.description": "Dessine les personnages, les ennemis, les boss et les objets avec les images de vos packs de sprites. Seule l'image change"
+  "sprite-replacement.description": "Dessine les personnages, les ennemis, les boss et les objets avec les images de vos packs de sprites. Seule l'image change",
+  "enhanced-sprites.title": "Sprites améliorés",
+  "enhanced-sprites.environment": "Dessins du décor",
+  "enhanced-sprites.master": "Active les choix de dessins ci-dessous.",
+  "enhanced-sprites.enhanced": "Amélioré",
+  "sprite.treeCrowns.label": "Cimes des arbres",
+  "sprite.treeCrowns.description": "Compare le contour là où les cimes se touchent.",
+  "sprite.treeRoots.label": "Racines des arbres",
+  "sprite.treeRoots.description": "Compare les racines là où les arbres touchent une falaise.",
+  "sprite.cliffShade.label": "Ombre des falaises",
+  "sprite.cliffShade.description": "Compare l'ombrage le long du bord de la falaise.",
+  "sprite.doorPosts.label": "Montants des portes",
+  "sprite.doorPosts.description": "Prolonge les montants jusqu'au seuil.",
+  "sprite.animatedBush.label": "Buisson dans la brise",
+  "sprite.animatedBush.description": "Le buisson ondule dans la brise et plie quand vous le frôlez."
 }

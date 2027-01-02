@@ -1,11 +1,16 @@
 {
   "title": "画面の改良",
-  "section.all": "まとめて設定",
+  "section.all": "全体の見た目",
+  "section.compare": "元の画面と比べる",
+  "preset.subtle": "ひかえめ",
+  "preset.full": "すべて",
+  "preset.custom": "カスタム",
   "section.light": "光",
   "section.ground": "地面",
   "section.water": "水",
   "section.weather": "天候",
   "section.edge": "マップの端",
+  "section.enemies": "敵",
   "preset.label": "プリセット",
   "preset.description": "このページの設定をまとめて切り替えます。「オリジナル」を選んでも個別の設定は残ります",
   "preset.original": "オリジナル",
@@ -90,5 +95,7 @@
   "dark-winter.label": "闇の世界の灰",
   "dark-winter.description": "冬は闇の世界に暗い灰が降り、歩くたびに舞い上がります",
   "wind.label": "変わる風",
-  "wind.description": "強さと向きが1時間ごとに変わり、草、落ち葉、雨、雲、雪を突風が通りぬけます。オフでは、いつも同じそよ風が吹きます"
+  "wind.description": "強さと向きが1時間ごとに変わり、草、落ち葉、雨、雲、雪を突風が通りぬけます。オフでは、いつも同じそよ風が吹きます",
+  "enemy-burn.label": "燃える敵",
+  "enemy-burn.description": "倒した敵が煙になる前に燃え尽きます。オフなら元のゲームと同じ消え方です"
 }

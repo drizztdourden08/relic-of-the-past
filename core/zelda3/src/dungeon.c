@@ -16,6 +16,7 @@
 #include "handheld/world.h"
 #include "mods/missing_room.h"
 #include "floor_switch.h"
+#include "smooth_shutters.h"
 #include "shared_progress.h"
 #include "tagalong.h"
 #include "messaging.h"
@@ -5333,56 +5334,44 @@ void Door_BlastWallExploding_Draw(int dsto) {  // 81d373
   ClearExplodingWallFromTileMap_ClearOnePair(dst, src + 25);
 }
 
-static bool ShutterChanges(int door) {
-  uint8 type = door_type_and_slot[door] & 0xfe;
-  if (type != kDoorType_Shutter && type != kDoorType_ShuttersTwoWay)
-    return false;
-  bool open = (dung_door_opened_incl_adjacent & kUpperBitmasks[door]) != 0;
-  return open == (dung_flag_trapdoors_down != 0);
-}
-
-// The two leaves travel from the jambs to the centre. Advance the outer tiles first,
-// then fill the centre with the same native pose on the next drawing tick.
-static void DrawShutterJambs(int door) {
-  uint16 *tiles = &dung_bg2[dung_door_tilemap_address[door] >> 1];
-  bool horizontal = (dung_door_direction[door] & 2) == 0;
-  int across = horizontal ? 1 : 64, along = horizontal ? 64 : 1;
-  uint16 centre[4][2];
-  for (int i = 0; i < 4; i++)
-    for (int j = 0; j < 2; j++)
-      centre[i][j] = tiles[i * along + (j + 1) * across];
-  DrawShutterDoorSteps(door);
-  for (int i = 0; i < 4; i++)
-    for (int j = 0; j < 2; j++)
-      tiles[i * along + (j + 1) * across] = centre[i][j];
-}
-
 void OperateShutterDoors() {  // 81d38f
+  if (GameHook_OperateShutters()) return;
   int anim_dst = 0;
-  int tick = ++door_animation_step_indicator;
-  bool closing = dung_flag_trapdoors_down != 0;
-  bool jambs = closing && (tick == 2 || tick == 6);
-  if (tick != 4 && tick != 8 && !jambs)
-    goto getout;
+  uint8 y = 2;
 
-  door_open_closed_counter = (tick <= 4) ? 2 : closing ? 0 : 4;
+  if (++door_animation_step_indicator != 4) {
+    y = dung_flag_trapdoors_down ? 0 : 4;
+    if (door_animation_step_indicator != 8)
+      goto getout;
+  }
+  door_open_closed_counter = y;
+
   for (dung_cur_door_pos = 0; dung_cur_door_pos != 0x18; dung_cur_door_pos += 2) {
     int j = dung_cur_door_pos >> 1;
-    if (!ShutterChanges(j)) continue;
+    uint8 door_type = door_type_and_slot[j] & 0xfe;
+    if (door_type != kDoorType_Shutter && door_type != kDoorType_ShuttersTwoWay)
+      continue;
+
     int mask = kUpperBitmasks[j];
-    if (tick >= 6)
-      dung_door_opened_incl_adjacent ^= mask;
-    if (jambs)
-      DrawShutterJambs(j);
-    else
-      DrawShutterDoorSteps(j);
-    if (tick == 6)
-      dung_door_opened_incl_adjacent ^= mask;  // the centre is still passable
-    anim_dst = Dungeon_PrepOverlayDma_nextPrep(anim_dst, dung_door_tilemap_address[j]);
-    if (tick == 8) {
-      sound_effect_2 = GbaAlttp_ShutterSound(j, closing ? 22 : 21);
-      Dungeon_LoadToggleDoorAttr_OtherEntry(j);
+    if (!dung_flag_trapdoors_down) {
+      if (dung_door_opened_incl_adjacent & mask)
+        continue;
+      if (door_animation_step_indicator == 8) {
+        sound_effect_2 = GbaAlttp_ShutterSound(j, 21);
+        dung_door_opened_incl_adjacent ^= mask;
+      }
+    } else {
+      if (!(dung_door_opened_incl_adjacent & mask))
+        continue;
+      if (door_animation_step_indicator == 8) {
+        sound_effect_2 = GbaAlttp_ShutterSound(j, 22);
+        dung_door_opened_incl_adjacent ^= mask;
+      }
     }
+    DrawShutterDoorSteps(j);
+    anim_dst = Dungeon_PrepOverlayDma_nextPrep(anim_dst, dung_door_tilemap_address[j]);
+    if (door_animation_step_indicator == 8)
+      Dungeon_LoadToggleDoorAttr_OtherEntry(j);
   }
   dung_cur_door_pos -= 2;
 
@@ -6733,9 +6722,7 @@ void DungeonTransition_Subtile_ResetShutters() {  // 828995
   BYTE(dung_flag_trapdoors_down) = 0;
   BYTE(door_animation_step_indicator) = 7;
   uint8 bak = submodule_index;
-  uint8 sound = sound_effect_2;
   OperateShutterDoors();
-  sound_effect_2 = sound;  // preparing the room for the scroll is silent
   submodule_index = bak;
   BYTE(palette_filter_countdown) = 31;
   mosaic_target_level = 0;
@@ -6762,34 +6749,13 @@ void DungeonTransition_Subtile_ApplyFilter() {  // 8289d8
     ApplyPaletteFilter_bounce();
 }
 
-// Arrival resets every shutter in the loaded room, including shutters behind walls or on
-// another floor. Only a changing shutter at the passage Link crossed can hold up entry.
-static void CloseShuttersOnArrival(void) {
-  dung_flag_trapdoors_down = 1;
-  dung_cur_door_pos = door_animation_step_indicator = 0;
-  for (int door = 0; door < 12; door++) {
-    if (!ShutterChanges(door)) continue;
-    int cell = dung_door_tilemap_address[door] >> 1;
-    int dx = (link_x_coord & 511) + 8 - ((cell & 63) * 8 + 16);
-    int dy = (link_y_coord & 511) + 16 - (((cell >> 6) & 63) * 8 + 16);
-    bool vertical = (dung_door_direction[door] & 2) == 0;
-    int across = vertical ? dx : dy, along = vertical ? dy : dx;
-    if (across >= -16 && across <= 16 && along >= -64 && along <= 64) {
-      submodule_index = 5;
-      return;
-    }
-  }
-  uint8 sound = sound_effect_2;
-  door_animation_step_indicator = 7;
-  OperateShutterDoors();  // remote shutters still update their tiles and collision
-  sound_effect_2 = sound;
-  submodule_index = 0;
-}
-
 void DungeonTransition_Subtile_TriggerShutters() {  // 8289f0
   ResetThenCacheRoomEntryProperties();
-  if (!BYTE(dung_flag_trapdoors_down)) {
-    CloseShuttersOnArrival();
+  if (!BYTE(dung_flag_trapdoors_down) && !GameHook_CloseShutters()) {
+    BYTE(dung_flag_trapdoors_down)++;
+    BYTE(dung_cur_door_pos) = 0;
+    BYTE(door_animation_step_indicator) = 0;
+    submodule_index = 5;
   }
 }
 
@@ -6959,8 +6925,11 @@ void Module07_02_FadedFilter() {  // 828b92
 
 void Dungeon_InterRoomTrans_State15() {  // 828bae
   ResetThenCacheRoomEntryProperties();
-  if (!BYTE(dung_flag_trapdoors_down) && !GbaAlttp_DoorsWaitForBoss() && (BYTE(dungeon_room_index) != 172 || dung_savegame_state_bits & 0x3000)) {
-    CloseShuttersOnArrival();
+  if (!BYTE(dung_flag_trapdoors_down) && !GbaAlttp_DoorsWaitForBoss() && (BYTE(dungeon_room_index) != 172 || dung_savegame_state_bits & 0x3000) && !GameHook_CloseShutters()) {
+    BYTE(dung_flag_trapdoors_down) = 1;
+    BYTE(dung_cur_door_pos) = 0;
+    BYTE(door_animation_step_indicator) = 0;
+    submodule_index = 5;
   }
   Dungeon_PlayMusicIfDefeated();
 }
