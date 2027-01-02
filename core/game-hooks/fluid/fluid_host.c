@@ -16,6 +16,7 @@ int WasmFluidInfo(void) {
   const Ppu *ppu = g_zenv.ppu;
   int x, y, module = main_module_index == MODULE_MENU ? saved_module_for_menu : main_module_index;
   Fluid_ViewPlace(&x, &y);
+  x += GameHook_FluidShake(false), y += GameHook_FluidShake(true);
   bool land = Fluid_On(kFluid_Land) && module == MODULE_OVERWORLD && overworld_screen_index < 0x80;
   bool shown = land || Fluid_IsFlying() ? Fluid_ViewIsKnown() : Fluid_On(kFluid_Rooms) && module == MODULE_DUNGEON;
   s_info[kInfo_Parts] = WasmFluidParts();

@@ -148,6 +148,12 @@ int GameHook_FluidShiftBudget(bool vertical, int budget) {
   return FluidMax(budget, vertical ? kLeastBudgetY : kLeastBudgetX);
 }
 
+// A blow shakes the loaded place by its scroll alone. What lies beside it and over it has to shake along.
+int GameHook_FluidShake(bool vertical) {
+  if (!Fluid_On(kFluid_Land) || player_is_indoors) return 0;
+  return (int16)(vertical ? BG2VOFS_copy - BG2VOFS_copy2 : BG2HOFS_copy - BG2HOFS_copy2);
+}
+
 int GameHook_FluidMostShift(int budget) { return Fluid_MovesView() ? kMostShift : budget; }
 
 // The areas beside the map lie packed in one tilemap. What is past the range of this one's camera is another.

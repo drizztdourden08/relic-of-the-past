@@ -41,6 +41,8 @@ void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom
 int GameHook_FluidShiftBudget(bool vertical, int budget);
 // The most the view may stand away from the game's camera on an axis.
 int GameHook_FluidMostShift(int budget);
+// How far a shake of the screen moves this picture of the land.
+int GameHook_FluidShake(bool vertical);
 
 // ─── The place that was left, over the new one (fluid_cover.c) ───
 void GameHook_FluidCoverBegin(void);

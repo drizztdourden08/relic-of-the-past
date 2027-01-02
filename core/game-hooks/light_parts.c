@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 // The pieces of the picture and whose they are (light_parts.h).
 #include "game_hooks_internal.h"
+#include "fluid/fluid_world.h"
 #include "light_parts.h"
 #include "light_scene.h"
 
@@ -74,8 +75,8 @@ void LightParts_Keep(const Ppu *ppu) {
   s_header[kHeader_Memory] = (int32)(uintptr_t)g_ram;
   s_header[kHeader_Picture] = (int32)(uintptr_t)ppu->renderBuffer;
   s_header[kHeader_Pitch] = (int32)ppu->renderPitch;
-  s_header[kHeader_Left] = BG2HOFS_copy2 - ppu->extraLeftRight - ppu->cameraLockShiftX;
-  s_header[kHeader_Top] = BG2VOFS_copy2 - ppu->extraTopBottom - ppu->cameraLockShiftY;
+  s_header[kHeader_Left] = BG2HOFS_copy2 - ppu->extraLeftRight - ppu->cameraLockShiftX + GameHook_FluidShake(false);
+  s_header[kHeader_Top] = BG2VOFS_copy2 - ppu->extraTopBottom - ppu->cameraLockShiftY + GameHook_FluidShake(true);
   s_header[kHeader_CalmFlashes] = (enhanced_features0 & kFeatures0_DimFlashes) != 0;
   s_header[kHeader_Vram] = (int32)(uintptr_t)ppu->vram;
 }
