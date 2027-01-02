@@ -1,13 +1,18 @@
 /* @layer bridge-wasm @kind logic */
 import { areaTilesNow, landsAround, openBeside, placeSources } from '../../fluid/place-tiles';
+import { copyTiles } from '../../land-builder/copy-tiles';
 import { readCoreLight } from '../../shadow-casting/core-frame';
 import { SEEN_BESIDE, windowOver } from '../../shadow-casting/joined-land';
 import type { Rect } from '../../shadow-casting/joined-land';
-import { groundInSteps } from './ground-in-steps';
 import { joinedStanding } from './joined-standing';
-import { rimmedStanding } from './rimmed-standing';
+import { woodsAside } from './woods-aside';
 import { BESIDE_WINDOW } from './woods.constants';
-import type { ColoredStanding, GroundLook, JoinedWoods, Standing, WoodsWork } from './woods.type';
+import type { ColoredStanding, GroundLook, GroundShape, InSteps, JoinedWoods, Standing, WoodsWork } from './woods.type';
+
+const shapeOf = ({ area, width, height, home, ground }: GroundLook): GroundShape => ({ area, width, height, home, ground });
+
+const standingOf = (own: GroundLook, beside: readonly GroundLook[]): InSteps<ColoredStanding> =>
+  woodsAside({ area: own.area, own: shapeOf(own), beside: beside.map(shapeOf) }, ({ standing }) => standing && { ...standing, colors: own.colors });
 
 const createJoinedWoods = (): JoinedWoods => {
   const known = new Map<number, ColoredStanding>(), grounds = new Map<number, GroundLook | null>();
@@ -19,12 +24,12 @@ const createJoinedWoods = (): JoinedWoods => {
     const missing = [area, ...openBeside(area)].find((one) => !grounds.has(one)), core = missing === undefined ? null : readCoreLight();
     if (missing !== undefined) {
       const tiles = core && areaTilesNow(core, missing, false);
-      if (tiles) now.work = { area: missing, ground: groundInSteps(tiles, missing), standing: null };
+      if (tiles) now.work = { area: missing, ground: woodsAside({ area: missing, tiles: copyTiles(tiles), isJoined: true }, ({ look }) => look), standing: null };
       else if (missing !== area) grounds.set(missing, null);
       return;
     }
     const own = grounds.get(area);
-    if (own) now.work = { area, ground: null, standing: rimmedStanding(own, openBeside(area).flatMap((one) => grounds.get(one) ?? [])) };
+    if (own) now.work = { area, ground: null, standing: standingOf(own, openBeside(area).flatMap((one) => grounds.get(one) ?? [])) };
   };
 
   const goOn = ({ area, ground, standing }: WoodsWork): void => {

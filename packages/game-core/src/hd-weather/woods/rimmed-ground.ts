@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { rectShared } from '../../shadow-casting/joined-land';
 import { RIM_PX } from './woods.constants';
-import type { GroundLook } from './woods.type';
+import type { GroundShape } from './woods.type';
 
 const layEdges = (out: Uint8Array, width: number, height: number): void => {
   const inside = width - RIM_PX;
@@ -15,9 +15,9 @@ const layEdges = (out: Uint8Array, width: number, height: number): void => {
   }
 };
 
-const rimmedGround = (own: GroundLook, beside: readonly GroundLook[]): { ground: Uint8Array; width: number; height: number } => {
+const rimmedGround = (own: GroundShape, beside: readonly GroundShape[]): { ground: Uint8Array; width: number; height: number } => {
   const width = own.width + 2 * RIM_PX, height = own.height + 2 * RIM_PX, ground = new Uint8Array(width * height), [left, top] = [own.home[0] - RIM_PX, own.home[1] - RIM_PX];
-  const lay = ({ ground: from, width: across, height: down, home: [x, y] }: GroundLook): void => {
+  const lay = ({ ground: from, width: across, height: down, home: [x, y] }: GroundShape): void => {
     const cut = rectShared({ left, top, right: left + width, bottom: top + height }, { left: x, top: y, right: x + across, bottom: y + down });
     if (!cut) return;
     for (let row = cut.top; row < cut.bottom; row += 1) ground.set(from.subarray((row - y) * across + cut.left - x, (row - y) * across + cut.right - x), (row - top) * width + cut.left - left);

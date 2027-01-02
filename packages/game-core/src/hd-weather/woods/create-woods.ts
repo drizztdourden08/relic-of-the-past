@@ -1,10 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import { isFlying } from '../../fluid/place-tiles';
 import { shownLands } from '../../fluid/shown-lands';
+import { copyTiles } from '../../land-builder/copy-tiles';
 import { readCoreLight } from '../../shadow-casting/core-frame';
 import { createJoinedWoods } from './create-joined-woods';
 import { grow } from './grow';
-import { standingInSteps } from './standing-in-steps';
+import { woodsAside } from './woods-aside';
 import type { Growing, Standing, Woods } from './woods.type';
 
 const createWoods = (): Woods => {
@@ -23,7 +24,7 @@ const createWoods = (): Woods => {
       if (now.isJoined) joined.rest();
       now.isJoined = false;
       const tiles = readCoreLight()?.tiles() ?? null;
-      return tiles ? grow(now.growing, `${area}:${tiles.cols}`, () => standingInSteps(tiles, area)) : now.growing.found;
+      return tiles ? grow(now.growing, `${area}:${tiles.cols}`, () => woodsAside({ area, tiles: copyTiles(tiles) }, ({ standing }) => standing)) : now.growing.found;
     },
   };
 };

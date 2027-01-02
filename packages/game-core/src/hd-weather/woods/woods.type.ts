@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind types */
-import type { AreaPixels } from '../../shadow-casting/area-tiles';
+import type { AreaPixels, AreaTiles } from '../../shadow-casting/area-tiles';
 
 interface Shelter {
   cols: number;
@@ -27,6 +27,22 @@ interface GroundLook {
   home: readonly [x: number, y: number];
   ground: Uint8Array;
   colors: Uint8ClampedArray<ArrayBuffer>;
+}
+
+type GroundShape = Omit<GroundLook, 'colors'>;
+
+interface WoodsOrder {
+  project: null;
+  area: number;
+  tiles?: AreaTiles;
+  isJoined?: boolean;
+  own?: GroundShape;
+  beside?: readonly GroundShape[];
+}
+
+interface WoodsMade {
+  look: GroundLook | null;
+  standing: Standing | null;
 }
 
 interface WoodsWork {
@@ -69,4 +85,4 @@ interface WoodsTextures {
   dispose: () => void;
 }
 
-export type { ColoredStanding, GroundLook, Growing, InSteps, JoinedWoods, Shelter, Standing, StandingDraft, Woods, WoodsTextures, WoodsWork };
+export type { ColoredStanding, GroundLook, GroundShape, Growing, InSteps, JoinedWoods, Shelter, Standing, StandingDraft, Woods, WoodsMade, WoodsOrder, WoodsTextures, WoodsWork };
