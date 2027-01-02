@@ -34,17 +34,17 @@ The game's camera stays clamped to the area, because enemies wake by it. The dra
 
 ## What Link has not seen
 
-Inside a building the next room and the other half of a divided room are black until Link can see through the way there (`fluid_sight.c`). The sight is a straight line over the room's own walking kinds, so it ends at walls, shut doors and cracked walls, and a hidden way shows nothing before the game has opened it. Then the black goes from all of it within 20 frames (`fluid_veil.c`), and it stays uncovered as long as any of it is in the picture. A copy walks through that door by the game's own rules to load the room (`WasmFluidSleepInRoom`).
+A room is divided where the game's own camera stops at a wall (`Fluid_JoinedQuarters`, from the room's layout). Inside a building the next room and the other half of a divided room are black until Link can see through the way there (`fluid_sight.c`). The sight is a straight line over the room's own walking kinds, so it ends at walls, shut doors and cracked walls, and a hidden way shows nothing before the game has opened it. Then the black goes from all of it within 20 frames (`fluid_veil.c`), and it stays uncovered as long as any of it is in the picture. A copy walks through that door by the game's own rules to load the room (`WasmFluidSleepInRoom`).
 
 A room behind an open door he is close to is loaded before he sees it and stays black. `roomsBeside()` names it with a share of 0, so the layers can prepare it.
 
 ## Stairs
 
-The steps the game takes with Link in the dark are kept while they run hidden and shown afterwards (`fluid_stairs.c`): on the old floor, drawn by a copy, until the turn of the stairs, then on the new one. A fall through a hole is the same with his landing only.
+On a spiral stair the steps the game takes with Link in the dark are kept while they run hidden and shown afterwards (`fluid_stairs.c`): on the old floor, drawn by a copy, until the turn of the stairs, then on the new one. A fall through a hole, in a palace or in the land, is the same with his landing only. Stairs that lead straight on give him back at once, as a door does, and the new floor opens around him meanwhile.
 
 ## Ways no walk could show
 
-The mirror, whirlpools, warp tiles, holes in the land and the areas beside the map (`fluid_places.c`) run hidden like a door. The old place gives way around Link, or both waver for the mirror.
+The mirror, whirlpools, warp tiles, holes in the land and the areas beside the map (`fluid_places.c`) run hidden like a door. The old place gives way around Link, or both waver for the mirror. Where magic carries him, everything stands still for a beat first, while its sound begins (`Fluid_HoldFrame`).
 
 ## The rule for enemies
 
