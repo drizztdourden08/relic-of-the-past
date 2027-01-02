@@ -10,7 +10,7 @@ interface SaveFileView {
   gloves: number;
 }
 
-type NewGamePage = 'question' | 'refused';
+type OfferPage = 'question' | 'refused';
 
 interface FileSelectFrame {
   module: number;
@@ -27,7 +27,7 @@ interface FileSelectFrame {
   named: number;
   startPlaces: number;
   asksSavedPlace: boolean;
-  newGame: NewGamePage | null;
+  newGame: OfferPage | null;
   startChoice: number;
   hasTileLetters: boolean;
   files: readonly SaveFileView[];
@@ -44,6 +44,6 @@ interface FileSelectPicture { width: number; height: number; colors: Uint8Clampe
 type FileSelectPictureKind = 'file-1' | 'file-2' | 'file-3' | 'fairy-up' | 'fairy-down' | 'ground';
 
 export type {
-  FileSelectFrame, FileSelectPicture, FileSelectPictureKind, NameCell, NameCellKind, NameGrid, NewGamePage,
+  FileSelectFrame, FileSelectPicture, FileSelectPictureKind, NameCell, NameCellKind, NameGrid, OfferPage,
   SaveFileView,
 };

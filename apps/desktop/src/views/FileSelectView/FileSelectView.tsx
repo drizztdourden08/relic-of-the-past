@@ -1,6 +1,5 @@
 /* @layer renderer-hud @kind component */
 import { withPalette } from '@rotp/hud';
-import { layoutWithPage } from '@app/file-select';
 import { HudBox } from '@app/primitives/HudBox';
 import { useFileSelectStore } from '@app/stores/file-select-store';
 import { useMenuFade } from '../LayoutMenuView';
@@ -11,9 +10,8 @@ import { FilesSession } from './sub-components/FilesSession';
 import './FileSelectView.css';
 
 const FileSelectView = () => {
-  const look = useFilesLayout();
+  const layout = useFilesLayout();
   const { view, open } = useFileSelectStore();
-  const layout = look && view ? layoutWithPage(look, view.page) : look;
   const files = layout && withPalette(layout).files;
   const shown = useNameKeyboard(files, view);
   useFilesFeed(files !== undefined && files !== null);
