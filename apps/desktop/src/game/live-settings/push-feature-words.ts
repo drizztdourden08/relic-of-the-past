@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { GameSettings } from '@rotp/features';
-import { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWords, buildFluidWorld, buildOriginalQuirks, callIfExported, FEATURES3_GATE_WORD } from '@rotp/game-core';
+import { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWord6, buildFeatureWords, buildFluidWorld, buildOriginalQuirks, callIfExported, FEATURES3_GATE_WORD, FEATURES6_GATE_WORD } from '@rotp/game-core';
 import type { EmscriptenModule } from '@rotp/game-core';
 import { ENVIRONMENT_SPRITES } from '../environment-sprites/environment-sprites.constants';
 import { openFluidPlaces } from '../fluid';
@@ -26,6 +26,7 @@ const pushFeatureWords = (mod: EmscriptenModule, settings: GameSettings): number
   callIfExported(() => mod.ccall('WasmFluidSet', null, ['number'], [fluidParts]));
   void openFluidPlaces(mod, fluidParts);
   setGameplayGateBits(buildFeatureWord4(settings));
+  callIfExported(() => mod.ccall('WasmSetGateWord', null, ['number', 'number'], [FEATURES6_GATE_WORD, buildFeatureWord6(settings)]));
   setSettingsStoryGates(settings.vanillaSafe);
   setChosenGroveGames(settings.groveGames);
   return features;

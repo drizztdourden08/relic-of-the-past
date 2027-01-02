@@ -1,5 +1,5 @@
 /* @layer core-game-hooks @kind native */
-// A held statue moves in every direction (kFeatures4_StatuesAnyWay).
+// A held statue moves in every direction (kFeatures6_StatuesAnyWay).
 //
 // Sprite 0x1c is the statue Link pushes by walking into it and pulls by holding A. The game allows
 // one direction while he holds it: straight back. With the bit set the pad moves the pair in all
@@ -37,7 +37,7 @@ enum {
 };
 
 static bool IsOn(void) {
-  return (enhanced_features4 & kFeatures4_StatuesAnyWay) && player_is_indoors;
+  return (enhanced_features6 & kFeatures6_StatuesAnyWay) && player_is_indoors;
 }
 
 static bool LinkHolds(void) {

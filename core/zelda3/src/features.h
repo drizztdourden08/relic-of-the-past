@@ -41,13 +41,17 @@ enum {
   // and end before the 3D buffers at 0xe800. Reconciled each frame by Handheld_Sync.
   kRam_Handheld = 0xe420,
   kRam_HandheldEnd = 0xe4a0,
+
+  // The seventh gate word. The gap of the first six is full, so it stands behind the handheld options, in the
+  // same span no symbol of variables.h names. Recorded WRAM like the others.
+  kRam_Features6 = 0xe4a0,
 };
 
 // Every gate bit lives in one of these recorded WRAM words. The count and the address of each index are
 // FROZEN: a save state serializes raw WRAM and a replay patches these exact byte offsets, so moving a
 // word (or a bit between words) silently invalidates every existing state and replay log.
 enum {
-  kGateWordCount = 6,
+  kGateWordCount = 7,
 };
 
 enum {
@@ -322,8 +326,6 @@ enum {
   // A room change that brings other enemy sheets does not keep the old room's enemies on screen
   // (core/game-hooks/room_sprite_clear.c). Bits 17, 18 and 31 belong to hooks that name their own bit.
   kFeatures4_ClearOldRoomEnemies     = 1u << 19,
-  // A statue Link holds moves in all eight directions (core/game-hooks/statue_hold.c).
-  kFeatures4_StatuesAnyWay           = 1u << 20,
 };
 
 // Enum values for kRam_Features5 — randomizer capacity extras. Same contract as word 4: every bit is a
@@ -408,12 +410,19 @@ enum {
   kFeatures5_QuietMask         = 7u << 28,
 };
 
+// Enum values for kRam_Features6. Same contract as word 4: a zero word is the unmodified game.
+enum {
+  // A statue Link holds moves in all eight directions (core/game-hooks/statue_hold.c).
+  kFeatures6_StatuesAnyWay = 1,
+};
+
 #define enhanced_features0 (*(uint32*)(g_ram+0x64c))
 #define enhanced_features1 (*(uint32*)(g_ram+0x65c))
 #define enhanced_features2 (*(uint32*)(g_ram+0x660))
 #define enhanced_features3 (*(uint32*)(g_ram+0x664))
 #define enhanced_features4 (*(uint32*)(g_ram+0x668))
 #define enhanced_features5 (*(uint32*)(g_ram+0x66c))
+#define enhanced_features6 (*(uint32*)(g_ram+0xe4a0))
 #define msu_curr_sample (*(uint32*)(g_ram+0x650))
 #define msu_volume (*(uint8*)(g_ram+0x654))
 #define msu_track (*(uint8*)(g_ram+0x655))

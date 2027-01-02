@@ -4,6 +4,8 @@ export { buildFeatureWords } from '../live-settings-feature-words';
 export { buildFeatureFlags } from './build-feature-flags';
 export { buildFeatureWord3 } from './build-feature-word-3';
 export { buildFeatureWord4 } from './build-feature-word-4';
+export { buildFeatureWord6 } from './build-feature-word-6';
+export { FEATURES6_GATE_WORD } from './feature-word-6.constants';
 export { buildFluidWorld } from './build-fluid-world';
 export { buildOriginalQuirks } from './build-original-quirks';
 export { cheatsPermitted } from './cheats-permitted';

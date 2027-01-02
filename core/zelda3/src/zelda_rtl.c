@@ -1355,10 +1355,12 @@ int InputStateReadFromFile() {
 static const uint16 kGateWordRamAddr[kGateWordCount] = {
   kRam_Features0, kRam_Features1, kRam_Features2,
   kRam_Features3, kRam_Features4, kRam_Features5,
+  kRam_Features6,
 };
 
 // The gap we borrow ends where the game's own variables resume, at spotlight_var3.
 _Static_assert(kRam_Features5 + 4 <= 0x670, "gate words must stay inside the unused 0x648-0x66f gap");
+_Static_assert(kRam_Features6 >= kRam_HandheldEnd && kRam_Features6 + 4 <= 0xe800, "the seventh gate word must stay between the handheld options and the 3D buffers");
 
 // Vanilla Safe parity mask, one entry per gate word (same indexing as kGateWordRamAddr): the bits that
 // diverge from stock cartridge behavior and so must be forced off whenever kFeatures3_VanillaSafe is set.
@@ -1435,13 +1437,16 @@ static const uint32 kGateWordParityMask[kGateWordCount] = {
   kFeatures4_SwordlessMedallions | kFeatures4_PullableCurtains | kFeatures4_HammerHurtsLastFight |
   kFeatures4_HammerBreaksSeal | kFeatures4_RodLightsDarkRoom | kFeatures4_MedallionLightsDarkRoom |
   kFeatures4_RedCaneLightsDarkRoom | kFeatures4_WishPondPlan | kFeatures4_WallmastersStayDefeated |
-  kFeatures4_WalkSpeedMask | kFeatures4_ClearOldRoomEnemies | kFeatures4_StatuesAnyWay,
+  kFeatures4_WalkSpeedMask | kFeatures4_ClearOldRoomEnemies,
 
   // features5: the capacity pickup bonus rewrites what a borrowed receipt pays out, and every story
   // field makes a gate read a recorded event instead of the item the game reads, so Vanilla Safe
   // strips all of it: a zero word is the unmodified game.
   kFeatures5_CapacityBonus | kFeatures5_StoryMask | kFeatures5_ApOnline | kFeatures5_ApDeathLink |
   kFeatures5_QuietMask,
+
+  // features6: gameplay settings.
+  kFeatures6_StatuesAnyWay,
 };
 
 // Host-side reactions that must fire the instant a gate word changes, keyed by gate-word index. Kept

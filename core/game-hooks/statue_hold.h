@@ -1,6 +1,6 @@
 /* @layer core-game-hooks @kind native */
 // Statues any way (statue_hold.c). A statue Link holds with A moves with him in all eight directions
-// while kFeatures4_StatuesAnyWay is set. Clear, each call returns what the game had: the argument,
+// while kFeatures6_StatuesAnyWay is set. Clear, each call returns what the game had: the argument,
 // or false.
 #pragma once
 

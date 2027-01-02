@@ -75,7 +75,6 @@ const FEATURE_FLAGS_3 = {
 const FEATURE_FLAGS_4 = {
   wallmastersStayDefeated: 16384,
   clearOldRoomEnemies: 524288,
-  statuesAnyWay: 1048576,
   spriteReplacement: SPRITE_REPLACE_GATE_MASK | ROOM_PATCH_GATE_MASK,
 } as const;
 
