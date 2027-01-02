@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { TILE_PX, tileReader } from '../area-tiles';
 import type { AreaTiles } from '../area-tiles';
-import { CELLS, FEWEST_FRONT, FRONT_BIT, ROOM_FLOORS, SCREEN_TILES, SOLID_WALL, TILE_NUMBER, TILE_PICTURE, WALL_GONE } from './core-frame.constants';
+import { CELLS, FRONT_BIT, ROOM_FLOORS, SCREEN_TILES, TILE_PICTURE, WALL_GONE } from './core-frame.constants';
+import { frontWallCells } from './front-wall-cells';
 
 const isMarkedFront = (word: number): boolean => (word & FRONT_BIT) !== 0;
 
@@ -20,14 +21,10 @@ const drawnTiles = (tiles: AreaTiles): ((word: number) => boolean) => {
 };
 
 const frontWalls = (tiles: AreaTiles, shift: number): Uint16Array => {
-  const { words, attributes } = tiles, cellsMoved = Math.round(shift / TILE_PX);
+  const { words } = tiles, cellsMoved = Math.round(shift / TILE_PX);
   const near = words.subarray(0, CELLS.length), front = words.subarray(CELLS.length, CELLS.length * ROOM_FLOORS);
   const wordAt = (layer: Uint16Array, cell: number): number => layer[cell] ?? 0;
-  const isWall = (cell: number): boolean => {
-    const word = wordAt(front, cell);
-    return isMarkedFront(word) && !isMarkedFront(wordAt(near, cell)) && attributes[word & TILE_NUMBER] === SOLID_WALL;
-  };
-  if (shift === WALL_GONE || CELLS.filter(isWall).length < FEWEST_FRONT) return words;
+  if (shift === WALL_GONE || frontWallCells(tiles).length === 0) return words;
   const isDrawn = drawnTiles(tiles);
   const arranged = words.slice();
   for (const cell of CELLS) {

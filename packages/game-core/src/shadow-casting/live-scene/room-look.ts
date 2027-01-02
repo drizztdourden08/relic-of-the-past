@@ -14,7 +14,7 @@ import { mixedColor } from './mixed-color';
 import { roomBase } from './room-base';
 import { roomDay } from './room-day';
 
-const roomLook = ({ project, core, time }: LiveFrame, room: CoreRoom, { hour, flames }: { hour: number; flames: number }): Omit<RoomLook, 'waterOver' | 'movedLamps'> & { daylight: number; openDay: RoomDay } => {
+const roomLook = ({ project, core, time }: LiveFrame, room: CoreRoom, { hour, flames }: { hour: number; flames: number }): Omit<RoomLook, 'waterOver' | 'movedLamps' | 'slide'> & { daylight: number; openDay: RoomDay } => {
   const { day, dayStrength, night, nightStrength, nightAlone, corners, lampsByDay, lamps, windows } = roomBase(project.rooms, lightsOfRoom(room.index)?.place, lightRoomOf(room.index));
   const daylight = lightSwitches.roomWindows ? windows : 0, darkness = nightShare(hour), light = roomDay(project, hour, {
     isRaining: core.isRaining || core.stage < DRY_STAGE, gloom: weatherNow.at(time).shower.gloom,

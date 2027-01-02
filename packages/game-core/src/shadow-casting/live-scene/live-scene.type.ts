@@ -72,6 +72,8 @@ interface Ember {
 
 interface RoomState {
   index: number;
+  slid: number;
+  slidNext: number;
   words: Uint16Array | null;
   seen: Uint16Array | null;
   colors: Uint16Array | null;

@@ -46,6 +46,8 @@ uniform float u_isDark;
 uniform float u_ambient;
 uniform float u_flames;
 uniform float u_feetLine;
+uniform vec4 u_slide;
+uniform float u_slid;
 const float GAIN = 1.2;
 const float KNEE = 1.35;
 const float BEND = 1.1;
@@ -130,6 +132,7 @@ void main() {
   vec3 game = artAt(u_picture, v_at), art = game, plain = artAt(u_plain, v_at);
   uvec2 mask = texelFetch(u_mask, ivec2(clamp(v_at, vec2(0.0), u_frame - 1.0)), 0).rg;
   vec2 area = v_at + u_view;
+  if (all(greaterThanEqual(v_at, u_slide.xy)) && all(lessThan(v_at, u_slide.zw))) area.x += u_slid;
   bool isElsewhere = any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size));
   if (u_isFirst < 0.5 && isElsewhere) discard;
   bool isUndrawn = isElsewhere || any(lessThan(v_at, u_drawn.xy)) || any(greaterThanEqual(v_at, u_drawn.zw));

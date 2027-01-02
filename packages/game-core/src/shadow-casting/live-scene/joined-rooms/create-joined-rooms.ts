@@ -11,6 +11,7 @@ import { frameState } from '../frame-state';
 import { FADE_PER_MS } from '../live-scene.constants';
 import type { Arrival } from '../live-scene.type';
 import { roomLook } from '../room-look';
+import { slidWall } from '../slid-wall';
 import { toward } from '../toward';
 import { createPlainMerger } from './create-plain-merger';
 import { followRooms } from './follow-rooms';
@@ -61,7 +62,7 @@ const createJoinedRooms = (renderer: ShadowRenderer, arrival: Arrival): JoinedRo
       const lit = all.filter(({ keeper, seen: { isInWay } }) => keeper.state.scene !== null && !isInWay), scene = lay(lit.map(({ look, ...one }) => ({ ...one, lampShare: look.lamps / bright, daylight: look.daylight })), window);
       const plain = mergePlain(lit, core.mask, seen);
       const rooms = lit.map(({ look, ...one }): JoinedRoom => ({
-        look: { ...look, plain: look.plain && plain, lamps: played.look.lamps, day: played.look.openDay, waterOver: view.waterOver, movedLamps: lampsInWindow(one, window) },
+        look: { ...look, plain: look.plain && plain, lamps: played.look.lamps, day: played.look.openDay, waterOver: view.waterOver, slide: one.seen.isPlayed ? slidWall(view, one.seen.room, one.keeper.state) : null, movedLamps: lampsInWindow(one, window) },
         rect: one.seen.part, lift: one.keeper.state.scene?.lift ?? 1,
       }));
       const embers = lit.flatMap(({ keeper }) => emberLights(keeper.state, frame));
