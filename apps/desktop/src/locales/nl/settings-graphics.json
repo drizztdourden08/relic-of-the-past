@@ -72,5 +72,19 @@
   "link-sprite.label": "Spelersprite",
   "link-sprite.description": "Kies een eigen spelersprite uit je bibliotheek.",
   "sprite-replacement.label": "Sprite-pakketten",
-  "sprite-replacement.description": "Tekent personen, vijanden, bazen en voorwerpen met de afbeeldingen van je sprite-pakketten. Alleen het beeld verandert"
+  "sprite-replacement.description": "Tekent personen, vijanden, bazen en voorwerpen met de afbeeldingen van je sprite-pakketten. Alleen het beeld verandert",
+  "enhanced-sprites.title": "Verbeterde sprites",
+  "enhanced-sprites.environment": "Beelden van de omgeving",
+  "enhanced-sprites.master": "Zet de losse keuzes hieronder aan.",
+  "enhanced-sprites.enhanced": "Verbeterd",
+  "sprite.treeCrowns.label": "Boomkronen",
+  "sprite.treeCrowns.description": "Vergelijkt de omtrek waar boomkronen elkaar raken.",
+  "sprite.treeRoots.label": "Boomwortels",
+  "sprite.treeRoots.description": "Vergelijkt de wortels waar bomen een klif raken.",
+  "sprite.cliffShade.label": "Schaduw van kliffen",
+  "sprite.cliffShade.description": "Vergelijkt de schaduw langs de rand van het klif.",
+  "sprite.doorPosts.label": "Deurposten",
+  "sprite.doorPosts.description": "Verlengt de posten tot aan de drempel.",
+  "sprite.animatedBush.label": "Struik in de wind",
+  "sprite.animatedBush.description": "De struik wiegt in de wind en buigt als je erlangs strijkt."
 }

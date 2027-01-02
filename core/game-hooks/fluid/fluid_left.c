@@ -87,9 +87,7 @@ static int NoteSprite(FluidLeftPlace *p, int k, uint16 block) {
   int x = Sprite_GetX(k), y = Sprite_GetY(k), home_x = x, home_y = y;
   if (p->place & kFluid_RoomPlace) RoomHome(p->place & ~kFluid_RoomPlace, block, &home_x, &home_y);
   else OutdoorHome(block, &home_x, &home_y);
-  p->sprites[p->count++] = (FluidLeftSprite){.block = block, .x = (uint16)x, .y = (uint16)y, .home_x = (uint16)home_x, .home_y = (uint16)home_y, .type = sprite_type[k],
-      .health = sprite_health[k], .facing = sprite_D[k], .head_dir = sprite_head_dir[k], .pose = sprite_graphics[k],
-      .height = sprite_z[k], .z_vel = sprite_z_vel[k]};
+  p->sprites[p->count++] = (FluidLeftSprite){.block = block, .x = (uint16)x, .y = (uint16)y, .home_x = (uint16)home_x, .home_y = (uint16)home_y, .type = sprite_type[k], .health = sprite_health[k], .facing = sprite_D[k], .head_dir = sprite_head_dir[k], .pose = sprite_graphics[k], .height = sprite_z[k], .z_vel = sprite_z_vel[k]};
   return Fluid_IsThing(sprite_type[k]) ? 0 : FluidMax(abs(home_x - x), abs(home_y - y)) * kFramesPerPixel;
 }
 

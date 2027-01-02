@@ -13,7 +13,7 @@ const PathNewsLine = ({ showsScreens, tellsHow }: PathNewsProps) => {
   if (news === 'trick') return <PathTrickLine trick={trick} />;
   if (news === 'fly') return <PathFlyLine landing={landing} />;
   if (news === 'shown') {
-    return showsScreens && screens > 0 ? <Text className="path-ribbon__news">{t('path:news.screens', { count: screens })}</Text> : null;
+    return showsScreens && screens > 0 ? <Text className="game-layer__note path-ribbon__news">{t('path:news.screens', { count: screens })}</Text> : null;
   }
   if (!stays || news === 'none' || news === 'looking') return null;
   return <PathShutLine news={news} tricks={tricks} place={place} hiddenBy={hiddenBy} step={step} tellsHow={tellsHow} />;

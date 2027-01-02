@@ -12,7 +12,7 @@ import { runRoom } from './run-room';
 const drawRoomPart = (renderer: Renderer, frame: LightFrame, part: ShownPlace, { look, isFirst }: { look: RoomLook; isFirst: boolean }): void => {
   bakeLamps(renderer, part.slot, frame.clock.hour);
   bakeBeams(renderer, part.slot, look.day);
-  bakeSky(renderer, part.slot, ROOM_SKY, 'light');
+  bakeSky(renderer, part.slot, ROOM_SKY, { into: 'light' });
   drawCasts(renderer, frame, [part], { light: { flat: ROOM_SKY.flat, share: 1, lamp: null }, isFlash: false });
   drawLive(renderer, frame, [part]);
   runRoom(renderer, frame, part, { look, lift: part.scene.lift, isFirst });

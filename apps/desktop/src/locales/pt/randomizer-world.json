@@ -1098,5 +1098,7 @@
   "block.tracker.tells.kinds.help": "Itens encontrados pelo nome. O que você viu ou ouviu, só como importante, útil ou outro.",
   "block.tracker.tells.places.help": "Os checks e se estão abertos ou feitos, nunca um item.",
   "block.tracker.tells.counts.help": "Quantos checks restam em cada área. Sem nomes e sem dizer o que está ao alcance.",
-  "block.tracker.preview.locked": "O registro de spoilers fica fechado até o objetivo ser alcançado."
+  "block.tracker.preview.locked": "O registro de spoilers fica fechado até o objetivo ser alcançado.",
+  "option.kakariko_painting": "Quadro de Kakariko",
+  "desc.kakariko_painting": "Puxe o quadro na casa do nordeste de Kakariko para receber um item aleatório."
 }

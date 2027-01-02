@@ -2,7 +2,6 @@
 import type { LandBuilder } from '../../land-builder';
 import { samePictures } from '../../land-builder';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
-import { readAreaPixels } from '../area-tiles';
 import type { AreaTiles } from '../area-tiles';
 import type { CoreLightFrame } from '../core-frame';
 import type { ShadowRenderer } from '../renderer';
@@ -10,6 +9,7 @@ import { changedCells } from './changed-cells';
 import { changePlace } from './change-place';
 import { createCrossing } from './create-crossing';
 import { createPlaceShelf } from './create-place-shelf';
+import { freshTiles } from './fresh-tiles';
 import { holdsGround } from './holds-ground';
 import { isSliding } from './is-sliding';
 import { isWaving } from './is-waving';
@@ -34,7 +34,7 @@ const createLivePlaces = (renderer: ShadowRenderer, builder: LandBuilder): LiveP
 
   const touch = (place: LivePlace, tiles: AreaTiles): boolean => {
     const changed = now.isAnew || !samePictures(place.pictures, tiles) ? [] : changedCells(place.words, tiles);
-    if (changed.length > 0) change({ place, words: tiles.words.slice(), pixels: readAreaPixels(tiles), changed });
+    if (changed.length > 0) change(freshTiles(place, tiles, changed));
     return changed.length > 0;
   };
 

@@ -18,6 +18,7 @@ interface GraphicsSettings {
   pictureAlign: 'center' | 'top' | 'bottom' | 'left' | 'right';
   renderIntoNotch: boolean;
   overworldEdgeEffect: boolean;
+  enemyBurn: boolean;
   postProcessingShadows: boolean;
   hdWeather: boolean;
   rainShowers: 'off' | 'rare' | 'normal' | 'often';

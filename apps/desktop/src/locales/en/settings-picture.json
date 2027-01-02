@@ -1,6 +1,6 @@
 {
   "performance-log.label": "Log frame performance",
-  "performance-log.description": "Record frame times, slow frames and Link’s location during play. Older logs rotate automatically.",
+  "performance-log.description": "Record frame times, slow frames and Link's location during play. Older logs rotate automatically.",
   "performance-log.open": "Open performance logs",
   "performance-log.open-error": "Could not open the log folder.",
   "section.offscreen.title": "Beyond the original screen",

@@ -29,4 +29,4 @@ interface WorldLevels {
   toBelow: Float32Array;
 }
 
-export type { KnownLift, LandSide, LevelSlope, SideLifts, WideLevels, WorldLevels };
+export type { KnownLift, LevelSlope, SideLifts, WideLevels, WorldLevels };

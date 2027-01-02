@@ -45,4 +45,4 @@ interface ShownHoles {
   below: number;
 }
 
-export type { FloorBelow, HoleGl, HoleRenderer, HoleScene, HoleTextures, ShownHoles };
+export type { FloorBelow, HoleGl, HoleRenderer, HoleScene, ShownHoles };

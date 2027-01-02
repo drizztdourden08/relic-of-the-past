@@ -3,6 +3,7 @@
   "performance-log.description": "プレイ中のフレーム時間、処理落ち、リンクの位置を記録します。古いログは自動的に置き換えられます。",
   "performance-log.open": "パフォーマンスログを開く",
   "performance-log.open-error": "ログフォルダーを開けませんでした。",
+  "section.offscreen.title": "元の画面の外側",
   "option.offscreen-options.idle.label": "待機",
   "option.offscreen-options.idle.hint": "追加された幅にいる敵は普通に歩いてアニメーションしますが、元の4:3の画面に入るまで追跡も攻撃もダメージも与えません。こちらからは攻撃できます。",
   "option.offscreen-options.vanilla.label": "通常どおり動く",

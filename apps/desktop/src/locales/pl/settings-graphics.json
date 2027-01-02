@@ -72,5 +72,19 @@
   "link-sprite.label": "Sprite gracza",
   "link-sprite.description": "Wybierz własny sprite gracza z biblioteki.",
   "sprite-replacement.label": "Pakiety sprite'ów",
-  "sprite-replacement.description": "Rysuje postacie, wrogów, bossów i przedmioty obrazami z twoich pakietów sprite'ów. Zmienia się tylko obraz"
+  "sprite-replacement.description": "Rysuje postacie, wrogów, bossów i przedmioty obrazami z twoich pakietów sprite'ów. Zmienia się tylko obraz",
+  "enhanced-sprites.title": "Ulepszone sprite'y",
+  "enhanced-sprites.environment": "Grafika otoczenia",
+  "enhanced-sprites.master": "Włącza poszczególne wybory poniżej.",
+  "enhanced-sprites.enhanced": "Ulepszone",
+  "sprite.treeCrowns.label": "Korony drzew",
+  "sprite.treeCrowns.description": "Porównuje obrys w miejscu, gdzie korony się stykają.",
+  "sprite.treeRoots.label": "Korzenie drzew",
+  "sprite.treeRoots.description": "Porównuje korzenie w miejscu, gdzie drzewa stykają się z urwiskiem.",
+  "sprite.cliffShade.label": "Cień urwisk",
+  "sprite.cliffShade.description": "Porównuje cieniowanie wzdłuż krawędzi urwiska.",
+  "sprite.doorPosts.label": "Słupki drzwi",
+  "sprite.doorPosts.description": "Przedłuża słupki aż do progu.",
+  "sprite.animatedBush.label": "Krzak na wietrze",
+  "sprite.animatedBush.description": "Krzak kołysze się na wietrze i ugina, gdy się o niego otrzesz."
 }

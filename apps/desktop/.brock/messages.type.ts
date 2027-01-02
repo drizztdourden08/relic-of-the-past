@@ -12583,6 +12583,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.pathHidden': Record<never, never>;
     'search-words:setting.pathScreens': Record<never, never>;
     'search-words:setting.walkSpeed': Record<never, never>;
+    'search-words:setting.quickFloorSwitches': Record<never, never>;
+    'search-words:setting.smoothShutters': Record<never, never>;
     'search-words:setting.turnWhileDashing': Record<never, never>;
     'search-words:setting.itemSwitchLR': Record<never, never>;
     'search-words:setting.itemSwitchLRLimit': Record<never, never>;
@@ -12694,6 +12696,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.linearFiltering': Record<never, never>;
     'search-words:setting.dimFlashes': Record<never, never>;
     'search-words:setting.overworldEdgeEffect': Record<never, never>;
+    'search-words:setting.enemyBurn': Record<never, never>;
     'search-words:setting.postProcessingShadows': Record<never, never>;
     'search-words:setting.hdWeather': Record<never, never>;
     'search-words:setting.rainShowers': Record<never, never>;
@@ -13006,6 +13009,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-gameplay:allow-diving.description': Record<never, never>;
     'settings-gameplay:floor-switches.label': Record<never, never>;
     'settings-gameplay:floor-switches.description': Record<never, never>;
+    'settings-gameplay:smooth-shutters.label': Record<never, never>;
+    'settings-gameplay:smooth-shutters.description': Record<never, never>;
     'settings-gameplay:walk-speed.label': Record<never, never>;
     'settings-gameplay:walk-speed.description': Record<never, never>;
     'settings-gameplay:walk-speed.normal': Record<never, never>;
@@ -13519,6 +13524,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-improvements:section.water': Record<never, never>;
     'settings-improvements:section.weather': Record<never, never>;
     'settings-improvements:section.edge': Record<never, never>;
+    'settings-improvements:section.enemies': Record<never, never>;
     'settings-improvements:preset.label': Record<never, never>;
     'settings-improvements:preset.description': Record<never, never>;
     'settings-improvements:preset.original': Record<never, never>;
@@ -13604,6 +13610,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-improvements:dark-winter.description': Record<never, never>;
     'settings-improvements:wind.label': Record<never, never>;
     'settings-improvements:wind.description': Record<never, never>;
+    'settings-improvements:enemy-burn.label': Record<never, never>;
+    'settings-improvements:enemy-burn.description': Record<never, never>;
     'settings-mobile:section.mobile.title': Record<never, never>;
     'settings-mobile:render-into-notch.label': Record<never, never>;
     'settings-mobile:render-into-notch.description': Record<never, never>;

@@ -48,5 +48,5 @@ interface RoomGroundFile {
 }
 
 export type {
-  BorderCellFile, BorderCells, GroundCell, GroundLevelEntry, GroundLevelFile, GroundLevels, RoomGroundCell, RoomGroundFile, RoomGroundLevels,
+  BorderCellFile, GroundCell, GroundLevelEntry, GroundLevelFile, GroundLevels, RoomGroundCell, RoomGroundFile, RoomGroundLevels,
 };

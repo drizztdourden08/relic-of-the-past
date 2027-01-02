@@ -72,5 +72,19 @@
   "link-sprite.label": "Spieler-Sprite",
   "link-sprite.description": "Wähle ein eigenes Spieler-Sprite aus deiner Bibliothek.",
   "sprite-replacement.label": "Sprite-Pakete",
-  "sprite-replacement.description": "Zeichnet Personen, Gegner, Bosse und Items mit den Bildern deiner Sprite-Pakete. Nur das Bild ändert sich"
+  "sprite-replacement.description": "Zeichnet Personen, Gegner, Bosse und Items mit den Bildern deiner Sprite-Pakete. Nur das Bild ändert sich",
+  "enhanced-sprites.title": "Verbesserte Grafiken",
+  "enhanced-sprites.environment": "Bilder der Umgebung",
+  "enhanced-sprites.master": "Schaltet die einzelnen Bilder darunter frei.",
+  "enhanced-sprites.enhanced": "Verbessert",
+  "sprite.treeCrowns.label": "Baumkronen",
+  "sprite.treeCrowns.description": "Vergleicht den Umriss, wo Baumkronen sich treffen.",
+  "sprite.treeRoots.label": "Baumwurzeln",
+  "sprite.treeRoots.description": "Vergleicht die Wurzeln, wo Bäume an eine Klippe stoßen.",
+  "sprite.cliffShade.label": "Schatten der Klippen",
+  "sprite.cliffShade.description": "Vergleicht die Schattierung am Rand der Klippe.",
+  "sprite.doorPosts.label": "Türpfosten",
+  "sprite.doorPosts.description": "Verlängert die Pfosten bis zur Türschwelle.",
+  "sprite.animatedBush.label": "Busch im Wind",
+  "sprite.animatedBush.description": "Der Busch wiegt sich im Wind und biegt sich, wenn du ihn streifst."
 }

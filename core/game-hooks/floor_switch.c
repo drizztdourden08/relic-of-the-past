@@ -11,7 +11,8 @@ void WasmSetFloorSwitchFeedback(int enabled) {
 
 // The native room latch occupies bit zero. Its upper bits travel with the shutter
 // counter in save states and are cleared alongside the latch when a room loads.
-enum { kMoving = 0x80, kPress = 0x40 };
+enum { kMoving = 0x80,
+       kPress = 0x40 };
 
 bool GameHook_StartFloorSwitch(bool pressed) {
   if (!s_enabled || (enhanced_features3 & kFeatures3_VanillaSafe)) return false;
@@ -40,5 +41,6 @@ void GameHook_AdvanceFloorSwitch(void) {
 
 int GameHook_FloorSwitchShift(void) {
   if (submodule_index || !(dung_door_switch_triggered & kPress)) return 0;
-  return door_animation_step_indicator < 2 ? 1 : door_animation_step_indicator < 4 ? -1 : 0;
+  return door_animation_step_indicator < 2 ? 1 : door_animation_step_indicator < 4 ? -1
+                                                                                   : 0;
 }

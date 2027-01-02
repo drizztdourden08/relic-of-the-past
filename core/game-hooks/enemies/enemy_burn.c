@@ -20,6 +20,12 @@ static uint16 s_saved_colors[2][3];
 EMSCRIPTEN_KEEPALIVE
 void WasmSetEnemyBurn(int enabled) { s_enabled = enabled != 0; }
 
+bool EnemyBurn_Swap(bool enabled) {
+  const bool was = s_enabled;
+  s_enabled = enabled;
+  return was;
+}
+
 static bool IsEnabled(void) {
   return s_enabled && !(g_wanted_gate_words[3] & kFeatures3_VanillaSafe);
 }

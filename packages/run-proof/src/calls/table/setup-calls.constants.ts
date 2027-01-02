@@ -23,7 +23,7 @@ const SETUP_CALLS: readonly string[] = [
   'WasmSetNpcGrantOverride', 'WasmSetNpcGrantSpriteOverride', 'WasmSetOneHit', 'WasmSetOpenStart', 'WasmSetOpenWorld', 'WasmSetOriginalQuirks',
   'WasmSetPalaceGateOpen', 'WasmSetPerformanceLogging', 'WasmSetPlayTogether', 'WasmSetPondAwardMessage', 'WasmSetPondClosedMessage', 'WasmSetPondDemandLines',
   'WasmSetPondPrize', 'WasmSetPondThrow', 'WasmSetProgressiveIndependent', 'WasmSetProgressiveTiers', 'WasmSetRetroBow', 'WasmSetRetroShelf',
-  'WasmSetRiddleItem', 'WasmSetRiddleTeaches', 'WasmSetRoomPatches', 'WasmSetRunClock', 'WasmSetSeedGoal', 'WasmSetSellerPrices', 'WasmSetShopDigitTile', 'WasmSetShopSlotOverride',
+  'WasmSetRiddleItem', 'WasmSetRiddleTeaches', 'WasmSetRoomPatches', 'WasmSetRunClock', 'WasmSetSeedGoal', 'WasmSetSellerPrices', 'WasmSetSmoothShutters', 'WasmSetShopDigitTile', 'WasmSetShopSlotOverride',
   'WasmSetSpriteReplaceTable', 'WasmSetStandingOverride', 'WasmSetStartAmmo', 'WasmSetStartRupees', 'WasmSetTellers', 'WasmSetThiefTakes',
   'WasmSetThieves', 'WasmSetTraps', 'WasmSetUniversalKeys', 'WasmSetWalletJumpTable', 'WasmSetWishPondLines', 'WasmStartGroveRules',
   'WasmClearJapaneseLayout', 'WasmFluidSet',

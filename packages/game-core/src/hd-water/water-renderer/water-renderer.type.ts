@@ -68,4 +68,4 @@ interface WaterRenderer {
   dispose: () => void;
 }
 
-export type { ComingField, SurfaceDraw, SurfaceInputs, SurfacePart, WaterEffects, WaterGl, WaterGlow, WaterRenderer };
+export type { SurfaceDraw, SurfaceInputs, SurfacePart, WaterEffects, WaterGl, WaterGlow, WaterRenderer };

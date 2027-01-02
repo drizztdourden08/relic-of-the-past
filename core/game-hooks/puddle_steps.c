@@ -129,5 +129,5 @@ void GameHook_PuddleFootstep(void) {
   dy = (dy > 0) - (dy < 0);
   int side = (frame_counter & 16) ? 2 : -2;
   s_step = (PuddleStep){link_x_coord + side * dy, link_y_coord - side * dx, Place(),
-                         (dy + 1) * 3 + dx + 1, (uint32)frame_ctr_dbg, true};
+                        (dy + 1) * 3 + dx + 1, (uint32)frame_ctr_dbg, true};
 }

@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind logic */
-import type { Mote } from './FairyCursor.type';
+import type { Mote } from '../FairyCursor.type';
 
 const drawDust = (ctx: CanvasRenderingContext2D, motes: Mote[], dt: number, { fx, fy }: { fx: number; fy: number }): void => {
   for (let i = motes.length - 1; i >= 0; i--) {

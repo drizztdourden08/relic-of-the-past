@@ -1,6 +1,7 @@
 /* @layer renderer-app @kind config */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ScreenMeta, SectionDef } from '@drizztdourden08/brock-react';
+import { GAMEPLAY_BUNDLES } from '@app/settings-controls/gameplay/gameplay-bundles.constants';
 import { flyingTileDesignShown } from '@app/settings-controls/gameplay/flying-tile-design-shown';
 import { flyingTileSetShown } from '@app/settings-controls/gameplay/flying-tile-set-shown';
 import { itemSwitchOffered } from '@app/settings-controls/gameplay/item-switch-offered';
@@ -15,11 +16,7 @@ const runKeywords = 'run timer speedrun clock splits real time game time';
 const sections: SectionDef[] = [
   { id: 'game-flow', title: msg('settings-gameplay:section.game-flow.title'), subsections: [
     {
-      id: 'save-auto', bundle: { presets: [
-      { id: 'on-quit', label: msg('settings-gameplay:preset.on-quit'), values: { autoSaveEnabled: false, saveOnQuit: true } },
-      { id: 'five-minutes', label: msg('settings-gameplay:preset.five-minutes'), values: { autoSaveEnabled: true, autoSaveIntervalSeconds: 300, autoSaveMaxEntries: 5, saveOnQuit: true } },
-      { id: 'one-minute', label: msg('settings-gameplay:preset.one-minute'), values: { autoSaveEnabled: true, autoSaveIntervalSeconds: 60, autoSaveMaxEntries: 15, saveOnQuit: true } },
-    ] },
+      id: 'save-auto', bundle: GAMEPLAY_BUNDLES.save,
       title: msg('settings-gameplay:section.save-auto.title'),
       items: [
         { key: 'autoSaveEnabled', label: msg('settings-gameplay:auto-save-enabled.label'), description: msg('settings-gameplay:auto-save-enabled.description'), keywords: 'auto save timer interval automatic' },
@@ -52,10 +49,7 @@ const sections: SectionDef[] = [
     { key: 'runTurboAllowed', label: msg('settings-gameplay:run-turbo-allowed.label'), description: msg('settings-gameplay:run-turbo-allowed.description'), keywords: `${runKeywords} turbo rule` },
     { key: 'runCheatsAllowed', label: msg('settings-gameplay:run-cheats-allowed.label'), description: msg('settings-gameplay:run-cheats-allowed.description'), keywords: `${runKeywords} cheats rule` },
   ] },
-  { id: 'received-items', bundle: { presets: [
-      { id: 'announce', label: msg('settings-gameplay:preset.announce'), values: { quietRupees: false, quietBombs: false, quietArrows: false } },
-      { id: 'quiet', label: msg('settings-gameplay:preset.quiet'), values: { quietRupees: true, quietBombs: true, quietArrows: true } },
-    ] }, title: msg('settings-gameplay:section.received-items.title'), items: [
+  { id: 'received-items', bundle: GAMEPLAY_BUNDLES.messages, title: msg('settings-gameplay:section.received-items.title'), items: [
     { key: 'quietRupees', label: msg('settings-gameplay:quiet-rupees.label'), description: msg('settings-gameplay:quiet-rupees.description'), keywords: 'quiet rupees message received randomizer archipelago online hold up' },
     { key: 'quietBombs', label: msg('settings-gameplay:quiet-bombs.label'), description: msg('settings-gameplay:quiet-bombs.description'), keywords: 'quiet bombs message received randomizer archipelago online hold up' },
     { key: 'quietArrows', label: msg('settings-gameplay:quiet-arrows.label'), description: msg('settings-gameplay:quiet-arrows.description'), keywords: 'quiet arrows message received randomizer archipelago online hold up' },
@@ -79,6 +73,7 @@ const sections: SectionDef[] = [
     title: msg('settings-gameplay:section.movement.title'),
     items: [
       { key: 'quickFloorSwitches', label: msg('settings-gameplay:floor-switches.label'), description: msg('settings-gameplay:floor-switches.description'), keywords: 'pressure plate floor switch movement pause shake shutters doors' },
+      { key: 'smoothShutters', label: msg('settings-gameplay:smooth-shutters.label'), description: msg('settings-gameplay:smooth-shutters.description'), keywords: 'shutter shutters door doors dungeon palace close slam pause animation' },
       { key: 'walkSpeed', label: msg('settings-gameplay:walk-speed.label'), description: msg('settings-gameplay:walk-speed.description'), keywords: 'walk walking speed fast faster movement run 1.5x 2x' },
       { key: 'turnWhileDashing', label: msg('settings-gameplay:turn-while-dashing.label'), description: msg('settings-gameplay:turn-while-dashing.description'), keywords: 'dash turn pegasus boots direction' },
       { key: 'mirrorToDarkworld', label: msg('settings-gameplay:mirror-to-darkworld.label'), description: msg('settings-gameplay:mirror-to-darkworld.description'), keywords: 'mirror warp dark world light world' },
@@ -86,11 +81,7 @@ const sections: SectionDef[] = [
       { key: 'allowDiving', label: msg('settings-gameplay:allow-diving.label'), description: msg('settings-gameplay:allow-diving.description'), keywords: 'dive diving swim underwater flippers b button dodge' },
     ],
   },
-  { id: 'fluid-world', bundle: { presets: [
-      { id: 'off', label: msg('settings-gameplay:preset.off'), values: { fluidWorld: false } },
-      { id: 'outdoors', label: msg('settings-gameplay:preset.outdoors'), values: { fluidWorld: true, fluidLand: true, fluidDoors: false, fluidRooms: false, fluidStairs: false, fluidBird: false, fluidPlaces: false } },
-      { id: 'all', label: msg('settings-gameplay:preset.all'), values: { fluidWorld: true, fluidLand: true, fluidDoors: true, fluidRooms: true, fluidStairs: true, fluidBird: true, fluidPlaces: true } },
-    ] }, title: msg('settings-gameplay:fluid-world.label'), items: [
+  { id: 'fluid-world', bundle: GAMEPLAY_BUNDLES.fluid, title: msg('settings-gameplay:fluid-world.label'), items: [
     { key: 'fluidWorld', label: msg('settings-gameplay:fluid-world.label'), description: msg('settings-gameplay:fluid-world.description'), keywords: 'fluid world without transitions loading borders screens fade smooth' },
     { key: 'fluidLand', label: msg('settings-gameplay:fluid-land.label'), description: msg('settings-gameplay:fluid-land.description'), keywords: 'area border land overworld scroll screen' },
     { key: 'fluidDoors', label: msg('settings-gameplay:fluid-doors.label'), description: msg('settings-gameplay:fluid-doors.description'), keywords: 'door doors house enter inside fade' },
@@ -123,11 +114,7 @@ const sections: SectionDef[] = [
     title: msg('settings-gameplay:section.dialog.title'),
     subsections: [
       {
-        id: 'dialog-pacing', bundle: { presets: [
-      { id: 'normal', label: msg('settings-gameplay:preset.normal'), values: { dialogSpeed: 1, dialogHoldToAccelerate: true, dialogFillOnB: true, dialogTypewriter: true } },
-      { id: 'fast', label: msg('settings-gameplay:preset.fast'), values: { dialogSpeed: 2, dialogHoldToAccelerate: true, dialogFillOnB: true, dialogTypewriter: true } },
-      { id: 'instant', label: msg('settings-gameplay:preset.instant'), values: { dialogSpeed: 0, dialogHoldToAccelerate: true, dialogFillOnB: true, dialogTypewriter: true } },
-    ] },
+        id: 'dialog-pacing', bundle: GAMEPLAY_BUNDLES.dialog,
         title: msg('settings-gameplay:section.dialog-pacing.title'),
         items: [
           { key: 'dialogSpeed', label: msg('settings-gameplay:dialog-speed.label'), description: msg('settings-gameplay:dialog-speed.description'), keywords: 'dialog text speed fast slow instant pacing multiplier' },

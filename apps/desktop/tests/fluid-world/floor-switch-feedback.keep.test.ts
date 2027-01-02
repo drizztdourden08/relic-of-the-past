@@ -11,7 +11,7 @@ const cases = [
   { name: 'Vanilla Safe', enabled: 1, vanillaSafe: 32, quick: false },
 ];
 
-test.skipIf(!assetBlobPath()).each(cases)('$name floor switch preserves the shutter operation', async ({ enabled, vanillaSafe, quick }) => {
+test.skipIf(!assetBlobPath()).each(cases)('$name floor switch preserves the shutter operation', { tags: ['standard'] }, async ({ enabled, vanillaSafe, quick }) => {
   const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'floor-switch');
   core.loadFixture('test-dam-lever');
   core.frames(90);
@@ -20,7 +20,6 @@ test.skipIf(!assetBlobPath()).each(cases)('$name floor switch preserves the shut
   expect(core.call('WasmDevTeleportRoom', 0x1e, 8, 120, 120, 2, 3)).toBe(0);
   core.frames(35);
 
-  // The southeast toggle plate in room 0x1e and its native shutter collision mask.
   expect(core.get8(0x12000 + 0xc34)).toBe(0x24);
   const startX = (core.get16(0x22) & ~511) + 417;
   core.set16(0x22, startX);

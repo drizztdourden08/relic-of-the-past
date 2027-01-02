@@ -1098,5 +1098,7 @@
   "block.tracker.tells.kinds.help": "見つけたものは名前で表示します。見たものと教えてもらったものは、重要、便利、その他だけを示します。",
   "block.tracker.tells.places.help": "チェックと、開いているか済んだかだけです。アイテムは表示しません。",
   "block.tracker.tells.counts.help": "エリアごとの残りの数だけです。名前も、今行けるかどうかも表示しません。",
-  "block.tracker.preview.locked": "目標を達成するまで、ネタバレログは開きません。"
+  "block.tracker.preview.locked": "目標を達成するまで、ネタバレログは開きません。",
+  "option.kakariko_painting": "カカリコ村の絵",
+  "desc.kakariko_painting": "カカリコ村の北東の家にある絵を引くと、ランダムなアイテムが手に入ります。"
 }

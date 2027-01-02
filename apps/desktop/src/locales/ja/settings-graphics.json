@@ -72,5 +72,19 @@
   "link-sprite.label": "プレイヤースプライト",
   "link-sprite.description": "ライブラリからカスタムのプレイヤースプライトを選びます。",
   "sprite-replacement.label": "スプライトパック",
-  "sprite-replacement.description": "人物、敵、ボス、アイテムをスプライトパックの絵で描きます。変わるのは見た目だけです"
+  "sprite-replacement.description": "人物、敵、ボス、アイテムをスプライトパックの絵で描きます。変わるのは見た目だけです",
+  "enhanced-sprites.title": "改良されたスプライト",
+  "enhanced-sprites.environment": "背景の絵",
+  "enhanced-sprites.master": "下の個別の絵の設定を有効にします。",
+  "enhanced-sprites.enhanced": "改良版",
+  "sprite.treeCrowns.label": "木のてっぺん",
+  "sprite.treeCrowns.description": "木のてっぺんが重なる部分の輪郭を比べます。",
+  "sprite.treeRoots.label": "木の根",
+  "sprite.treeRoots.description": "木ががけに接する部分の根を比べます。",
+  "sprite.cliffShade.label": "がけの影",
+  "sprite.cliffShade.description": "がけの縁の陰影を比べます。",
+  "sprite.doorPosts.label": "扉の柱",
+  "sprite.doorPosts.description": "柱を敷居まで伸ばします。",
+  "sprite.animatedBush.label": "風に揺れる草むら",
+  "sprite.animatedBush.description": "草むらが風に揺れ、そばを通ると曲がります。"
 }

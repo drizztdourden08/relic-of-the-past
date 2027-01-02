@@ -4,7 +4,9 @@
 #include "../game_hooks_internal.h"
 #include "fluid_state.h"
 
-enum { kDoorCap = 900, kToRoom = 6, kToLand = 8 };
+enum { kDoorCap = 900,
+       kToRoom = 6,
+       kToLand = 8 };
 
 bool Fluid_DoorBegins(void) {
   return Fluid_On(kFluid_Doors) && main_module_index == MODULE_SPOTLIGHT_CLOSE && submodule_index == 0

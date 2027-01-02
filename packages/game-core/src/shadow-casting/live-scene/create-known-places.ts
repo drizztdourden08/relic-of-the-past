@@ -4,13 +4,13 @@ import type { LandBuilder } from '../../land-builder';
 import { landLimits, samePictures } from '../../land-builder';
 import { copyTiles } from '../../land-builder/copy-tiles';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
-import { readAreaPixels } from '../area-tiles';
 import type { AreaTiles } from '../area-tiles';
-import type { CoreLightFrame } from '../core-frame';
 import type { ShadowRenderer } from '../renderer';
+import type { CoreLightFrame } from '../core-frame';
 import { changedCells } from './changed-cells';
 import { changePlace } from './change-place';
 import { createAskedLands } from './create-asked-lands';
+import { freshTiles } from './fresh-tiles';
 import { holdsGround } from './holds-ground';
 import { landHeights } from './land-heights';
 import { LOOK_AHEAD_FRAMES } from './live-scene.constants';
@@ -47,7 +47,7 @@ const createKnownPlaces = (renderer: ShadowRenderer, builder: LandBuilder, onCha
     if (place && !isWhole(core, place)) anew.add(area);
     else if (place && holdsGround(place, tiles)) return;
     const changed = place ? changesOf(place, tiles) : [];
-    if (place && changed.length > 0) change({ place, words: tiles.words.slice(), pixels: readAreaPixels(tiles), changed });
+    if (place && changed.length > 0) change(freshTiles(place, tiles, changed));
     else if (asked.hasRoom() || area === core.area) asked.ask({ area, project, tiles: copyTiles(tiles), beside: besideTiles(core, area) });
   };
 
@@ -89,8 +89,7 @@ const createKnownPlaces = (renderer: ShadowRenderer, builder: LandBuilder, onCha
     drop: () => {
       [...known.keys()].forEach(forget);
       asked.clear();
-      now.turn = 0;
-      now.patched = false;
+      Object.assign(now, { turn: 0, patched: false });
     },
   };
 };

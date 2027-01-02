@@ -1,11 +1,16 @@
 {
   "title": "Verbeteringen",
-  "section.all": "Alles samen",
+  "section.all": "Algemeen uiterlijk",
+  "section.compare": "Vergelijken met het originele beeld",
+  "preset.subtle": "Subtiel",
+  "preset.full": "Volledig",
+  "preset.custom": "Aangepast",
   "section.light": "Licht",
   "section.ground": "Grond",
   "section.water": "Water",
   "section.weather": "Weer",
   "section.edge": "Rand van de kaart",
+  "section.enemies": "Vijanden",
   "preset.label": "Voorinstelling",
   "preset.description": "Zet alle schakelaars op deze pagina in één keer. Origineel bewaart je eigen keuzes voor later",
   "preset.original": "Origineel",
@@ -90,5 +95,7 @@
   "dark-winter.label": "As van de Donkere Wereld",
   "dark-winter.description": "In de winter valt er donkere as in de Donkere Wereld, die bij elke stap opwaait",
   "wind.label": "Wisselende wind",
-  "wind.description": "Kracht en richting veranderen elk uur, en vlagen gaan door gras, bladeren, regen, wolken en sneeuw. Uit: een lichte bries blijft altijd gelijk"
+  "wind.description": "Kracht en richting veranderen elk uur, en vlagen gaan door gras, bladeren, regen, wolken en sneeuw. Uit: een lichte bries blijft altijd gelijk",
+  "enemy-burn.label": "Brandende vijanden",
+  "enemy-burn.description": "Een verslagen vijand verbrandt voor zijn rookwolk. Uit: hij verdwijnt zoals in het spel"
 }

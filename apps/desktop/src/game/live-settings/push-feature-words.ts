@@ -1,5 +1,4 @@
 /* @layer bridge-wasm @kind logic */
-import { picturePresetOf } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 import { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWords, buildFluidWorld, buildOriginalQuirks, callIfExported, FEATURES3_GATE_WORD } from '@rotp/game-core';
 import type { EmscriptenModule } from '@rotp/game-core';
@@ -17,8 +16,8 @@ const pushFeatureWords = (mod: EmscriptenModule, settings: GameSettings): number
   callIfExported(() => mod.ccall('WasmSetFeatures2', null, ['number'], [features2]));
   callIfExported(() => mod.ccall('WasmSetGateWord', null, ['number', 'number'], [FEATURES3_GATE_WORD, buildFeatureWord3(settings)]));
   callIfExported(() => mod.ccall('WasmSetFloorSwitchFeedback', null, ['number'], [Number(settings.quickFloorSwitches && !settings.vanillaSafe)]));
-  const burn = !settings.vanillaSafe && picturePresetOf(settings) !== 'original';
-  callIfExported(() => mod.ccall('WasmSetEnemyBurn', null, ['number'], [Number(burn)]));
+  callIfExported(() => mod.ccall('WasmSetSmoothShutters', null, ['number'], [Number(settings.smoothShutters && !settings.vanillaSafe)]));
+  callIfExported(() => mod.ccall('WasmSetEnemyBurn', null, ['number'], [Number(settings.enemyBurn && !settings.vanillaSafe)]));
   callIfExported(() => mod.ccall('WasmSetOriginalQuirks', null, ['number'], [buildOriginalQuirks(settings)]));
   const spriteParts = ENVIRONMENT_SPRITES.reduce((mask, part) =>
     (settings.environmentSpriteToggles?.[part.id] ?? part.enabled) ? mask | part.bit : mask, 0);
