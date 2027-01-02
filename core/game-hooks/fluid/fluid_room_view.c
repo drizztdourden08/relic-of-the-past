@@ -5,7 +5,7 @@
 #include "../game_hooks_internal.h"
 #include "fluid_sight.h"
 
-enum { kRoomTiles = 64,
+enum { kRoomTiles = 64, kBlankTile = 0x1ec,
        kScrollBlock = 1024,
        kTilePixels = 8,
        kPictureWidth = 256,
@@ -102,9 +102,11 @@ static void LayPart(BgLayer *bg, const uint16 *words, FluidRect part, FluidRect 
     memcpy(bg->world + y * kRoomTiles + left, words + y * kRoomTiles + left, (size_t)(part.w / kTilePixels) * sizeof(uint16));
 }
 
-static bool Lay(BgLayer *bg, const uint16 *words, FluidRect room) {
+// A floor that is only added to the picture from the sub screen (the scene of a maiden in her crystal) may not have
+// holes: the mark of a hole would be added as a colour. It gets the game's own blank tile there.
+static bool Lay(BgLayer *bg, const uint16 *words, FluidRect room, bool is_added) {
   if (!PpuEnsureWorldTilemap(bg)) return false;
-  memset(bg->world, 0, kRoomTiles * kRoomTiles * sizeof(uint16));
+  for (int i = 0; i < kRoomTiles * kRoomTiles; i++) bg->world[i] = is_added ? kBlankTile : 0;
   LayPart(bg, words, Fluid_ShownPart(), room);
   for (int q = 0; q < 4; q++)
     if (Fluid_QuarterShare(q)) LayPart(bg, words, Fluid_QuarterRect(q), room);
@@ -117,5 +119,5 @@ static bool Lay(BgLayer *bg, const uint16 *words, FluidRect room) {
 
 bool Fluid_LayRoom(void) {
   const FluidRect room = Fluid_RoomRect(dungeon_room_index);
-  return Lay(&g_zenv.ppu->bgLayer[1], dung_bg2, room) && Lay(&g_zenv.ppu->bgLayer[0], dung_bg1, room);
+  return Lay(&g_zenv.ppu->bgLayer[1], dung_bg2, room, false) && Lay(&g_zenv.ppu->bgLayer[0], dung_bg1, room, (TM_copy & 1) == 0);
 }
