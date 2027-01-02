@@ -17,6 +17,7 @@ enum {
   kAreaPyramid = 0x5b,
   kAreaLostWoods = 0x00,
   kAreaSkullWoods = 0x40,
+  kCliffGround = 7,
   kCrown_Rows = 4,
   kCrown_Width = 6,
   // The trees of the Skull Woods whose feet stand in the area below have the palette row of that area.
@@ -220,12 +221,28 @@ static uint8 NearestIn(int row, uint16 color) {
   return (uint8)best;
 }
 
+// The edge of a cliff with the ground before it: 0x5b, 0x5c, 0x5d and 0x79 have the ground above, 0x69 below.
+static bool IsCliffEdge(int number) { return (number >= 0x5b && number <= 0x5d) || number == 0x79 || number == 0x69; }
+
+// That ground is open where another cliff comes down to the edge, and the cliff is seen up to it.
+static bool IsBeforeEdge(const uint16 *pictures, uint16 object, int x, int y) {
+  const int step = (object & kNumberMask) == 0x69 ? 1 : -1;
+  for (; y >= 0 && y < kCorrected_Side; y += step)
+    if (CorrectedTiles_Pixel(pictures, object, x, y) != kCliffGround) return false;
+  return true;
+}
+
 void SeamLaid_Compose(int laid, const uint16 *pictures, uint8 *out) {
   const uint16 object = s_laid[laid].word, ground = s_laid[laid].ground;
   const int row = (object & kPaletteMask) >> kPaletteShift, ground_row = (ground & kPaletteMask) >> kPaletteShift;
+  const bool is_edge = IsCliffEdge(object & kNumberMask) && row == ground_row;
   for (int i = 0; i < kCorrected_Pixels; i++) {
     const int x = i % kCorrected_Side, y = i / kCorrected_Side;
     out[i] = CorrectedTiles_Pixel(pictures, object, x, y);
+    if (is_edge && IsBeforeEdge(pictures, object, x, y)) {
+      out[i] = CorrectedTiles_Pixel(pictures, ground, x, y);
+      continue;
+    }
     if (out[i] == 0 && s_laid[laid].middle)
       out[i] = CorrectedTiles_Pixel(pictures, s_laid[laid].middle, x, y);
     if (out[i] != 0) continue;

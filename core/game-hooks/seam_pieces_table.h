@@ -3,6 +3,7 @@
 #ifndef GAME_HOOKS_SEAM_PIECES_TABLE_H
 #define GAME_HOOKS_SEAM_PIECES_TABLE_H
 
+#include "seam_pieces_cliffs.h"
 #include "seam_pieces_foot.h"
 #include "seam_pieces_land.h"
 #include "seam_pieces_ledge.h"
@@ -42,8 +43,11 @@ static const SeamArea kSeamAreas[] = {
   {0x29, countof(kPieces29), 0, kPieces29, NULL},
   {0x2e, countof(kPieces2E), 0, kPieces2E, NULL},
   {0x2f, countof(kPieces2F), 0, kPieces2F, NULL},
+  {0x32, countof(kPieces32), 0, kPieces32, NULL},
   {0x34, countof(kPieces34), 0, kPieces34, NULL},
+  {0x35, countof(kPieces35), 0, kPieces35, NULL},
   {0x3a, countof(kPieces3A), 0, kPieces3A, NULL},
+  {0x3c, countof(kPieces3C), 0, kPieces3C, NULL},
   {0x40, countof(kPieces40), 0, kPieces40, NULL},
   {0x42, countof(kPieces02), 0, kPieces02, NULL},
   {0x43, 0, countof(kRuns43), NULL, kRuns43},
@@ -68,7 +72,9 @@ static const SeamArea kSeamAreas[] = {
   {0x6e, countof(kPieces2E), 0, kPieces2E, NULL},
   {0x6f, countof(kPieces2F), 0, kPieces2F, NULL},
   {0x74, countof(kPieces74), 0, kPieces74, NULL},
-  {0x7a, countof(kPieces3A), 0, kPieces3A, NULL},
+  {0x75, countof(kPieces35), 0, kPieces35, NULL},
+  {0x7a, countof(kPieces7A), 0, kPieces7A, NULL},
+  {0x7c, countof(kPieces3C), 0, kPieces3C, NULL},
 };
 
 #endif  // GAME_HOOKS_SEAM_PIECES_TABLE_H
