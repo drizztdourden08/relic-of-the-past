@@ -2,11 +2,13 @@
 #include "game_hooks_internal.h"
 #include "calculation.h"
 #include "cheat_inventory.h"
+#include "mods/mod_items.h"
 
 // ─── Tracker Notifications ───
 // Thin JS interop callbacks that don't belong to any larger domain.
 
 void GameHook_NotifyItemReceived(uint8 item_id, uint8 method) {
+  ModItems_Received();
   // The receipt was just added and no frame has run: the one moment a progressive grant
   // can take back the ceremony state a second-blade receipt starts (progressive_grants.c).
   // A no-op unless a gated resolver armed it, so this precedes the notification gate.
@@ -22,6 +24,8 @@ void GameHook_NotifyItemReceived(uint8 item_id, uint8 method) {
   GameHook_EventReceipt(item_id, method);
   // Opt-in gate: with tracker notifications off, fire zero JS host-calls, same contract as haptics.
   if (Calculation_IsRunning() || !(enhanced_features3 & kFeatures3_TrackerNotifications)) return;
+  // The receipt an item of a mod borrows is no news of the game (mods/mod_items.c).
+  if (ModItems_StandsIn(item_id)) return;
   EM_ASM({
     if (typeof window !== 'undefined' && window.__onItemReceived) {
       window.__onItemReceived($0, $1);

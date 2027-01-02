@@ -18,6 +18,4 @@ const PLACE_WAYS: Readonly<Record<string, HiddenWay>> = {
 const KEY_SPRITES: readonly number[] = [0xe4, 0xe5];
 const HEART_SPRITE = 0xea;
 
-const QUARTER_CELLS = 32;
-
-export { HEART_SPRITE, KEY_SPRITES, PLACE_WAYS, QUARTER_CELLS, TAG_WAYS };
+export { HEART_SPRITE, KEY_SPRITES, PLACE_WAYS, TAG_WAYS };

@@ -8,8 +8,10 @@ import { contentFindings } from './parts/content-findings';
 import { hudFindings } from './parts/hud-findings';
 import { lineFindings } from './parts/line-findings';
 import { missingFiles } from './parts/missing-files';
+import { personFindings } from './parts/person-findings';
 import { pictureFindings } from './parts/picture-findings';
 import { roomFindings } from './parts/room-findings';
+import { tableFindings } from './parts/table-findings';
 import { rulesFindings } from './rules/rules-findings';
 import { nameFindings } from './scripts/name-findings';
 import { scriptFindings } from './scripts/script-findings';
@@ -32,6 +34,8 @@ const partFindings = async (input: CheckInput): Promise<ModFinding[]> => [
   ...await lineFindings(input),
   ...unusedLines(input),
   ...roomFindings(input),
+  ...await personFindings(input),
+  ...tableFindings(input),
   ...scriptFindings(input),
   ...nameFindings(input),
   ...rulesFindings(input),

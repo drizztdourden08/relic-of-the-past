@@ -8,7 +8,8 @@ rotp-mod new <folder> [--from <kind>] [--id <id>] [--name "<name>"] [--author "<
 rotp-mod check <folder or .rmod> [--json]
 rotp-mod pack <folder> [--out <file>]
 rotp-mod guide [topic] [--all]
-rotp-mod list <names | sprites | songs | rooms | objects | doors | icons | hud-values | hud-pictures> [word]
+rotp-mod list <names | sprites | enemies | songs | rooms | objects | doors | icons | hud-values | hud-pictures> [word]
+rotp-mod draw <drawing.txt> --out <picture.png> [--scale <1 to 32>]
 rotp-mod --help
 rotp-mod --version
 ```
@@ -31,13 +32,15 @@ warning rules.js:7
 
 An `error` means that the app would refuse the mod or stop it at its start. A `warning` is something that works, but hardly as you meant it.
 
-The check also tries the rules, without a real game. For {{trial-frames}} frames it calls every event you ask for once in each frame, with one usual value. The frames are divided into six places: indoors with full health of three hearts, indoors with half a heart, outdoors with full health, a text box, and your first new room without and with a text box. It does so with the first values of your settings, and again with other values of each setting. The rest of the memory is empty, so there is no sprite in play. A branch that needs something else, such as a certain room, some enemies in the room, or half a heart outdoors, is not run. A silent check does not prove such a branch. It also cannot see whether a person or a chest stands on free floor, or whether a door is a good choice.
+The check also tries the rules, without a real game. For {{trial-frames}} frames it calls every event you ask for once in each frame, with one usual value. The frames are divided into six places: indoors with full health of three hearts, indoors with half a heart, outdoors with full health, a text box, and your first new room without and with a text box. It does so with the first values of your settings, and again with other values of each setting. The rest of the memory is empty, so there is no sprite in play. A branch that needs something else, such as a certain room, some enemies in the room, or half a heart outdoors, is not run. A silent check does not prove such a branch. It warns when a person or a chest of a new room stands outside of the floor, but it does not see the furniture on it, and it does not know whether a door is a good choice.
 
 It finds these wrong names when they are written out in quotes or after a dot: a setting, a value of the HUD, a page, a message between `rules.js` and `app.js`, a key of the texts, a line, a new room, and a call of `app`, `page`, `game` or `ram` that does not exist. A name that your code puts together, or a call through a variable with another name, is not found.
 
 With `--json` it prints one object: `{ "ok", "errors", "warnings", "findings": [{ "level", "file", "line", "problem", "wrong", "write" }] }`. `line` is missing when there is none.
 
-**list** prints names and numbers. With a word it prints only the lines that hold it: `rotp-mod list doors "area 0x18"`.
+**list** prints names and numbers. With a word it prints only the lines that hold it: `rotp-mod list doors "area 0x18"`. With a number that begins a line it prints this one: `rotp-mod list doors 93`.
+
+**draw** turns a drawing made of letters into a PNG, see "People of your own".
 
 **pack** checks first and writes nothing when there are errors. Then it writes `<id>-<version>.rmod` into the folder you are in, or the file of `--out`, and prints the size and the SHA-256. The same files always give the same bytes, on every computer.
 

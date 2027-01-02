@@ -3,6 +3,7 @@ import { RuleError, openRulesBox } from '@rotp/mod-rules';
 import type { CountedEngine, RuleSettings, RulesBox } from '@rotp/mod-rules';
 import { MOD_MANIFEST_FILE } from '../../manifest/mod-manifest.constants';
 import type { ModManifest } from '../../manifest/mod-manifest.type';
+import { FIRST_RULE_ITEM } from '../../items/mod-items.constants';
 import type { CheckInput } from '../check-input.type';
 import { lineOfPath } from '../json/line-of-path';
 import { textIn } from '../json/text-in';
@@ -20,7 +21,7 @@ const askedHooks = ({ access }: ModManifest): string[] => access.flatMap((one) =
 const numbered = (names: readonly string[], first: number): Record<string, number> => Object.fromEntries(names.map((name, at) => [name, first + at]));
 
 const openerOf = (input: CheckInput, { module }: CountedEngine, settings: RuleSettings): ((code: string) => RulesBox) =>
-  (code) => openRulesBox({ module, code, seed: TRIAL_SEED, settings, lines: numbered(lineKeys(input.files), TRIAL_LINE), rooms: numbered(newRooms(input), TRIAL_ENTRANCE) });
+  (code) => openRulesBox({ module, code, seed: TRIAL_SEED, settings, lines: numbered(lineKeys(input.files), TRIAL_LINE), rooms: numbered(newRooms(input), TRIAL_ENTRANCE), people: numbered(input.manifest.people, 0), items: numbered(input.manifest.items, FIRST_RULE_ITEM) });
 
 const accessFindings = ({ manifest, lines }: CheckInput, file: string, { hooks, sprites }: RulesBox): ModFinding[] => {
   const asked = askedHooks(manifest);

@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_dark_link_internal.h"
+#include "player_draw_state.h"
 #include "traps/trap_reveal.h"
 #include "session_marks.h"
 
@@ -20,11 +21,8 @@
  * row, which holds the colours of the one of the four in the room (cartridge table 0x0817D6A0).
  */
 enum {
-  kLowRam = 0x2000,
-  kCounters = 0xc00d,
-  kCounterBytes = 10,
   kOamSlots = 128,
-  kLinkPieces = 12,
+  kLinkPieces = kPlayerDraw_Pieces,
   kUnwritten = 0x80,
   kHiddenY = 0xf0,
   kLinkTiles = 0x20,
@@ -33,22 +31,12 @@ enum {
   kPaletteBits = 0x0e,
   kBigPiece = 0x02,
   kDrawLift = 4,
-  kHideDebugBytes = 6,
   kSwordButton = 0x80,
   kOnScreenMargin = 0x80,
   kOnScreenSpan = 0x200,
   kAboveWindow = 0xc0,
 };
 
-typedef struct PlayerDrawState {
-  uint8 low_ram[kLowRam];
-  uint8 counters[kCounterBytes];
-  uint8 x_high[kOamSlots];
-  uint8 player_slots[kOamSlots];
-  uint8 hide_debug[kHideDebugBytes];
-} PlayerDrawState;
-
-static PlayerDrawState s_kept;
 static SESSION_MARK bool s_drawing;
 static uint8 s_pose, s_frame;
 
@@ -62,22 +50,6 @@ void GbaAlttp_LinkPose(uint8 *pose, uint8 *frame) {
   }
   *pose = s_pose;
   *frame = s_frame;
-}
-
-static void KeepPlayer(void) {
-  memcpy(s_kept.low_ram, g_ram, kLowRam);
-  memcpy(s_kept.counters, g_ram + kCounters, kCounterBytes);
-  memcpy(s_kept.x_high, g_oam_x_high, kOamSlots);
-  memcpy(s_kept.player_slots, g_oam_player, kOamSlots);
-  memcpy(s_kept.hide_debug, g_link_hide_debug, kHideDebugBytes);
-}
-
-static void PutPlayerBack(void) {
-  memcpy(g_ram, s_kept.low_ram, kLowRam);
-  memcpy(g_ram + kCounters, s_kept.counters, kCounterBytes);
-  memcpy(g_oam_x_high, s_kept.x_high, kOamSlots);
-  memcpy(g_oam_player, s_kept.player_slots, kOamSlots);
-  memcpy(g_link_hide_debug, s_kept.hide_debug, kHideDebugBytes);
 }
 
 static bool PoseHoldsSword(uint8 pose) {
@@ -155,7 +127,7 @@ void GbaDarkLink_Draw(int k) {
   if ((uint16)(base_x + kOnScreenMargin) >= kOnScreenSpan || (uint16)(base_y + kOnScreenMargin) >= kOnScreenSpan)
     return;
   GbaDarkLink_ShowColours(k);
-  KeepPlayer();
+  PlayerDraw_Keep();
   PosePlayerAsBoss(k);
   memset(bytewise_extended_oam, kUnwritten, kOamSlots);
   s_pose = dl_pose(k);
@@ -168,6 +140,6 @@ void GbaDarkLink_Draw(int k) {
   int first = sort_sprites_offset_into_oam_buffer >> 2;
   memcpy(pieces, &oam_buf[first], sizeof(pieces));
   memcpy(sizes, &bytewise_extended_oam[first], kLinkPieces);
-  PutPlayerBack();
+  PlayerDraw_PutBack();
   PutPieces(pieces, sizes, base_x, base_y);
 }

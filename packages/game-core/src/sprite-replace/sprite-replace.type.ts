@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind types */
-type CastKind = 'sprite' | 'follower' | 'credits' | 'intro' | 'item' | 'ancilla';
+type CastKind = 'sprite' | 'follower' | 'credits' | 'intro' | 'item' | 'ancilla' | 'person';
 
 type SpriteTablePlace = { indoors: boolean; index: number };
 
@@ -21,6 +21,8 @@ type SpriteTable = {
   icons: SpriteTableIcon[];
 };
 
+type PersonCells = { number: number; colours: readonly number[]; tiles: readonly { tile: number; pixels: Uint8Array }[] };
+
 type SpriteTableProblem =
   | 'too-many-targets'
   | 'too-many-casts'
@@ -38,6 +40,6 @@ type SpriteTableProblem =
 type SpriteReplaceProbe = { active: boolean; slots: number; banks: number; dropped: number; loaded: boolean; gateOpen: boolean; iconTiles: number };
 
 export type {
-  CastKind, SpriteReplaceProbe, SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTableIcon, SpriteTablePalette, SpriteTablePlace,
+  CastKind, PersonCells, SpriteReplaceProbe, SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTableIcon, SpriteTablePalette, SpriteTablePlace,
   SpriteTableProblem, SpriteTableStreamed,
 };

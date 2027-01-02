@@ -47,11 +47,18 @@ typedef struct IrisShape {
 static IrisShape s_shape;
 static uint8 s_shape_frame = 0xff;
 
+// The height of an ellipse, from its width in the middle and that of one line |away| from there. The game's circle
+// is wider than high. A line as wide as the middle tells nothing; then the shape counts as round.
+static int HalfRowsFrom(int widest, int line, int away) {
+  const float share = (float)((s_lines[line].right - s_lines[line].left) / 2) / (float)widest;
+  return share < 1.0f && away > 0 ? (int)((float)away / sqrtf(1.0f - share * share)) + 1 : widest + 1;
+}
+
 // Read the circle out of the lines recorded for the table as it stands. Cheap enough once a frame, which
 // is all it runs: every row of that frame then asks the result.
 static void MeasureShape(void) {
   IrisShape shape = {0};
-  int first = -1, last = -1, widest = -1, widest_line = 0;
+  int first = -1, last = -1, widest = -1, widest_line = 0, widest_last = 0;
   for (int line = 0; line < kIrisScreenLines; line++) {
     const IrisLine *l = &s_lines[line];
     if (!l->wide || !l->circular || l->word != hdma_table_dynamic[line])
@@ -59,10 +66,12 @@ static void MeasureShape(void) {
     int half = (l->right - l->left) / 2;
     if (first < 0) first = line;
     last = line;
-    if (half > widest) {
+    if (half > widest)
       widest = half, widest_line = line;
-    }
+    if (half == widest)
+      widest_last = line;
   }
+  widest_line = (widest_line + widest_last) / 2;
   if (first >= 0 && widest > 0) {
     shape.known = true;
     shape.center_line = widest_line;
@@ -70,12 +79,9 @@ static void MeasureShape(void) {
     // longer one, since the screen can cut the other short.
     int above = widest_line - first, below = last - widest_line;
     shape.half_rows = (above > below ? above : below) + 1;
-    // The table draws a round shape: one radius decides how far it reaches sideways and how far up. Once
-    // the circle is larger than the screen, every line it describes is one of the middle ones, so the
-    // rows it can be seen on say nothing about its height. The spans are recorded before the screen cuts
-    // them, so the widest is the radius itself, and that is the height too.
+    // Larger than the screen, the circle no longer shows its height, only how it narrows towards the edges.
     if (first == 0 && last == kIrisScreenLines - 1)
-      shape.half_rows = widest + 1;
+      shape.half_rows = HalfRowsFrom(widest, above > below ? first : last, above > below ? above : below);
     shape.center_x = (s_lines[widest_line].left + s_lines[widest_line].right) / 2;
     shape.half_width = widest;
   }
@@ -106,6 +112,16 @@ static bool ShapeSpanAt(int line, int *left, int *right) {
   *left = shape->center_x - half;
   *right = shape->center_x + half;
   return true;
+}
+
+void IrisCircle_InPicture(int32 circle[4]) {
+  const IrisShape *shape = GameHook_SpotlightCoversScreen() ? Shape() : NULL;
+  const bool known = shape && shape->known;
+  const Ppu *ppu = g_zenv.ppu;
+  circle[0] = known ? shape->center_x + ppu->extraLeftRight + ppu->cameraLockShiftX : 0;
+  circle[1] = known ? shape->center_line + ppu->extraTopBottom + ppu->cameraLockShiftY : 0;
+  circle[2] = known ? shape->half_width : 0;
+  circle[3] = known ? shape->half_rows : 0;
 }
 
 void GameHook_IrisCircleSpan(int left, int right) {

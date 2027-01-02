@@ -82,6 +82,10 @@ static int SlotCells(Ppu *ppu, const ReplaceGroup *group, int i) {
     int chr = ((((oam1 & 0xff) >> 4) + (q >> 1)) << 4 | (((oam1 & 0xf) + (q & 1)) & 0xf)) & 0xff, tile = chr;
     int sheet = (oam1 & 0x100) ? sheets[tile >> 6] : kReplaceSheet_FirstPage;
     if (oam1 & 0x100) tile &= 0x3f;
+    if (group->person) {
+      sheet = kReplaceSheet_Person;
+      tile = chr;
+    }
     if (group->item) {
       int step = tile - group->first_tile;
       if (step & ~0x11) continue;
@@ -92,7 +96,7 @@ static int SlotCells(Ppu *ppu, const ReplaceGroup *group, int i) {
     const uint16 *targets = target == kNoTarget ? order : &one;
     int count = target == kNoTarget ? wearers : 1;
     const uint16 *cell = ReplaceTable_Cell(sheet, tile, targets, count, &found);
-    if (cell == NULL && !group->item)
+    if (cell == NULL && !group->item && !group->person)
       cell = ReplaceTable_Streamed(&ppu->vram[(page + (chr << 4)) & 0x7fff], targets, count, group->scene, &found);
     if (cell == NULL) continue;
     ppu->oamReplaceCell[i][q] = cell;

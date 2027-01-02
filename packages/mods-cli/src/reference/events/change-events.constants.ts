@@ -81,6 +81,16 @@ defineRules({
   shop: (_, price) => Math.floor(price / 2),
 });`,
   },
+  talk: {
+    when: 'When the player talks to a person of a mod, before the text box opens. People of the game do not call it.',
+    value: 'the number of the line the person says', about: 'the number of the person, for `game.nameOf`. People of other mods call it too', answer: 'the number of another line, from `game.line`. A number without a line leaves it as it is',
+    example: `defineRules({
+  talk: ({ game, memory }, line, person) => {
+    if (game.nameOf(person) !== 'host') return;
+    memory.talks = (memory.talks ?? 0) + 1;
+  },
+});`,
+  },
   music: {
     when: 'When the player goes through an entrance and the game chooses the song behind it.',
     value: 'the number of the song', about: 'the number of the entrance', answer: 'another song, 1 to 31',
@@ -104,7 +114,7 @@ defineRules({
   },
   sprite: {
     when: 'In every frame, for each sprite in play whose type stands in the list `sprites` beside the events. Without that list it is never called. It comes right before the game moves the sprite, so what you write to the places of the sprite counts in the same frame.',
-    value: 'always 0', about: 'the type of the sprite times 256, plus its place among the 16 sprites', answer: '1 to leave the sprite out for this frame: the game neither moves nor draws it, so it stands still and cannot be seen. 0 leaves it to the game',
+    value: 'always 0', about: 'the type of the sprite times 256, plus its place among the 16 sprites', answer: '1 to leave the sprite out for this frame: the game neither moves nor draws it, so it stands still, cannot be seen, and does not hurt, block or answer. 0 leaves it to the game',
     example: `defineRules({
   sprites: [0x41],
   sprite: ({ ram }) => {

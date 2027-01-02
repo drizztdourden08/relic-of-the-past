@@ -6,6 +6,7 @@
 // Read at two moments: the end of LinkOam_Main, for the entries and the camera, and the start of the NMI
 // updates, for the tiles, because on some frames the game keeps the tiles of the frame before.
 #include "game_hooks_internal.h"
+#include "light_hidden.h"
 #include "other_players.h"
 #include "src/load_gfx.h"
 #include "src/player.h"
@@ -35,6 +36,7 @@ OwnPlayer OtherPlayers_Own(void) { return s_own; }
 void OtherPlayers_Rest(bool on) { s_rests = on; }
 
 void GameHook_PlayerDrawn(uint8 x) {
+  LightHidden_Note();
   if (!s_open || s_rests) return;
   s_drawn = true;
   s_base_x = x;

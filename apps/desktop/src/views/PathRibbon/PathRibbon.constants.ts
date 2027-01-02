@@ -22,6 +22,8 @@ const STEP_NAMES = {
   hole: 'hud:schema.map.sign.hole',
   hookshot: 'record-items:item-011.name',
   mirror: 'record-items:item-027.name',
+  'small-key': 'record-items:item-037.name',
+  'big-key': 'record-items:item-051.name',
 } as const satisfies Readonly<Record<PathStep, MessageKey>>;
 
 export { LANDING_NAMES, LAYER_USER, STEP_NAMES };

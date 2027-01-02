@@ -9,7 +9,7 @@ const openModsWith = (engine: CountedEngine | null): OpenMods => (core, { engine
     module: engine.module,
     seed,
     files: files as readonly FileMemory[],
-    list: list.map(({ id, code, allowed, settings, lines, rooms }) => ({ id, code: new TextDecoder().decode(code), allowed: RULE_HOOKS.filter((hook) => allowed.includes(hook)), settings, lines, rooms })),
+    list: list.map(({ id, code, allowed, settings, lines, rooms, people, items }) => ({ id, code: new TextDecoder().decode(code), allowed: RULE_HOOKS.filter((hook) => allowed.includes(hook)), settings, lines, rooms, people, items })),
   });
 };
 

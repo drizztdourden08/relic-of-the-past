@@ -10,7 +10,7 @@ const MOST_MOVES = 16;
 const MOVE_WORDS = 4;
 const EXCHANGE_WORDS = FIRST_MOVE + MOST_MOVES * MOVE_WORDS;
 
-const MOVE = { give: 1, say: 2, spawn: 3, openDoor: 4, enter: 5 } as const;
+const MOVE = { give: 1, say: 2, spawn: 3, openDoor: 4, enter: 5, person: 6, item: 7 } as const;
 
 const OWN_SWITCHES = { first: 0x648, last: 0x66f } as const;
 

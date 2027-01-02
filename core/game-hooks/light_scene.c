@@ -42,7 +42,8 @@ enum {
   kHeader_FromArea,
   kHeader_IsFromBig,
   kHeader_FrontShift,
-  kHeader_Words,
+  kHeader_Circle,
+  kHeader_Words = kHeader_Circle + 4,
 };
 
 // What the game itself does about the light of a room.
@@ -101,6 +102,7 @@ void LightScene_KeepPlace(const Ppu *ppu) {
   s_header[kHeader_Darkness] = dung_want_lights_out ? overworld_fixed_color_plusminus : 0;
   s_header[kHeader_LinkLight] = GameHook_CarriesDarkRoomLight();
   s_header[kHeader_FrontShift] = FrontShift();
+  IrisCircle_InPicture(&s_header[kHeader_Circle]);
   KeepFromArea();
 }
 

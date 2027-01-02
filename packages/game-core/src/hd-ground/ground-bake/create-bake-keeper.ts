@@ -2,7 +2,7 @@
 import { bakeInSteps } from './bake-in-steps';
 import { bakePatch } from './bake-patch';
 import { dropBake } from './drop-bake';
-import { KEPT_BAKES } from './ground-bake.constants';
+import { KEPT_BAKES, UNSEEN_ROUNDS } from './ground-bake.constants';
 import type { BakeKeeper, GroundPasses, GroundPlace, KeptBake } from './ground-bake.type';
 import { openBake } from './open-bake';
 
@@ -52,8 +52,9 @@ const createBakeKeeper = (gl: WebGL2RenderingContext, passes: GroundPasses): Bak
   };
 
   return {
-    prepare: (places) => {
-      places.some(follow);
+    prepare: (places, isUnseen) => {
+      let round = 0;
+      while (places.some(follow) && round < (isUnseen ? UNSEEN_ROUNDS : 1) - 1) round += 1;
       forget(places);
     },
     shown: ({ key }) => kept.get(key) ?? null,

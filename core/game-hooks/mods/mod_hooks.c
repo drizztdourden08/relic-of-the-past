@@ -4,6 +4,7 @@
 #include "../game_hooks_internal.h"
 #include "../num_util.h"
 #include "../seller_prices.h"
+#include "../session_marks.h"
 #include "../sound_hooks.h"
 #include "missing_room.h"
 #include "mod_enter.h"
@@ -34,6 +35,9 @@ enum { kPadBits = 0xfff,
 // The price a seller named, with one bit per seller: asked in this frame, and not paid yet.
 static uint16 g_price[kSellers];
 static uint8 g_asked_now, g_agreed;
+
+// The sellers who named their price in a line, one bit each.
+static SESSION_MARK uint8 g_named = 0;
 
 // Between |least| and |most|. The game's own value passes as it is.
 static int Answer(uint32 hook, int value, int about, int least, int most) {
@@ -109,12 +113,22 @@ uint16 Mods_Price(int seller, uint16 price) {
   }
   if (!Mods_Wants(kModHook_Price)) {
     g_agreed &= ~bit;
+    g_named &= ~bit;
     return price;
   }
-  if (!(g_asked_now & bit)) g_price[seller] = (uint16)Answer(kModHook_Price, price, seller, 0, kMostRupees);
+  if (!((g_asked_now | g_named) & bit)) g_price[seller] = (uint16)Answer(kModHook_Price, price, seller, 0, kMostRupees);
   g_asked_now |= bit;
   g_agreed |= bit;
   return g_price[seller];
+}
+
+uint16 Mods_NamePrice(int seller, uint16 price) {
+  uint8 bit = (uint8)(1 << seller);
+  g_named &= ~bit;
+  g_asked_now &= ~bit;
+  uint16 named = Mods_Price(seller, price);
+  g_named |= bit;
+  return named;
 }
 
 uint8 Mods_WalkSpeed(uint8 vel) {
@@ -145,9 +159,20 @@ uint8 Mods_Sound(int channel, uint8 raw) {
   return known ? (uint8)((raw & ~kSoundBits) | answer) : raw;
 }
 
+int Mods_GoodPrice(int good, int price) {
+  return Mods_Wants(kModHook_Shop) ? Answer(kModHook_Shop, price, good, 0, kMostRupees) : price;
+}
+
 int Mods_ShopPrice(int k, int price) {
-  if (!Mods_Wants(kModHook_Shop)) return price;
-  return Answer(kModHook_Shop, price, sprite_type[k] << 8 | sprite_subtype2[k], 0, kMostRupees);
+  return Mods_GoodPrice(sprite_type[k] << 8 | sprite_subtype2[k], price);
+}
+
+int Mods_Talk(int person, int line) {
+  return Mods_Wants(kModHook_Talk) ? Mods_Ask(kModHook_Talk, line, person) : line;
+}
+
+void Mods_Found(int item) {
+  if (Mods_Wants(kModHook_Found)) Mods_Ask(kModHook_Found, kModItem_First + item, 0);
 }
 
 // A chest that stays shut says so with the sign bit, and no mod opens it. An item the game has no entry

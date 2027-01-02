@@ -11,6 +11,8 @@ interface ProofMod {
   settings: ModSettings;
   lines: Readonly<Record<string, number>>;
   rooms: Readonly<Record<string, number>>;
+  people: Readonly<Record<string, number>>;
+  items: Readonly<Record<string, number>>;
 }
 
 interface ProofMods {

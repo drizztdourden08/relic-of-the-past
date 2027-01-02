@@ -19,7 +19,7 @@ const SETUP_CALLS: readonly string[] = [
   'WasmSetGroveBallRules', 'WasmSetGroveGames', 'WasmSetGrovePotRules', 'WasmSetGrovePrizeEvery', 'WasmSetHandheldOption', 'WasmSetHarmRules', 'WasmSetHostGateWord',
   'WasmSetJapaneseGraphic', 'WasmSetMazeFinds', 'WasmSetMazeMoves', 'WasmSetMazeRace', 'WasmSetMazeTiles', 'WasmSetMedallionGates',
   'WasmSetMinigameChests', 'WasmSetMinigameItem', 'WasmSetMinigameList', 'WasmSetMinigamePrices', 'WasmSetMinigamePrizeOverride',
-  'WasmSetModHooks', 'WasmSetModLines', 'WasmSetModRooms', 'WasmSetModSprite', 'WasmSetModTable',
+  'WasmSetModHooks', 'WasmSetModAnswers', 'WasmSetModEnemies', 'WasmSetModItems', 'WasmSetModLines', 'WasmSetModPeople', 'WasmSetModRooms', 'WasmSetModSprite', 'WasmSetModTable',
   'WasmSetNpcGrantOverride', 'WasmSetNpcGrantSpriteOverride', 'WasmSetOneHit', 'WasmSetOpenStart', 'WasmSetOpenWorld', 'WasmSetOriginalQuirks',
   'WasmSetPalaceGateOpen', 'WasmSetPlayTogether', 'WasmSetPondAwardMessage', 'WasmSetPondClosedMessage', 'WasmSetPondDemandLines',
   'WasmSetPondPrize', 'WasmSetPondThrow', 'WasmSetProgressiveIndependent', 'WasmSetProgressiveTiers', 'WasmSetRetroBow', 'WasmSetRetroShelf',

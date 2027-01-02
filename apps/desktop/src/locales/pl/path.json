@@ -54,6 +54,9 @@
   "news.key": "Najpierw potrzebujesz klucza.",
   "news.work": "Droga jest tu zamknięta. Można ją otworzyć.",
   "news.work-ahead": "Droga jest zamknięta dalej. Można ją otworzyć.",
+  "news.pegs": "Te bloki są podniesione. Uderz w kryształowy przełącznik.",
+  "news.switch": "Przełącznik w podłodze otwiera drogę.",
+  "news.room": "Coś w tym pomieszczeniu otwiera drogę.",
   "news.small-key": "Na tej drodze brakuje małego klucza: {place}.",
   "news.big-key": "Na tej drodze brakuje dużego klucza: {place}."
 }

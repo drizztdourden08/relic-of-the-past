@@ -55,8 +55,7 @@ static bool StandsInOne(void) {
 
 static bool EntersByOne(void) {
   return Mods_EverHadRooms() && main_module_index == kModule_EnterRoom && submodule_index == 0 && WORD(death_var4) == 0
-      && which_entrance >= kEntranceData_rooms_SIZE / sizeof(uint16)
-      && !(which_entrance == kBeeShop_Entrance && BeeShop_IsOpen());
+      && which_entrance >= kEntranceData_rooms_SIZE / sizeof(uint16) && which_entrance != kEntrance_BeeShop;
 }
 
 void MissingRoom_FrameStart(void) {

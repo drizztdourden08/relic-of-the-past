@@ -2,6 +2,7 @@
 import { mkdir, readdir, readFile } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
 import { wholeGuide } from '../guide/whole-guide';
+import { drawnPictures } from '../drawing/drawn-pictures';
 import { writeFiles } from '../files/write-files';
 import type { Kind } from '../kinds/kind.type';
 import { kindOf } from '../kinds/kind-of';
@@ -35,16 +36,23 @@ const manifestText = (text: string, id: string, { values }: Options): string => 
   return `${JSON.stringify(changed, null, 2)}\n`;
 };
 
+const givenPack = async (name: string, pack: string): Promise<[path: string, bytes: Uint8Array]> => {
+  const path = PACK_FILE[name];
+  if (path === undefined) throw new UseError(`The kind "${name}" takes no --pack.`);
+  const bytes = await readFile(pack).catch(() => { throw new UseError(`There is no file ${pack}.`); });
+  return [path, new Uint8Array(bytes)];
+};
+
 const modFiles = async ({ name, files }: Kind, id: string, options: Options): Promise<Map<string, string | Uint8Array>> => {
   const pack = options.values.get('pack');
   if (pack === undefined && NEEDS_PACK.has(name)) throw new UseError(`The kind "${name}" needs a pack from the app. Export it there, then add --pack <file>. See: rotp-mod guide content`);
-  const packFile = PACK_FILE[name];
-  if (pack !== undefined && packFile === undefined) throw new UseError(`The kind "${name}" takes no --pack.`);
-  const own = new Map<string, string | Uint8Array>([...files].filter(([path]) => pack === undefined || !PACK_PATH_RE.test(path)));
-  own.set('mod.json', manifestText(files.get('mod.json') ?? '{}', id, options));
-  if (pack !== undefined && packFile !== undefined) own.set(packFile, new Uint8Array(await readFile(pack).catch(() => { throw new UseError(`There is no file ${pack}.`); })));
-  else if (name === 'music') own.set(`${packFile ?? ''}/tone.wav`, tone());
-  return own;
+  const given = pack === undefined ? [] : [await givenPack(name, pack)];
+  const made: [string, Uint8Array][] = name === 'music' && pack === undefined ? [[`${PACK_FILE.music ?? ''}/tone.wav`, tone()]] : [];
+  return new Map<string, string | Uint8Array>([
+    ...[...files].filter(([path]) => pack === undefined || !PACK_PATH_RE.test(path)),
+    ['mod.json', manifestText(files.get('mod.json') ?? '{}', id, options)],
+    ...drawnPictures(files), ...given, ...made,
+  ]);
 };
 
 const newMod = async (given: readonly string[]): Promise<number> => {
@@ -57,9 +65,10 @@ const newMod = async (given: readonly string[]): Promise<number> => {
   await refuseFull(root);
   const files = await modFiles(kind, id, options);
   await mkdir(root, { recursive: true });
-  await writeFiles(root, new Map([...files, ['types/rotp-mod.d.ts', typesText()], ['jsconfig.json', JS_CONFIG], ['.gitignore', GIT_IGNORE], ['GUIDE.md', wholeGuide()]]));
+  files.set('GUIDE.md', wholeGuide());
+  await writeFiles(root, new Map([...files, ['types/rotp-mod.d.ts', typesText()], ['jsconfig.json', JS_CONFIG], ['.gitignore', GIT_IGNORE]]));
   say(`A new mod of the kind "${kind.name}" is in ${root}:`);
-  for (const name of [...files.keys(), 'GUIDE.md']) say(`  ${name}`);
+  for (const name of files.keys()) say(`  ${name}`);
   say(`Next: rotp-mod check ${folder}`);
   if (!options.values.has('from')) say(`Other kinds with --from: ${KIND_ORDER.slice(1).join(', ')}`);
   return 0;

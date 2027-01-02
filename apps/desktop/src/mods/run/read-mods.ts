@@ -1,5 +1,5 @@
 /* @layer renderer-app @kind logic */
-import { aboutMod, changesTexts, claimsOfMod, listMods, prepareContent } from '@rotp/mods';
+import { aboutMod, changesTexts, claimsOfMod, listMods, prepareContent, problemOf } from '@rotp/mods';
 import type { ModContent, ReadMod } from '@rotp/mods';
 import { changeText } from '@app/storage/assets-store';
 import { platformFiles } from '@app/storage/platform-files';
@@ -15,7 +15,7 @@ const withContent = async (one: ReadMod, prepares: boolean): Promise<{ one: Read
     const prepare = (): Promise<ModContent> => prepareContent(files, one.mod);
     return { one, content: await (await changesTexts(files, one.mod) ? changeText(prepare) : prepare()) };
   } catch (error) {
-    return { one: { ok: false, id: one.id, problem: { kind: 'bad-content', detail: error instanceof Error ? error.message : String(error) } }, content: null };
+    return { one: { ok: false, id: one.id, problem: problemOf(error) }, content: null };
   }
 };
 

@@ -3,9 +3,9 @@ import type { PathNews } from '@app/stores/path-guide-store';
 import { LEAST_CELLS } from './path-guide.constants';
 import type { PathLeg } from './path-guide.type';
 
-const closedNews = ({ workAt, lock }: PathLeg): PathNews => {
+const closedNews = ({ workAt, lock, shut }: PathLeg): PathNews => {
   if (lock) return lock.isBig ? 'big-key' : 'small-key';
-  return workAt === null ? 'work-ahead' : 'work';
+  return workAt === null ? 'work-ahead' : shut ?? 'work';
 };
 
 const fliesFirst = ({ landing, workAt, lock }: PathLeg): boolean => landing !== null && workAt === null && lock === null;

@@ -1,12 +1,13 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useMemo, useState } from 'react';
-import { toast, useT } from '@drizztdourden08/brock-react';
+import { toast, useT, useText } from '@drizztdourden08/brock-react';
 import type { ModRowButton, ModRowNote } from '@app/compounds/ModRow';
 import { showSpritePacks } from '@app/mods/content/show-sprite-packs';
 import { goBackMod } from '@app/mods/install/go-back-mod';
 import { takeAwayMod } from '@app/mods/install/take-away-mod';
 import { turnMod } from '@app/mods/install/turn-mod';
 import { swapMods } from '@app/mods/order/swap-mods';
+import { reasonText } from '@app/mods/text/reason-text';
 import type { FoundModRowProps, RowTools } from '../ModsPage.type';
 import type { RowNote } from './mod-list.type';
 
@@ -18,11 +19,12 @@ const actionOf = ({ id, t, onTake }: RowTools, { swapWith, showsSprites, offers 
 
 const useModRowActions = ({ mod: { id, manifest: { name } }, place, count, notes, earlier, onSwapNext, onTake }: FoundModRowProps) => {
   const t = useT();
+  const text = useText();
   const [removing, setRemoving] = useState(false);
 
   const fail = useCallback((error: unknown): void => {
-    toast(t('mods:install-failed', { name, reason: error instanceof Error ? error.message : String(error) }), { variant: 'danger' });
-  }, [name, t]);
+    toast(t('mods:install-failed', { name, reason: text(reasonText(error)) }), { variant: 'danger' });
+  }, [name, t, text]);
 
   const buttons = useMemo((): ModRowButton[] => {
     const order: ModRowButton[] = place === null || count < 2 ? [] : [

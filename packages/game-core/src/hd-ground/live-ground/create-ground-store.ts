@@ -5,7 +5,7 @@ import type { GroundParts } from '../ground-surfaces';
 import { roomInSteps } from '../room-floors';
 import { changedCells } from './changed-cells';
 import { isMarked } from './is-marked';
-import { ALL_PARTS, KEPT_GROUNDS, PART_NAMES, STEP_BUDGET_MS } from './live-ground.constants';
+import { ALL_PARTS, KEPT_GROUNDS, PART_NAMES } from './live-ground.constants';
 import type { BuildLand, ComingGround, GroundStore, KnownGround } from './live-ground.type';
 import { markOf } from './mark-of';
 import { movesBlocksOnly } from './moves-blocks-only';
@@ -31,9 +31,9 @@ const createGroundStore = (): GroundStore => {
       const rest = now.known.filter(({ place }) => !wanted.includes(place.key)).slice(-KEPT_GROUNDS);
       if (rest.length > 0) now.known = now.known.filter((known) => rest.includes(known) || wanted.includes(known.place.key));
     },
-    goOn: () => {
+    goOn: (budgetMs) => {
       if (!now.coming) return;
-      const { land: { key, home }, mark, next } = now.coming, end = performance.now() + STEP_BUDGET_MS;
+      const { land: { key, home }, mark, next } = now.coming, end = performance.now() + budgetMs;
       let ground = next();
       while (!ground && performance.now() < end) ground = next();
       if (!ground) return;

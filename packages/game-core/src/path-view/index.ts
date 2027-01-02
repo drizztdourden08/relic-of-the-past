@@ -9,5 +9,6 @@ export { readPathField } from './read-path-field';
 export { readPathHud } from './read-path-hud';
 export { readPathLayout } from './read-path-layout';
 export { readPathRoomSecret } from './read-path-room-secret';
+export { readPathRoomTiles } from './read-path-room-tiles';
 export { readPathSave } from './read-path-save';
 export { setPathView } from './set-path-view';

@@ -52,12 +52,13 @@ enum { kLightOwner_Others = 129 };
 
 // |ground| is the row the game's own oval says the character stands on, or -1 without an oval. The oval
 // is as wide as the character, without what it holds. |under| is 1 while the picture covers
-// its feet: a guard below a walkway, Link inside a doorway.
+// its feet: a guard below a walkway, Link inside a doorway. |hidden| is 1 for the player whose body the game
+// does not draw while his shadow stays (light_hidden.h).
 typedef struct LightCast {
   int16 kind, id, slot, height;
   int16 left, right, top, bottom;
   int16 ground, oval_left, oval_right;
-  int16 under;
+  int16 under, hidden;
 } LightCast;
 
 extern uint16 g_light_scene_flags;
@@ -83,6 +84,8 @@ void LightCast_End(struct Ppu *ppu);
 // The cast number of an OAM slot, 1 and up, or kLightCast_None.
 uint8 LightCast_OfSlot(int slot);
 void LightCast_Grow(uint8 cast, int x, int y, bool is_covered);
+// The number of the player while he is hidden, or kLightCast_None.
+uint8 LightCast_Hidden(void);
 const LightCast *LightCast_All(int *count);
 
 #endif  // GAME_HOOKS_LIGHT_SCENE_H

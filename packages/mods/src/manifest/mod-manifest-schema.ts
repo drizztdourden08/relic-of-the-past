@@ -1,6 +1,7 @@
 /* @layer packages @kind logic */
 import { RULE_HOOKS } from '@rotp/mod-rules';
 import { z } from 'zod';
+import { TABLE_NAMES } from '../tables/mod-tables.constants';
 import {
   MOD_ACTION_PLACES, MOD_API_VERSION, MOD_COLOUR_RE, MOD_FILE_RE, MOD_FORMAT, MOD_FORMAT_VERSION, MOD_HOST_RE, MOD_HUD_FILE_RE, MOD_HUD_SPOTS, MOD_ICON_RE, MOD_ID_RE, MOD_KEY_RE, MOD_LANGUAGE_RE,
   MOD_LEVELS, MOD_LIST_LIMITS, MOD_PACK_RE, MOD_PICTURE_RE, MOD_PLACES, MOD_TEXT_LIMITS, MOD_VALUE_RE, MOD_VERSION_RE,
@@ -91,6 +92,9 @@ const modManifestSchema = z.strictObject({
   needs: z.array(need).max(MOD_LIST_LIMITS.needs).default([]),
   texts: z.array(z.string().regex(MOD_LANGUAGE_RE)).default([]),
   rooms: z.array(key).max(MOD_LIST_LIMITS.rooms).default([]),
+  items: z.array(key).max(MOD_LIST_LIMITS.items).default([]),
+  people: z.array(key).max(MOD_LIST_LIMITS.people).default([]),
+  tables: z.array(z.enum(TABLE_NAMES)).default([]),
   lines: z.array(z.string().regex(MOD_LANGUAGE_RE)).default([]),
 });
 

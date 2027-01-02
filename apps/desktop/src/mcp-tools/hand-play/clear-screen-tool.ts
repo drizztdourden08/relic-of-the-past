@@ -8,13 +8,13 @@ import { UNTOUCHABLE, KILL_ROUND_FRAMES, KILL_ROUNDS, NO_COMBAT_CHEATS } from '.
 import { isWallmasterHold } from './is-wallmaster-hold';
 import { killRounds } from './kill-rounds';
 import { liveDrops } from './live-drops';
+import { liveName } from './live-name';
 import { openPlay } from './open-play';
 import { passFade } from './pass-fade';
-import { spriteName } from './sprite-name';
 import { withPad } from './with-pad';
 
-const briefOf = ({ slot, type, world, health, immune, asleep, boss }: LiveSprite): object =>
-  ({ slot, type, name: spriteName(type), world, health, immune, asleep, boss });
+const briefOf = (core: DevCore, { slot, type, world, health, immune, asleep, boss }: LiveSprite): object =>
+  ({ slot, type, name: liveName(core, { slot, type }), world, health, immune, asleep, boss });
 
 const fightersOf = (core: DevCore): LiveSprite[] =>
   readLiveSprites(core).filter((sprite) => sprite.hostile || sprite.asleep || sprite.boss);
@@ -46,8 +46,8 @@ const clearScreenTool = defineMcpTool({
       cleared: after.length === 0,
       partial: settled < KILL_ROUNDS * KILL_ROUND_FRAMES,
       settledFrames: settled,
-      killed: before.filter((sprite) => !isAlive(sprite)).map(briefOf),
-      survivors: after.map((sprite) => ({ ...briefOf(sprite), ...(sprite.immune ? { why: UNTOUCHABLE } : {}) })),
+      killed: before.filter((sprite) => !isAlive(sprite)).map((sprite) => briefOf(core, sprite)),
+      survivors: after.map((sprite) => ({ ...briefOf(core, sprite), ...(sprite.immune ? { why: UNTOUCHABLE } : {}) })),
       drops: liveDrops(core),
     };
   })),
