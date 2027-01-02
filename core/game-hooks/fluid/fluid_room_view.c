@@ -11,16 +11,46 @@ FluidRect Fluid_RoomRect(uint16 room) {
   return (FluidRect){ (room & 15) * kFluid_AreaPixels, (room >> 4) * kFluid_AreaPixels, kFluid_AreaPixels, kFluid_AreaPixels };
 }
 
-// A wall can divide a room into halves that are strange to each other. On the way from one into the other both are
-// there.
+// A wall can divide a room into halves that are strange to each other. On the way in from another room only the half
+// he comes into counts: the other one may be a place of its own, or a leftover of the building blocks that no way in
+// the game leads to. The half he walks out of stays uncovered by itself (fluid_sight.c).
 FluidRect Fluid_ShownPart(void) {
   const FluidRect room = Fluid_RoomRect(dungeon_room_index);
-  if (Fluid_IsWalkingIn() || Fluid_ShowsWholeRoom()) return room;
+  if (Fluid_ShowsWholeRoom()) return room;
   const int across = quadrant_fullsize_x >> 1, down = quadrant_fullsize_y >> 1;
   const int left = clampi(room_bounds_x.v[across], room.x, room.x + room.w), top = clampi(room_bounds_y.v[down], room.y, room.y + room.h);
   const int right = clampi(room_bounds_x.v[across + 2] + kPictureWidth, left, room.x + room.w);
   const int bottom = clampi(room_bounds_y.v[down + 2] + kPictureHeight, top, room.y + room.h);
   return (FluidRect){ left, top, right - left, bottom - top };
+}
+
+// Whether the game's camera goes from this quarter into the one beside it (or above or below it): no wall stands
+// between them. The same question Dungeon_AdjustForRoomLayout asks for the quarter Link is in.
+static bool IsOpenBeside(int quarter, bool across) {
+  const uint8 forced = across ? (uint8)dung_unk2 : (uint8)(dung_unk2 >> 8), blown = across ? dung_blastwall_flag_x : dung_blastwall_flag_y;
+  const uint8 flags = kLayoutQuadrantFlags[(dung_layout_and_starting_quadrant & ~3) | quarter];
+  const int half = across ? quarter & 1 : quarter >> 1;
+  return forced || blown || !(flags & ((across ? 1 : 4) << half));
+}
+
+uint32 Fluid_JoinedQuarters(int quarter) {
+  uint32 joined = 1u << quarter;
+  for (int pass = 0; pass < 3; pass++)
+    for (int q = 0; q < 4; q++) {
+      if (!(joined & (1u << q))) continue;
+      if (IsOpenBeside(q, true)) joined |= 1u << (q ^ 1);
+      if (IsOpenBeside(q, false)) joined |= 1u << (q ^ 2);
+    }
+  return joined;
+}
+
+FluidRect Fluid_JoinedPart(void) {
+  const FluidRect room = Fluid_RoomRect(dungeon_room_index);
+  const uint32 joined = Fluid_JoinedQuarters(link_quadrant_x | link_quadrant_y);
+  const int left = joined & 0x5 ? 0 : 1, right = joined & 0xa ? 2 : 1, top = joined & 0x3 ? 0 : 1, bottom = joined & 0xc ? 2 : 1;
+  const uint32 boxed = (left ? 0xa : right == 1 ? 0x5 : 0xf) & (top ? 0xc : bottom == 1 ? 0x3 : 0xf);
+  if (boxed != joined) return Fluid_ShownPart();
+  return (FluidRect){ room.x + left * room.w / 2, room.y + top * room.h / 2, (right - left) * room.w / 2, (bottom - top) * room.h / 2 };
 }
 
 typedef struct {

@@ -93,10 +93,14 @@ static bool Meets(FluidRect a, FluidRect b) {
   return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 }
 
-static void Uncover(int quarter, uint32 since) {
-  if (s_quarter_seen[quarter]) return;
-  s_quarter_seen[quarter] = true;
-  s_quarter_since[quarter] = since;
+// What no wall divides from it comes along, or the black would cut a cave in two where the eye sees none.
+static uint32 Uncover(int quarter, uint32 since) {
+  const uint32 joined = Fluid_JoinedQuarters(quarter);
+  for (int q = 0; q < 4; q++) {
+    if (!(joined & (1u << q)) || s_quarter_seen[q]) continue;
+    s_quarter_seen[q] = true, s_quarter_since[q] = since;
+  }
+  return joined;
 }
 
 // A way in the wall between two halves of the room.
@@ -115,11 +119,14 @@ static FluidRect Picture(void) {
   return (FluidRect){ x - ppu->extraLeftRight, y - ppu->extraTopBottom, 256 + 2 * ppu->extraLeftRight, 240 + 2 * ppu->extraTopBottom };
 }
 
-// The half he stands in, and whatever the game's own frame shows: in two rooms it stands across both halves.
-static void NoteOwnHalf(uint32 since) {
+// The half he stands in, and whatever the game's own frame shows: in two rooms it stands across both halves. Gives
+// back the quarters.
+static uint32 NoteOwnHalf(uint32 since) {
+  uint32 own = 0;
   const FluidRect shown = Fluid_ShownPart(), frame = { BG2HOFS_copy2 + kSlack, BG2VOFS_copy2 + kSlack, 256 - 2 * kSlack, 224 - 2 * kSlack };
   for (int q = 0; q < 4; q++)
-    if (Meets(shown, QuarterRect(q)) || Meets(frame, QuarterRect(q))) Uncover(q, since);
+    if (Meets(shown, QuarterRect(q)) || Meets(frame, QuarterRect(q))) own |= Uncover(q, since);
+  return own;
 }
 
 // The new half is there at once when it was uncovered before he went in, and comes out of the black otherwise.
@@ -140,10 +147,10 @@ void Fluid_SightFrame(void) {
   }
   if (s_room != dungeon_room_index) Fluid_SightEnter(-1, (FluidRect){ 0 });
   if (main_module_index != MODULE_DUNGEON || submodule_index != 0) return;
-  FluidRect picture = Picture(), own = Fluid_ShownPart();
-  NoteOwnHalf(Fluid_ShownFrames());
+  const FluidRect picture = Picture();
+  const uint32 own = NoteOwnHalf(Fluid_ShownFrames());
   for (int q = 0; q < 4; q++)
-    if (!Meets(own, QuarterRect(q)) && !Meets(picture, QuarterRect(q))) s_quarter_seen[q] = false;
+    if (!(own & (1u << q)) && !Meets(picture, QuarterRect(q))) s_quarter_seen[q] = false;
   for (int i = 0; i < kFluid_Sides; i++)
     if (s_side[i].ready && !Meets(picture, s_side[i].part)) s_side[i].seen = s_side[i].ready = false;
   if (Fluid_ShownFrames() % kLookEvery || (hdr_dungeon_dark_with_lantern && !Fluid_LightDrawsDark()) || Fluid_IsWalkingIn()) return;

@@ -172,7 +172,7 @@ int WasmFluidSleepInRoom(int side) {
   for (; frames < kMostLoading && submodule_index != 0; frames++) ZeldaRunFrame(0);
   s_loading = false;
   if (main_module_index != MODULE_DUNGEON || submodule_index != 0) return -1;
-  FluidRect part = Fluid_ShownPart();
+  FluidRect part = Fluid_JoinedPart();
   s_part[0] = part.x, s_part[1] = part.y, s_part[2] = part.w, s_part[3] = part.h;
   FallAsleep(kSleep_Ahead);
   return kFluid_RoomPlace | dungeon_room_index;
