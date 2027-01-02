@@ -4,6 +4,7 @@ import { assignmentHold } from './assignment-hold';
 import { createHoldWatch } from './hold-second';
 import { isMap } from './is-map';
 import { menuControls } from './menu-controls';
+import { movingTap } from './moving-tap';
 import { NO_TILT } from './menu-presses.constants';
 import { stickTilt } from './stick-tilt';
 import type { ExtraVerbUse, MenuReader } from '@rotp/input-mapping';
@@ -47,7 +48,7 @@ const createMenuReader = (input: MenuReaderInput): MenuReader => {
     const tapped = controls.filter((_, i) => down[i] && !before[i]);
     const nowMs = performance.now();
     for (const control of tapped) {
-      if (!assignment.start(control, nowMs)) watch.tap(control, nowMs, holds);
+      if (!assignment.start(control, nowMs)) watch.tap(movingTap(control), nowMs, holds);
     }
     assignment.step(pressed, nowMs);
     watch.step(pressed.some(isMap), nowMs);

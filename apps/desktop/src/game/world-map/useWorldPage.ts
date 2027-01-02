@@ -23,7 +23,7 @@ import type { WorldMapSight } from '@rotp/game-core';
 import type { WorldPage } from './world-page.type';
 
 const useWorldPage = (): WorldPage | null => {
-  const { hasOwnMaps, movesMapWater, hidesUnseenMap, mapPins } = useHudSettingsStore();
+  const { hasOwnMaps, movesMapWater, hidesUnseenMap, mapPins, isBirdByNumber } = useHudSettingsStore();
   const isInDungeon = useGameUIStore((s) => mapPlaceOf(s.map).kind === 'dungeon');
   const isOn = hasOwnMaps && !isInDungeon;
   const save = useMapFacts(isOn)?.save ?? null;
@@ -45,7 +45,7 @@ const useWorldPage = (): WorldPage | null => {
     const isBirdAsked = landing !== null;
     const sight = (): WorldMapSight => worldSight(look ?? startOf(marks), zoom);
     return {
-      numbers: worldNumbers({ save, here, side, zoom, hasCursor: cursor !== null, landings: isBirdAsked ? landings : null }),
+      numbers: worldNumbers({ save, here, side, zoom, hasCursor: cursor !== null, isByNumber: isBirdByNumber, landings: isBirdAsked ? landings : null }),
       view: {
         pictures, side, hidden: hiddenScreens(save, side, hidesUnseenMap), quality: 'full', movesWater: movesMapWater, pictureOf,
         pins: pinsOf(mapPins, side), sight, marks, cursor, nameAt, places,
@@ -53,7 +53,7 @@ const useWorldPage = (): WorldPage | null => {
       },
     };
   }, [
-    cursor, here, hidesUnseenMap, landing, landings, lists, look, mapPins, movesMapWater, nameAt, pictureOf, pictures, places, save, side, zoom,
+    cursor, here, hidesUnseenMap, isBirdByNumber, landing, landings, lists, look, mapPins, movesMapWater, nameAt, pictureOf, pictures, places, save, side, zoom,
   ]);
 };
 

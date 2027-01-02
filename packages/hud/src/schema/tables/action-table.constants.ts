@@ -117,6 +117,9 @@ const ACTION_TABLE: HudActionTable = {
       by: { type: 'step', group: 'buttons', required: true, default: 1, label: { key: 'hud:schema.action.by' } },
     },
   },
+  'landing-order': {
+    label: { key: 'hud:schema.action.landing-order' }, note: { key: 'hud:schema.action.landing-order.note' }, fields: {},
+  },
   fly: {
     label: { key: 'hud:schema.action.fly' }, note: { key: 'hud:schema.action.fly.note' }, fields: {},
   },

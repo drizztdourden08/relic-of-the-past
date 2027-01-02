@@ -2,6 +2,7 @@
 import type { ButtonMapping } from '@rotp/game-data';
 import type { StreamSlices } from '@rotp/stream-views';
 import { getInputManager } from '@app/input/input-manager/get-input-manager';
+import { gameButtonMappings } from '@app/input/game-buttons';
 import { mappingIcon } from '@app/input/mapping-icon';
 import { gameI18n } from '@app/shell/game-locale';
 import { useShownSavesStore } from '@app/stores/shown-saves-store';
@@ -13,7 +14,7 @@ import { readStreamLetters } from './read-stream-letters';
 const buttonsNow = (): ButtonMapping[] => {
   const manager = getInputManager();
   const devices = manager.getDevices();
-  return (manager.getProfile()?.mappings ?? []).map((mapping) => {
+  return gameButtonMappings(manager.getProfile()).map((mapping) => {
     const icon = mappingIcon(mapping, mapping.binding, devices);
     return { snesButton: mapping.snesButton, binding: mapping.binding, icon: icon && { ...icon, path: null } };
   });

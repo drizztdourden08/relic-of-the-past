@@ -65,7 +65,8 @@ const HANDLERS: Handlers = {
   'step-zoom': ({ by }, { moment: { state } }) => ({ state, effect: { do: 'step-zoom', by } }),
   'set-pin': (_action, { moment: { state } }) => ({ state, effect: { do: 'set-pin' } }),
   'other-world': (_action, { moment: { state } }) => ({ state, effect: { do: 'other-world' } }),
-  'step-landing': ({ by }, { moment: { state } }) => ({ state, effect: { do: 'step-landing', by } }),
+  'step-landing': ({ by }, { moment: { state } }, { press: { on } }) => ({ state, effect: { do: 'step-landing', by, way: on } }),
+  'landing-order': (_action, { moment: { state } }) => ({ state, effect: { do: 'landing-order' } }),
   fly: (_action, { moment: { state } }) => ({ state, effect: { do: 'fly' } }),
   'file-line': ({ line }, { moment: { state } }, { scope }) => (
     { state, effect: { do: 'file-line', line: resolveValue(line, scope.numbers) } }

@@ -28,6 +28,7 @@ const syncHudStore = (s: GameSettings): void => {
     movesMapWater: s.worldMapWater,
     hidesUnseenMap: s.worldMapClouds,
     mapPins: s.worldMapPins,
+    isBirdByNumber: s.birdMapByNumber,
     hasOwnMaps: !vanilla && s.mapMemory && s.hudMaps === 'hud',
     showMaxInYellow: s.showMaxItemsInYellow,
     pauseWords: !vanilla && s.langPauseWords,

@@ -36,6 +36,7 @@ type HudAction =
   | { do: 'set-pin' }
   | { do: 'other-world' }
   | { do: 'step-landing'; by: 1 | -1 }
+  | { do: 'landing-order' }
   | { do: 'fly' }
   | { do: 'file-line'; line: Value }
   | { do: 'letter' }

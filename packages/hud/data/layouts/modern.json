@@ -4082,6 +4082,8 @@
       {"id": "log", "title": {"words": {"en": "Map & Log", "de": "Karte & Notizen", "es": "Mapa y diario", "fr": "Carte et journal", "it": "Mappa e diario", "ja": "地図と記録", "nl": "Kaart en logboek", "pl": "Mapa i dziennik", "pt": "Mapa e diário", "sv": "Karta och logg"}},
           "presses": [
             {"on": "confirm", "act": {"do": "fly"}, "when": "bird_asked == 1", "hint": {"words": {"en": "Fly", "de": "Fliegen", "es": "Volar", "fr": "Voler", "it": "Vola", "ja": "飛ぶ", "nl": "Vliegen", "pl": "Leć", "pt": "Voar", "sv": "Flyg"}}},
+            {"on": "face-top", "act": {"do": "landing-order"}, "when": "bird_asked == 1 and bird_by_number == 0", "hint": {"words": {"en": "By number", "de": "Nach Nummer", "es": "Por número", "fr": "Par numéro", "it": "Per numero", "ja": "番号順", "nl": "Op nummer", "pl": "Wg numeru", "pt": "Por número", "sv": "Efter nummer"}}},
+            {"on": "face-top", "act": {"do": "landing-order"}, "when": "bird_asked == 1 and bird_by_number == 1", "hint": {"words": {"en": "By direction", "de": "Nach Richtung", "es": "Por dirección", "fr": "Par direction", "it": "Per direzione", "ja": "方向で選ぶ", "nl": "Op richting", "pl": "Wg kierunku", "pt": "Por direção", "sv": "Efter riktning"}}},
             {"on": "left", "act": {"do": "step-landing", "by": -1}, "when": "bird_asked == 1"},
             {"on": "up", "act": {"do": "step-landing", "by": -1}, "when": "bird_asked == 1"},
             {"on": "right", "act": {"do": "step-landing", "by": 1}, "when": "bird_asked == 1"},

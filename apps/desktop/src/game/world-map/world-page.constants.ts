@@ -17,6 +17,10 @@ const PIN_REACH = 8;
 
 const BIRD_REACH = 14;
 
+const ACROSS_COST = 2;
+
+const WAYS: Readonly<Record<string, readonly [number, number]>> = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
+
 const PIN_COLOUR = '#e0524a';
 
 const PIN_PARTS = 10;
@@ -24,5 +28,5 @@ const PIN_PARTS = 10;
 const MOST_PINS = 40;
 
 export {
-  BIRD_REACH, DARK_AREA, GAME_PIXELS, LAND_END, LAND_START, MAP_MIDDLE, MOST_PINS, NO_SPOT, PIN_COLOUR, PIN_PARTS, PIN_REACH, WHOLE_MAP,
+  ACROSS_COST, BIRD_REACH, DARK_AREA, GAME_PIXELS, LAND_END, LAND_START, MAP_MIDDLE, MOST_PINS, NO_SPOT, PIN_COLOUR, PIN_PARTS, PIN_REACH, WAYS, WHOLE_MAP,
 };

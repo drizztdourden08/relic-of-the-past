@@ -2,9 +2,10 @@
 import { wasmHostBirdChoose } from '@rotp/game-core';
 import type { HudWorldEffect } from '@rotp/hud';
 import { useWorldMapStore } from '@app/stores/world-map-store';
-import { nextLanding } from './next-landing';
+import { flipLandingOrder } from './flip-landing-order';
 import { otherSide } from './other-side';
 import { pressPin } from './press-pin';
+import { steppedLanding } from './stepped-landing';
 
 const turnToOther = (): void => {
   const { side, here, landing, landings, chooseLanding, showSide } = useWorldMapStore.getState();
@@ -24,10 +25,11 @@ const pinAtCursor = (): void => {
 const turnWorldPage = (effect: HudWorldEffect): void => {
   if (effect.do === 'set-pin') return pinAtCursor();
   if (effect.do === 'other-world') return turnToOther();
+  if (effect.do === 'landing-order') return flipLandingOrder();
   const { side, here, landing, landings, chooseLanding } = useWorldMapStore.getState();
   if (landing === null) return;
   const shown = side ?? here;
-  if (effect.do === 'step-landing') return chooseLanding(nextLanding(landings[shown], landing, effect.by), side);
+  if (effect.do === 'step-landing') return chooseLanding(steppedLanding(landings[shown], landing, effect), side);
   wasmHostBirdChoose(landing, shown);
 };
 

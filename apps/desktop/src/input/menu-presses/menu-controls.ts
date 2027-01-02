@@ -1,11 +1,9 @@
 /* @layer renderer-lib @kind logic */
 import { sameControl } from '@rotp/input-mapping';
-import { FIXED_PRESSES, MOVE_PRESSES } from './menu-presses.constants';
+import { MOVE_PRESSES } from './menu-presses.constants';
 import { pressBindings } from './press-bindings';
 import type { ExtraVerbUse } from '@rotp/input-mapping';
 import type { MenuControl } from './menu-presses.type';
-
-const isFixed = ({ presses }: MenuControl): boolean => presses.some(press => FIXED_PRESSES.includes(press));
 
 const acceptsPress = (control: MenuControl, press: MenuControl['presses'][number], navigatePad: boolean): boolean =>
   !control.presses.includes(press) && !(navigatePad && control.presses.some(on => MOVE_PRESSES.includes(on)));
@@ -28,7 +26,7 @@ const menuControls = (use: ExtraVerbUse, navigatePad = false): MenuControl[] => 
     const at = controlAt(binding);
     const found = controls[at];
     if (!found) controls.push({ binding, presses: [], slot: index });
-    else if (!isFixed(found)) controls[at] = { ...found, slot: index };
+    else if (!found.presses.includes('pause')) controls[at] = { ...found, slot: index };
   }
 
   return controls;

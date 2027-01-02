@@ -11,6 +11,7 @@ const performMapEffect = (effect: HudMapEffect | HudWorldEffect): void => {
     case 'set-pin':
     case 'other-world':
     case 'step-landing':
+    case 'landing-order':
     case 'fly': return turnWorldPage(effect);
   }
 };

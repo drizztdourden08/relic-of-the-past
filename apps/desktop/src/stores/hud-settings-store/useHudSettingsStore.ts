@@ -24,6 +24,7 @@ const useHudSettingsStore = create<HudSettingsStore>()((set) => ({
   movesMapWater: true,
   hidesUnseenMap: false,
   mapPins: [],
+  isBirdByNumber: false,
   setHudSettings: (patch) => set(patch),
 }));
 

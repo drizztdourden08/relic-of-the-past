@@ -45,6 +45,7 @@ interface HudSettings extends MinimapSettings {
   worldMapWater: boolean;
   worldMapClouds: boolean;
   worldMapPins: WorldMapPin[];
+  birdMapByNumber: boolean;
   mapMemory: boolean;
   glowingFileFairy: boolean;
   fileSelectLook: FileSelectLook;

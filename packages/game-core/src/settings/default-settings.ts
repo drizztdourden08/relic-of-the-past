@@ -168,6 +168,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   worldMapWater: true,
   worldMapClouds: false,
   worldMapPins: [],
+  birdMapByNumber: false,
   minimap: 'hud',
   minimapShape: 'hud',
   minimapCorner: 'bottom-right',

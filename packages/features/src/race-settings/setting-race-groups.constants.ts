@@ -126,6 +126,7 @@ const SETTING_RACE_GROUPS = {
   worldMapWater: 'hud',
   worldMapClouds: 'hud',
   worldMapPins: 'hud',
+  birdMapByNumber: 'hud',
   minimap: 'hud',
   minimapShape: 'hud',
   minimapCorner: 'hud',

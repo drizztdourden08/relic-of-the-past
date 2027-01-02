@@ -20,8 +20,6 @@ const EXTRA_PRESSES: readonly (readonly [HudMenuPress, ExtraVerb])[] = [
 
 const MOVE_PRESSES: readonly HudMenuPress[] = ['up', 'down', 'left', 'right'];
 
-const FIXED_PRESSES: readonly HudMenuPress[] = [...MOVE_PRESSES, 'pause'];
-
 const SIDE_PRESSES: readonly HudMenuPress[] = ['shoulder-left', 'shoulder-right', 'trigger-left', 'trigger-right'];
 
 const TRIGGER_POSITIONS: ReadonlyMap<HudMenuPress, string> = new Map([
@@ -51,6 +49,6 @@ const ASSIGNMENT_HOLD_MS = 500;
 const NO_STICK_PRESS: ReadonlySet<HudControllerKind> = new Set<HudControllerKind>(['gamecube', 'snes']);
 
 export {
-  ASSIGNMENT_HOLD_MS, CORE_PRESSES, EXTRA_PRESSES, FIXED_PRESSES, HOLD_MS, LOOK_PRESSES, MOVE_PRESSES, NO_BINDING, NO_STICK_PRESS, NO_TILT, RIGHT_STICK_X, RIGHT_STICK_Y,
+  ASSIGNMENT_HOLD_MS, CORE_PRESSES, EXTRA_PRESSES, HOLD_MS, LOOK_PRESSES, MOVE_PRESSES, NO_BINDING, NO_STICK_PRESS, NO_TILT, RIGHT_STICK_X, RIGHT_STICK_Y,
   SECOND_STICK, SIDE_PRESSES, STICK_REST, TRIGGER_POSITIONS,
 };
