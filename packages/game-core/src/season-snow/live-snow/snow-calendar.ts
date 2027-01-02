@@ -1,13 +1,12 @@
 /* @layer bridge-wasm @kind logic */
-import { seasonAt } from '../../seasons/season-calendar';
+import { seasonAt, seasonDays } from '../../seasons/season-calendar';
 import type { SeasonSetting } from '../../seasons/season-calendar';
-import { SEASON_DAYS } from '../../seasons/season-calendar/season-calendar.constants';
 import { HOURS } from '../../shadow-casting/day-cycle/day-cycle.constants';
 import { FIRST_FALL, GROWS_HOURS, MELTS_HOURS } from './live-snow.constants';
 import type { SnowDay } from './live-snow.type';
 
 const snowDay = (setting: SeasonSetting, hours: number): SnowDay => {
-  const { name, way, ...shares } = seasonAt(setting, hours / HOURS), since = way * SEASON_DAYS * HOURS, isNear = shares.winter > 0;
+  const { name, way, ...shares } = seasonAt(setting, hours / HOURS), since = way * seasonDays() * HOURS, isNear = shares.winter > 0;
   if (setting !== 'changing') return { shares, amount: shares.winter, firstFall: 0, isNear };
   if (name === 'winter') {
     const fades = Math.min(1, since / FIRST_FALL.grows, (GROWS_HOURS + FIRST_FALL.fades - since) / FIRST_FALL.fades);

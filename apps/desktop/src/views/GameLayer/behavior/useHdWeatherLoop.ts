@@ -69,7 +69,8 @@ const useHdWeatherLoop = (params: HdWeatherLoopParams): void => {
       arm(weatherLayersNow());
       weatherNow.setFlame(flameClock.tick(flameNow(), time));
       weatherNow.setGentle(isGentle());
-      weatherNow.setShowers(liveSettingsNow()?.rainShowers ?? 'off');
+      const settings = liveSettingsNow();
+      weatherNow.setShowers(settings?.rainShowers ?? 'off', settings?.showerGapMinutes ?? 0);
       weatherNow.setParts(weatherPartsNow());
       weatherNow.setHour(useDayClockStore.getState().hour);
       const isDrawn = drawWeatherPicture({ weather, picture, longestSide: step.longestSide, time });

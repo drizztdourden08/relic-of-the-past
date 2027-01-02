@@ -13,8 +13,8 @@ const mapSky = (valueOf: (name: keyof Sky) => number): Sky => {
   return { gloom, rain, wet, pools };
 };
 
-const nextShower = (before: ShowerState, scene: ShowerScene, { now, passed, chance }: ShowerStep): ShowerState => {
-  const step = before.isKnown ? passed / FULL_CHANGE_MS : 1, showers = showersNear(now, chance);
+const nextShower = (before: ShowerState, scene: ShowerScene, { now, passed, chance, gapMs }: ShowerStep): ShowerState => {
+  const step = before.isKnown ? passed / FULL_CHANGE_MS : 1, showers = showersNear({ now, chance, gapMs });
   const wanted = showers.reduce((most, shower) => {
     const sky = skyOf(shower, now), land = landShare(scene, shower.number);
     return mapSky((name) => Math.max(most[name], sky[name] * land[name]));

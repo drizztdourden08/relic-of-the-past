@@ -35,10 +35,17 @@ interface ShowerScene {
   isCovered: boolean;
 }
 
+interface ShowerSlots {
+  length: number;
+  share: number;
+  gapMs: number;
+}
+
 interface ShowerStep {
   now: number;
   passed: number;
   chance: ShowerChance;
+  gapMs?: number;
 }
 
-export type { Bolt, Shower, ShowerChance, ShowerPlace, ShowerScene, ShowerState, ShowerStep, Sky };
+export type { Bolt, Shower, ShowerChance, ShowerPlace, ShowerScene, ShowerSlots, ShowerState, ShowerStep, Sky };

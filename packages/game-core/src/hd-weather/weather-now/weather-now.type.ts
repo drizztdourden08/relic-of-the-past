@@ -61,6 +61,7 @@ interface NextFrame {
   isGentle: boolean;
   hour: number | null;
   chance: ShowerChance;
+  gapMs?: number;
   parts: WeatherParts;
   cold: number;
   air: Air;
@@ -80,7 +81,7 @@ interface WeatherNow {
   setGentle: (isGentle: boolean) => void;
   setHour: (hour: number | null) => void;
   setFlame: (flame: FlameNow) => void;
-  setShowers: (chance: ShowerChance) => void;
+  setShowers: (chance: ShowerChance, gapMinutes: number) => void;
   setCold: (share: number) => void;
   setParts: (parts: Partial<WeatherParts>) => void;
   setAir: (air: Air) => void;
