@@ -81,7 +81,7 @@ static void WalkHome(const FluidLeftPlace *left) {
 }
 
 bool GameHook_FluidSleeps(void) {
-  if (s_sleep == kSleep_No) return false;
+  if (s_sleep == kSleep_No) return Fluid_HoldFrame();
   CameraToView();
   link_x_coord = (uint16)(BG2HOFS_copy2 + kFarAway), link_y_coord = (uint16)(BG2VOFS_copy2 + kFarAway);
   const FluidLeftPlace *left = s_sleep == kSleep_Left && Fluid_SleepFrame() ? Fluid_LeftPlace(Fluid_PlaceNow()) : NULL;
@@ -93,6 +93,7 @@ bool GameHook_FluidSleeps(void) {
   if (left != NULL && !idle_room) WalkHome(left);
   else Sprite_Main();
   NoNewShots();
+  Fluid_ClimbOnOldFloor();
   return true;
 }
 
@@ -172,7 +173,7 @@ int WasmFluidSleepInRoom(int side) {
   for (; frames < kMostLoading && submodule_index != 0; frames++) ZeldaRunFrame(0);
   s_loading = false;
   if (main_module_index != MODULE_DUNGEON || submodule_index != 0) return -1;
-  FluidRect part = Fluid_ShownPart();
+  FluidRect part = Fluid_JoinedPart();
   s_part[0] = part.x, s_part[1] = part.y, s_part[2] = part.w, s_part[3] = part.h;
   FallAsleep(kSleep_Ahead);
   return kFluid_RoomPlace | dungeon_room_index;

@@ -1,11 +1,16 @@
 {
   "title": "Verbesserungen",
-  "section.all": "Alles zusammen",
+  "section.all": "Gesamtbild",
+  "section.compare": "Mit dem ursprünglichen Bild vergleichen",
+  "preset.subtle": "Dezent",
+  "preset.full": "Voll",
+  "preset.custom": "Eigene Auswahl",
   "section.light": "Licht",
   "section.ground": "Boden",
   "section.water": "Wasser",
   "section.weather": "Wetter",
   "section.edge": "Rand der Karte",
+  "section.enemies": "Gegner",
   "preset.label": "Voreinstellung",
   "preset.description": "Stellt alle Schalter dieser Seite auf einmal. Original merkt sich deine einzelnen Schalter für später",
   "preset.original": "Original",
@@ -90,5 +95,7 @@
   "dark-winter.label": "Asche der Schattenwelt",
   "dark-winter.description": "Im Winter fällt in der Schattenwelt dunkle Asche und wirbelt bei jedem Schritt auf",
   "wind.label": "Wechselnder Wind",
-  "wind.description": "Stärke und Richtung ändern sich jede Stunde, und Böen ziehen durch Gras, Laub, Regen, Wolken und Schnee. Aus: Eine leichte Brise bleibt immer gleich"
+  "wind.description": "Stärke und Richtung ändern sich jede Stunde, und Böen ziehen durch Gras, Laub, Regen, Wolken und Schnee. Aus: Eine leichte Brise bleibt immer gleich",
+  "enemy-burn.label": "Brennende Gegner",
+  "enemy-burn.description": "Ein besiegter Gegner verbrennt vor seiner Rauchwolke. Aus: Er verschwindet wie im Spiel"
 }

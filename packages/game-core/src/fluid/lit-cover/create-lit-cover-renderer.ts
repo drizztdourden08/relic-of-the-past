@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { disposeDrawing } from '../../shadow-casting/gl-passes';
 import type { LitCoverRenderer } from './create-lit-cover-renderer.type';
 import { PIXEL_BYTES, PLAIN_LEVEL } from './lit-cover.constants';
 import type { CoverScene } from './lit-cover.type';
@@ -20,7 +21,7 @@ const drawCover = ({ pass, textures }: LitCoverGl, canvas: HTMLCanvasElement, { 
 const createLitCoverRenderer = (canvas: HTMLCanvasElement): LitCoverRenderer | null => {
   const opened = openLitCoverGl(canvas);
   if (!opened) return null;
-  const { gl, quad, pass, textures } = opened;
+  const { gl, textures } = opened;
   return {
     take: (lit) => {
       gl.bindTexture(gl.TEXTURE_2D, textures.lit);
@@ -39,11 +40,7 @@ const createLitCoverRenderer = (canvas: HTMLCanvasElement): LitCoverRenderer | n
       drawCover(opened, canvas, scene);
       return true;
     },
-    dispose: () => {
-      pass.dispose();
-      for (const texture of Object.values(textures)) gl.deleteTexture(texture);
-      gl.deleteBuffer(quad);
-    },
+    dispose: () => { disposeDrawing(opened); },
   };
 };
 

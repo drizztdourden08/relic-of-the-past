@@ -227,5 +227,7 @@
   "minimap-turns.label": "Minikarte dreht sich mit Link",
   "minimap-turns.description": "Links Blickrichtung ist oben. Aus behält Norden oben.",
   "hud-button-size.label": "Tastengröße",
-  "hud-button-size.description": "Wie groß die Tasten mit deinen Items sind."
+  "hud-button-size.description": "Wie groß die Tasten mit deinen Items sind.",
+  "glowing-fairy.label": "Leuchtende Fee als Zeiger",
+  "glowing-fairy.description": "Eine leuchtende Kugel mit Flügeln im verbesserten Speichermenü. Aus: die Fee des Spiels."
 }

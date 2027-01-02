@@ -11,7 +11,7 @@ import { skyLight } from './sky-light';
 const drawFlash = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], { direction, elevation }: FrameFlash): void => {
   const light = skyLight({ direction, elevation, softness: FLASH_SOFTNESS });
   if (renderer.isJoined) lightJoined(renderer, renderer.joined, light, { seen: seenOf(frame), into: 'flash' });
-  else for (const { slot } of shown) bakeSky(renderer, slot, light, 'flash');
+  else for (const { slot } of shown) bakeSky(renderer, slot, light, { into: 'flash' });
   drawCasts(renderer, frame, shown, { light: { flat: light.flat, share: 1, lamp: null }, isFlash: true });
 };
 

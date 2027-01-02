@@ -227,5 +227,7 @@
   "minimap-turns.label": "Minikaart draait met Link mee",
   "minimap-turns.description": "Boven is de kant waar Link kijkt. Uit houdt het noorden boven.",
   "hud-button-size.label": "Knopgrootte",
-  "hud-button-size.description": "Hoe groot de knoppen met je items zijn."
+  "hud-button-size.description": "Hoe groot de knoppen met je items zijn.",
+  "glowing-fairy.label": "Gloeiende fee als cursor",
+  "glowing-fairy.description": "Een gloeiende bol met vleugels in het verbeterde opslagmenu. Uit: de fee van het spel."
 }

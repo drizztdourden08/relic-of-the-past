@@ -6,6 +6,7 @@ import type { Layer } from '../gl-passes';
 import type { JoinedLand } from '../joined-land';
 import type { LampPicture, LightScene } from '../height-scene';
 import type { JoinedRoom } from './joined-room.type';
+import type { SlidWall } from './slid-wall.type';
 import type { LampSpot, StandingCast } from './standing-cast.type';
 import type { FrameBlade, FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow, PixelPart } from './frame-light.type';
 
@@ -40,6 +41,7 @@ interface RoomDay {
 type WaterOver = (plain: PlainPicture) => TexImageSource | null;
 
 interface RoomLook {
+  slide: SlidWall | null;
   ambient: number;
   flames: number;
   base: LightColor;
@@ -205,7 +207,12 @@ interface Dust {
   at: (name: string) => WebGLUniformLocation | null;
 }
 
+interface SkyBake {
+  into: 'light' | 'flash';
+  isAhead?: boolean;
+}
+
 export type {
-  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LampSpot, LightColor, LightFrame, LitPart, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
-  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
+  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LampSpot, LightColor, LightFrame, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
+  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SkyBake, SunLight, WaterOver,
 };

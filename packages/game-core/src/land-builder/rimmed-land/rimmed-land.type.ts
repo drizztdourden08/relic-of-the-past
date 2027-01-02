@@ -41,4 +41,6 @@ interface BorderLine {
 
 type RimLook = (col: number, row: number) => RimSource;
 
-export type { AreaLevels, BorderLine, KnownCell, LandPart, RimLook, RimSource };
+type TreeBox = readonly [left: number, top: number, right: number, bottom: number];
+
+export type { AreaLevels, BorderLine, KnownCell, LandPart, RimLook, TreeBox };

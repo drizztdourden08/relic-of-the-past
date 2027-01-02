@@ -5,6 +5,7 @@ import { numberTexture } from '../../hd-water/water-field';
 import { fitLayer } from '../../shadow-casting/gl-passes';
 import type { Layer } from '../../shadow-casting/gl-passes';
 import type { GroundKinds } from '../ground-kinds';
+import { bakeLayers } from './bake-layers';
 import type { GroundBake } from './ground-bake.type';
 
 const surfaceTexture = (gl: WebGL2RenderingContext, { width, height, surface: { bytes } }: GroundKinds): WebGLTexture => {
@@ -25,7 +26,7 @@ const openBake = (gl: WebGL2RenderingContext, ground: GroundKinds): GroundBake =
     clean: numberTexture(gl, { data: clean, width, height }),
     wallInks: ground.wallInks === ground.entries ? entries : numberTexture(gl, { data: ground.wallInks, width, height }),
     surface: surfaceTexture(gl, ground), hasSand: ground.surface.hasSand, parts: ground.surface.parts, isRoom: ground.surface.floors !== null, hasSpikes: ground.hasSpikes,
-    layers: { kind: layer(), field: layer(), land: layer(), close: layer(), rock: wall(), bent: wall(), baked: layer(), under: layer() },
+    layers: bakeLayers(layer, wall),
   };
 };
 

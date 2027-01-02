@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind constants */
-import type { FileSelectPictureKind, NameCellKind, NewGamePage } from '@rotp/game-core';
+import type { FileSelectPictureKind, NameCellKind, OfferPage } from '@rotp/game-core';
 import type { HudMenuEntry } from '@rotp/hud';
 import type { FilePictures, FilesPageId, NameLists } from './file-select.type';
 
@@ -28,7 +28,7 @@ const NO_ENTRY: HudMenuEntry = { id: '', numbers: {}, texts: {} };
 
 const NO_NAME: NameLists = { letters: [], boxes: [], numbers: {} };
 
-const NEW_GAME_PAGES: Readonly<Record<NewGamePage, FilesPageId>> = { question: 'new-game', refused: 'new-game-refused' };
+const NEW_GAME_PAGES: Readonly<Record<OfferPage, FilesPageId>> = { question: 'new-game', refused: 'new-game-refused' };
 
 const START_PAGES: ReadonlySet<FilesPageId> = new Set(['start-from', 'new-game', 'new-game-refused']);
 

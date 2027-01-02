@@ -5,7 +5,7 @@ import { REPO_ROOT } from '../repo-root';
 import { assetBlobPath } from '../story-events/core-harness/asset-blob-path';
 import { Core } from '../story-events/core-harness/core';
 
-test.skipIf(!assetBlobPath())('keeps a sliding Dam block in its extended screen band', async () => {
+test.skipIf(!assetBlobPath())('keeps a sliding Dam block in its extended screen band', { tags: ['standard'] }, async () => {
   const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'dam-block');
   core.loadFixture('test-dam-lever');
   core.frames(90);
@@ -15,7 +15,6 @@ test.skipIf(!assetBlobPath())('keeps a sliding Dam block in its extended screen 
   core.call('WasmDevSetTallBudget', 56);
   for (let tick = 0; tick < 90 && !core.get8(0x5fd); tick++) core.call('WasmFluidFrame', 16);
   expect(core.get8(0x5fd)).toBe(2);
-  // Move the live slide to X=300 and Y=-8 relative to the stock camera.
   const x = core.get16(0xe2) + 300, y = core.get16(0xe8) - 8;
   core.set16(0x5e6, x & 255); core.set16(0x5e2, x >> 8);
   core.set16(0x5f2, y & 255); core.set16(0x5ee, y >> 8);

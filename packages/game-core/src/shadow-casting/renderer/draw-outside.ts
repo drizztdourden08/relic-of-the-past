@@ -26,7 +26,7 @@ import { skyLight } from './sky-light';
 const bakePlaces = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], sun: SunLight): void => {
   const isBaked = shown.map(({ slot }) => {
     bakeLamps(renderer, slot, frame.clock.hour);
-    return bakeSky(renderer, slot, sun, 'light');
+    return bakeSky(renderer, slot, sun, { into: 'light' });
   });
   if (!isBaked.includes(true)) bakeAhead(renderer, sun, frame.clock.hour);
   for (const part of shown) bakeSeam(renderer, part, shown);

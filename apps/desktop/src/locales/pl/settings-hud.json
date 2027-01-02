@@ -227,5 +227,7 @@
   "minimap-turns.label": "Minimapa obraca się z Linkiem",
   "minimap-turns.description": "Góra to kierunek, w którym patrzy Link. Wyłączone: północ jest u góry.",
   "hud-button-size.label": "Rozmiar przycisków",
-  "hud-button-size.description": "Jak duże są przyciski z twoimi przedmiotami."
+  "hud-button-size.description": "Jak duże są przyciski z twoimi przedmiotami.",
+  "glowing-fairy.label": "Świecąca wróżka jako kursor",
+  "glowing-fairy.description": "Świecąca kula ze skrzydłami w ulepszonym menu zapisów. Gdy wyłączone, używana jest wróżka z gry."
 }

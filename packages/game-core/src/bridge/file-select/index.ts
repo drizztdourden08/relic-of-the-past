@@ -14,5 +14,5 @@ export { wasmGetFileSelectPicture } from './wasm-get-file-select-picture';
 export { wasmGetFileSelectRun } from './wasm-get-file-select-run';
 export { wasmGetNameGrid } from './wasm-get-name-grid';
 export type {
-  FileSelectFrame, FileSelectPicture, FileSelectPictureKind, NameCell, NameCellKind, NameGrid, NewGamePage, SaveFileView,
+  FileSelectFrame, FileSelectPicture, FileSelectPictureKind, NameCell, NameCellKind, NameGrid, OfferPage, SaveFileView,
 } from './file-select.type';

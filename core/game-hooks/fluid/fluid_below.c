@@ -6,7 +6,12 @@
 #include "src/player.h"
 #include "fluid_sight.h"
 
-enum { kHoleKind = 0x20, kRoomCells = 0x1000, kFallCap = 400, kSub_Fall = 7, kVisibleNot = 12, kAbove = 0x10 };
+enum { kHoleKind = 0x20,
+       kRoomCells = 0x1000,
+       kFallCap = 400,
+       kSub_Fall = 7,
+       kVisibleNot = 12,
+       kAbove = 0x10 };
 
 static int32 s_shift[2];
 static bool s_whole;

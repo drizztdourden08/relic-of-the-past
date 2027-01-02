@@ -1,8 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { ShadowObject } from '../../shadow-casting-types';
-import type { TileIndex } from './object-finding.type';
-
-type TileCorner = readonly [col: number, row: number];
+import type { TileCorner, TileIndex } from './object-finding.type';
 
 const tileCorners = ({ tiles, cols }: ShadowObject, index: TileIndex, areaCols: number, least: number): readonly TileCorner[] => {
   const hits = new Map<number, number>(), wide = areaCols + 2 * cols;

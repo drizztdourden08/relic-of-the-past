@@ -30,7 +30,7 @@ const place = (core: Core, area: number, x: number, y: number) => {
   return view(core);
 };
 
-test.skipIf(!assetBlobPath())('keeps the desert hidden from the terrace corner, the grove diagonal and the north cliffs', async () => {
+test.skipIf(!assetBlobPath())('keeps the desert hidden from the terrace corner, the grove diagonal and the north cliffs', { tags: ['standard'] }, async () => {
   const core = await load();
   expect(place(core, 0x32, 60, 48).x).toBeGreaterThanOrEqual(1024);
   const desert = place(core, 0x30, 990, 16);
@@ -58,7 +58,7 @@ test.skipIf(!assetBlobPath())('keeps the desert hidden from the terrace corner, 
   }
 });
 
-test.skipIf(!assetBlobPath())('shows the grove through its north and east walls in either direction', async () => {
+test.skipIf(!assetBlobPath())('shows the grove through its north and east walls in either direction', { tags: ['standard'] }, async () => {
   const core = await load();
   expect(place(core, 0x2a, 250, 30).y).toBeLessThan(2560);
   for (let i = 0; i < 90; i += 1) core.call('WasmFluidFrame', 16);
@@ -74,8 +74,9 @@ const trails = [[0x28, 32, 462, 32, 0x30], [0x30, 32, 42, 16, 0x28],
   [0x30, 962, 690, 128, 0x3a], [0x3a, 38, 176, 64, 0x30],
   [0x2a, 48, 465, 32, 0x32], [0x32, 48, 42, 16, 0x2a],
   [0x2a, 104, 465, 32, 0x32], [0x32, 104, 42, 16, 0x2a],
-  [0x2a, 30, 416, 64, 0x29], [0x29, 465, 416, 128, 0x2a]] as const;
-test.skipIf(!assetBlobPath()).each(trails)('walks the real trail from %i at (%i,%i), input %i, to %i', async (area, x, y, pad, next) => {
+  [0x2a, 30, 416, 64, 0x29], [0x29, 465, 416, 128, 0x2a]].map(([area = 0, x = 0, y = 0, pad = 0, next = 0]) => ({ area, x, y, pad, next }));
+
+test.skipIf(!assetBlobPath()).each(trails)('walks the real trail from $area at ($x,$y), input $pad, to $next', { tags: ['standard'] }, async ({ area, x, y, pad, next }) => {
   const core = await load();
   expect(core.call('WasmDevTeleportOverworld', next, -1, -1, 1, 1)).toBe(0);
   const ground = core.heap(core.call('WasmFluidSleepGround'), 8192).slice();

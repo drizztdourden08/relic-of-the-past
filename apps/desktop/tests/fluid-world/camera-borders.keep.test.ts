@@ -13,20 +13,18 @@ const touches = (a: AtlasPlaceRecord, b: AtlasPlaceRecord): boolean => {
     || ((aEndY === by || bEndY === ay) && ax < bEndX && bx < aEndX);
 };
 
-it('keeps atlas crossings and the grove views open, and hides the mismatched desert corner', () => {
-  const closed = new Set<number>();
-  for (const world of ['light-world', 'dark-world']) {
-    const path = join(REPO_ROOT, 'packages/game-data/data/world-atlas', world + '.json');
-    const { places } = JSON.parse(readFileSync(path, 'utf8')) as AtlasFile;
-    for (const [from, a] of Object.entries(places)) for (const [to, b] of Object.entries(places)) {
-      const first = Number(from.split(':')[1]), second = Number(to.split(':')[1]);
-      if (first >= second || !touches(a, b)) continue;
-      const crosses = (record: AtlasPlaceRecord, id: string): boolean => record.ways.some((way) => way.kind === 'border' && way.to === id);
-      if (!crosses(a, to) && !crosses(b, from)) closed.add((first << 8) | second);
-    }
-  }
-  // The grove can see its unwalkable north/east borders. The desert's
-  // northeast corner is visible diagonally from the grove through two open sides.
+const crosses = ({ ways }: AtlasPlaceRecord, id: string): boolean => ways.some((way) => way.kind === 'border' && way.to === id);
+
+const closedOf = (world: string): number[] => {
+  const { places } = JSON.parse(readFileSync(join(REPO_ROOT, 'packages/game-data/data/world-atlas', `${world}.json`), 'utf8')) as AtlasFile;
+  const all = Object.entries(places).map(([id, record]) => ({ id, record, area: Number(id.split(':')[1]) }));
+  return all.flatMap((one) => all
+    .filter((other) => one.area < other.area && touches(one.record, other.record) && !crosses(one.record, other.id) && !crosses(other.record, one.id))
+    .map((other) => (one.area << 8) | other.area));
+};
+
+it('keeps atlas crossings and the grove views open, and hides the mismatched desert corner', { tags: ['standard'] }, () => {
+  const closed = new Set(['light-world', 'dark-world'].flatMap(closedOf));
   closed.delete(0x222a);
   closed.delete(0x2a2b);
   closed.add(0x2a30);

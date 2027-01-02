@@ -68,5 +68,19 @@
   "link-sprite.label": "Sprite do jogador",
   "link-sprite.description": "Escolha um sprite de jogador personalizado da sua biblioteca.",
   "sprite-replacement.label": "Pacotes de sprites",
-  "sprite-replacement.description": "Desenha pessoas, inimigos, chefes e itens com a arte dos seus pacotes de sprites. Só a imagem muda"
+  "sprite-replacement.description": "Desenha pessoas, inimigos, chefes e itens com a arte dos seus pacotes de sprites. Só a imagem muda",
+  "enhanced-sprites.title": "Sprites melhorados",
+  "enhanced-sprites.environment": "Desenhos do cenário",
+  "enhanced-sprites.master": "Ativa as escolhas individuais abaixo.",
+  "enhanced-sprites.enhanced": "Melhorado",
+  "sprite.treeCrowns.label": "Copas das árvores",
+  "sprite.treeCrowns.description": "Compara o contorno onde as copas se encontram.",
+  "sprite.treeRoots.label": "Raízes das árvores",
+  "sprite.treeRoots.description": "Compara as raízes onde as árvores tocam um penhasco.",
+  "sprite.cliffShade.label": "Sombra dos penhascos",
+  "sprite.cliffShade.description": "Compara o sombreado na borda do penhasco.",
+  "sprite.doorPosts.label": "Batentes das portas",
+  "sprite.doorPosts.description": "Prolonga os batentes até a soleira.",
+  "sprite.animatedBush.label": "Arbusto na brisa",
+  "sprite.animatedBush.description": "O arbusto balança na brisa e se curva quando você encosta nele."
 }

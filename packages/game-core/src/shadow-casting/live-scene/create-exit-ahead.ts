@@ -1,72 +1,55 @@
 /* @layer bridge-wasm @kind logic */
 import { fluidNow } from '../../fluid/fluid-now';
-import { openBeside } from '../../fluid/place-tiles';
 import { copyTiles } from '../../land-builder/copy-tiles';
 import { stillPictures } from '../../land-builder/still-pictures';
-import type { LandBeside, LandBuilder, LandOrder } from '../../land-builder';
+import type { LandBuilder } from '../../land-builder';
 import { nextLands } from '../../next-land';
-import { joinedScene, windowOver } from '../joined-land';
+import type { CoreLightFrame } from '../core-frame';
+import { LAND_PART } from './create-exit-ahead.constants';
+import type { ExitOrder } from './create-exit-ahead.type';
+import { isSameExit } from './is-same-exit';
 import { DUNGEON_MODULE, LOOK_AHEAD_FRAMES } from './live-scene.constants';
 import type { LiveFrame, LivePlace, ShadowRenderer } from './live-scene.type';
+import { openExit } from './open-exit';
+import { prepareExit } from './prepare-exit';
 
-interface ExitOrder {
-  order: LandOrder;
-  room: number;
-  stage: number;
-  isJoined: boolean;
-  center: readonly [number, number] | null;
-  home: readonly [number, number];
-  neighbors: readonly number[];
-  beside: LandBeside[];
-  next: number;
-  ready: boolean;
-}
+const isInRoom = ({ room, mainModule, submodule }: CoreLightFrame): boolean => Boolean(room) && mainModule === DUNGEON_MODULE && submodule === 0;
 
-const LAND_PART = 1;
+const takesNeighbor = (exit: ExitOrder, core: CoreLightFrame): boolean => {
+  const area = exit.neighbors[exit.next];
+  if (area === undefined) return false;
+  const tiles = core.nextTiles(area);
+  if (tiles) exit.beside.push({ area, tiles: copyTiles(tiles) });
+  exit.next++;
+  return true;
+};
 
 const createExitAhead = (renderer: ShadowRenderer, builder: LandBuilder) => {
   let exit: ExitOrder | null = null, place: LivePlace | null = null, turn = 0;
 
-  const follow = ({ core, project, view }: LiveFrame): void => {
-    if (!core.room || core.mainModule !== DUNGEON_MODULE || core.submodule !== 0) return;
-    const isJoined = (fluidNow.parts & LAND_PART) !== 0;
-    if (exit?.ready && turn++ % LOOK_AHEAD_FRAMES !== 0) return;
-    const [land] = nextLands(core);
-    if (!land || !project.screens[land.area]) return;
-    if (!exit || exit.room !== core.room.index || exit.stage !== core.stage || exit.order.project !== project || exit.order.area !== land.area || exit.isJoined !== isJoined) {
-      const tiles = land.tiles();
-      if (!tiles) return;
+  const exitOf = (frame: LiveFrame): ExitOrder | null => {
+    const [land] = nextLands(frame.core), isJoined = (fluidNow.parts & LAND_PART) !== 0;
+    if (!land || !frame.project.screens[land.area]) return null;
+    if (exit && isSameExit(exit, frame, land.area, isJoined)) return exit;
+    const opened = openExit(frame, land, isJoined);
+    if (opened) {
       place = null;
-      const beside: LandBeside[] = [];
-      exit = {
-        room: core.room.index, stage: core.stage, center: land.exitCenter ?? null, home: land.home, isJoined,
-        order: { area: land.area, project, tiles: copyTiles(tiles), beside: isJoined ? beside : undefined },
-        neighbors: isJoined ? openBeside(land.area) : [], beside, next: 0, ready: false,
-      };
+      exit = opened;
     }
-    if (exit.ready) return;
-    // The core uses one scratch area for all predictions. Copy each neighbor
-    // before requesting another, spreading the reads across indoor frames.
-    const next = exit.neighbors[exit.next];
-    if (next !== undefined) {
-      const tiles = core.nextTiles(next);
-      if (tiles) exit.beside.push({ area: next, tiles: copyTiles(tiles) });
-      exit.next++;
-      return;
-    }
-    const built = builder.of({ ...exit.order, isAhead: true });
+    return opened;
+  };
+
+  const follow = (frame: LiveFrame): void => {
+    if (!isInRoom(frame.core)) return;
+    if (exit?.ready && turn++ % LOOK_AHEAD_FRAMES !== 0) return;
+    const now = exitOf(frame);
+    if (!now || now.ready || takesNeighbor(now, frame.core)) return;
+    const built = builder.of({ ...now.order, isAhead: true });
     if (!built) return;
-    const { area, tiles } = exit.order;
-    place = { area, project, scene: built.scene, aboveWater: built.aboveWater, words: tiles.words, pictures: stillPictures(tiles), beside: exit.beside.length };
-    if (!exit.isJoined) renderer.prepareScene(built.scene);
-    else if (exit.center) {
-      const [x, y] = exit.center, left = Math.floor(x - view.width / 2), top = Math.floor(y - view.height / 2);
-      const seen = { left, top, right: left + view.width, bottom: top + view.height };
-      const window = windowOver(seen, renderer.quality() === 'low' ? 'near' : 'full', null);
-      const scene = joinedScene(window, [{ area: land.area, home: exit.home, scene: built.scene }]);
-      renderer.prepareOutdoor({ window, scene });
-    }
-    exit.ready = true;
+    const { area, project, tiles } = now.order;
+    place = { area, project, scene: built.scene, aboveWater: built.aboveWater, words: tiles.words, pictures: stillPictures(tiles), beside: now.beside.length };
+    prepareExit(renderer, now, built.scene, frame.view);
+    now.ready = true;
   };
   return { follow, place: () => place, clear: () => { exit = null; place = null; turn = 0; } };
 };

@@ -3,7 +3,7 @@ import { EDGE_OF_VIEW, ORIGIN } from './flight.constants';
 import type { FlightEnd, ViewSize, WorldPoint } from './flight.type';
 import { CATCH_UP } from './flight-frames.constants';
 import { lengthsOf } from './lengths-of';
-import { softStep } from './soft-step';
+import { softStep } from '../../seasons/season-calendar';
 
 const held = (value: number, most: number): number => Math.min(most, Math.max(-most, value));
 

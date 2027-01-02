@@ -53,6 +53,10 @@
   "cancel-bird-travel.description": "Avbryt en pågående flygning med X-knappen",
   "allow-diving.label": "Tillåt dykning med simfenor",
   "allow-diving.description": "Tryck på B under simning för att duka under en stund, utom räckhåll för allt som kan träffa dig.",
+  "floor-switches.label": "Fortsätt gå på golvknappar",
+  "floor-switches.description": "Tryckplattor öppnar eller stänger sina dörrar medan du går. En liten skakning och knappens ljud markerar varje tryck.",
+  "smooth-shutters.label": "Mjuka fällportar",
+  "smooth-shutters.description": "Fällportar i palats stängs i fler steg, och bara den som Link gick igenom låter honom vänta. Av: de rör sig som i spelet.",
   "walk-speed.label": "Gånghastighet",
   "walk-speed.description": "Hur fort du går. Språng, simning och resten av världen behåller sin takt.",
   "walk-speed.normal": "Normal",
@@ -214,5 +218,16 @@
   "tracker-hides.label": "Dölj oupptäckta föremål",
   "tracker-hides.description": "Spåraren visar ett föremål när spelet har berättat om det. Av visar den vad som ligger i varje kontroll i en seed.",
   "tracker-hides-to.label": "Det som syns",
-  "tracker-hides-to.description": "Hur mycket spåraren berättar medan den döljer oupptäckta föremål."
+  "tracker-hides-to.description": "Hur mycket spåraren berättar medan den döljer oupptäckta föremål.",
+  "preset.on-quit": "När du avslutar",
+  "preset.five-minutes": "Var 5:e min",
+  "preset.one-minute": "Varje minut",
+  "preset.announce": "Visa meddelanden",
+  "preset.quiet": "Tyst",
+  "preset.off": "Av",
+  "preset.outdoors": "Bara utomhus",
+  "preset.all": "Alla övergångar",
+  "preset.normal": "Normal",
+  "preset.fast": "Snabb",
+  "preset.instant": "Direkt"
 }

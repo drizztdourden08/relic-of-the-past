@@ -6,8 +6,14 @@
 #include "fluid_world.h"
 #include "smoke.h"
 
-enum { kFluid_AreaPixels = 512, kFluid_WorldPixels = 4096, kFluid_FeetX = 8, kFluid_FeetY = 16, kFluid_Sprites = 16,
-       kFluid_OutdoorBlocks = 0x1000, kFluid_RoomPlace = 0x1000, kFluid_Cuts = 128,
+enum { kFluid_AreaPixels = 512,
+       kFluid_WorldPixels = 4096,
+       kFluid_FeetX = 8,
+       kFluid_FeetY = 16,
+       kFluid_Sprites = 16,
+       kFluid_OutdoorBlocks = 0x1000,
+       kFluid_RoomPlace = 0x1000,
+       kFluid_Cuts = 128,
        kFluid_TwoCrossings = 103 };  // frames a way over a border and back takes in the original
 
 typedef struct {
@@ -22,6 +28,8 @@ void Fluid_BorderForget(void);
 void Fluid_LeftForget(void);
 void Fluid_ReturnForget(void);
 void Fluid_CoverForget(void);
+void Fluid_StairsForget(void);
+void Fluid_PlacesForget(void);
 void Fluid_RoomForget(void);
 void Fluid_ViewForget(void);
 void Fluid_SightForget(void);
@@ -129,7 +137,8 @@ FluidBody Fluid_DrawnBody(int k, bool hide);  // right after sprite |k| has draw
 int Fluid_Puff(int kind, int floor, const FluidBody *body);
 
 // fluid_cover.c
-enum { kFluidCover_Opens, kFluidCover_Waves };
+enum { kFluidCover_Opens,
+       kFluidCover_Waves };
 typedef struct {
   int x, y;           // the new place opens around this point of the world
   int delay, frames;  // how long the old one stays whole, and how long it takes to give way
@@ -165,10 +174,14 @@ void Fluid_ShrinkView(void);  // the view of play again, after the flight
 // fluid_stairs.c
 bool Fluid_StairsBegin(void);
 bool Fluid_RunStairs(int *shift_x, int *shift_y);
+bool Fluid_IsClimbing(void);
+bool Fluid_ClimbFrame(void);       // the true core's frame while he is on a spiral stair or falls
+void Fluid_ClimbOnOldFloor(void);  // the same in the sleeping copy of the floor he comes from
 
 // fluid_places.c
 bool Fluid_PlaceBegins(void);
 bool Fluid_RunPlace(int *shift_x, int *shift_y);
+bool Fluid_HoldFrame(void);  // the beat before the new place shows: everything stands still
 
 // fluid_player.c
 enum { kFluid_PoseBytes = 0x50 };
@@ -179,6 +192,7 @@ void Fluid_KeepPose(FluidPose *pose);
 void Fluid_DrawPose(const FluidPose *pose);  // draws the player as he stood then
 void Fluid_HidePlayer(bool hidden);
 void Fluid_RedrawPlayer(void);  // after his place was changed outside the game's own frame
+void Fluid_RemovePlayer(void);  // out of the list the last frame drew
 
 // fluid_room_view.c
 bool Fluid_LayRoom(void);

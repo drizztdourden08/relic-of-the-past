@@ -53,6 +53,10 @@
   "cancel-bird-travel.description": "Xボタンを押して、飛行中の移動を中断します",
   "allow-diving.label": "ゾーラのヒレで潜水を許可",
   "allow-diving.description": "泳いでいるときにBを押すと、しばらく潜って攻撃が届かなくなります。",
+  "floor-switches.label": "床スイッチの上でも止まらない",
+  "floor-switches.description": "歩いている間に床スイッチの扉が開閉します。踏むたびに小さな揺れとスイッチの音で知らせます。",
+  "smooth-shutters.label": "なめらかに閉まる扉",
+  "smooth-shutters.description": "ダンジョンの扉がより細かい動きで閉まり、リンクが通った扉だけが彼を待たせます。オフのときは元のゲームと同じ動きです。",
   "walk-speed.label": "歩く速度",
   "walk-speed.description": "歩く速さです。ダッシュ、泳ぎ、そのほかの世界の速さは変わりません。",
   "walk-speed.normal": "標準",
@@ -214,5 +218,16 @@
   "tracker-hides.label": "未発見のアイテムを隠す",
   "tracker-hides.description": "ゲームで知ったアイテムだけをトラッカーに表示します。オフでは、シードのすべてのチェックの中身を表示します。",
   "tracker-hides-to.label": "表示しておくもの",
-  "tracker-hides-to.description": "未発見のアイテムを隠している間に、トラッカーが教える範囲です。"
+  "tracker-hides-to.description": "未発見のアイテムを隠している間に、トラッカーが教える範囲です。",
+  "preset.on-quit": "終了時",
+  "preset.five-minutes": "5分ごと",
+  "preset.one-minute": "1分ごと",
+  "preset.announce": "メッセージを表示",
+  "preset.quiet": "静か",
+  "preset.off": "オフ",
+  "preset.outdoors": "地上のみ",
+  "preset.all": "すべての切り替え",
+  "preset.normal": "ふつう",
+  "preset.fast": "速い",
+  "preset.instant": "瞬時"
 }

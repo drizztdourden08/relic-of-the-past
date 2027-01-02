@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { paletteTexture } from '../../../hd-water/water-renderer/palette-texture';
 import { uploadPicture } from '../../../hd-water/water-renderer/upload-picture';
-import { uploadMask } from '../../../shadow-casting/gl-passes';
+import { disposeDrawing, uploadMask } from '../../../shadow-casting/gl-passes';
 import { FULL } from './create-hole-renderer.constants';
 import type { HoleGl, HoleRenderer, HoleScene, ShownHoles } from './hole-renderer.type';
 import { openHoleGl } from './open-hole-gl';
@@ -24,7 +24,7 @@ const drawHoles = ({ pass, textures }: HoleGl, scene: HoleScene, { width, height
 const createHoleRenderer = (canvas: HTMLCanvasElement): HoleRenderer | null => {
   const holes = openHoleGl(canvas), shown: ShownHoles = { room: null, below: -1 };
   if (!holes) return null;
-  const { gl, quad, pass, textures } = holes;
+  const { gl, textures } = holes;
   return {
     render: (picture, scene) => {
       if (gl.isContextLost()) return false;
@@ -41,11 +41,7 @@ const createHoleRenderer = (canvas: HTMLCanvasElement): HoleRenderer | null => {
       drawHoles(holes, scene, canvas);
       return true;
     },
-    dispose: () => {
-      pass.dispose();
-      for (const texture of Object.values(textures)) gl.deleteTexture(texture);
-      gl.deleteBuffer(quad);
-    },
+    dispose: () => { disposeDrawing(holes); },
   };
 };
 

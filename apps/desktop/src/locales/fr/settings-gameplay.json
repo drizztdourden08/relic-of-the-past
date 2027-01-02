@@ -53,6 +53,10 @@
   "cancel-bird-travel.description": "Annule le vol en cours en appuyant sur le bouton X",
   "allow-diving.label": "Plonger avec les palmes",
   "allow-diving.description": "Appuyez sur B en nageant pour plonger un instant, hors de portée de tout ce qui pourrait vous toucher.",
+  "floor-switches.label": "Continuer sur les interrupteurs au sol",
+  "floor-switches.description": "Les dalles ouvrent ou ferment leurs portes pendant que vous marchez. Une petite secousse et le son de l'interrupteur marquent chaque pression.",
+  "smooth-shutters.label": "Portes coulissantes",
+  "smooth-shutters.description": "Les portes des donjons se ferment en plus d'étapes, et seule celle que Link a franchie le fait attendre. Désactivé, elles bougent comme dans le jeu.",
   "walk-speed.label": "Vitesse de marche",
   "walk-speed.description": "La vitesse à laquelle vous marchez. La course, la nage et le reste du monde gardent leur rythme.",
   "walk-speed.normal": "Normale",
@@ -214,5 +218,16 @@
   "tracker-hides.label": "Cacher les objets non découverts",
   "tracker-hides.description": "Le suivi montre un objet dès que le jeu vous en a parlé. Désactivé, il montre ce que contient chaque check d'une seed.",
   "tracker-hides-to.label": "Ce qui reste visible",
-  "tracker-hides-to.description": "Ce que le suivi dit pendant qu'il cache les objets non découverts."
+  "tracker-hides-to.description": "Ce que le suivi dit pendant qu'il cache les objets non découverts.",
+  "preset.on-quit": "En quittant",
+  "preset.five-minutes": "Toutes les 5 min",
+  "preset.one-minute": "Toutes les minutes",
+  "preset.announce": "Afficher les messages",
+  "preset.quiet": "Discret",
+  "preset.off": "Non",
+  "preset.outdoors": "Extérieur seulement",
+  "preset.all": "Toutes les transitions",
+  "preset.normal": "Normal",
+  "preset.fast": "Rapide",
+  "preset.instant": "Instantané"
 }

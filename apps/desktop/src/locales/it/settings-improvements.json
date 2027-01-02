@@ -1,11 +1,16 @@
 {
   "title": "Miglioramenti",
-  "section.all": "Tutto insieme",
+  "section.all": "Aspetto generale",
+  "section.compare": "Confronta con l'immagine originale",
+  "preset.subtle": "Leggero",
+  "preset.full": "Completo",
+  "preset.custom": "Personalizzato",
   "section.light": "Luce",
   "section.ground": "Terreno",
   "section.water": "Acqua",
   "section.weather": "Meteo",
   "section.edge": "Bordo della mappa",
+  "section.enemies": "Nemici",
   "preset.label": "Preimpostazione",
   "preset.description": "Cambia in una volta tutte le opzioni di questa pagina. Originale conserva le tue scelte per dopo",
   "preset.original": "Originale",
@@ -90,5 +95,7 @@
   "dark-winter.label": "Cenere del Mondo Oscuro",
   "dark-winter.description": "In inverno nel Mondo Oscuro cade cenere scura, che si solleva a ogni passo",
   "wind.label": "Vento variabile",
-  "wind.description": "Forza e direzione cambiano ogni ora, e le raffiche attraversano erba, foglie, pioggia, nuvole e neve. Se disattivato, una brezza leggera resta sempre uguale"
+  "wind.description": "Forza e direzione cambiano ogni ora, e le raffiche attraversano erba, foglie, pioggia, nuvole e neve. Se disattivato, una brezza leggera resta sempre uguale",
+  "enemy-burn.label": "Nemici in fiamme",
+  "enemy-burn.description": "Un nemico sconfitto brucia prima della sua nuvola di fumo. Senza, scompare come nel gioco"
 }

@@ -10,8 +10,17 @@
 #include "src/sprite.h"
 #include "fluid_sight.h"
 
-enum { kScrollHalf = 1, kScrollRoom = 2, kShutters = 5, kRoomCap = 400, kSlowest = 24, kStepShare = 3, kDashShare = 6,
-       kInFront = 0x2000, kRoomPixels = 512, kLinkWidth = 16, kLinkHeight = 24 };
+enum { kScrollHalf = 1,
+       kScrollRoom = 2,
+       kShutters = 5,
+       kRoomCap = 400,
+       kSlowest = 24,
+       kStepShare = 3,
+       kDashShare = 6,
+       kInFront = 0x2000,
+       kRoomPixels = 512,
+       kLinkWidth = 16,
+       kLinkHeight = 24 };
 
 static int s_from_x, s_from_y, s_to_x, s_to_y, s_step, s_steps, s_view_x, s_view_y;
 static bool s_in_wall;
@@ -77,6 +86,7 @@ static int Between(int from, int to, int part, int whole) { return from + (to - 
 
 bool GameHook_FluidWalksIn(void) {
   if (Fluid_IsHidden() || Fluid_IsSleeping()) return false;
+  if (Fluid_ClimbFrame()) return true;
   if (!Fluid_IsWalkingIn()) {
     if (Fluid_On(kFluid_Rooms) && submodule_index == 0 && is_standing_in_doorway)
       force_move_any_direction &= 0xf0;

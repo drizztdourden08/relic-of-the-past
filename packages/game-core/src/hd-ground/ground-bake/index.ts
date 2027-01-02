@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
+export { bakeLayers } from './bake-layers';
 export { clearBox } from './clear-box';
 export { createBakeKeeper } from './create-bake-keeper';
 export { createGroundPasses } from './create-ground-passes';

@@ -17,6 +17,19 @@ const GAMEPLAY_RULE_FEATURES: FeatureDef[] = [
     live: true,
   },
   {
+    id: 'smoothShutters',
+    label: msg('settings-gameplay:smooth-shutters.label'),
+    description: 'Dungeon shutters close in four steps, and entering a room pauses only for a shutter at the passage the player used.',
+    userMessage: msg('settings-gameplay:smooth-shutters.description'),
+    group: 'Quality of life',
+    kind: 'host-event',
+    origin: 'relic',
+    default: true,
+    requires: [],
+    affectsVanillaParity: true,
+    live: true,
+  },
+  {
     id: 'wallmastersStayDefeated',
     label: msg('features:feature.wallmastersStayDefeated.label'),
     description:

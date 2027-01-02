@@ -227,5 +227,7 @@
   "minimap-turns.label": "Minikartan vrids med Link",
   "minimap-turns.description": "Uppåt är dit Link tittar. Av håller norr uppåt.",
   "hud-button-size.label": "Knappstorlek",
-  "hud-button-size.description": "Hur stora knapparna med dina föremål är."
+  "hud-button-size.description": "Hur stora knapparna med dina föremål är.",
+  "glowing-fairy.label": "Lysande fe som markör",
+  "glowing-fairy.description": "Ett lysande klot med vingar i den förbättrade sparmenyn. Av: spelets fe."
 }

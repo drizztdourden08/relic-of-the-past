@@ -27,7 +27,16 @@ interface OriginalRoom {
   height: number;
 }
 
+interface WallSlide {
+  shift: number;
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
 interface CoreRoom {
+  slide: () => WallSlide | null;
   kinds: () => Uint8Array;
   doorTypes: Uint16Array;
   doorAddresses: Uint16Array;
@@ -97,4 +106,4 @@ interface TileAddresses {
   isBig: boolean;
 }
 
-export type { CastCover, CastView, CoreCast, CoreLightFrame, CoreReader, CoreRoom, HeaderReader, Standing, TileAddresses };
+export type { CastCover, CastView, CoreCast, CoreLightFrame, CoreReader, CoreRoom, HeaderReader, Standing, TileAddresses, WallSlide };

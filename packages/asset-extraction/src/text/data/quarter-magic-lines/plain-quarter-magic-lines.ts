@@ -1,12 +1,8 @@
 /* @layer shared-asset-extraction @kind logic */
+import { plainLines } from '../plain-lines';
 import type { QuarterMagicLanguage } from './quarter-magic-lines.type';
 import { quarterMagicText } from './quarter-magic-text';
 
-const plainQuarterMagicLines = (language: QuarterMagicLanguage): string[] => {
-  const { lines, names } = quarterMagicText(language);
-  return lines.map((line) => (
-    Object.entries(names).reduce((text, [key, name]) => text.replaceAll(`[@${key}]`, name), line)
-  ));
-};
+const plainQuarterMagicLines = (language: QuarterMagicLanguage): string[] => plainLines(quarterMagicText(language));
 
 export { plainQuarterMagicLines };

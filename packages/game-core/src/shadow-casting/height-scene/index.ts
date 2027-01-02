@@ -19,6 +19,7 @@ export type { SceneLamp } from './scene-lamp.type';
 export type { ScenePiece } from './scene-piece.type';
 export { markSky } from './mark-sky';
 export { markWater } from './mark-water';
+export { openDraft } from './open-draft';
 export { openGround } from './open-ground';
 export { outlineHas } from './outline-has';
 export { packScene } from './pack-scene';
