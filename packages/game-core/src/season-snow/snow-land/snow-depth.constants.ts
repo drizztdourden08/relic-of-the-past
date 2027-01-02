@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind constants */
 const HILL = { wide: 34, wideTurn: 1, wideShare: 0.6, small: 13, smallTurn: 2, smallShare: 0.4 } as const;
 const GROUND = { worked: 4.7, meadow: 4.9, hill: 2.2 } as const;
+const ROAD = { far: 42, pebble: 4, pebbleSides: 3, beside: 2, middle: 6, wide: 18, open: 42, edge: 0.42, slope: 4, stretch: 1.5, size: 12, turn: 41, large: 0.7, fine: 4, fineTurn: 42, small: 0.3, most: 0.3 } as const;
 const DRIFT = { from: 13, to: 1, least: 1.2, lee: 1.6, wander: 0.5, size: 11, turn: 3 } as const;
 const LEE = { steps: 8, high: 3, before: 2, windward: 0.5, full: 4 } as const;
 const EAVES = { high: 8, rows: [1, 3], less: 2.2 } as const;
@@ -24,6 +25,6 @@ const VEIL_WALL = { from: 8, to: 1, least: 0.45, wander: 0.6, size: 8, turn: 34 
 const VEIL_SORT = 4;
 
 export {
-  COVERED, DRIFT, EAVES, GROUND, HILL, JOINT, LATE, LEAVES, LEE, LOOK_SCALE, LOW_TOP, RIM_SHADE, ROOF, ROOF_TOP, SLOPE, SLOPE_SHADE, STEADY, THING_DEPTH,
+  COVERED, DRIFT, EAVES, GROUND, HILL, JOINT, LATE, LEAVES, LEE, LOOK_SCALE, LOW_TOP, RIM_SHADE, ROAD, ROOF, ROOF_TOP, SLOPE, SLOPE_SHADE, STEADY, THING_DEPTH,
   VEIL_DEPTH, VEIL_SORT, VEIL_SWEPT, VEIL_WALL, VEIL_WIDE,
 };

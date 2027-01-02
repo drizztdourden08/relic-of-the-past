@@ -1,19 +1,14 @@
 /* @layer bridge-wasm @kind logic */
-import { KIND } from '../../hd-ground/ground-kinds/ground-kinds.constants';
 import { driftNoise } from './drift-noise';
 import { hillAt } from './hill-at';
 import { COVERED, DRIFT, EAVES, GROUND, LEE } from './snow-depth.constants';
-import { PAVED_KINDS, PLAN, SOIL, SURFACE, WALL } from './snow-land.constants';
+import { PLAN, SOIL, SURFACE, WALL } from './snow-land.constants';
+import { roadShare } from './road-share';
 import type { CellPlace, SnowDraft } from './snow-land.type';
 import { softStep } from './soft-step';
 import { riseAt } from './rise-at';
+import { soilOf } from './soil-of';
 import { valueAt } from './value-at';
-
-const soilOf = (kind: number): number => {
-  if (kind === KIND.tall) return SOIL.tall;
-  if (PAVED_KINDS.has(kind)) return SOIL.paved;
-  return kind === KIND.dirt ? SOIL.dirt : SOIL.meadow;
-};
 
 const highAt = ({ width, height, scene }: SnowDraft, x: number, y: number): number => (x < 0 || y < 0 || x >= width || y >= height ? 0 : riseAt(scene, y * width + x));
 
@@ -37,7 +32,7 @@ const driftAt = (draft: SnowDraft, place: CellPlace): number => {
 const groundDepth = (draft: SnowDraft, place: CellPlace): number => {
   const { scene, soils } = draft, { cell, worldX, worldY } = place, soil = soilOf(valueAt(draft.kinds, cell));
   soils[cell] = soil;
-  const plain = (soil === SOIL.paved || soil === SOIL.dirt ? GROUND.worked : GROUND.meadow) + hillAt(place) * GROUND.hill, full = plain + driftAt(draft, place);
+  const plain = (soil === SOIL.paved || soil === SOIL.dirt ? GROUND.worked : GROUND.meadow) + hillAt(place) * GROUND.hill, full = (plain + driftAt(draft, place)) * roadShare(draft, place);
   const isCovered = valueAt(scene.plan, cell * PLAN.channels + PLAN.crownTop) > valueAt(scene.surface, cell * SURFACE.channels + SURFACE.height) + COVERED.gap;
   return isCovered ? full * (COVERED.share + COVERED.wander * driftNoise(worldX, worldY, COVERED.size, COVERED.turn)) : full;
 };
