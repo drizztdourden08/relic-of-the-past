@@ -32,7 +32,7 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
   };
 
   const clear = (): void => {
-    if (landingNow.area < 0) ['light', 'lightLaid'].forEach((name) => layersReady.delete(name));
+    if (!landingNow.joins) ['light', 'lightLaid'].forEach((name) => layersReady.delete(name));
     if (now.scene) renderer.setJoined(null);
     Object.assign(now, { window: null, wished: null, scene: null, laid: [] });
   };

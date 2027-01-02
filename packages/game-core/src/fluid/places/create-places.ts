@@ -41,7 +41,7 @@ const createPlaces = (options: PlacesOptions): FluidHost => {
 
   const beforePicture = (): void => {
     const picture = pictureNow(core), isFirst = notePicture(core, picture, flight) || now.isDark || now.isNew;
-    tellLanding(core);
+    tellLanding(core, picture);
     keepCover(picture);
     if (picture.place < 0) {
       if (!now.isDark) core.call('WasmFluidUnderReady', 0);
