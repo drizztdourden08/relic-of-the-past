@@ -5,7 +5,7 @@ import { joinedFloors } from './joined-floors';
 import { ledgeCells } from './ledge-cells';
 import { ledgeRims } from './ledge-rims';
 import { nearestFloor } from './nearest-floor';
-import { lowWalls } from './low-walls';
+import { standLowWalls } from './low-walls';
 import { openingCells } from './opening-cells';
 import { roofTiles } from './roof-tiles';
 import { LOWER_FLOOR, ROOF_HEIGHT, ROOM_CELLS, STANDING_HEIGHT } from './room-scene.constants';
@@ -24,11 +24,9 @@ const roomLevels = ({ pictures, kinds, isLower, covered, isBasin }: ShownTiles, 
     if (floors.isStair[cell] && isStanding[cell] !== 1) return null;
     return floors.shown[cell] ?? nearestFloor(floors, cell);
   };
-  const walkedAt = (cell: number): number | null => (kinds[cell] === 'black' || (floors && typeof floors.shown[cell] !== 'number') ? null : floorAt(cell));
-  for (const cell of lowWalls(isWall, walkedAt)) {
-    isWall[cell] = 0;
-    isStanding[cell] = 1;
-  }
+  const isWalked = (cell: number): boolean => kinds[cell] !== 'black' && (!floors || typeof floors.shown[cell] === 'number');
+  const walkedAt = (cell: number): number | null => (isWalked(cell) ? floorAt(cell) : null);
+  standLowWalls({ isWall, isStanding }, walkedAt);
   const isRoof = roofTiles(pictures, wallDepths(isWall)), openings = openingCells(isRoof);
   for (const cell of openings.flat()) isRoof[cell] = 0;
   const levels: RoomLevels = {

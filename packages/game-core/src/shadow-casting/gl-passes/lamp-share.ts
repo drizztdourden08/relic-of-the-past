@@ -39,7 +39,7 @@ float ownWall(vec3 from, vec3 normal, vec3 lamp, float reach) {
 
 float fallAt(float away, float reach) {
   float share = away * away / (reach * reach), left = 1.0 - share;
-  return left * left / (1.0 + ${LAMP_FALL.toFixed(1)} * share);
+  return left * left / (1.0 + float(${LAMP_FALL}) * share);
 }
 
 float glowShare(vec3 from, vec3 normal, vec3 lamp, float reach) {

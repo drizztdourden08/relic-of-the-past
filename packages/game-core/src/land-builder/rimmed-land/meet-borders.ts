@@ -15,8 +15,10 @@ const linesOf = (size: number): BorderLine[] => {
 };
 
 const between = (heights: readonly (number | null)[], pixel: number): number | null => {
-  const at = (pixel + 0.5) / TILE_PX - 0.5, low = Math.floor(at), one = heights[low] ?? heights[low + 1], other = heights[low + 1] ?? heights[low];
-  return typeof one === 'number' && typeof other === 'number' && typeof heights[Math.floor(pixel / TILE_PX)] === 'number' ? one + (other - one) * (at - low) : null;
+  const at = (pixel + 0.5) / TILE_PX - 0.5, low = Math.floor(at), here = heights[Math.floor(pixel / TILE_PX)] ?? null;
+  if (here === null) return null;
+  const one = heights[low] ?? here, other = heights[low + 1] ?? here;
+  return one + (other - one) * (at - low);
 };
 
 const meetBorders = (base: GroundBase, wide: WideLevels): GroundBase => {
@@ -27,17 +29,19 @@ const meetBorders = (base: GroundBase, wide: WideLevels): GroundBase => {
     return isUpright ? side * width + edge : edge * width + side;
   };
   const isCliff = (at: number): boolean => tiles[Math.floor(Math.floor(at / width) / TILE_PX) * size + Math.floor((at % width) / TILE_PX)] === 'cliff';
+  const lay = (line: BorderLine, pixel: number, off: number): void => {
+    for (let depth = 0; depth < MEET_PX; depth += 1) {
+      const at = pixelOf(line, pixel, depth), more = off * (1 - depth / MEET_PX);
+      if (isCliff(at)) return;
+      if (plan !== heights && plan[at] === heights[at]) plan[at] = (plan[at] ?? 0) + more;
+      heights[at] = (heights[at] ?? 0) + more;
+    }
+  };
   for (const line of linesOf(size)) {
     const wanted = borderHeights(wide, line);
     for (let pixel = 0; pixel < wanted.length * TILE_PX; pixel += 1) {
       const height = between(wanted, pixel), off = height === null ? 0 : height - (heights[pixelOf(line, pixel, 0)] ?? 0);
-      if (off === 0 || Math.abs(off) > MOST_MEET || isCliff(pixelOf(line, pixel, 0))) continue;
-      for (let depth = 0; depth < MEET_PX; depth += 1) {
-        const at = pixelOf(line, pixel, depth), share = 1 - depth / MEET_PX;
-        if (isCliff(at)) break;
-        if (plan !== heights && plan[at] === heights[at]) plan[at] = (plan[at] ?? 0) + off * share;
-        heights[at] = (heights[at] ?? 0) + off * share;
-      }
+      if (off !== 0 && Math.abs(off) <= MOST_MEET) lay(line, pixel, off);
     }
   }
   return base;

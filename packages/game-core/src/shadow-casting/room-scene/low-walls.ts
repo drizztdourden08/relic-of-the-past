@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { roomGroups } from './room-groups';
 import { LOW_WALL, ROOM_TILES } from './room-scene.constants';
+import type { RoomLevels } from './room-scene.type';
 
 const isInside = (col: number, row: number): boolean => col >= 0 && row >= 0 && col < ROOM_TILES && row < ROOM_TILES;
 
@@ -25,4 +26,11 @@ const lowWalls = (isWall: Uint8Array, floorAt: (cell: number) => number | null):
   return roomGroups((cell) => isThin(cell) && isLevel(cell)).filter((group) => group.length >= LOW_WALL.fewest && standsFree(group)).flat();
 };
 
-export { lowWalls };
+const standLowWalls = ({ isWall, isStanding }: Pick<RoomLevels, 'isWall' | 'isStanding'>, floorAt: (cell: number) => number | null): void => {
+  for (const cell of lowWalls(isWall, floorAt)) {
+    isWall[cell] = 0;
+    isStanding[cell] = 1;
+  }
+};
+
+export { standLowWalls };
