@@ -75,6 +75,7 @@ interface LightFrame {
   isClean?: boolean;
   drawnBox?: readonly [left: number, top: number, right: number, bottom: number];
   goesOn?: boolean;
+  circle?: readonly [x: number, y: number, halfWidth: number, halfHeight: number] | null;
   pictureBox?: readonly [left: number, top: number, width: number, height: number];
   view: { width: number; height: number };
   places: readonly LitPlace[];

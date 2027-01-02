@@ -51,6 +51,7 @@ uniform vec2 u_crownWay;
 uniform vec2 u_skyWay;
 uniform float u_windMore;
 uniform vec4 u_air;
+uniform vec4 u_circle;
 uniform vec4 u_more;
 
 float hash(vec2 at) { return fract(sin(dot(at, vec2(127.1, 311.7))) * 43758.5453); }

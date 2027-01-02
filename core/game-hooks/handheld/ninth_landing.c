@@ -18,7 +18,6 @@
 
 enum {
   kOriginalPlaces = 8,
-  kArea = 0x07,
   kGateArea = 0x47,
   kGateOpen = 0x20,
   kPlayerX = 0xf07,
@@ -87,7 +86,7 @@ static void SetView(void) {
 
 bool GameHook_LandAtNinth(int k) {
   if (k != kNinth_Cursor || !NinthLanding_Offered()) return false;
-  overworld_area_index = overworld_screen_index = kArea;
+  overworld_area_index = overworld_screen_index = kNinth_Area;
   link_x_coord = kPlayerX;
   link_y_coord = kPlayerY;
   ow_entrance_value = 0;

@@ -27,11 +27,13 @@ enum {
   kChoice_Open = -2,
   kChoice_Stay = -1,
   kButton_Cancel = 0x40,
+  kDarkWorldBit = 0x40,
 };
 
 static bool g_wanted_bird;
 
 static SESSION_MARK int g_choice = kChoice_Open;
+static SESSION_MARK int g_pointed = kChoice_Open;
 
 static bool BirdMapStands(void) {
   return main_module_index == MODULE_MENU && submodule_index == kSubmodule_BirdMap && overworld_map_state == kState_FadeOut;
@@ -50,7 +52,7 @@ bool GameHook_HostBirdMap(void) {
     Flight_Pick(place);
   else
     birdtravel_var1[0] = place == kNinth_Place ? kNinth_Cursor : place;
-  g_choice = kChoice_Open;
+  g_choice = g_pointed = kChoice_Open;
   INIDISP_copy = 1;
   overworld_map_state = kState_RestoreGraphics;
   return false;
@@ -60,7 +62,7 @@ bool GameHook_HostBirdMap(void) {
 EMSCRIPTEN_KEEPALIVE
 void WasmHostBirdSetWanted(int on) {
   g_wanted_bird = (on != 0);
-  g_choice = kChoice_Open;
+  g_choice = g_pointed = kChoice_Open;
 }
 
 // 1 while the game waits for the host's choice.
@@ -73,6 +75,25 @@ static bool IsPlace(int place) {
   if (place == kChoice_Stay) return true;
   if (place == kNinth_Place) return NinthLanding_Offered();
   return Flight_On() ? place >= 0 && place < kFlight_AllPlaces && Flight_Offers(place) : place >= 0 && place < kBirdPlaces;
+}
+
+// The place under the host's cursor, not chosen yet, so that its land can be prepared.
+EMSCRIPTEN_KEEPALIVE
+void WasmHostBirdPoint(int place) {
+  if (BirdMapStands() && Waiting() && IsPlace(place)) g_pointed = place;
+}
+
+static int PlaceUnderCursor(void) {
+  if (Flight_On()) return Flight_Picked();
+  return birdtravel_var1[0] == kNinth_Cursor ? kNinth_Place : birdtravel_var1[0];
+}
+
+int HostBird_AreaAhead(void) {
+  int place = g_choice != kChoice_Open ? g_choice : g_pointed;
+  if (place == kChoice_Stay) return -1;
+  if (place < 0) place = PlaceUnderCursor();
+  if (place == kNinth_Place) return kNinth_Area;
+  return kBirdTravel_ScreenIndex[place & (kBirdPlaces - 1)] | (Flight_On() && place & kFlight_DarkPlace ? kDarkWorldBit : 0);
 }
 
 // The landing place 0-7, 8-15 for the Dark World in a seed that offers it, 16 for the ninth one, or -1 to
