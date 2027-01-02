@@ -634,7 +634,7 @@
     },
     "check-267": {
       "currency": "item",
-      "itemName": "Progressive Shield"
+      "itemName": "Progressive Bow"
     },
     "slot-pond-cursed-3": {
       "currency": "item",
@@ -848,9 +848,6 @@
         "check-022",
         "check-041",
         "light-world-death-mountain-shop-shelf_right-slot_1",
-        "big-bomb-shop-shelf_center-slot_1",
-        "village-of-outcasts-shop-shelf_left-slot_1",
-        "village-of-outcasts-shop-shelf_left-slot_2",
         "village-of-outcasts-shop-shelf_right-slot_2",
         "dark-lake-hylia-shop-shelf_left-slot_2",
         "dark-world-potion-shop-shelf_left-slot_2",
@@ -869,6 +866,9 @@
       "locations": [
         "kakariko-shop-shelf_center-slot_2",
         "light-world-death-mountain-shop-shelf_center-slot_2",
+        "big-bomb-shop-shelf_center-slot_1",
+        "village-of-outcasts-shop-shelf_left-slot_1",
+        "village-of-outcasts-shop-shelf_left-slot_2",
         "dark-lake-hylia-shop-shelf_center-slot_2",
         "dark-world-lumberjack-shop-shelf_center-slot_1",
         "dark-world-lumberjack-shop-shelf_right-slot_2",

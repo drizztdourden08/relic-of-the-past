@@ -1,10 +1,10 @@
 /* @layer shared-game @kind logic */
 import { optionFlagOf } from '../../option-flag-of';
 import { DEFAULT_ITEM_POWER, ITEM_POWER_KEY } from '../item-power.constants';
-import type { OptionValues } from '../../options.type';
+import type { PartialOptionValues } from '../../options.type';
 import type { ItemPowerSetting } from '@rotp/game-core';
 
-const itemPowerOfValues = (values: OptionValues): ItemPowerSetting => ({
+const itemPowerOfValues = (values: PartialOptionValues): ItemPowerSetting => ({
   catchFairies: optionFlagOf(values, ITEM_POWER_KEY.catchFairies, DEFAULT_ITEM_POWER.catchFairies),
   byrnaInvulnerable: optionFlagOf(values, ITEM_POWER_KEY.byrnaInvulnerable, DEFAULT_ITEM_POWER.byrnaInvulnerable),
   capeDoubleMagic: optionFlagOf(values, ITEM_POWER_KEY.capeDoubleMagic, DEFAULT_ITEM_POWER.capeDoubleMagic),

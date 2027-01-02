@@ -146,3 +146,40 @@
 .game-layer[data-align='right'] .game-layer__picture {
   margin-right: 0;
 }
+
+.game-layer[data-window] {
+  clip-path: inset(calc(50% - var(--window-tall) / 2) calc(50% - var(--window-wide) / 2));
+}
+
+.game-layer[data-window][data-align='top'] {
+  clip-path: inset(0 calc(50% - var(--window-wide) / 2) calc(100% - var(--window-tall)));
+}
+
+.game-layer[data-window][data-align='bottom'] {
+  clip-path: inset(calc(100% - var(--window-tall)) calc(50% - var(--window-wide) / 2) 0);
+}
+
+.game-layer[data-window][data-align='left'] {
+  clip-path: inset(calc(50% - var(--window-tall) / 2) calc(100% - var(--window-wide)) calc(50% - var(--window-tall) / 2) 0);
+}
+
+.game-layer[data-window][data-align='right'] {
+  clip-path: inset(calc(50% - var(--window-tall) / 2) 0 calc(50% - var(--window-tall) / 2) calc(100% - var(--window-wide)));
+}
+
+.game-layer[data-window] .player-names {
+  left: var(--frame-left);
+  top: var(--frame-top);
+}
+
+.game-layer[data-window] :is(.game-layer__picture:not(.game-overlay), .nav-overlay) {
+  inset: auto;
+  margin: 0;
+}
+
+.game-layer[data-window] :is(.game-layer__canvas, .game-layer__fx-canvas, .game-layer__picture:not(.game-overlay), .nav-overlay) {
+  max-width: none;
+  max-height: none;
+  flex: none;
+  transform: translate(var(--window-x), var(--window-y));
+}

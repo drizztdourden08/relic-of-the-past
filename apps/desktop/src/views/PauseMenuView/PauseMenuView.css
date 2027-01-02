@@ -22,3 +22,24 @@
   grid-column: 2 / 21;
   grid-row: 18 / 27;
 }
+
+.pause-grid--apart .pause-menu__items,
+.pause-grid--apart .pause-menu__abilities {
+  grid-column: 1 / 22;
+}
+
+.pause-grid--apart :is(.pause-menu__name, .pause-menu__progress, .pause-menu__equipment) {
+  grid-column: 23 / 33;
+}
+
+.pause-grid--tight :is(.pause-menu__name, .pause-menu__progress, .pause-menu__equipment, .pause-menu__bottle) {
+  grid-column: 21 / 31;
+}
+
+.pause-grid--tight.pause-grid--apart :is(.pause-menu__name, .pause-menu__progress, .pause-menu__equipment) {
+  grid-column: 22 / 32;
+}
+
+.pause-grid--tight :is(.pause-menu__abilities, .pause-menu__equipment) {
+  grid-row: 17 / 26;
+}

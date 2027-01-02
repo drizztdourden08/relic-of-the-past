@@ -15,7 +15,7 @@ interface RaceHere {
   app: string;
   romSha1: string;
   hasPalaceRom: boolean;
-  needsPalaceRom: (settings: RaceSetup['settings']) => boolean;
+  needsPalaceRom: (race: Pick<RaceSetup, 'settings' | 'options'>) => boolean;
   hasPack: (pack: RacePack) => boolean;
   knowsSetting: (key: string) => boolean;
 }

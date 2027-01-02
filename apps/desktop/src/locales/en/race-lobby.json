@@ -91,7 +91,7 @@
   "refusal.unreadable": "The setup of the race did not arrive whole.",
   "refusal.rules": "The rules of this race do not fit this app.",
   "refusal.rom": "This race was made with another ROM.",
-  "refusal.palace": "This race has the Palace of the Four Sword. Import a GBA ROM under Data, ROMs first.",
+  "refusal.palace": "This race uses parts of the GBA cartridge. Import a GBA ROM under Data, ROMs first.",
   "refusal.packs": "These packs are missing: {packs}. Get them from the Hookshop.",
   "refusal.seed": "This app draws other items than the race.",
   "failure.auth-failed": "The server did not accept your race key.",

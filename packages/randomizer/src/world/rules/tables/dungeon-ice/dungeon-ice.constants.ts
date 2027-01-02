@@ -2,6 +2,7 @@
 import { ITEM } from '../../../item-ids';
 import { allOf, anyOf, hasBigKey, hasItem, hasKeys } from '../../combinators';
 import { bombs, canLiftRocks, canMeltThings } from '../../helper-rules';
+import { ICE_SWITCH_GONE } from '../../gba-rules/gba-conditions.constants';
 import { dungeonBossDefeat } from '../bosses';
 import type { RuleEntry } from '../../rule-entry.type';
 
@@ -27,7 +28,7 @@ const ICE_RULES: readonly RuleEntry[] = [
       hasBigKey(ITEM.bigKeyIcePalace),
       anyOf(
         hasKeys(ITEM.smallKeyIcePalace, 6),
-        allOf(hasItem(ITEM.caneOfSomaria), hasKeys(ITEM.smallKeyIcePalace, 5)),
+        allOf(anyOf(hasItem(ITEM.caneOfSomaria), ICE_SWITCH_GONE), hasKeys(ITEM.smallKeyIcePalace, 5)),
       ),
     ),
   },

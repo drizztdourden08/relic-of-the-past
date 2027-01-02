@@ -27,6 +27,8 @@
 // every bound check refuses them, the resolvers pass them through untouched and no arm is ever
 // made, so each id reaches exactly the code it reached before this file existed.
 #include "game_hooks_internal.h"
+#include "handheld/sword_technique.h"
+#include "handheld/technique_item.h"
 #include "seed_goal.h"
 #include "session_marks.h"
 
@@ -55,9 +57,14 @@ static bool IsForeignId(uint8 item) {
   return item == FOREIGN_ITEM_ID || IsIconId(item);
 }
 
-// A piece of the Triforce takes the same road: it is held up with a picture of its own and pays nothing.
+// A piece of the Triforce and the sword technique take the same road: each is held up with a picture of its
+// own and pays nothing.
+static bool IsOwnPicture(uint8 item) {
+  return SeedGoal_IsPieceId(item) || TechniqueItem_IsId(item);
+}
+
 bool GameHook_IsForeignGrantId(uint8 item) {
-  return (IsForeignId(item) && ForeignGate()) || SeedGoal_IsPieceId(item);
+  return (IsForeignId(item) && ForeignGate()) || IsOwnPicture(item);
 }
 
 // A setter that validates at arm time reads the host's requested word: the latched one only
@@ -65,7 +72,8 @@ bool GameHook_IsForeignGrantId(uint8 item) {
 // Every setter that checks an item id must ask this beside GameHook_IsVirtualGrantId, or it refuses
 // the item of another player at the start (wish_pond_plan.c, minigames/minigame_lists.c).
 bool GameHook_ForeignSentinelRequested(uint8 item) {
-  return (IsForeignId(item) && (g_wanted_gate_words[5] & kFeatures5_ApOnline) != 0) || SeedGoal_IsPieceRequested(item);
+  return (IsForeignId(item) && (g_wanted_gate_words[5] & kFeatures5_ApOnline) != 0) || SeedGoal_IsPieceRequested(item)
+      || TechniqueItem_IsRequested(item);
 }
 
 // The sentinel reaching a grant while the latched gate is clear: the grant hands over nothing.
@@ -75,6 +83,7 @@ bool GameHook_ForeignSentinelStranded(uint8 item) {
 
 int GameHook_ForeignIconOf(uint8 item) {
   if (SeedGoal_IsPieceId(item)) return FOREIGN_ICON_PIECE;
+  if (TechniqueItem_IsId(item)) return FOREIGN_ICON_TECHNIQUE;
   return IsIconId(item) && ForeignGate() ? item - FOREIGN_ICON_FIRST : -1;
 }
 
@@ -86,6 +95,7 @@ uint8 GameHook_ResolveForeignItem(uint8 item) {
   if (!GameHook_IsForeignGrantId(item)) return item;
   g_armed = true;
   if (SeedGoal_IsPieceId(item)) SeedGoal_AddPiece();
+  if (TechniqueItem_IsId(item)) SwordTechnique_Learn();
   GameHook_ArmForeignIcon(GameHook_ForeignIconOf(item));
   printf("[Online] Foreign item 0x%02x picked up, presented as 0x%02x\n", item, FOREIGN_PRESENTATION);
   return FOREIGN_PRESENTATION;

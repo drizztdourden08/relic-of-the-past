@@ -13,6 +13,7 @@ const LANDING_NAMES = [
   'randomizer-world:block.flying.dark.3', 'randomizer-world:block.flying.dark.4',
   'randomizer-world:block.flying.dark.5', 'randomizer-world:block.flying.dark.6',
   'randomizer-world:block.flying.dark.7', 'randomizer-world:block.flying.dark.8',
+  'record-places:location-030.name',
 ] as const satisfies readonly MessageKey[];
 
 const STEP_NAMES = {

@@ -58,7 +58,6 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceEntrancePalace', description: "The palace byte of the dungeon's entrance record on the cartridge, one byte." },
   { name: 'kGbaAlttpQuestRooms', description: 'Base rooms the riddle quest adds a person to: room id words, then one sprite list per room in the engine format.' },
   { name: 'kGbaAlttpLumberjack', description: 'The riddle quest giver: his record, his sprite tiles (tile number then 32 bytes each), the basket picture.' },
-  { name: 'kGbaAlttpHurricaneSpin', description: 'The sword technique the riddle quest teaches: last climbing charge count, chime count, sparkle frame mask, release count, first and last step that take the button, restart step, sword frames, three magic costs, four pushes by facing, straight and diagonal speed, slowed speed on the ground and on stairs.' },
   { name: 'kGbaAlttpCarvings', description: "The riddle quest's carvings: record (room word, eight property bytes, three riddle thresholds, three x and y offsets, wood palette, first wood colour), wood colour words, then per look and carving its palette, part count, five bytes per part and its tiles (tile number then 32 bytes each)." },
   { name: 'kGbaPalaceMenuParts', description: 'The item menu\'s panel of the Four Sword in the dungeon: its title\'s six tiles and the sword\'s four, as 2bpp tiles (sheet 0x0827C5CC), then three colours of the last sword (0x083BF7DA).' },
   { name: 'kGbaAlttpBasketPanel', description: "The riddle quest's basket in the item menu: its sixteen colours (0x083BF818), then per content a picture of four by four tiles, 32 bytes each (contents 0x0816BBE0)." },
@@ -67,6 +66,12 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaAlttpTextPortJa', description: "The app's own Japanese lines for the messages the base game lacks, one entry per message, empty where the port shows none." },
   { name: 'kGbaPalaceRoomChests', description: "The chests of the dungeon's two side chambers, which the app adds: room word and item byte per chest." },
   { name: 'kGbaPalaceStaffRoll', description: "The cartridge's own staff roll (0x08197320), as words: line count, the line of each number of the quest history, the place of each line in this record (0 for an empty one), then per line its column, byte length and tiles." },
+  { name: 'kGbaAlttpOptionTones', description: "Sounds the options add to the base game, in the form of kGbaPalaceTones: the player's shouts of sounds 0x00 to 0x08 alone (sample bank 0x0820286C), then the save menu's 0x75 and 0x76." },
+  { name: 'kGbaAlttpTitle', description: "The title's logo, sword and line below: two colour rows of the logo, one of the sword, one of the line, the logo's ten map rows of 32 cells (tile, bit 15 for the second row), then as 4bpp tiles eight sword pieces and six of the line, four tiles each, and the logo's own tiles (0x083B37B4, 0x083C23D4, 0x083B4920)." },
+  { name: 'kGbaAlttpMenuWords', description: 'The words of the item menu in its one font, an entry each for English, French, German, Spanish and Italian: the names (39 of 16 cells), eight actions of 5 cells, five headings of 8 cells, each cell the place of its tile or 0xffff, then the tiles as 2bpp.' },
+  { name: 'kGbaAlttpChangedPictures', description: "Pictures of the base game the cartridge redrew: the witch's helper from the extra sprite sheet (0x0823482C, six by two tiles, 32 bytes each), then the symbol tile of the Eastern Palace from background sheets 25 and 26, 24 bytes each." },
+  { name: 'kGbaAlttpBeeShopRoom', description: 'The room of the bee and fairy shop: its object list in the engine format with its door words, then the door words alone.' },
+  { name: 'kGbaAlttpItemPictures', description: 'The item pictures of the menu whose colours the cartridge changed (boxes from 0x0816B880, 172 bytes each): the four words the base game draws the item with, two empty words, sixteen colours, then four 4bpp tiles.' },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

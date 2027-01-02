@@ -2,10 +2,17 @@
 import { ITEM, REGION } from '@rotp/randomizer';
 import type { CollectionState, World } from '@rotp/randomizer';
 
-const emptyWorld = (): World => ({
+const CATCHING_REGIONS = ['region-002', 'region-102'] as const;
+
+const regionsOf = (catching: boolean): World['regions'] =>
+  new Map((catching ? CATCHING_REGIONS : []).map((id) => [
+    id, { id, name: id, type: 'light', locations: [], events: [], exits: [], entrances: [], isLightWorld: true, isDarkWorld: false },
+  ]));
+
+const worldWith = (catching: boolean): World => ({
   start: REGION.start,
   sweepsEvents: true,
-  regions: new Map(),
+  regions: regionsOf(catching),
   locationsByKey: new Map(),
   eventsByKey: new Map(),
   dungeons: new Map(),
@@ -30,19 +37,19 @@ const emptyWorld = (): World => ({
   isBeaten: () => false,
 });
 
-const stateWith = (bottles: number, atSeller: boolean): CollectionState => ({
-  world: emptyWorld(),
+const stateWith = (bottles: number, atSeller: boolean, catching = false): CollectionState => ({
+  world: worldWith(catching),
   progItems: new Map(),
   reachableRegions: new Set(),
   staleReachability: false,
-  has: () => bottles > 0,
+  has: (item) => (item === ITEM.bugCatchingNet ? catching : bottles > 0),
   hasAny: () => bottles > 0,
   count: () => 0,
   countGroup: () => bottles,
   hasGroup: () => bottles > 0,
   collect: () => undefined,
   remove: () => undefined,
-  canReachRegion: (region) => atSeller && region === REGION.potionSeller,
+  canReachRegion: (region) => (region === REGION.potionSeller ? atSeller : catching),
 });
 
 export { stateWith };

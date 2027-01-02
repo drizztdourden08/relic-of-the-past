@@ -23,10 +23,12 @@ interface TrackerReadingRequest {
   smallKeyDoors?: boolean;
 }
 
+type HoldingsRequest = Omit<TrackerReadingRequest, 'checks'>;
+
 interface StatusInputs {
   checks: readonly CheckRecord[];
   completedChecks: ReadonlySet<CheckId>;
   completedLocations: ReadonlySet<LocationKey>;
 }
 
-export type { StatusInputs, TrackerReading, TrackerReadingRequest };
+export type { HoldingsRequest, StatusInputs, TrackerReading, TrackerReadingRequest };

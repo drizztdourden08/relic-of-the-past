@@ -595,6 +595,14 @@ Named ROM addresses used by asset extraction, which replace magic numbers from t
 - Base game sprite sheets below index 12 are stored raw; the rest are compressed. A base sheet is 64 tiles of 24-byte 3bpp, 0x600 bytes.
 - compareSpriteSheets checks every referenced sheet against its base sheet so a wrong pointer table or delta cannot ship unnoticed; the caller decides what to do with an imperfect match.
 
+## packages/asset-extraction/src/sources/gba-alttp/tone-source/
+
+- A song starts with one track. Command `0xf8` starts another one, with the bank, program and volume the first has at that moment. Its offset counts from the start of the song table.
+- Command `0xc7` picks the sample bank. Bank 1 holds the player's voice: nine recordings, one per key, each played at its own rate with no envelope. So the key of a note is the number of the recording.
+- The sounds `0x00` to `0x08` are an effect of the base game with one recording beside it. `renderShout` keeps only the recording, because the base game plays the effect itself.
+- A slide with command `0xd0` counts for the next note only, one with `0xd4` for every note until `0xe8`.
+- Volume `0x80` is a track's full volume and the value it starts with.
+
 ## packages/asset-extraction/src/sources/gba-alttp/tile-shape-matches.ts
 
 - A base game 3bpp tile is planes 0 and 1 interleaved (16 bytes), then plane 2 (8 bytes). A 4bpp tile is 32 bytes with plane 2 starting at byte 16 interleaved with plane 3. A tile's shape matches when planes 0 to 2 are equal.

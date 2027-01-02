@@ -122,5 +122,7 @@
   "presets.more": "Presetacties",
   "tracker.trick.title": "Alleen open met een truc: {tricks}",
   "tracker.badge.trick": "truc",
+  "tracker.step.title": "Gaat open na: {steps}",
+  "tracker.badge.step": "verhaal",
   "spoiler.locked": "Deze seed houdt zijn spoilerlogboek dicht tot je het doel bereikt."
 }

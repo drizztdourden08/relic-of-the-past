@@ -28,7 +28,7 @@ const quartersOf = (core: DevCore, report: TeleportReport, isLarge: boolean): Sc
   });
 };
 
-const readLiveScreen = (core: DevCore): LiveScreen => {
+const readLiveScreen = (core: DevCore, spoilsDoors = false): LiveScreen => {
   const report = openReport(core);
   if (!devGates.navigationData(core)) throw new Error(NO_NAVIGATION_DATA);
   const isLarge = report.areaSize.width >= LARGE_AREA_PX;
@@ -53,7 +53,7 @@ const readLiveScreen = (core: DevCore): LiveScreen => {
     view: areaView(core, tiled, field.origin, indoors),
     outdoorsOf: (screenIndex) => outdoorView(core, report, tiled.find((quarter) => quarter.screenIndex === screenIndex)?.tiles),
   });
-  const moves = doorMovesNow();
+  const moves = doorMovesNow().map((move) => (spoilsDoors ? { ...move, isUnused: false } : move));
   const screens = asBuilt.map((built) => ({ ...built, exits: built.exits.map((exit) => movedExit(exit, { indoors, index }, moves)) }));
   const [screen] = screens;
   if (!screen) throw new Error(NO_FLOOD);

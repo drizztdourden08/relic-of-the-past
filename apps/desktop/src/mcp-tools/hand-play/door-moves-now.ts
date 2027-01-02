@@ -9,6 +9,7 @@ const placeOf = (id: EntranceId): DoorMove['door'] => {
   return { ...entranceDoorOf(id), ...(door !== undefined && 'screenId' in door ? { screenId: door.screenId } : {}) };
 };
 
-const doorMovesNow = (): DoorMove[] => entrancesNow.known().map(({ door, leadsTo }) => ({ door: placeOf(door), leadsTo: placeOf(leadsTo) }));
+const doorMovesNow = (): DoorMove[] => entrancesNow.known().map(({ door, leadsTo, isUnknown }) => (
+  { door: placeOf(door), leadsTo: placeOf(leadsTo), isUnused: isUnknown === true }));
 
 export { doorMovesNow };

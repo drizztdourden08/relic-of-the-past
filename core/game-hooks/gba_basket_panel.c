@@ -14,6 +14,7 @@
  * one, so both are gone the frame after the menu closes.
  */
 #include "gba_alttp_internal.h"
+#include "handheld/riddle_file.h"
 #include "session_marks.h"
 
 #include <string.h>
@@ -66,7 +67,7 @@ static SESSION_MARK bool s_shown;
 
 static MemBlk BasketPicture(void) {
   MemBlk none = {NULL, 0};
-  int held = GbaAlttpQuestOn() ? GbaAlttp_PalaceFileField(kGbaPalaceFieldBasket) : 0;
+  int held = RiddleFile_Basket();
   if (held == 0 || g_pause_hide_mask & PAUSE_HIDE_ITEMS)
     return none;
   MemBlk picture = FindIndexInMemblk(GbaAlttpAsset(kGbaAssetBasketPanel), held);

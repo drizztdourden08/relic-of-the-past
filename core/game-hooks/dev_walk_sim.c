@@ -117,8 +117,10 @@ static int SpecialAreaAhead(void) {
   return submodule_index == kOutOfSpecial ? kDevWalkBack : -1;
 }
 
+// Where the ground ends in deep water without a jump, as behind the waterfall, he lies still for some
+// frames before the first stroke.
 static int Patience(const DevWalkSpot *from) {
-  if (from->swims) return kSwimPatience;
+  if (from->swims || IsAfloat()) return kSwimPatience;
   return link_timer_jump_ledge < 19 ? kLedgePatience : kStillLimit;
 }
 

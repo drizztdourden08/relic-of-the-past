@@ -2,6 +2,7 @@
 #include "game_hooks_internal.h"
 #include "door_spots.h"
 #include "gba_alttp.h"
+#include "handheld/bee_shop.h"
 
 // ─── Navigation Table Exports ───
 // Expose static game tables for the navigation system (entrance positions,
@@ -10,8 +11,9 @@
 
 // Overworld entrances: area(u16) + pos(u16) + id(u8) per entry, count prefix.
 // The last of the kDoorSpots doors is the gate of the added palace. It is listed only while the player
-// has that palace, because without it the wall there is shut.
-static uint8 g_ow_entrances_buf[2 + kDoorSpots * 5];
+// has that palace, because without it the wall there is shut. The door of the bee and fairy shop is no
+// spot of the table and follows behind them while the shop stands.
+static uint8 g_ow_entrances_buf[2 + (kDoorSpots + 1) * 5];
 
 EMSCRIPTEN_KEEPALIVE
 int WasmGetOverworldEntrances(void) {
@@ -23,11 +25,16 @@ int WasmGetOverworldEntrances(void) {
   int doors = GbaAlttp_IsAvailable() && GbaAlttp_IsExtraDungeonEnabled() ? kDoorSpots : kDoorSpots - 1;
   if (count > doors) count = (uint16)doors;
   BufW b = BufW_Init(g_ow_entrances_buf);
-  BufW_U16(&b, count);
+  BufW_U16(&b, BeeShop_IsOpen() ? count + 1 : count);
   for (uint16 i = 0; i < count; i++) {
     BufW_U16(&b, kOverworld_Entrance_Area[i]);
     BufW_U16(&b, kOverworld_Entrance_Pos[i]);
     BufW_U8(&b, kOverworld_Entrance_Id[i]);
+  }
+  if (BeeShop_IsOpen()) {
+    BufW_U16(&b, kBeeShop_Village);
+    BufW_U16(&b, kBeeShop_Door);
+    BufW_U8(&b, kBeeShop_Entrance);
   }
   return (int)g_ow_entrances_buf;
 }
@@ -194,13 +201,12 @@ int WasmGetEntranceRooms(void) {
     memset(g_entrance_rooms_buf, 0, sizeof(g_entrance_rooms_buf));
     return (int)g_entrance_rooms_buf;
   }
-  uint16 count = kEntranceData_rooms_SIZE / 2;
+  int rows = kEntranceData_rooms_SIZE / 2, count = BeeShop_EntranceCount(rows);
   if (count > SIM_MAX_ENTRANCES) count = SIM_MAX_ENTRANCES;
   BufW b = BufW_Init(g_entrance_rooms_buf);
   BufW_U16(&b, count);
-  for (uint16 i = 0; i < count; i++) {
-    BufW_U16(&b, kEntranceData_rooms[i]);
-  }
+  for (int i = 0; i < count; i++)
+    BufW_U16(&b, BeeShop_EntranceAt(i, rows).room);
   return (int)g_entrance_rooms_buf;
 }
 
@@ -214,14 +220,15 @@ int WasmGetEntranceSpawns(void) {
     memset(g_entrance_spawn_buf, 0, sizeof(g_entrance_spawn_buf));
     return (int)g_entrance_spawn_buf;
   }
-  uint16 count = kEntranceData_playerX_SIZE / 2;
+  int rows = kEntranceData_playerX_SIZE / 2, count = BeeShop_EntranceCount(rows);
   if (count > SIM_MAX_ENTRANCES) count = SIM_MAX_ENTRANCES;
   BufW b = BufW_Init(g_entrance_spawn_buf);
   BufW_U16(&b, count);
-  for (uint16 i = 0; i < count; i++) {
-    BufW_U16(&b, kEntranceData_playerX[i]);
-    BufW_U16(&b, kEntranceData_playerY[i]);
-    BufW_U8(&b, kEntranceData_startingBg[i]);
+  for (int i = 0; i < count; i++) {
+    BeeShopEntrance entrance = BeeShop_EntranceAt(i, rows);
+    BufW_U16(&b, entrance.x);
+    BufW_U16(&b, entrance.y);
+    BufW_U8(&b, entrance.starting_bg);
   }
   return (int)g_entrance_spawn_buf;
 }

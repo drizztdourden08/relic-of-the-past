@@ -1,6 +1,6 @@
 /* @layer shared-run @kind constants */
 const PLAY_CALLS: readonly string[] = [
-  'WasmAnnounceMusic', 'WasmApKillLink', 'WasmDialogMarkStale', 'WasmGiveStartItem', 'WasmHostBirdChoose', 'WasmHostMenuClose', 'WasmHostMenuSave',
+  'WasmAnnounceMusic', 'WasmAnswerNewGame', 'WasmApKillLink', 'WasmDialogMarkStale', 'WasmGiveStartItem', 'WasmHostBirdChoose', 'WasmHostMenuClose', 'WasmHostMenuSave',
   'WasmHostMenuSaveAndQuit', 'WasmHostSetActiveItem', 'WasmHostSetGear', 'WasmHostSetSharedSlot', 'WasmLoadExtraGlyphs', 'WasmLoadLetterBank',
   'WasmLoadSessionDialogue', 'WasmRestoreDialogHookState', 'WasmRestoreMusic', 'WasmRunClockResync', 'WasmSaveState', 'WasmSetApReceivedIndex',
   'WasmSetApRoomHash', 'WasmSetApTakenAhead', 'WasmSetDialogHighlightColors', 'WasmSetExtendedAspect', 'WasmSetHideSpaceBeyondWalls',

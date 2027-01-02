@@ -64,7 +64,7 @@ export { usesCachedEntrance } from '../../simulator/screen-resolve/uses-cached-e
 export type { SimLogWriter } from '../../simulator/sim-log-writer.type';
 export { trigger } from '../../simulator/trigger';
 export {
-  areaQuarters, chestRevealer, movedExit, nearNode, readHandArea, tilePixel, UNROUTED, WALK_STEP, walkGround, worldTile,
+  areaQuarters, chestRevealer, movedExit, movedWayOf, nearNode, readHandArea, tilePixel, UNROUTED, WALK_STEP, walkGround, worldTile,
 } from '../../hand-play';
 export type {
   DoorMove, FloorSwitch, HandArea, HandAreaQuery, HandExit, HandExitState, HandExitTarget, HandScreen, NearNode, NodeTest, ObstacleFinder, ObstacleView, OutdoorView,

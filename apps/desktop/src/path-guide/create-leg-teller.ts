@@ -9,6 +9,7 @@ import { createArrival } from './create-arrival';
 import { goalSecret } from './goal-secret';
 import { keepSecret } from './keep-secret';
 import { newsOf } from './news-of';
+import { refusalOf } from './refusal-of';
 import type { LegDrawing, PathReply, PlaceWatch } from './path-guide.type';
 import type { LegTeller, StandReading } from './read-stand.type';
 
@@ -18,11 +19,11 @@ const createLegTeller = (core: EmscriptenModule, drawing: LegDrawing, watch: Pla
   const arrival = createArrival();
   const { tell } = usePathGuideStore.getState();
 
-  const refuse = ({ kind }: PathReply): void => {
+  const refuse = (reply: PathReply, field: StandReading['field']): void => {
     drawing.leave();
     arrival.aim(null, false);
     watch.refuse();
-    tell(kind === 'leg' ? 'not-yet' : kind);
+    tell(refusalOf(reply, field));
   };
 
   return {
@@ -30,7 +31,7 @@ const createLegTeller = (core: EmscriptenModule, drawing: LegDrawing, watch: Pla
       const found = reply.kind === 'leg' ? confirmLeg(field, reply.leg) : null;
       secret = goalSecret(core, target);
       if (!found) {
-        refuse(reply);
+        refuse(reply, field);
         return;
       }
       const leg = keepSecret(found, secret);

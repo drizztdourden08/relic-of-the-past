@@ -3,6 +3,9 @@
 // the sprite tiles and colours the game has loaded for its own. The places are those of
 // SelectFile_Func5_DrawOams and FileSelect_DrawFairy. See file_select_host.h.
 #include "game_hooks_internal.h"
+#include "handheld/file_run.h"
+#include "handheld/handheld.h"
+#include "src/assets.h"
 #include "src/load_gfx.h"
 
 enum {
@@ -19,6 +22,9 @@ enum {
   kHeadY = 5,
   kRowColors = 16,
   kSpriteColors = 0x80,
+  kSheetBase = 0x8000,
+  kSheetRow = 0x200,
+  kTileBytes = 0x20,
 };
 
 static uint8 g_picture[kSide * kSide * 4];
@@ -41,14 +47,18 @@ static void PutPixel(int x, int y, uint16 color) {
   if (x >= 0 && y >= 0 && x < kSide && y < kSide) WriteColor(&g_picture[(y * kSide + x) * 4], color);
 }
 
-static void PutTile(int tile, int row, int left, int top, bool mirrored) {
+static void PutPlanes(const uint16 *planes, int row, int left, int top, bool mirrored) {
   const Ppu *ppu = g_zenv.ppu;
-  const uint16 *planes = &ppu->vram[(ppu->objTileAdr1 + tile * 16) & 0x7fff];
   for (int i = 0; i < 64; i++) {
     int y = i >> 3, bit = mirrored ? i & 7 : 7 - (i & 7);
     int color = ColorAt(planes, bit, y);
     if (color) PutPixel(left + (i & 7), top + y, ppu->cgram[kSpriteColors + row * kRowColors + color]);
   }
+}
+
+static void PutTile(int tile, int row, int left, int top, bool mirrored) {
+  const Ppu *ppu = g_zenv.ppu;
+  PutPlanes(&ppu->vram[(ppu->objTileAdr1 + tile * 16) & 0x7fff], row, left, top, mirrored);
 }
 
 static void PutBlock(int tile, int row, int left, int top, bool mirrored) {
@@ -58,18 +68,38 @@ static void PutBlock(int tile, int row, int left, int top, bool mirrored) {
   }
 }
 
-static void PutHero(int k) {
+// A piece of Link straight from his sheet, two tiles by two.
+static void PutSheetBlock(uint16 source, int row, int left, int top, bool mirrored) {
+  const uint8 *sheet = kLinkGraphics + (source - kSheetBase);
+  for (int i = 0; i < 4; i++) {
+    int column = i & 1, line = i >> 1;
+    const uint16 *planes = (const uint16 *)(sheet + column * kTileBytes + line * kSheetRow);
+    PutPlanes(planes, row, left + (mirrored ? 1 - column : column) * 8, top + line * 8, mirrored);
+  }
+}
+
+static void PutBody(int row, const FileRunStep *step) {
+  if (step == NULL) {
+    PutBlock(2, row, kHeadX, kHeadY + 8, true);
+    PutBlock(0, row, kHeadX, kHeadY, false);
+    return;
+  }
+  PutSheetBlock(step->body, row, kHeadX, kHeadY + 8, step->is_mirrored);
+  PutSheetBlock(kFileRun_Head, row, kHeadX, kHeadY + step->bob, false);
+}
+
+static void PutHero(int k, const FileRunStep *step) {
   static const uint8 kSwords[4] = {0x85, 0xa1, 0xa1, 0xa1};
   static const uint8 kShields[3] = {0xc4, 0xca, 0xe0};
   const uint8 *file = g_zenv.sram + k * kFileBytes;
   int sword = file[kSrmOffs_Sword], shield = file[kSrmOffs_Shield];
   int body = k * 2, gear = k * 2 + 1;
-  PutBlock(2, body, kHeadX, kHeadY + 8, true);
-  PutBlock(0, body, kHeadX, kHeadY, false);
-  if (shield >= 1 && shield <= 3) PutBlock(kShields[shield - 1], gear, kHeadX - 5, kHeadY + 10, false);
+  int up = step == NULL ? 0 : step->bob;
+  PutBody(body, step);
+  if (shield >= 1 && shield <= 3) PutBlock(kShields[shield - 1], gear, kHeadX - 5, kHeadY + 10 + up, false);
   if (sword >= 1 && sword <= 4) {
-    PutTile(kSwords[sword - 1], gear, kHeadX + 12, kHeadY - 5, true);
-    PutTile(kSwords[sword - 1] + 16, gear, kHeadX + 12, kHeadY + 3, true);
+    PutTile(kSwords[sword - 1], gear, kHeadX + 12, kHeadY - 5 + up, true);
+    PutTile(kSwords[sword - 1] + 16, gear, kHeadX + 12, kHeadY + 3 + up, true);
   }
 }
 
@@ -98,7 +128,22 @@ const uint8 *WasmGetFileSelectPicture(int which) {
     return g_ground;
   }
   memset(g_picture, 0, sizeof(g_picture));
-  if (which < kFiles) PutHero(which);
+  if (which < kFiles) PutHero(which, NULL);
   else PutBlock(kFairyTile + (which - kPicture_Fairy) * 2, kFairyRow, 0, 0, true);
   return g_picture;
+}
+
+// Link of file |k| in one step of his run, 32 by 32 like the standing one. NULL while he does not run.
+EMSCRIPTEN_KEEPALIVE
+const uint8 *WasmGetFileSelectRunPicture(int k, int step) {
+  bool on = (enhanced_features2 & kFileSelectHost_Gate) != 0 && Handheld(kHandheld_LinkRunsInFileSelect);
+  if (!on || (unsigned)k >= kFiles || (unsigned)step >= kFileRun_Steps) return NULL;
+  memset(g_picture, 0, sizeof(g_picture));
+  PutHero(k, FileRun_Step(step));
+  return g_picture;
+}
+
+EMSCRIPTEN_KEEPALIVE
+int WasmFileSelectRuns(void) {
+  return (enhanced_features2 & kFileSelectHost_Gate) != 0 && Handheld(kHandheld_LinkRunsInFileSelect);
 }

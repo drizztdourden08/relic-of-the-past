@@ -22,6 +22,9 @@ const ensureProfileAssets = async (romFile: string): Promise<ArrayBuffer | null>
   if (reason !== null) {
     toast({ message: textOf(msg('views-game-session:toast.oldText', { reason })), variant: 'danger', duration: 0 });
   }
+  if (await assetsStore.isCartridgeLost(romFile)) {
+    toast({ message: textOf(msg('views-game-session:toast.cartridgeGone')), variant: 'warning', duration: 0 });
+  }
   log.app(`Loaded assets (${(buffer.byteLength / 1024).toFixed(0)} KB)`);
   return buffer;
 };

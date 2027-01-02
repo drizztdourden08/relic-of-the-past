@@ -30,6 +30,11 @@
 // First and last shelf subtype; anything else on that sprite is a clerk or a minigame.
 #define SHOP_SUBTYPE_FIRST 7
 #define SHOP_SUBTYPE_LAST 13
+// The second cartridge's shop: the Golden Bee, the fairy, and the Golden Bee's shelf again for a
+// player who has none yet. Both states of that shelf are the same place of a seed.
+#define SHOP_SUBTYPE_GOLDEN_BEE 16
+#define SHOP_SUBTYPE_FAIRY 17
+#define SHOP_SUBTYPE_NO_BEE_YET 18
 // The hut's three cauldrons; subtypes 0 and 1 are the assistant and the powder.
 #define SHOP_CAULDRON_FIRST 2
 #define SHOP_CAULDRON_LAST 4
@@ -118,6 +123,11 @@ static bool ShowShelf(int k, const ShopSlotOverride *entry) {
   return true;
 }
 
+static bool IsShelfSubtype(uint8 subtype) {
+  return (subtype >= SHOP_SUBTYPE_FIRST && subtype <= SHOP_SUBTYPE_LAST) || subtype == SHOP_SUBTYPE_GOLDEN_BEE
+      || subtype == SHOP_SUBTYPE_FAIRY;
+}
+
 static bool ShopGateOpen(void) {
   return (enhanced_features3 & kFeatures3_ShopOverrides) != 0;
 }
@@ -134,7 +144,8 @@ static bool ShopGateOpen(void) {
 bool GameHook_OverrideShopItem(int k) {
   if (!ShopGateOpen()) return false;
   uint8 subtype = sprite_subtype2[k];
-  if (subtype < SHOP_SUBTYPE_FIRST || subtype > SHOP_SUBTYPE_LAST) return false;
+  if (subtype == SHOP_SUBTYPE_NO_BEE_YET) subtype = SHOP_SUBTYPE_GOLDEN_BEE;
+  if (!IsShelfSubtype(subtype)) return false;
   bool handled = false;
   const ShopSlotOverride *entry = ShopEntryForSprite(k, subtype, &handled);
   if (entry == NULL) return handled;

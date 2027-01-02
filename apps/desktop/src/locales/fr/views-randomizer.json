@@ -122,5 +122,7 @@
   "presets.more": "Actions des préréglages",
   "tracker.trick.title": "Ouvert seulement avec une astuce : {tricks}",
   "tracker.badge.trick": "astuce",
+  "tracker.step.title": "S'ouvre après : {steps}",
+  "tracker.badge.step": "histoire",
   "spoiler.locked": "Cette seed garde son journal des spoilers fermé jusqu'à ce que vous atteigniez l'objectif."
 }

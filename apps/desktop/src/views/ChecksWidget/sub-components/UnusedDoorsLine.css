@@ -1,0 +1,9 @@
+/* @layer renderer-widgets @kind style */
+.unused-doors-line {
+  padding: var(--space-xs) var(--space-md) var(--space-sm);
+}
+
+.unused-doors-line__text {
+  color: var(--c-text-muted);
+  font-size: var(--text-xs);
+}

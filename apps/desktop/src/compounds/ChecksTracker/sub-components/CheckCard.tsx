@@ -12,11 +12,12 @@ import { LeftOpenPill } from './LeftOpenPill';
 import { NowPill } from './NowPill';
 import { PathPrice } from './PathPrice';
 import { PlaceName } from './PlaceName';
+import { StepPill } from './StepPill';
 import { TrickPill } from './TrickPill';
 import { SwapBadge } from './SwapBadge';
 import './CheckCard.css';
 
-const CheckCard = ({ check, status, item, foreignItem, picture, kind, now, leftOpen, tricks, tailAt, path }: CheckCardProps) => {
+const CheckCard = ({ check, status, item, foreignItem, picture, kind, now, leftOpen, steps, tricks, tailAt, path }: CheckCardProps) => {
   const t = useT();
   const isEvent = check.kind === 'event';
   const text = useText();
@@ -36,6 +37,7 @@ const CheckCard = ({ check, status, item, foreignItem, picture, kind, now, leftO
       <PathPrice path={path} checkId={check.id} />
       <NowPill className="tracker-card__now" now={now} status={status} />
       {leftOpen && <LeftOpenPill className="tracker-card__now" />}
+      <StepPill className="tracker-card__now" steps={steps} />
       <TrickPill className="tracker-card__now" tricks={tricks} />
       <SwapBadge check={check} shown={shownId} />
     </Box>

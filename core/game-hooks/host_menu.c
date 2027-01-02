@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "handheld/saving.h"
 
 // ─── Host-owned pause menu ───
 // kFeatures2_HostMenu hands the pause menu to the host: the native browse state is held in place so
@@ -195,6 +196,7 @@ void WasmHostMenuSaveAndQuit(void) {
   if (!HostMenuGate() || !HostMenu_InPauseModule())
     return;
   Hud_Rebuild();
+  SavedPlace_Note();
   overworld_map_state = 0;
   sound_effect_ambient = 15;
   main_module_index = 23;
@@ -211,6 +213,7 @@ void WasmHostMenuSave(void) {
   if (!HostMenuGate() || !HostMenu_InPauseModule() || !sram_progress_indicator)
     return;
   SaveDungeonKeys();
+  SavedPlace_Note();
   SaveGameFile();
 }
 

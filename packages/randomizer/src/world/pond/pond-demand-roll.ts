@@ -5,7 +5,7 @@ import { POND_LOCATION_SET } from './pond-rungs';
 import { amountAt, curvePositionsOf, curveWeightPositionsOf, stopsInRange } from './pond-demand-ramp';
 import { shareOutKinds } from './share-out-kinds';
 import { distinctBrackets } from './distinct-brackets';
-import { demandCandidatesOf, pickDemandItem } from './pond-demand-item';
+import { demandCandidatesOf, pickKeptItem } from './pond-demand-item';
 import { demandRangeOf } from './demand-range-of';
 import { demandKindsOf } from './demand-kinds-of';
 import { bottleContentPicker } from './bottle-content-picker';
@@ -50,7 +50,7 @@ const rollPondDemands = (roll: PondDemandRoll): PondDemandView => {
     const kind = itemAt(assigned, index);
     if (kind === 'item') {
       const rank = rungs.length === 1 ? 0 : index / (rungs.length - 1);
-      const demanded = pickDemandItem(candidates, rank, rng, usedItems);
+      const demanded = pickKeptItem(candidates, rank, rng, usedItems);
       usedItems.add(demanded);
       view[key] = { currency: 'item', itemName: itemKeyName(demanded) };
       return;

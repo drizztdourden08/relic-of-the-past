@@ -52,6 +52,7 @@ const SIGN_PLACES: Readonly<Record<WorldSignName, SignPlace>> = {
   'number-6': mapSign(15, 1, 1),
   'number-7': mapSign(28, 1, 1),
   'number-8': mapSign(29, 1, 1),
+  'number-9': mapSign(30, 1, 1),
 };
 
 export {

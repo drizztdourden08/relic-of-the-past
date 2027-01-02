@@ -81,8 +81,15 @@ static int StepKind(const DevWalkSpot *from, const DevWalkSpot *to, int cell) {
   return DevWalkSim_CellAt(from->x, from->y, from->layer) == kDevWalkCell_Free ? kDevWalk_Step : kUnknown;
 }
 
+// The frame of a door counts as wall, and on the threshold he stands in it. There only the walk itself can
+// tell where he gets.
+static bool StandsInWall(const DevWalkSpot *from) {
+  return DevWalkSim_CellAt(from->x, from->y, from->layer) == kDevWalkCell_Wall;
+}
+
 static int PlainKind(const DevWalkSpot *from, const DevWalkSpot *to, int cell) {
-  if (cell == kDevWalkCell_Wall || cell == kDevWalkCell_DeepWater) return kDevWalk_None;
+  if (cell == kDevWalkCell_Wall) return StandsInWall(from) ? kUnknown : kDevWalk_None;
+  if (cell == kDevWalkCell_DeepWater) return kDevWalk_None;
   if (!player_is_indoors && DevWalkSim_IsSpecialTile(to->x, to->y)) return kUnknown;
   if (IsPastArea(to->x, to->y)) return kDevWalk_Edge;
   if (cell == kDevWalkCell_Pit) return kDevWalk_Pit;
@@ -102,7 +109,7 @@ static int EdgeFrom(const DevWalkSpot *from, int dir, DevWalkSpot *to) {
 
 static void Align(DevWalkSpot *spot) {
   uint16 x = (spot->x + 4) & ~7, y = (spot->y + 4) & ~7;
-  if (spot->doorway || (x == spot->x && y == spot->y)) return;
+  if (spot->doorway || IsPastArea(x, y) || (x == spot->x && y == spot->y)) return;
   if (DevWalkSim_CellAt(x, y, spot->layer) != (spot->swims ? kDevWalkCell_Swim : kDevWalkCell_Free)) return;
   spot->x = x;
   spot->y = y;
@@ -133,6 +140,9 @@ const uint8 *DevWalkField_Build(void) {
   g_count = g_sims = 0;
   memset(g_index, 0xff, kIndexCells * sizeof(uint16));
   DevWalkSpot here = DevWalkSim_Here();
+  // A step ends on the grid. From between two points of it the first step would pass over the nearer one,
+  // and in front of a wall that one is the only place he gets to.
+  Align(&here);
   AddNode(&here, 0);
   for (int at = 0; at < g_count; at++) Expand(at);
   DevWalkGrid_Fill(&g_area);

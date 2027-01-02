@@ -1,13 +1,15 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
 #include "item_numbers.h"
+#include "handheld/menus.h"
 #include "src/hud.h"
 
 // ─── The number of the chosen item ───
 // hud_cur_item means two things. In the game's own numbering 16 is "the bottles", with the bottle picked
 // by link_item_bottle_index, and the shovel and the flute share 13. With the host menu on, 16 is the
 // shovel and 21 to 24 are the four bottles. The number itself does not say which. The L/R item switch
-// changes nothing here: this core keeps kNewStyleInventory (hud.c) at 0.
+// changes nothing here. The game's own menu splits its cells the same way under Bottles One by One
+// (handheld/bottles_apart.c).
 //
 // A save state carries the gate words of the session that wrote it. So the words in WRAM always describe
 // the number beside them, and a change of the words is the one moment to translate it: a new HUD style and
@@ -24,7 +26,7 @@ enum {
 };
 
 bool ItemNumbers_Split(void) {
-  return HostMenu_Allowed();
+  return HostMenu_Allowed() || GameHook_BottlesApart();
 }
 
 // The bottle the shared number stands for, 1 to 4, or 0 with no bottle at all.

@@ -1,0 +1,8 @@
+/* @layer renderer-components @kind style */
+.sleep-cover {
+  position: absolute;
+  inset: 0;
+  background: var(--handheld-sleep-ground);
+  pointer-events: none;
+  z-index: var(--z-panel);
+}

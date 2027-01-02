@@ -15,10 +15,15 @@
 #include "assets.h"
 #include "gba_alttp.h"
 #include "game_hooks.h"
+#include "handheld/pad.h"
+#include "handheld/world.h"
 #include "light_scene.h"
 #include "hd_weather.h"
 #include "dim_flashes.h"
+#include "handheld/looks.h"
 #include "other_players.h"
+#include "handheld/handheld_view.h"
+#include "handheld/drawn_picture.h"
 ZeldaEnv g_zenv;
 uint8 g_ram[131072];
 
@@ -729,7 +734,9 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
 
   GameHook_MedallionSigns(g_zenv.ppu->vram);  // the seed's medallion on the ground (medallion_signs.c)
   GameHook_DialogHighlightDrawBegin();  // undone by the End call after the draw (dialog_highlight_draw.c)
+  GameHook_DrawnPictureBegin(g_zenv.ppu);  // undone by GameHook_DrawnPictureEnd after the draw
   GameHook_ReplaceHandOver(g_zenv.ppu, render_flags);  // undone by GameHook_ReplaceDrawEnd after the draw
+  GameHook_LooksBegin(g_zenv.ppu);  // undone by GameHook_LooksEnd after the draw (handheld/looks.c)
   PpuBeginDrawing(g_zenv.ppu, pixel_buffer, pitch, render_flags);
 
   dma_startDma(g_zenv.dma, HDMAEN_copy, true);
@@ -839,6 +846,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   GameHook_HdWeatherBegin(g_zenv.ppu);  // undone by the End call after the lines (hd_weather.h)
   GameHook_LightSceneBegin(g_zenv.ppu, height);  // undone by the End call after the lines (light_scene.h)
   GameHook_CorrectedTilesBegin(g_zenv.ppu);  // undone by the End call after the lines (corrected_tiles.h)
+  GameHook_GroundTilesBegin(g_zenv.ppu);  // undone by the End call after the lines (handheld/ground_tiles.c)
   for (int i = 0; i <= height; i++) {
     if (irq_flag && i == GameHook_FileSelectSplitLine() + topBudget) {  // file-select BG3 split, content line shifted down by the top budget
       zelda_ppu_write(BG3HOFS, selectfile_var8);
@@ -861,6 +869,8 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
     // The world fetch follows a scroll the transfers just moved across a 1024 px block (world_scroll_carry.c).
     GameHook_WorldFetchFollowsScroll(i == height);
   }
+  GameHook_GroundTilesEnd();
+  GameHook_HandheldViewEnd(g_zenv.ppu);
   GameHook_CorrectedTilesEnd(g_zenv.ppu);
   GameHook_LightSceneEnd(g_zenv.ppu);
   GameHook_HdWeatherEnd(g_zenv.ppu);
@@ -868,7 +878,9 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   // After the draw, so the OAM and the rasteriser's own account of what it drew describe the same frame.
   GameHook_CaptureOamFrame();
   GameHook_HideSpaceBeyondWallsDone();
+  GameHook_LooksEnd(g_zenv.ppu);
   GameHook_ReplaceDrawEnd(g_zenv.ppu);
+  GameHook_DrawnPictureEnd(g_zenv.ppu);
   GameHook_DialogHighlightDrawEnd();
 }
 
@@ -1599,7 +1611,7 @@ bool ZeldaRunFrame(int inputs) {
     run_what = (is_nmi_thread_active && IncrementCrystalCountdown(&g_ram[kRam_CrystalRotateCounter], virq_trigger)) ? 3 : 1;
   }
 
-  ZeldaRunFrameInternal(inputs, run_what);
+  if (!HandheldPad_Sleeps(&inputs)) ZeldaRunFrameInternal(inputs, run_what);
 
   ZeldaPushApuState();
 

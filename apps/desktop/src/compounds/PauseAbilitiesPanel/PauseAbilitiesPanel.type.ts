@@ -11,6 +11,7 @@ interface PauseAbilitiesPanelProps {
   flippers: number;
   moonPearl: number;
   abilityFlags: number;
+  isWide?: boolean;
   headings?: PauseHeadingWords;
   abilityWords?: PauseAbilityWords;
   scale: number;
@@ -32,6 +33,7 @@ interface AbilityGridProps {
   abilityFlags: number;
   abilityWords?: PauseAbilityWords;
   liftLevel: number;
+  inset?: number;
   tile: number;
   spritesBase: string;
 }

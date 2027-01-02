@@ -38,6 +38,9 @@ Facts about `packages/game-core` that the code cannot say on its own. Each headi
 - Arming the gesture listeners again is harmless: duplicate listeners are de-duplicated by identity.
 - lastRequestedVolume is kept so a gain node created on demand starts at the last volume anyone asked for.
 - getMasterAudioTarget creates the master gain when missing instead of handing out the raw destination. A caller connected to the destination stayed connected to it, so replacement audio attached early escaped the master volume slider for the whole session. It is null only while SDL2 has not created its audio context, and the caller retries after boot.
+- hushMaster silences both gains without touching lastRequestedVolume, so lifting it brings back the volume the player chose. The sleep of the handheld uses it.
+- Everything the app plays itself enters at packInputNode, before its gain. The rough sound of the handheld sits between the two and is only in the way while it is wanted. The game's own sound is made rough in the core (`handheld/sound_rough.c`), so it must not pass here a second time.
+- The rough step loads a worklet, which takes a moment and can fail. Until it is there the pack plays as it is.
 
 ## packages/game-core/src/bridge/announce-music.ts
 
@@ -246,7 +249,7 @@ Facts about `packages/game-core` that the code cannot say on its own. Each headi
 - `wasmGetWorldMapFacts` reads what the game's own world map would show: Link's place, the marks of the story stage, the mirror's way back and whether the bird comes. Null while the map memory is off, under Vanilla Safe included. The layout is written in `core/game-hooks/world_map_facts.c`.
 - Positions are outdoor pixels of the whole world, as the game counts them.
 - `hero` is null after a file that starts indoors, because the game knows no door then. The app takes the entrance from the map data in that case.
-- `wasmHostBirdSetWanted` holds the flute's map screen before it changes anything. `wasmHostBirdAsked` is true while the game waits, `wasmHostBirdChoose` gives it a landing from 1 to 8, or null to stay. Only a page that can take the choice may set the wish, or the game waits for ever.
+- `wasmHostBirdSetWanted` holds the flute's map screen before it changes anything. `wasmHostBirdAsked` is true while the game waits, `wasmHostBirdChoose` gives it a landing from 1 to 9, or null to stay. Only a page that can take the choice may set the wish, or the game waits for ever.
 
 ## packages/game-core/src/canvas-context.ts
 
@@ -1077,7 +1080,7 @@ prefixes compile and link errors.
 
 ## packages/game-core/src/world-map-signs/
 
-- The pictures of the signs on the world map: pendants, crystal, sword, tower, mirror, story spot, the bird and the numbers 1 to 8. They come from the asset file of the running core, so from the player's own ROM; nothing is stored.
+- The pictures of the signs on the world map: pendants, crystal, sword, tower, mirror, story spot, the bird and the numbers 1 to 9. They come from the asset file of the running core, so from the player's own ROM; nothing is stored.
 - The signs lie in the second half of sprite sheet 5, the sheet the game loads for its map. The bird is sheet 0x58, which is compressed. The map sheet uses the upper half of a palette row, the bird the lower half.
 - `heroHeadPicture` takes the head tile of a player sheet, the one the maps of the game use, so it follows the mail and a chosen player sprite.
 - Every picture is 18 pixels wide and tall: the sign in the middle and one dark pixel around it.

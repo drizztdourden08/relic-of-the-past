@@ -297,6 +297,8 @@
   "variable.file-asked.note": "Numer pliku, którego dotyczy pytanie, inaczej 0.",
   "variable.file-target.note": "Numer pliku, do którego trafia kopia, inaczej 0.",
   "variable.target-owned.note": "1, gdy kopia zastąpiłaby istniejącą grę.",
+  "variable.asks-saved.note": "1, gdy menu startowe pyta o miejsce zapisu.",
+  "variable.asks-new-game.note": "1 na stronie, która po pałacu proponuje nową grę.",
   "variable.view-wide.note": "Szerokość obrazu w pikselach SNES.",
   "variable.view-tall.note": "Wysokość obrazu w pikselach SNES.",
   "variable.letters-wide.note": "Szerokość siatki liter, 0 na innych stronach.",

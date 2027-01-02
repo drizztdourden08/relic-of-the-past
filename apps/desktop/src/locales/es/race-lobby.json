@@ -91,7 +91,7 @@
   "refusal.unreadable": "Los datos de la carrera no llegaron completos.",
   "refusal.rules": "Las reglas de esta carrera no encajan con esta app.",
   "refusal.rom": "Esta carrera se creó con otra ROM.",
-  "refusal.palace": "Esta carrera incluye el Palacio de la Espada Cuádruple. Importa antes una ROM de GBA en Datos, ROM.",
+  "refusal.palace": "Esta carrera usa partes del cartucho de GBA. Importa antes una ROM de GBA en Datos, ROM.",
   "refusal.packs": "Faltan estos paquetes: {packs}. Consíguelos en el Hookshop.",
   "refusal.seed": "Esta app reparte otros objetos que la carrera.",
   "failure.auth-failed": "El servidor no aceptó tu clave de carrera.",

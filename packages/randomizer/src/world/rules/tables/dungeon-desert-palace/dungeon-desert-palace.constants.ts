@@ -2,7 +2,7 @@
 import { ITEM } from '../../../item-ids';
 import { REGION } from '../../../region-ids.constants';
 import { allOf, hasBigKey, hasItem, hasKeys } from '../../combinators';
-import { canLiftRocks, hasFireSource, kill } from '../../helper-rules';
+import { canClearSmallRocks, hasFireSource, kill } from '../../helper-rules';
 import { actGate } from '../../../events';
 import { compileRule } from '../../rule-eval';
 import { any, option, region } from '../../rule-node-build';
@@ -23,8 +23,8 @@ const BOSS_ACCESS = allOf(
 
 const DESERT_PALACE_RULES: readonly RuleEntry[] = [
   { kind: 'exit', target: 'Desert Palace Stairs', mode: 'set', rule: actGate('check-353') },
-  { kind: 'exit', target: 'Desert Palace Entrance (North) Rocks', mode: 'set', rule: canLiftRocks },
-  { kind: 'exit', target: 'Desert Ledge Return Rocks', mode: 'set', rule: canLiftRocks },
+  { kind: 'exit', target: 'Desert Palace Entrance (North) Rocks', mode: 'set', rule: canClearSmallRocks },
+  { kind: 'exit', target: 'Desert Ledge Return Rocks', mode: 'set', rule: canClearSmallRocks },
   {
     kind: 'location', target: 'check-125', mode: 'set',
     rule: hasBigKey(ITEM.bigKeyDesertPalace),

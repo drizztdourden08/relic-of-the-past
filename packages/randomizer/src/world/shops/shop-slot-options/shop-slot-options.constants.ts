@@ -2,7 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Message } from '@drizztdourden08/brock-core/i18n';
 import { entryOf } from '../../../checked-access';
-import { CANONICAL_SLOTS } from '../shop-slot-facts';
+import { STANDARD_SLOTS } from '../shop-slot-facts';
 import { MAX_SHOP_SLOT_DEPTH, MIN_SHOP_SLOT_DEPTH } from '../shop-slots';
 import { SHOP_SHUFFLE_MODES } from '../shop-scope';
 import {
@@ -17,7 +17,7 @@ import { shopToggleSeed } from '../shop-toggle-seed';
 import type { OptionSeed } from '../../options.type';
 import type { ShopSlotRow } from '../shop-slot.type';
 
-const SHOP_SLOT_ROWS: readonly ShopSlotRow[] = CANONICAL_SLOTS.map((slot) => {
+const SHOP_SLOT_ROWS: readonly ShopSlotRow[] = STANDARD_SLOTS.map((slot) => {
   const key = shopSlotKeyOf(slot);
   return {
     slot,

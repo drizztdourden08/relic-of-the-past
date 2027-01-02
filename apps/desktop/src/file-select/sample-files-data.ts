@@ -3,7 +3,7 @@ import { encodePlayerName } from '@rotp/game-core';
 import type { HudMenuData, Size } from '@rotp/hud';
 import type { FilesPageId } from './file-select.type';
 import { filesMenuData } from './files-menu-data';
-import { KEEP_CURSOR, KEYBOARD_BOX, NO_FILE, SAMPLE_FRAME, SAMPLE_HEARTS, SAMPLE_NAMES, SAMPLE_PICTURES } from './sample-files.constants';
+import { KEEP_CURSOR, KEYBOARD_BOX, NO_FILE, SAMPLE_FRAME, SAMPLE_HEARTS, SAMPLE_LINES, SAMPLE_NAMES, SAMPLE_PICTURES } from './sample-files.constants';
 import { sampleNameGrid } from './sample-name-grid';
 import { PAGES } from './sample-files-data.constants';
 
@@ -16,7 +16,12 @@ const sampleFilesData = (pageId: string | undefined, size: Size, scope: Readonly
   })), NO_FILE];
   const cursor = page.endsWith('question') ? KEEP_CURSOR : 0;
   return filesMenuData({
-    page, frame: { ...SAMPLE_FRAME, cursor, files, box: page === 'keyboard' ? KEYBOARD_BOX : SAMPLE_FRAME.box }, grid: page === 'name' || page === 'keyboard' ? sampleNameGrid() : null,
+    page,
+    frame: {
+      ...SAMPLE_FRAME, cursor, files, box: page === 'keyboard' ? KEYBOARD_BOX : SAMPLE_FRAME.box,
+      startPlaces: SAMPLE_LINES[page] ?? SAMPLE_FRAME.startPlaces,
+    },
+    grid: page === 'name' || page === 'keyboard' ? sampleNameGrid() : null,
     pictures: SAMPLE_PICTURES, language: null,
   }, size, scope);
 };

@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "handheld/text.h"
 
 // ─── Dialog mirror ───
 // A model of what the text engine has drawn, kept from the events it reports (glyph, scroll, clear,
@@ -145,6 +146,7 @@ void GameHook_DialogCleared(void) {
 }
 
 void GameHook_DialogCommand(uint8 cmd) {
+  TextHurry_Step();
   if (!DialogMirror_Recording()) return;
   g_mirror.last_cmd = cmd;
 }

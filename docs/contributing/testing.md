@@ -75,7 +75,7 @@ Five more flags let a run play the game, reach a multiworld and report what happ
 - Without it: the active profile when that already is an online profile; otherwise the profile called after the slot; otherwise one created with the slot's name.
 - A created profile shares the ROM, language and sound pack of the profile the launch started on, has Developer Tools and Experimental Features on, and is selected for the launch. Its options come from the server: the launch connects once as the slot (and leaves), reads the Connected packet's `slot_data`, and stores that as the profile's options, seed and Death Link setting. A server that is unreachable, refuses the slot or holds slot data from another world version stops the launch with the reason in the app log.
 
-The slot data RotP reads (`parseSlotData`): `worldVersion` (must equal the app's), `seed`, `options` (a flat map of option name to string, number or boolean), `medallions` (`mire`, `turtleRock`), `deathLink` and `preRolled`. Every name in `options` is a key of the option catalog (`packages/randomizer/src/world/options/`); a name missing from the slot data keeps its baseline value. The keys:
+The slot data RotP reads (`parseSlotData`): `worldVersion` (the app's, or an older one listed as playing the same), `seed`, `options` (a flat map of option name to string, number or boolean), `medallions` (`mire`, `turtleRock`), `deathLink` and `preRolled`. Every name in `options` is a key of the option catalog (`packages/randomizer/src/world/options/`); a name missing from the slot data keeps its baseline value. The keys:
 
 ```text
 accessibility big_key_shuffle compass_shuffle dark_room_light_required death_link
@@ -228,6 +228,8 @@ Seven more app tools sit beside `rotp_check_location` on the same bridge, with t
 
 `actor` or `check` (a record id or a name) stands Link beside that person, or under that chest, facing it, so the next press of A talks or opens. The spot comes from the game's own contact test against the live sprite. A person who is not on the screen at the current story stage is reported as such; set the stage first with `rotp_status_set`. A chest is refused with its own reason when the room still hides it (`chest-hidden`: clear the room first), when the save already opened it (`chest-opened`), or when no spot under it from which A reaches it can be stood on (`chest-blocked`).
 
+Enter a shop through its door, not by teleport. Several shops share one room, and the game tells them apart by the place Link came from. After a teleport the shelves show the original goods, also in a seed.
+
 A teleport is refused while the game cannot take it, with a reason: no game in play (title, file select), a dialogue or menu open (close it with `rotp_press`), a load or scroll under way (pass `wait` with a frame count, and the tool runs up to that many frames until play resumes), or Link without health.
 
 ### Memory and statuses
@@ -290,13 +292,13 @@ The bridge drops an answer after 15 seconds, so a call that drives the game ends
 
 | Tool | Arguments | Reply |
 |------|-----------|-------|
-| `rotp_list_exits` | none | `screen` (`indoors`, `index`, `screenIndex`, `origin`), `link` (`world`, `tile`), `quarters`, `exits` |
+| `rotp_list_exits` | `spoil_unused_doors` | `screen` (`indoors`, `index`, `screenIndex`, `origin`), `link` (`world`, `tile`), `quarters`, `exits` |
 | `rotp_stand_at_exit` | `id`, `screen`, `place` | `method` (`walked` `placed` `missed`), `walk`, `facing`, `exit`, `end`, `transitionStarted`, `wentThrough`, `to`, `note` |
 | `rotp_go_through_exit` | `id`, `screen`, `direction`, `frames` | `from`, `to`, `expected`, `frames`, `transitions`, `reason`, `matched`, `exitState` |
 | `rotp_walk_to` | `x`, `y`, `floor`, `place` | `target`, `method`, `arrived`, `walk` (`reason`, `frames`, `end`, `floor`, `distance`, `by`, `aim`) |
 | `rotp_fly` | `landing`, `world` | `from`, `to`, `frames`, `selected`, `world` |
 | `rotp_list_items` | none | `drops`, `checks`, `chests`, `playNote` |
-| `rotp_list_seed_checks` | `show`, `area` | `counts`, `areas` (each with `opened`, `total`, `checks`) |
+| `rotp_list_seed_checks` | `show`, `area` | `counts`, `areas` (each with `opened`, `total`, `checks`), `note` |
 | `rotp_list_sprites` | none | `sprites`, `boss`, `asleep`, `playNote` |
 | `rotp_list_objects` | `kind` | `counts`, `objects`, `playNote` |
 | `rotp_collect_items` | `place` | `drops` (each with `picked`, `method`, `stop`, `reason`), `left` (each with `reason`), `before`, `after`, `stranded` |
@@ -317,14 +319,15 @@ The bridge drops an answer after 15 seconds, so a call that drives the game ends
 - `kind` and `origin`, which say what the exit is, `side`, and `walk`, the pad direction that takes it.
 - `tile` and `position`, where the exit is, and `standTile`, `standPosition` and `standFloor`, a free spot before it.
 - `target`: `screenId`, `name`, `room`, `overworld`, `palace`. A field the data does not know is null. The name is the real shop or house, also when several of them share one room.
-- `isMoved`, there when the seed leads this door elsewhere. `target` is then the real place behind it, in both directions, also before Link has been there.
+- `isMoved`, there when the seed leads this door elsewhere. `target` is then the real place behind it, in both directions, from the moment Link has used the door.
+- `neverUsed`, there while Link has not used a moved door. `target` is null then, and the label says so too. The maps and the tracker know as much. `spoil_unused_doors: true` tells the places all the same. It is for a test of the seed itself, never for a run that plays.
 - `state`: `open`, `locked-small-key`, `locked-big-key`, `bombable`, `shutter`, `switch-door`, `trap-door`, `needs-item`, `blocked` or `closed`. `open` means Link walks there and through it now. A door that a switch opened is `open`: the live tiles decide.
 - `opens`, what opens a shut door, read from the room: the floor switch at a point (and the pot it is under), the enemies to defeat, the block to push, the statue to hold a switch with, a key, a bomb. Some doors take a small key on one side and the big key on the other; `opens` then names both. A door that is open only while Link looks away from it says so and names the direction to face. The bookshelf before the back door of the Sanctuary counts as shut until it has moved. A door inside one room is taken from the side Link is on, so `walk` can point away from the door's own side. For a shutter that opens by its torches, `opens` gives each torch, how many frames a torch burns, and how many frames are left on the ones that burn now.
 - `inTheWay`, what stands between Link and the exit, in order, each with `kind` (`bush`, `pot`, `light-rock`, `push-block`, `bombable wall`, `shutter`, `raised-peg`, `deep-water`, `ledge`, `pit` and so on), `position`, `needs` (the item), `has` (whether he has it) and `opens`. `requirements` names the items he lacks. An empty list on a blocked exit means that no way on foot leads there from this part of the place.
 - `reachable`, true when Link can walk there now (for a hole, when he can walk into it), `steps`, the walking distance in tiles, with 60 for a ledge jump, and `needsLedgeHop`, true when the way takes one.
 - `sameRoom`, true for a door between two parts of one room.
 
-The usual sequence is `rotp_stand_at_exit`, then `rotp_go_through_exit` with the same id. The second is refused while Link stands somewhere else. `rotp_go_through_exit` holds the direction until the screen key changes, and `matched` says whether the game arrived at `expected`. Its `reason` is `changed`, `passed` (a door inside one room), `dialogue`, `menu`, `blocked`, `frame-limit`, `time-limit`, `core-stopped`, `still-loading`, `link-dead` or `not-in-play`. A fall into a hole counts as a transition, and the call answers after the landing. Before a hole he is steered into it, also across, so `walk` is only the rough side there. While Link hops off a ledge or falls, the frames in which he does not move are not counted as `blocked`. On the far side he walks the few steps out of the doorway or off the stair, and `steppedOut` is the point he reached.
+The usual sequence is `rotp_stand_at_exit`, then `rotp_go_through_exit` with the same id. The second is refused while Link stands somewhere else. `rotp_go_through_exit` holds the direction until the screen key changes, and `matched` says whether the game arrived at `expected`. Its `reason` is `changed`, `passed` (a door inside one room), `dialogue`, `menu`, `blocked`, `frame-limit`, `time-limit`, `core-stopped`, `still-loading`, `link-dead` or `not-in-play`. A fall into a hole counts as a transition, and the call answers after the landing. Before a hole he is steered into it, also across, so `walk` is only the rough side there. While Link hops off a ledge or falls, the frames in which he does not move are not counted as `blocked`. On the far side he walks the few steps out of the doorway or off the stair, and `steppedOut` is the point he reached. `expected` is null for a moved door that was never used; a match names the place, a miss does not.
 
 The game can act by itself at a stand tile: the big door of the castle opens as Link comes near, and play stops for that scene. `rotp_stand_at_exit` waits for it and answers with `to`, the place Link is at afterwards. Still on the same screen, the call is `ok` with a `note`, and `rotp_go_through_exit` is next. On another screen `transitionStarted` is true: the call is `ok` with `wentThrough: true` when that screen is the target of the exit, so `rotp_go_through_exit` is not needed, and it is a failed call when Link arrived somewhere else or the change has not ended.
 
@@ -351,7 +354,7 @@ A large outdoor area is loaded as a whole, and its four quarters are one ground 
 
 ### Flying
 
-`rotp_fly` with a `landing` from 1 to 8 does what a player does with the flute: it selects and plays it, waits for the bird, moves the number on the map, presses A and answers when Link stands on the ground, with the screen reached in `to`. The numbers are those of the map: 1 Death Mountain, 2 the witch's hut, 3 Kakariko, 4 Link's house, 5 the cul-de-sac south of the Eastern Palace, 6 the Desert of Mystery, 7 the Great Swamp, 8 the south-east shore of Lake Hylia. With the map open already it goes on from there. `selected` is the number it flew to.
+`rotp_fly` with a `landing` from 1 to 9 does what a player does with the flute: it selects and plays it, waits for the bird, moves the number on the map, presses A and answers when Link stands on the ground, with the screen reached in `to`. The numbers are those of the map: 1 Death Mountain, 2 the witch's hut, 3 Kakariko, 4 Link's house, 5 the cul-de-sac south of the Eastern Palace, 6 the Desert of Mystery, 7 the Great Swamp, 8 the south-east shore of Lake Hylia, 9 the light side of Turtle Rock. The ninth is there only with the option Ninth landing place, once Turtle Rock is open, and not in a seed with flight rules of its own. With the map open already it goes on from there. `selected` is the number it flew to.
 
 In a seed with the option Flying, `world` picks `light` or `dark`, and the same numbers stand for the same spots of the Dark World. Without `world` it is the one Link is in. On the game's own map L, R and Select turn to the other world, and the arrows go on into it after the last number.
 
@@ -359,7 +362,7 @@ It is refused with the reason indoors, in the dark world without that option, fo
 
 ### The checks of the seed
 
-`rotp_list_seed_checks` lists the checks of the whole seed by area, as the running save has them. `state` is `opened`, `open-now` (the logic of the seed says Link can reach it with what he has) or `closed`. `show` picks `left` (the default), `open-now`, `opened`, `shops` or `all`, and `area` keeps the areas with that text in their name. `counts` covers the whole seed every time. Every good of a shop shelf is a check of its own with `shelf`: its `place` on the shelf, `item` and `price` once Link has seen it lie there, `bought` and `onSale`. A tool call made while Link is in the shop counts as seen. The list forgets that when the app closes, and learns it again on the next visit. A disguised trap goes by what it looks like until it is bought. The item behind any other check is not told.
+`rotp_list_seed_checks` lists the checks of the whole seed by area, as the running save has them. `state` is `opened`, `open-now` (the logic of the seed says Link can reach it with what he has), `after-step` or `closed`. `after-step` means that a story step Link can do now opens it, such as bringing the smiths together again; `opens` names that step, and `open-now` lists these checks too. `show` picks `left` (the default), `open-now`, `opened`, `shops` or `all`, and `area` keeps the areas with that text in their name. `counts` covers the whole seed every time. Every good of a shop shelf is a check of its own with `shelf`: its `place` on the shelf, `item` and `price` once Link has seen it lie there, `bought` and `onSale`. A tool call made while Link is in the shop counts as seen. The list forgets that when the app closes, and learns it again on the next visit. A disguised trap goes by what it looks like until it is bought. The item behind any other check is not told. What lies behind a moved door counts as `closed` until Link has used the door. `note` then says how many moved doors within reach were never used, without telling which ones or where they lead.
 
 ### When Link does not obey
 

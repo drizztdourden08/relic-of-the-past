@@ -11,8 +11,8 @@ import './FileSelectView.css';
 
 const FileSelectView = () => {
   const layout = useFilesLayout();
-  const files = layout && withPalette(layout).files;
   const { view, open } = useFileSelectStore();
+  const files = layout && withPalette(layout).files;
   const shown = useNameKeyboard(files, view);
   useFilesFeed(files !== undefined && files !== null);
   const { drawn, session, style } = useMenuFade({ open: open && Boolean(files), enter: files?.enter, exit: files?.exit });

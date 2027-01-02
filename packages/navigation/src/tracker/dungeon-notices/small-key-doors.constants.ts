@@ -70,6 +70,12 @@ const SMALL_KEY_DOORS: Readonly<Partial<Record<DungeonId, readonly SmallKeyDoor[
     { sides: [{ room: 0xb6, door: 3 }] },
     { sides: [{ room: 0xc4, door: 0 }, { room: 0xc5, door: 0 }] },
   ],
+  'dungeon-001': [
+    { sides: [{ room: 0x11, door: 2 }, { room: 0x21, door: 0 }] },
+    { sides: [{ room: 0x22, door: 0 }, { room: 0x32, door: 0 }] },
+    { sides: [{ room: 0x71, door: 0 }] },
+    { sides: [{ room: 0x72, door: 0 }] },
+  ],
   'dungeon-002': [
     { sides: [{ room: 0xb0, door: 2 }] },
     { sides: [{ room: 0xc0, door: 2 }] },

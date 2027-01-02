@@ -4,6 +4,7 @@ import { DEFAULT_SLOT_NAME } from '@rotp/randomizer';
 import type { GameSettings } from '@rotp/features';
 import { waitsForRoom } from '@app/game/hosted-room';
 import { mayPlayOnline } from '@app/game/race/may-play-online';
+import { gbaStartProblem } from '@app/game/seed-gba';
 import { palaceStartProblem, tellPalaceLeftOut } from '@app/game/seed-palace';
 import { clearPendingBoot, setOnlineAllowed } from '@app/game/randomizer-client';
 import { playOnKeptSeed, roomStartProblem } from '@app/game/room-seed';
@@ -14,7 +15,7 @@ import { tellNotStarted } from './tell-not-started';
 
 const passesStartGate = async (profile: Profile, settings: GameSettings): Promise<boolean> => {
   const { id, race, randomizer } = profile;
-  const problem = await palaceStartProblem(profile, settings);
+  const problem = await palaceStartProblem(profile, settings) ?? await gbaStartProblem(randomizer, settings);
   if (problem !== null) {
     tellNotStarted(problem);
     return false;

@@ -229,8 +229,10 @@
 
 // ─── 0xF4EA-0xF4EB: the riddles of the second cartridge and the sword technique ───
 // SRM_RIDDLES: bits 0-3, the riddle that is asked (0 none yet, 11 all solved); bit 4, Link knows the
-// technique. SRM_RIDDLE_BASKET: 0 no basket, 1 an empty one, 2 and up the catch in it. Zero while the
-// options are off.
+// technique; bits 5-7, what a spin under way is doing (handheld/sword_technique.c). SRM_RIDDLE_BASKET:
+// bits 0-3, 0 no basket, 1 an empty one, 2 and up the catch in it; bit 6, the seller of the bee
+// shop has seen a Golden Bee (handheld/bee_shop_seller.c); bit 7, a Like Like has the Mirror Shield
+// (handheld/eaten_shield.c). Zero while the options are off.
 #define SRM_RIDDLES 0xF4EA
 #define SRM_RIDDLE_BASKET 0xF4EB
 
@@ -242,6 +244,11 @@
 // ─── 0xF4F2: the option that plays the harp of the Great Fairy once ───
 // 1 once it was heard on this file.
 #define SRM_HARP_HEARD 0xF4F2
+
+// ─── 0xF4F3-0xF4F5: shop_table.c, the sold counters of the second cartridge's shop ───
+// Its three shelves are the slots behind the ones 0xF420 has room for. Zero without that shop.
+#define SRM_BEE_SHOP_SOLD 0xF4F3
+#define SRM_BEE_SHOP_SOLD_COUNT 3
 
 // ─── 0xF4FC-0xF4FD: gba_sword_parts.c, the Four Sword of the extra dungeon ───
 // SRM_FOUR_SWORD_PARTS: bits 0-3, one per part of the sword the file holds, in the order of
@@ -325,8 +332,10 @@ _Static_assert(SRM_SAVED_PLACE >= SRM_RIDDLE_BASKET + 1,
                "the saved place overlaps the riddles");
 _Static_assert(SRM_HARP_HEARD >= SRM_SAVED_PLACE + SRM_SAVED_PLACE_COUNT,
                "the heard harp overlaps the saved place");
-_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_HARP_HEARD + 1,
-               "the Four Sword parts overlap the heard harp");
+_Static_assert(SRM_BEE_SHOP_SOLD >= SRM_HARP_HEARD + 1,
+               "the sold counters of the bee shop overlap the heard harp");
+_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_BEE_SHOP_SOLD + SRM_BEE_SHOP_SOLD_COUNT,
+               "the Four Sword parts overlap the sold counters of the bee shop");
 _Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,
                "the extra dungeon's done bits overlap the Four Sword parts");
 _Static_assert(SRM_PALACE_DONE <= HOOK_SAVE_LAST,

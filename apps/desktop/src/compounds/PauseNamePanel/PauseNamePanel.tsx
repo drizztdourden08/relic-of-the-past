@@ -2,6 +2,7 @@
 import { HudBox } from '../../primitives/HudBox';
 import { HudImage } from '../../primitives/HudImage';
 import { PauseBorderBox } from '../../primitives/PauseBorderBox';
+import { useItemFile } from '../../composites/PauseItemSlot';
 import { AMPERSAND_COLS } from './PauseNamePanel.constants';
 import type { PauseNamePanelProps } from './PauseNamePanel.type';
 import { NameLine } from './sub-components/NameLine';
@@ -12,6 +13,7 @@ const PauseNamePanel = ({ itemName, itemSprite, borderColor = 'green', scale, sp
   const innerCols = 8;
   const innerRows = 4;
   const lines = Array.isArray(itemName) ? itemName : [itemName];
+  const fileOf = useItemFile();
   const lineWidth = (line: string): number =>
     line.split('').reduce((cols, char) => cols + (char === '&' ? AMPERSAND_COLS : 1), 0);
   const longestLine = Math.max(...lines.map(lineWidth));
@@ -27,7 +29,7 @@ const PauseNamePanel = ({ itemName, itemSprite, borderColor = 'green', scale, sp
       }}>
         {itemSprite && (
           <HudImage
-            src={`${spritesBase}${itemSprite}.png`}
+            src={`${spritesBase}${fileOf(itemSprite)}.png`}
             width={tile * 2}
             height={tile * 2}
             className="pause-name-panel__sprite"

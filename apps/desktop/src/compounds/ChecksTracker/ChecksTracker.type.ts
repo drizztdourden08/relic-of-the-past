@@ -51,6 +51,7 @@ interface CheckCardProps {
   kind?: ToldKind;
   now?: boolean;
   leftOpen?: boolean;
+  steps?: string;
   tricks?: string;
   tailAt?: number;
 }
@@ -128,12 +129,18 @@ interface TrackerCheckRowProps {
   kind?: ToldKind;
   now?: boolean;
   leftOpen?: boolean;
+  steps?: string;
   tricks?: string;
   tailAt?: number;
 }
 
 interface TrickPillProps {
   tricks?: string;
+  className?: string;
+}
+
+interface StepPillProps {
+  steps?: string;
   className?: string;
 }
 
@@ -187,6 +194,6 @@ interface TrackerSummaryProps {
 export type {
   CheckCardProps, CheckEntry, CheckRow, CheckRowViewProps, CheckStatusIconProps, ChecksTrackerProps, GatheredChecks,
   GroupCountsProps, GroupNodeLook, LeftOpenPillProps, NameTails, NowPillProps, PlaceCardProps, PlaceCountPillProps,
-  PlaceNameProps, PlaceRowProps, StatusKey, SwapBadgeProps, TrackerCheckRowProps, TrackerGroupTreeProps,
+  PlaceNameProps, PlaceRowProps, StatusKey, StepPillProps, SwapBadgeProps, TrackerCheckRowProps, TrackerGroupTreeProps,
   TrackerPanels, TrackerShape, TrackerSummaryProps, TrickPillProps, ViewMode,
 };

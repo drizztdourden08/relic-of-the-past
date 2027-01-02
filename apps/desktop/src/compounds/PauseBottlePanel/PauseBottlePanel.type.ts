@@ -2,6 +2,7 @@
 interface PauseBottlePanelProps {
   bottles: number[];
   selectedIndex: number;
+  brackets?: boolean;
   scale: number;
   spritesBase: string;
   className?: string;

@@ -590,7 +590,7 @@
     },
     "check-021": {
       "currency": "item",
-      "itemName": "Progressive Shield"
+      "itemName": "Progressive Bow"
     },
     "check-022": {
       "currency": "bombs",
@@ -614,7 +614,7 @@
     },
     "slot-pond-wishing-7": {
       "currency": "item",
-      "itemName": "Cape"
+      "itemName": "Fire Rod"
     },
     "slot-pond-wishing-8": {
       "currency": "item",
@@ -629,28 +629,28 @@
       "amount": 10
     },
     "check-266": {
-      "currency": "item",
-      "itemName": "Lamp"
-    },
-    "check-267": {
       "currency": "bottle",
       "amount": 1,
       "content": "green-potion"
     },
-    "slot-pond-cursed-3": {
+    "check-267": {
       "currency": "bottle",
       "amount": 1,
       "content": "blue-potion"
     },
-    "slot-pond-cursed-4": {
+    "slot-pond-cursed-3": {
       "currency": "bottle",
       "amount": 1,
       "content": "bee"
     },
-    "slot-pond-cursed-5": {
+    "slot-pond-cursed-4": {
       "currency": "bottle",
       "amount": 1,
       "content": "fairy"
+    },
+    "slot-pond-cursed-5": {
+      "currency": "item",
+      "itemName": "Hammer"
     },
     "slot-pond-cursed-6": {
       "currency": "item",
@@ -658,20 +658,21 @@
     },
     "slot-pond-cursed-7": {
       "currency": "item",
-      "itemName": "Cape"
+      "itemName": "Hookshot"
     },
     "slot-pond-cursed-8": {
+      "currency": "bottle",
+      "amount": 2,
+      "content": "bee"
+    },
+    "slot-pond-cursed-9": {
       "currency": "item",
       "itemName": "Progressive Mail"
     },
-    "slot-pond-cursed-9": {
+    "slot-pond-cursed-10": {
       "currency": "bottle",
       "amount": 2,
-      "content": "red-potion"
-    },
-    "slot-pond-cursed-10": {
-      "currency": "item",
-      "itemName": "Cane of Somaria"
+      "content": "fairy"
     }
   },
   "spheres": [
@@ -766,9 +767,7 @@
       "locations": [
         "check-019",
         "kakariko-shop-shelf_left-slot_2",
-        "kakariko-shop-shelf_right-slot_1",
         "check-041",
-        "cave-shop-lake-hylia-shelf_left-slot_2",
         "cave-shop-lake-hylia-shelf_right-slot_2",
         "check-060",
         "check-061",
@@ -796,7 +795,9 @@
         "check-071",
         "check-021",
         "check-022",
+        "kakariko-shop-shelf_right-slot_1",
         "check-040",
+        "cave-shop-lake-hylia-shelf_left-slot_2",
         "light-world-death-mountain-shop-shelf_right-slot_2",
         "check-121",
         "check-122",

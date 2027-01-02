@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import {
   dungeonItemReceiveIdOfRecord, fourSwordReceiveIdOfName, getItem, prizeReceiveIdOfName, progressiveReceiveIdOfName,
-  trapReceiveIdOfRecord, triforcePieceReceiveIdOfName, upgradeReceiveIdOfName,
+  swordTechniqueReceiveIdOf, trapReceiveIdOfRecord, triforcePieceReceiveIdOfName, upgradeReceiveIdOfName,
 } from '@rotp/game-data';
 import { itemKeyName } from '../../world/display-names/item-key-name';
 import { RETRO_QUIVER_GRANT_ITEM, RETRO_QUIVER_ITEM } from '../../world/retro/retro-bow.constants';
@@ -15,6 +15,7 @@ const ownGrantIdOf = (name: string, walletTable: readonly number[]): number | un
     ?? progressiveReceiveIdOfName(name)
     ?? fourSwordReceiveIdOfName(name)
     ?? triforcePieceReceiveIdOfName(name)
+    ?? swordTechniqueReceiveIdOf(name)
     ?? upgradeReceiveIdOfName(name, walletTable);
 
 const resolveLocalItemId = (

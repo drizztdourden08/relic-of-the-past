@@ -1,6 +1,6 @@
 /* @layer renderer-appshell @kind logic */
 import { setLanguageScreens } from '@rotp/game-core';
-import { compileScreens, screensWithNames } from '@rotp/languages';
+import { compileScreens, livesUsedTables, screensWithNames } from '@rotp/languages';
 import type { PackNames } from '@rotp/languages';
 import { log } from '@app/log-bus';
 import { playedLanguage } from '@app/profiles/played-language';
@@ -17,7 +17,7 @@ const loadLanguageScreens = async (chosen: string | undefined, namePacks: PackNa
     const set = await getPlayedLanguageSet(language);
     if (set && !set.screens) log.app(`[LanguageScreens] "${language}" carries no screens: the file select, menus and HUD keep the US ones until its ROM is imported again`, 'warn');
     const screens = set ? screensWithNames(set, namePacks) : undefined;
-    setLanguageScreens(compileScreens(screens));
+    setLanguageScreens([...compileScreens(screens), ...(set ? livesUsedTables(set) : [])]);
     await loadJapaneseLayout(screens, set?.script === 'japanese');
     setAvailability(languageAvailabilityOf(set));
   } catch (err) {

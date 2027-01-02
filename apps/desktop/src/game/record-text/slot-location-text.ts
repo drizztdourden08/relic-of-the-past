@@ -1,7 +1,7 @@
 /* @layer renderer-app @kind logic */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { getCheck } from '@rotp/game-data';
-import { MINIGAME_PLACE_BY_LOCATION, pondRungOf, shopSlotLocationOf } from '@rotp/randomizer';
+import { MINIGAME_PLACE_BY_LOCATION, pondRungOf, riddleOfLocation, shopSlotLocationOf } from '@rotp/randomizer';
 import { textOf } from '@app/shell/text-bridge';
 import { recordText } from './record-text-of';
 
@@ -24,6 +24,11 @@ const minigameText = (location: string): string | undefined => {
   return `${textOf(msg(`randomizer-rotp:minigame.name.${place.game.id}`))} ${place.number}`;
 };
 
-const slotLocationText = (location: string): string | undefined => shelfText(location) ?? minigameText(location) ?? pondText(location);
+const riddleText = (location: string): string | undefined => {
+  const riddle = riddleOfLocation(location);
+  return riddle === undefined ? undefined : `${textOf(msg('randomizer-rotp:riddle.name'))} ${riddle}`;
+};
+
+const slotLocationText = (location: string): string | undefined => shelfText(location) ?? minigameText(location) ?? riddleText(location) ?? pondText(location);
 
 export { slotLocationText };
