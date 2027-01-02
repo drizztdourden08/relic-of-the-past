@@ -69,6 +69,8 @@
   "more-active-bombs.description": "最大4個の爆弾を同時に置けます",
   "wallmasters-stay-defeated.label": "ウォールマスターは倒したまま",
   "wallmasters-stay-defeated.description": "ウォールマスターを倒すと、部屋を出るまで天井から新しく落ちてきません。",
+  "statues-any-way.label": "石像をどの方向にも動かす",
+  "statues-any-way.description": "Aで石像をつかんだまま、8方向に押したり引いたりできます。壁、扉、穴では止まります。",
   "flying-tiles-mode.label": "飛ぶ床タイル",
   "flying-tiles-mode.description": "ダンジョンの一部の部屋で、浮き上がって飛んでくる床タイルの動きです。",
   "flying-tiles-mode.option.vanilla": "バニラ",

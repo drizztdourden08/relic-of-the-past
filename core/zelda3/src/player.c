@@ -21,6 +21,7 @@
 #include "handheld/tool_reach.h"
 #include "handheld/shovel.h"
 #include "handheld/sword_technique.h"
+#include "statue_hold.h"
 
 static bool g_ApplyLinksMovementToCamera_called;
 
@@ -3802,7 +3803,7 @@ void Link_PerformStatueDrag() {  // 87b371
 void Link_APress_StatueDrag() {  // 87b389
   link_speed_setting = 20;
   int j;
-  if (!(j = joypad1H_last & kGrabWallDirs[link_direction_facing >> 1])) {
+  if (!(j = GameHook_StatueWays(joypad1H_last & kGrabWallDirs[link_direction_facing >> 1]))) {
     link_direction = 0;
     link_x_vel = link_y_vel = 0;
     link_animation_steps = 0;

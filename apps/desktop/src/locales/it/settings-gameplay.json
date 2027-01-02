@@ -69,6 +69,8 @@
   "more-active-bombs.description": "Piazza fino a 4 bombe attive alla volta",
   "wallmasters-stay-defeated.label": "I Wallmaster restano sconfitti",
   "wallmasters-stay-defeated.description": "Dopo aver sconfitto un Wallmaster, non ne cadono altri dal soffitto finché non esci dalla stanza.",
+  "statues-any-way.label": "Muovi le statue in ogni direzione",
+  "statues-any-way.description": "Tieni una statua con A per spingerla o trascinarla nelle otto direzioni. Muri, porte e fosse la fermano.",
   "flying-tiles-mode.label": "Piastrelle volanti",
   "flying-tiles-mode.description": "Cosa fanno le piastrelle che si alzano e ti volano addosso in alcune stanze dei dungeon.",
   "flying-tiles-mode.option.vanilla": "Vanilla",

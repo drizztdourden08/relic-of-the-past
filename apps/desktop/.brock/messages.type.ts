@@ -3321,6 +3321,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.vsync': Record<never, never>;
     'data-manager:settings-sections.label.walk-speed': Record<never, never>;
     'data-manager:settings-sections.label.wallmasters-stay-defeated': Record<never, never>;
+    'data-manager:settings-sections.label.statues-any-way': Record<never, never>;
     'data-manager:settings-sections.label.flying-tiles-mode': Record<never, never>;
     'data-manager:settings-sections.label.flying-tile-design': Record<never, never>;
     'data-manager:settings-sections.label.flying-tile-set': Record<never, never>;
@@ -3587,6 +3588,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'features:feature.walkSpeed.message': Record<never, never>;
     'features:feature.wallmastersStayDefeated.label': Record<never, never>;
     'features:feature.wallmastersStayDefeated.message': Record<never, never>;
+    'features:feature.statuesAnyWay.label': Record<never, never>;
+    'features:feature.statuesAnyWay.message': Record<never, never>;
     'features:feature.flyingTilesMode.label': Record<never, never>;
     'features:feature.flyingTilesMode.message': Record<never, never>;
     'features:feature.skullStatue.label': Record<never, never>;
@@ -12593,6 +12596,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.breakPotsWithSword': Record<never, never>;
     'search-words:setting.moreActiveBombs': Record<never, never>;
     'search-words:setting.wallmastersStayDefeated': Record<never, never>;
+    'search-words:setting.statuesAnyWay': Record<never, never>;
     'search-words:setting.flyingTilesMode': Record<never, never>;
     'search-words:setting.flyingTileDesign': Record<never, never>;
     'search-words:setting.flyingTileSet': Record<never, never>;
@@ -13021,6 +13025,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-gameplay:more-active-bombs.description': Record<never, never>;
     'settings-gameplay:wallmasters-stay-defeated.label': Record<never, never>;
     'settings-gameplay:wallmasters-stay-defeated.description': Record<never, never>;
+    'settings-gameplay:statues-any-way.label': Record<never, never>;
+    'settings-gameplay:statues-any-way.description': Record<never, never>;
     'settings-gameplay:flying-tiles-mode.label': Record<never, never>;
     'settings-gameplay:flying-tiles-mode.description': Record<never, never>;
     'settings-gameplay:flying-tiles-mode.option.vanilla': Record<never, never>;

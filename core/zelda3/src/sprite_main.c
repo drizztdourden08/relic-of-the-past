@@ -19,6 +19,7 @@
 #include "mods/mod_cauldrons.h"
 #include "mods/mod_people.h"
 #include "mods/mod_shop.h"
+#include "statue_hold.h"
 
 #define byte_7FFE01 (*(uint8*)(g_ram+0x1FE01))
 static const int8 kSpriteKeese_Tab2[16] = {0, 8, 11, 14, 16, 14, 11, 8, 0, -8, -11, -14, -16, -14, -11, -8};
@@ -11324,6 +11325,8 @@ void Sprite_1C_Statue(int k) {  // 86c0e8
   dung_flag_statechange_waterpuzzle = 0;
   if (Statue_CheckForSwitch(k))
     dung_flag_statechange_waterpuzzle = 1;
+  if (GameHook_StatueFollows(k))
+    return;
   Sprite_MoveXY(k);
   Sprite_Get16BitCoords(k);
   Sprite_CheckTileCollision2(k);

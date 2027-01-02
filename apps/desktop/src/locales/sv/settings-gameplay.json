@@ -69,6 +69,8 @@
   "more-active-bombs.description": "Placera upp till 4 aktiva bomber samtidigt",
   "wallmasters-stay-defeated.label": "Wallmasters förblir besegrade",
   "wallmasters-stay-defeated.description": "När du har besegrat en Wallmaster faller ingen ny från taket förrän du lämnar rummet.",
+  "statues-any-way.label": "Flytta statyer åt alla håll",
+  "statues-any-way.description": "Håll i en staty med A för att skjuta eller dra den i alla åtta riktningar. Väggar, dörrar och hål stoppar den.",
   "flying-tiles-mode.label": "Flygande plattor",
   "flying-tiles-mode.description": "Vad golvplattorna gör som lyfter och flyger mot dig i vissa fängelsehålerum.",
   "flying-tiles-mode.option.vanilla": "Vanilla",

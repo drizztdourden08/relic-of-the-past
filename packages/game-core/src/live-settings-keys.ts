@@ -9,6 +9,7 @@ const LIVE_SETTING_KEYS = [
   'quickFloorSwitches',
   'smoothShutters',
   'wallmastersStayDefeated',
+  'statuesAnyWay',
   'groveGames',
   'walkSpeed',
   'flyingTilesMode',

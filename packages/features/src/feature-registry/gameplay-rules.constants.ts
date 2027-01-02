@@ -47,6 +47,23 @@ const GAMEPLAY_RULE_FEATURES: FeatureDef[] = [
     live: true,
   },
   {
+    id: 'statuesAnyWay',
+    label: msg('features:feature.statuesAnyWay.label'),
+    description:
+      'The statue (sprite 0x1c) Link holds with A moves with him in all eight directions instead of straight back only. Its feet stay on open floor: walls, doors, stairs, pits, water, pegs, blocks and other statues stop it, and Link with it. Pushing it by walking into it, the switches under it and the reset of the room stay as they are. Keeps no state of its own.',
+    userMessage: msg('features:feature.statuesAnyWay.message'),
+    group: 'Quality of life',
+    kind: 'features0-bit',
+    origin: 'relic',
+    flag: 'kFeatures4_StatuesAnyWay',
+    word: 4,
+    bit: 1048576,
+    default: false,
+    requires: [],
+    affectsVanillaParity: true,
+    live: true,
+  },
+  {
     id: 'clearOldRoomEnemies',
     label: msg('features:feature.clearOldRoomEnemies.label'),
     description:
