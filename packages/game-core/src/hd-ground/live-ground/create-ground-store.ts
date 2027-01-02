@@ -1,12 +1,12 @@
 /* @layer bridge-wasm @kind logic */
 import { spotsOfKind } from '../ground-cuts';
-import { KIND, kindsInSteps, patchKinds } from '../ground-kinds';
+import { KIND, patchKinds } from '../ground-kinds';
 import type { GroundParts } from '../ground-surfaces';
-import { roomInSteps } from '../room-floors';
 import { changedCells } from './changed-cells';
+import { groundAside } from './ground-aside';
 import { inksOf } from './inks-of';
 import { isMarked } from './is-marked';
-import { ALL_PARTS, KEPT_GROUNDS, PART_NAMES, STEP_BUDGET_MS } from './live-ground.constants';
+import { ALL_PARTS, KEPT_GROUNDS, PART_NAMES } from './live-ground.constants';
 import type { BuildLand, ComingGround, GroundStore, KnownGround } from './live-ground.type';
 import { markOf } from './mark-of';
 import { movesBlocksOnly } from './moves-blocks-only';
@@ -21,7 +21,7 @@ const createGroundStore = (): GroundStore => {
     now.coming = null;
   };
   const build = ({ tiles, ...land }: BuildLand): void => {
-    now.coming = { land, mark: markOf(tiles, land.isRoom), next: land.isRoom ? roomInSteps(tiles, now.parts) : kindsInSteps(tiles, now.parts) };
+    now.coming = { land, mark: markOf(tiles, land.isRoom), next: groundAside({ tiles, parts: now.parts, isRoom: land.isRoom }) };
   };
   return {
     build,
@@ -35,9 +35,7 @@ const createGroundStore = (): GroundStore => {
     },
     goOn: () => {
       if (!now.coming) return;
-      const { land: { key, home }, mark, next } = now.coming, end = performance.now() + STEP_BUDGET_MS;
-      let ground = next();
-      while (!ground && performance.now() < end) ground = next();
+      const { land: { key, home }, mark, next } = now.coming, ground = next();
       if (!ground) return;
       const place = { key, home, ground, version: 0, changed: null };
       now.known = [...now.known.filter((known) => known.place.key !== key), { place, mark }];

@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import type { InkPair, Pairs } from './ground-surfaces.type';
 
-const createPairs = (): Pairs => {
-  const list: InkPair[] = [], known = new Map<string, number>();
+const createPairs = (from: readonly InkPair[] = []): Pairs => {
+  const list: InkPair[] = [...from], known = new Map(from.map(([own, other], at) => [`${own}/${other}`, at]));
   return {
     list,
     numberOf: (own, other) => {

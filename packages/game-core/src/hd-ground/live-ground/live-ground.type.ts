@@ -10,7 +10,7 @@ import type { GroundKinds } from '../ground-kinds';
 import type { GroundScene } from '../ground-renderer';
 import type { SpikeScene } from '../ground-spikes';
 import type { JoinedGround } from '../joined-ground';
-import type { GroundParts } from '../ground-surfaces';
+import type { GroundParts, InkPair, SurfaceMap } from '../ground-surfaces';
 
 interface GroundWish {
   parts: GroundParts;
@@ -56,6 +56,15 @@ interface ComingGround {
   next: () => GroundKinds | null;
 }
 
+interface GroundOrder {
+  project: null;
+  tiles: AreaTiles;
+  parts: GroundParts;
+  isRoom: boolean;
+}
+
+type GroundSlip = Omit<GroundKinds, 'surface'> & { surface: Omit<SurfaceMap, 'pairs'> & { pairs: readonly InkPair[] } };
+
 interface GroundStore {
   build: (land: BuildLand) => void;
   isBuilding: () => boolean;
@@ -99,4 +108,4 @@ interface LiveGround {
   rest: () => void;
 }
 
-export type { BuildLand, ComingGround, GroundLife, GroundLives, GroundLook, GroundStore, GroundWish, JoinedGrounds, JoinedRoomGrounds, JoinedScenes, KnownGround, LandNow, LiveGround, TileMark };
+export type { BuildLand, ComingGround, GroundLife, GroundLives, GroundLook, GroundOrder, GroundSlip, GroundStore, GroundWish, JoinedGrounds, JoinedRoomGrounds, JoinedScenes, KnownGround, LandNow, LiveGround, TileMark };
