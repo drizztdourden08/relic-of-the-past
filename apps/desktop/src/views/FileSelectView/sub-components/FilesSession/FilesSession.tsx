@@ -30,12 +30,12 @@ const FilesSession = ({ files, view, open, fade, glyphPack }: FilesSessionProps)
   const { fairy, nodes } = useMemo(() => fairyNodes(placed), [placed]);
   const isFed = useFedCoreStore((s) => s.fed !== null);
   const isCovered = useNavigationStore((s) => s.active !== null);
-  const acceptsInput = open && !isCovered && !isFed;
-  const isTyping = acceptsInput && view.page === KEYBOARD_PAGE;
+  const isInUse = open && !isCovered && !isFed;
+  const isTyping = isInUse && view.page === KEYBOARD_PAGE;
   const { onKey, onPress, onTyped } = useNameKeys({ view, engine });
   useNamePad(isTyping, onPress);
   useNameTyping(isTyping, onTyped);
-  useOfferShown(view.frame.newGame, acceptsInput && isMeasured);
+  useOfferShown(view.frame.newGame, isInUse && isMeasured);
   const pressGlyph = useKeyGlyph(view.keyboard?.isTyped ?? false);
   const pointed = { ...engine, files, scale, open, onNameKey: onKey };
   const { reacts, handlers } = useFilesPointer(pointed);
