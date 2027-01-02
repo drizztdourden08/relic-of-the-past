@@ -38,14 +38,14 @@ void WasmFluidUnderReady(int filled) { s_filled = filled != 0; }
 EMSCRIPTEN_KEEPALIVE
 void WasmFluidSleepUnder(uint32 *pixels) { s_under = pixels, s_lent = true; }
 
-// The sleeping places are drawn in full light. Under a screen that fades they fade with it.
+// The sleeping places are drawn in full light. Under a screen that fades they fade with it. What a pixel says about
+// figures is taken off here: whoever reads the finished picture takes that byte for its opacity.
 const uint32 *GameHook_FluidUnderRow(const Ppu *ppu, const uint32 *row) {
   enum { kFull = 15,
          kRedAndBlue = 0xff00ff,
          kGreen = 0xff00 };
   static uint32 s_line[kPpuXPixels];
-  if (ppu->brightness >= kFull) return row;
-  const uint32 share = ppu->brightness * 256 / kFull;
+  const uint32 share = ppu->brightness >= kFull ? 256 : ppu->brightness * 256 / kFull;
   const int from = kPpuExtraLeftRight - ppu->extraLeftRight, end = from + 256 + 2 * ppu->extraLeftRight;
   for (int i = from; i < end; i++)
     s_line[i] = (((row[i] & kRedAndBlue) * share >> 8) & kRedAndBlue) | (((row[i] & kGreen) * share >> 8) & kGreen);
