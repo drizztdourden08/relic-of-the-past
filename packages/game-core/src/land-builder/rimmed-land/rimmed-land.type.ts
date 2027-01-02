@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind types */
-import type { GroundLevels } from '@rotp/game-data';
+import type { GroundCell, GroundLevels } from '@rotp/game-data';
 import type { LevelSlope } from '../level-slope';
 import type { ScreenShadowData } from '../../shadow-casting-types';
 import type { AreaPixels } from '../../shadow-casting/area-tiles';
@@ -24,6 +24,15 @@ interface RimSource {
   isReal: boolean;
 }
 
+interface KnownCell {
+  area: number;
+  level: GroundCell;
+  lift: number;
+  mine: number;
+  picture: number;
+  isSolved: boolean;
+}
+
 type RimLook = (col: number, row: number) => RimSource;
 
-export type { AreaLevels, LandPart, RimLook, RimSource };
+export type { AreaLevels, KnownCell, LandPart, RimLook, RimSource };
