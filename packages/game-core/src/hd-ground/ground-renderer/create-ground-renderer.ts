@@ -15,11 +15,11 @@ const createGroundRenderer = (canvas: HTMLCanvasElement): GroundRenderer | null 
   if (!ground) return null;
   const { gl, quad, show, keeper, textures, blades } = ground, arrivals = createArrivals();
   return {
-    prepare: (places) => { if (places.length > 0 && !gl.isContextLost()) keeper.prepare(places); },
+    prepare: (places) => { if (places.length > 0 && !gl.isContextLost()) keeper.prepare(places, true); },
     render: (picture, scene) => {
       const { width, height } = 'data' in picture ? canvas : picture;
       if (gl.isContextLost()) return false;
-      keeper.prepare([...scene.shown, ...scene.ahead]);
+      keeper.prepare([...scene.shown, ...scene.ahead], scene.isUnseen);
       arrivals.keep(scene.shown.map(({ key }) => key));
       const bakes = scene.shown.flatMap((place) => {
         const own = keeper.shown(place), share = arrivals.share(place.key, { isReady: own !== null, isSeen: scene.colors.brightness > 0, time: scene.time });

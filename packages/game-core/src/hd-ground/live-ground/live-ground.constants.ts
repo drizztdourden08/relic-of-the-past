@@ -4,7 +4,7 @@ import type { GroundParts } from '../ground-surfaces';
 const ALL_PARTS: GroundParts = { hasGrass: true, hasStone: true, hasFloors: true, hasWalls: true, hasSpikes: true };
 const PART_NAMES = ['hasGrass', 'hasStone', 'hasFloors', 'hasWalls', 'hasSpikes'] as const;
 const STEP_BUDGET_MS = 2;
-const UNSEEN_BUDGET_MS = 6;
+const UNSEEN_BUDGET_MS = 10;
 const KEPT_GROUNDS = 1;
 const MOST_PATCHED_CELLS = 256;
 const ENTRY_BYTES = 2;

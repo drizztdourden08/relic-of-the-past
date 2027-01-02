@@ -15,6 +15,7 @@ import type { Press } from '../ground-sway';
 interface GroundScene {
   shown: readonly GroundPlace[];
   ahead: readonly GroundPlace[];
+  isUnseen: boolean;
   mask: FrameMask;
   colors: CoreColors;
   left: number;

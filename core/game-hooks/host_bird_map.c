@@ -26,11 +26,13 @@ enum {
   kChoice_Open = -2,
   kChoice_Stay = -1,
   kButton_Cancel = 0x40,
+  kDarkWorldBit = 0x40,
 };
 
 static bool g_wanted_bird;
 
 static SESSION_MARK int g_choice = kChoice_Open;
+static SESSION_MARK int g_pointed = kChoice_Open;
 
 static bool BirdMapStands(void) {
   return main_module_index == MODULE_MENU && submodule_index == kSubmodule_BirdMap && overworld_map_state == kState_FadeOut;
@@ -49,7 +51,7 @@ bool GameHook_HostBirdMap(void) {
     Flight_Pick(place);
   else
     birdtravel_var1[0] = place;
-  g_choice = kChoice_Open;
+  g_choice = g_pointed = kChoice_Open;
   INIDISP_copy = 1;
   overworld_map_state = kState_RestoreGraphics;
   return false;
@@ -59,7 +61,7 @@ bool GameHook_HostBirdMap(void) {
 EMSCRIPTEN_KEEPALIVE
 void WasmHostBirdSetWanted(int on) {
   g_wanted_bird = (on != 0);
-  g_choice = kChoice_Open;
+  g_choice = g_pointed = kChoice_Open;
 }
 
 // 1 while the game waits for the host's choice.
@@ -71,6 +73,19 @@ int WasmHostBirdAsked(void) {
 static bool IsPlace(int place) {
   if (place == kChoice_Stay) return true;
   return Flight_On() ? place >= 0 && place < kFlight_AllPlaces && Flight_Offers(place) : place >= 0 && place < kBirdPlaces;
+}
+
+// The place under the host's cursor, not chosen yet, so that its land can be prepared.
+EMSCRIPTEN_KEEPALIVE
+void WasmHostBirdPoint(int place) {
+  if (BirdMapStands() && Waiting() && IsPlace(place)) g_pointed = place;
+}
+
+int HostBird_AreaAhead(void) {
+  int place = g_choice != kChoice_Open ? g_choice : g_pointed;
+  if (place == kChoice_Stay) return -1;
+  if (place < 0) place = Flight_On() ? Flight_Picked() : birdtravel_var1[0];
+  return kBirdTravel_ScreenIndex[place & (kBirdPlaces - 1)] | (Flight_On() && place & kFlight_DarkPlace ? kDarkWorldBit : 0);
 }
 
 // The landing place 0-7, 8-15 for the Dark World in a seed that offers it, or -1 to stay. Returns 1 when the

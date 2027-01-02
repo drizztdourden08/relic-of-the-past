@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { CoreLightFrame } from '../../shadow-casting/core-frame';
 import { isLoading } from '../../shadow-casting/live-scene/is-loading';
-import { NO_AREA } from '../../shadow-casting/live-scene/live-scene.constants';
+import { NO_AREA, PAUSE_MODULE } from '../../shadow-casting/live-scene/live-scene.constants';
 import { createCuts } from '../ground-cuts';
 import { NO_SHADE, shadeAt } from '../ground-shade';
 import type { GroundPlace } from '../ground-bake';
@@ -37,7 +37,7 @@ const createLiveGround = (): LiveGround => {
 
   const goOnUnseen = (core: CoreLightFrame): void => {
     if (store.isBuilding()) store.goOn(core.room ? STEP_BUDGET_MS : UNSEEN_BUDGET_MS);
-    else ahead.look(core);
+    ahead.look(core);
   };
 
   const move = (core: CoreLightFrame, land: LandNow): void => {
@@ -55,20 +55,20 @@ const createLiveGround = (): LiveGround => {
     isLeftAlone: () => LEFT_ALONE.has(now.area),
     follow: (wanted) => {
       now.area = outdoorsAt(wanted.core);
-      const { core, colors, parts, hasShades, project, hour, isStill, left, top, time } = wanted, land = canShow(wanted) ? landNow(core) : null;
+      const { core, colors, parts, hasShades, project, hour, isStill, left, top, time } = wanted, land = canShow(wanted) ? landNow(core) : null, isUnseen = core.mainModule === PAUSE_MODULE;
       store.take(parts);
       if (!land) {
         goOnUnseen(core);
         return null;
       }
       move(core, land);
-      if (store.isBuilding()) store.goOn(STEP_BUDGET_MS);
+      if (store.isBuilding()) store.goOn(isUnseen ? UNSEEN_BUDGET_MS : STEP_BUDGET_MS);
       else look(core, land, time);
-      if (core.submodule === 0 && store.find(land.key)) ahead.look(core);
+      if (store.find(land.key)) ahead.look(core);
       const places = store.places().filter(({ key }) => (key >= ROOM_KEYS) === land.isRoom);
       const shown = places.filter(({ key }) => key === land.key || core.submodule !== 0);
       return {
-        shown, ahead: coming(), mask: core.mask, colors, left, top, time, isStill, cuts: cuts.at(time), ...lifeAt(wanted),
+        shown, ahead: coming(), isUnseen, mask: core.mask, colors, left, top, time, isStill, cuts: cuts.at(time), ...lifeAt(wanted),
         spikes: spikesAt(wanted, shown), blades: bladesAt(wanted, shown.find(({ key }) => key === land.key)),
         shade: land.isRoom || !hasShades ? NO_SHADE : shadeAt(project, core.area, hour),
       };

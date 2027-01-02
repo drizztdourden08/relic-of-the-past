@@ -13,11 +13,11 @@ const createGroundAhead = (store: GroundStore): GroundAhead => {
     keys: () => now.lands.map(({ area }) => area),
     forget: () => { now.lands = []; },
     look: (core: CoreLightFrame) => {
-      if (store.isBuilding()) return;
       now.sinceLook = (now.sinceLook + 1) % LOOK_AHEAD_FRAMES;
       if (now.sinceLook !== 0) return;
       const lands = nextLands(core).slice(0, LANDS_AHEAD);
       if (lands.length > 0) now.lands = lands;
+      if (store.isBuilding()) return;
       const next = lands.find(({ area }) => !store.find(area)), tiles = shownTiles(next?.tiles() ?? null);
       if (next && tiles) store.build({ key: next.area, isRoom: false, home: areaHome(next.area), tiles });
     },

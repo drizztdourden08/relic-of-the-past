@@ -9,6 +9,7 @@
 #include "game_hooks_internal.h"
 #include "corrected_tiles.h"
 #include "dim_flashes.h"
+#include "host_bird_map.h"
 #include "light_scene.h"
 #include "light_scene_tiles.h"
 #include "src/load_gfx.h"
@@ -20,7 +21,6 @@ enum {
   kSpecialAreas = 0x80,
   kModuleMap = 14,
   kMapOfBird = 10,
-  kBirdLandings = 8,
   kHouse = 0x104,
   kFirstPlainRoom = 0x100,
   kFirstSpecialRoom = 0x180,
@@ -138,7 +138,7 @@ EMSCRIPTEN_KEEPALIVE
 int WasmNextLands(void) {
   s_list[kList_Count] = 0;
   if (IsInRoom()) return ListOne(AreaOutside());
-  if (IsChoosingFlight()) return ListOne(kBirdTravel_ScreenIndex[birdtravel_var1[0] & (kBirdLandings - 1)]);
+  if (IsChoosingFlight()) return ListOne(HostBird_AreaAhead());
   if (!IsOutdoors()) return (int)(uintptr_t)s_list;
   const int screen = (link_y_coord >> 9 & 7) * kAreasAcross + (link_x_coord >> 9 & 7);
   const int x = link_x_coord & 0x1ff, y = link_y_coord & 0x1ff;
