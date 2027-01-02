@@ -2,8 +2,12 @@
 import { valueAt } from './value-at';
 
 const wayTo = ({ width, height }: { width: number; height: number }, far: number, isThere: (cell: number) => boolean): Uint8Array => {
-  const ways = Uint8Array.from({ length: width * height }, (_, cell) => (isThere(cell) ? 0 : far));
-  const step = (cell: number, from: number): void => { ways[cell] = Math.min(valueAt(ways, cell), valueAt(ways, from) + 1); };
+  const ways = new Uint8Array(width * height);
+  for (let cell = 0; cell < ways.length; cell += 1) ways[cell] = isThere(cell) ? 0 : far;
+  const step = (cell: number, from: number): void => {
+    const next = valueAt(ways, from) + 1;
+    if (next < valueAt(ways, cell)) ways[cell] = next;
+  };
   for (let cell = 0; cell < ways.length; cell += 1) {
     if (cell % width > 0) step(cell, cell - 1);
     if (cell >= width) step(cell, cell - width);

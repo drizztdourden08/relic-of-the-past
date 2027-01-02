@@ -10,11 +10,12 @@ const middleOf = (values: number[]): number => values.sort((first, second) => fi
 const steadyLeans = ({ scene, sorts, width }: SnowDraft): SteadyLeans => {
   const leans: SteadyLeans = { across: new Float32Array(sorts.length), down: new Float32Array(sorts.length) };
   for (const [cell, sort] of sorts.entries()) if (sort === SORT.raised) [leans.across[cell], leans.down[cell]] = leanAt(scene, cell);
-  const across = leans.across.slice();
+  const across = leans.across.slice(), near: number[] = [];
   for (const [cell, sort] of sorts.entries()) {
     const x = cell % width;
     if (sort !== SORT.raised || x < STEADY.reach || x >= width - STEADY.reach) continue;
-    leans.across[cell] = middleOf(Array.from({ length: STEADY.reach * 2 + 1 }, (_, at) => valueAt(across, cell + at - STEADY.reach)));
+    for (let at = 0; at <= STEADY.reach * 2; at += 1) near[at] = valueAt(across, cell + at - STEADY.reach);
+    leans.across[cell] = middleOf(near);
   }
   return leans;
 };

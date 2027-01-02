@@ -29,8 +29,8 @@ const holdsNothing = (draft: SnowDraft, cell: number): boolean => {
   return valueAt(draft.tiles.isHole, tile) > 0 || isInAir(draft, cell, tile) || isWoodsLine(draft, cell, tile) || (valueAt(draft.tiles.isByWater, tile) > 0 && isWaterInk(draft, cell)) || (draft.kinds[cell] === KIND.none && WATER_ATTRIBUTES.has(valueAt(draft.attributes, tile)));
 };
 
-const isThing = ({ cover, kinds, attributes, tiles, ...sized }: SnowDraft, cell: number): boolean => {
-  const tile = tileOfCell(sized, cell);
+const isThing = (draft: SnowDraft, cell: number): boolean => {
+  const { cover, kinds, attributes, tiles } = draft, tile = tileOfCell(draft, cell);
   return SOLID_ATTRIBUTES.has(valueAt(attributes, tile)) && (cover === 'ash' || !tiles.isFloor[tile]) && THING_KINDS.has(valueAt(kinds, cell)) && !tiles.isWoods[tile];
 };
 
