@@ -12,9 +12,16 @@ vec3 seasonLook(vec3 color) {
   return clamp(mix(vec3(grey), color, u_saturation) * u_gain * mix(u_shade, vec3(1.0), smoothstep(0.1, 0.65, grey)), 0.0, 1.0);
 }
 
+uvec4 markBy(vec3 color, ivec2 world, uint row) {
+  float top = topOf(color);
+  ivec2 tree = world / 64;
+  if (row == CROWN_ROW) return uvec4(uint(CROWN), uint(chance(tree, 1) * 255.0), uint(chance(tree, 2) * 255.0), 128u);
+  return (u_isDark > 0.5 ? isDarkGrass(color, top) : isLightGrass(color, top)) ? uvec4(uint(GRASS), 0u, 0u, 0u) : uvec4(0u);
+}
+
 vec3 painted(vec3 color, ivec2 at, uint layer) {
   if (layer > OVERLAY) return color;
-  uvec4 mark = texelFetch(u_marks, at, 0);
+  uvec4 mark = u_isBare > 0.5 ? markBy(color, at + ivec2(u_home), texelFetch(u_entries, at - ivec2(u_view), 0).r / 16u) : texelFetch(u_marks, at, 0);
   vec2 own = vec2(mark.gb) / 255.0;
   Spot spot = Spot(color, lightOf(color), topOf(color), at + ivec2(u_home), int(mark.r), vec3(own, fract(own.x * 7.31 + own.y * 3.17)), float(mark.a) / 255.0, int(mark.r) == GRASS && mark.g == 255u);
   return spot.sort >= CROWN && spot.sort <= BUSH ? paintLeaves(spot) : layer <= GROUND_OVER ? paintGrass(spot) : color;

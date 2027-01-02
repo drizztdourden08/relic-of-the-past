@@ -11,6 +11,7 @@ interface SnowLand {
   height: number;
   hold: Float32Array;
   look: Uint8Array;
+  isBare?: boolean;
 }
 
 interface LandFacts {

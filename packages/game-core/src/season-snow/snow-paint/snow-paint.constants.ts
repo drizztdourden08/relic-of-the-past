@@ -7,10 +7,11 @@ const TONES: Record<CoverKind, readonly Tone[]> = {
   ash: [[98, 95, 101], [84, 81, 88], [71, 68, 75], [60, 57, 64], [50, 47, 54], [41, 38, 44], [34, 31, 36]],
 };
 const FULL = 255;
+const ONE_PIXEL = { width: 1, height: 1 } as const;
 const ROWS_BELOW = 14;
 const MOST_BODIES = 64;
 const NOT_THERE = -10000;
 const NOT_SUNK = 9999;
 const LIST_CHANNELS = 4;
 
-export { FULL, LIST_CHANNELS, MOST_BODIES, NOT_SUNK, NOT_THERE, ROWS_BELOW, TONES };
+export { FULL, LIST_CHANNELS, MOST_BODIES, NOT_SUNK, NOT_THERE, ONE_PIXEL, ROWS_BELOW, TONES };

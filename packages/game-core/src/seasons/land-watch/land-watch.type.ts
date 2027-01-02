@@ -16,15 +16,22 @@ interface WatchState {
   isShown: boolean;
 }
 
+interface LandSize {
+  area: number;
+  width: number;
+  height: number;
+}
+
 interface LandWatch<Land> {
   look: (view: WatchView) => void;
   arrive: (core: CoreLightFrame) => boolean;
   area: () => number;
   known: (core: CoreLightFrame) => readonly Land[];
   shown: (core: CoreLightFrame) => readonly Land[];
+  missing: (core: CoreLightFrame) => readonly number[];
   isJoined: (core: CoreLightFrame) => boolean;
   palette: (area: number) => Uint16Array | null;
   rest: () => void;
 }
 
-export type { LandWatch, WatchState, WatchView };
+export type { LandSize, LandWatch, WatchState, WatchView };

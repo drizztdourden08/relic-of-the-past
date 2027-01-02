@@ -54,9 +54,19 @@ Laid bodyLaid(ivec2 at, vec2 world, int number, vec3 color) {
   return coverLaid(at, world, snowAt(at), true, body.x, color);
 }
 
+Laid looseLaid(vec2 world, uint layer, vec3 color, uint row) {
+  bool isCrown = row == CROWN_ROW, isGreen = color.g > max(color.r, color.b) * (row == GROUND_ROW || row == PLANT_ROW ? 1.08 : 1.5);
+  if (layer > 2u || u_amount < 0.3 || !(isCrown || isGreen || (u_isSnow < 0.5 && row == GROUND_ROW))) return bare();
+  if (u_isSnow < 0.5) return Laid(toneColor(2), 0.62, 5.0, true);
+  if (isCrown && drift(world, 9.0, 81) * 0.7 + drift(world, 4.0, 82) * 0.3 < 0.4) return bare();
+  int tone = int(clamp(floor(1.5 + (hill(world) - 0.5) * 3.2 + (isCrown ? 0.8 : 0.0)), 0.0, 4.0));
+  return snowLaid(tone, toneColor(tone));
+}
+
 Laid laidAt(ivec2 at, uvec2 mask, vec3 color) {
   vec2 world = vec2(at) + u_origin + u_home;
   bool isBody = mask.r == BODY;
+  if (u_isBare > 0.5 && !isBody) return looseLaid(world, mask.r, color, texelFetch(u_entries, at, 0).r / 16u);
   if (u_isSnow < 0.5 && isBody) return bare();
   if (u_isSnow < 0.5) return ashLaid(at, world);
   if (isBody && mask.g == ${AIR_CAST}) return bare();

@@ -18,7 +18,7 @@ const paintLand = (season: SeasonGl, scene: SeasonScene, land: SeasonLand, { isF
     target: { framebuffer: null, ...target }, box: [0, 0, mask.width, mask.height], isFlipped: true, ...(scissor ? { scissor } : {}),
     textures: { u_marks: marksTexture(season, land), u_picture: season.picture, u_mask: season.mask, u_entries: season.entries, u_palette: season.palette },
     floats: {
-      u_isFirst: Number(isFirst), u_isDark: Number(isDark), u_bright: colors.brightness, u_veil: colors.veilShare,
+      u_isFirst: Number(isFirst), u_isBare: Number(land.isBare ?? false), u_isDark: Number(isDark), u_bright: colors.brightness, u_veil: colors.veilShare,
       u_autumn: shares.autumn, u_spring: shares.spring, u_saturation: saturation, u_seconds: seconds,
     },
     lists: plantLists(plants),

@@ -12,6 +12,7 @@ interface SeasonLand {
   height: number;
   marks: Uint8Array;
   leaves: LeafLand | null;
+  isBare?: boolean;
 }
 
 interface LandDraft {

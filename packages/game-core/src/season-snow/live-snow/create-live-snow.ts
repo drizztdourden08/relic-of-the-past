@@ -2,13 +2,14 @@
 import { isPreparing } from '../../fluid/place-tiles';
 import { gameTime } from '../../game-time';
 import { SWORD_GROVE } from '../../hd-weather/weather-now/weather-now.constants';
-import { createLandWatch, isUnderSky } from '../../seasons/land-watch';
+import { createBareLands, createLandWatch, isUnderSky } from '../../seasons/land-watch';
 import { seasonGate } from '../../seasons/season-gate';
 import type { SeasonLands } from '../../seasons/season-land';
 import type { CoreCast } from '../../shadow-casting/core-frame';
 import { PLAYED_MODULES } from '../../shadow-casting/live-scene/live-scene.constants';
 import { SPRITE_KIND } from '../snow-field';
-import { coverOf } from '../snow-land';
+import { coverOf, HOLD } from '../snow-land';
+import { LOOK } from '../snow-land/snow-land.constants';
 import type { SnowLand } from '../snow-land';
 import { createCoverField } from './create-cover-field';
 import { toppingsOf } from '../snow-cap';
@@ -31,6 +32,7 @@ const fallOver = (view: SnowView, { shares, firstFall }: SnowDay): number =>
 
 const createLiveSnow = (lands: SeasonLands<SnowLand>): LiveSnow => {
   const watch = createLandWatch('snow', lands), ticksAt = createTicks(), fields = new Map<number, CoverFieldNow>();
+  const bareLands = createBareLands<SnowLand>((size) => ({ ...size, cover: coverOf(size.area), hold: new Float32Array(HOLD.channels), look: new Uint8Array(LOOK.channels), isBare: true }));
 
   const moveField = (view: SnowView, day: SnowDay): void => {
     const { core, left, top, time } = view, { area, submodule, mainModule, casts, mask: { width, height } } = core, land = lands.find(area), ticks = ticksAt(time);
@@ -43,7 +45,7 @@ const createLiveSnow = (lands: SeasonLands<SnowLand>): LiveSnow => {
 
   const shown = (view: SnowView, day: SnowDay): SnowShown => {
     const { shares, amount } = day, { core, colors, left, top, hour, isLit, time } = view, { mask, casts, area } = core, cover = coverOf(area), land = lands.find(area), own = fields.get(area), feet = casts.map((cast) => footOf(cast) + top), { powder, specks } = own?.loose() ?? { powder: [], specks: [] };
-    const covers = watch.shown(core).filter((known) => known.cover === cover).map((known) => ({ land: known, field: fields.get(known.area)?.field() ?? null })), isJoined = watch.isJoined(core);
+    const covers = [...watch.shown(core), ...bareLands(watch.missing(core))].filter((known) => known.cover === cover).map((known) => ({ land: known, field: fields.get(known.area)?.field() ?? null })), isJoined = watch.isJoined(core);
     return {
       scene: { paletteOf: isJoined ? watch.palette : null, covers, cover, amount, shares, sun: sunWay(hour), isMarked: isLit, feet, sinks: own?.sinks() ?? [], toppings: toppingsOf({ casts, cap: own?.cap() ?? 0, amount }), mask, colors, left, top },
       fall: land && { around: isJoined ? watch.known(core).filter((known) => known !== land) : null, land, mask, feet, left, top, time, hour, cover, brightness: colors.brightness, amount: fallOver(view, day), powder, specks },

@@ -65,6 +65,7 @@ const createLandWatch = <Land extends { area: number }>(name: string, lands: Sea
       if (isJoined(core)) return known(core).filter(({ area }) => area === core.area || shownLands().includes(area) || isFlying());
       return core.submodule === 0 ? known(core).filter(({ area }) => area === core.area) : known(core);
     },
+    missing: (core) => [...new Set([core.area, ...(isJoined(core) ? shownLands() : [])])].filter((area) => !lands.find(area)),
     rest: () => {
       layersReady.delete(name);
       lands.clear();
