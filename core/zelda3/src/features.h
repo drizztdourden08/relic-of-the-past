@@ -322,6 +322,8 @@ enum {
   // A room change that brings other enemy sheets does not keep the old room's enemies on screen
   // (core/game-hooks/room_sprite_clear.c). Bits 17, 18 and 31 belong to hooks that name their own bit.
   kFeatures4_ClearOldRoomEnemies     = 1u << 19,
+  // A statue Link holds moves in all eight directions (core/game-hooks/statue_hold.c).
+  kFeatures4_StatuesAnyWay           = 1u << 20,
 };
 
 // Enum values for kRam_Features5 — randomizer capacity extras. Same contract as word 4: every bit is a

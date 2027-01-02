@@ -1,4 +1,6 @@
 {
+  "sprite.slidingTrap.label": "Armadilha de espinhos deslizante",
+  "sprite.slidingTrap.description": "A armadilha mantém o núcleo quadrado e os espinhos, sob a luz da sala, e solta faíscas na parede. Precisa do solo HD.",
   "section.rendering.title": "Renderização",
   "section.rendering-engine.title": "Motor",
   "new-renderer.label": "PPU otimizada",

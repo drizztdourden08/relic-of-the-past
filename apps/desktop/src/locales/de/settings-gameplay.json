@@ -69,6 +69,8 @@
   "more-active-bombs.description": "Bis zu 4 aktive Bomben gleichzeitig legen",
   "wallmasters-stay-defeated.label": "Wallmaster bleiben besiegt",
   "wallmasters-stay-defeated.description": "Nach einem besiegten Wallmaster fällt keiner mehr von der Decke, bis du den Raum verlässt.",
+  "statues-any-way.label": "Statuen in jede Richtung bewegen",
+  "statues-any-way.description": "Halte eine Statue mit A fest, um sie in alle acht Richtungen zu schieben oder zu ziehen. Wände, Türen und Löcher halten sie auf.",
   "flying-tiles-mode.label": "Fliegende Bodenplatten",
   "flying-tiles-mode.description": "Was die Bodenplatten tun, die in einigen Dungeon-Räumen aufsteigen und auf dich zufliegen.",
   "flying-tiles-mode.option.vanilla": "Vanilla",

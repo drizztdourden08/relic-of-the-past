@@ -80,6 +80,8 @@
   "more-active-bombs.description": "Place up to 4 active bombs at once",
   "wallmasters-stay-defeated.label": "Wallmasters Stay Defeated",
   "wallmasters-stay-defeated.description": "Once you defeat a Wallmaster, no more drop from the ceiling until you leave the room.",
+  "statues-any-way.label": "Move statues any way",
+  "statues-any-way.description": "Hold a statue with A to push, pull or slide it in all eight directions. Walls, doors and pits stop it.",
   "flying-tiles-mode.label": "Flying Tiles",
   "flying-tiles-mode.description": "What the floor tiles that rise and fly at you do in some dungeon rooms.",
   "flying-tiles-mode.option.vanilla": "Vanilla",

@@ -10,7 +10,7 @@ import type { SurfaceMap } from '../ground-surfaces';
 import type { GroundShade } from '../ground-shade';
 import type { WindUniforms } from '../../wind-now';
 import type { BladeScene } from '../ground-blades';
-import type { SpikeScene } from '../ground-spikes';
+import type { SpikeLamp, SpikeScene } from '../ground-spikes';
 import type { Press } from '../ground-sway';
 
 interface GroundScene {
@@ -39,6 +39,14 @@ interface ShownBake {
   home: GroundPlace['home'];
   surface: SurfaceMap;
   bake: GroundBake;
+}
+
+interface SpikeArea {
+  bake: GroundBake;
+  view: readonly [number, number];
+  lamps: readonly SpikeLamp[];
+  beat: number;
+  scissor?: readonly [number, number, number, number];
 }
 
 interface PictureSize {
@@ -97,4 +105,4 @@ type FiveBitColor = readonly [red: number, green: number, blue: number];
 type FloorInk = 'ground' | 'low' | 'high' | 'black';
 type ToneMix = readonly [tone: number, from: FloorInk, to: FloorInk, share: number];
 
-export type { BladePasses, FiveBitColor, FloorInk, ToneMix, GroundGl, GroundRenderer, GroundScene, Living, PictureSize, ShownBake, ShownLayers };
+export type { BladePasses, FiveBitColor, FloorInk, ToneMix, GroundGl, GroundRenderer, GroundScene, Living, PictureSize, ShownBake, ShownLayers, SpikeArea };

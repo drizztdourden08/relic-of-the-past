@@ -1,4 +1,6 @@
 {
+  "sprite.slidingTrap.label": "Trappola a spuntoni scorrevole",
+  "sprite.slidingTrap.description": "La trappola mantiene il nucleo quadrato e gli spuntoni, con la luce della stanza, e fa scintille contro il muro. Richiede il terreno HD.",
   "section.rendering.title": "Resa grafica",
   "section.rendering-engine.title": "Motore",
   "new-renderer.label": "PPU ottimizzata",

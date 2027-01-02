@@ -11,6 +11,7 @@
 #include "hd_weather.h"
 #include "fluid/fluid_world.h"
 #include "handheld/shovel.h"
+#include "statue_hold.h"
 
 static const int8 kPlayerOam_StairsOffsY[] = {
   0, -2, -3, 0, -2, -3, 0, 0, 0, 0, 0, 0, 0, -2, -3, 0,
@@ -839,7 +840,7 @@ void LinkOam_Main() {  // 8da18e
       rt = link_animation_steps;
     }
   } else {
-    if (link_grabbing_wall & 3) {
+    if (GameHook_PullPose(link_grabbing_wall & 3)) {
       yt = 0x18, rt = some_animation_timer_steps;
     } else {
       if (bitmask_of_dragstate & 0xd) {

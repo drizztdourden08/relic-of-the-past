@@ -8,7 +8,7 @@ const RAW_FEATURE_KEYS = [
   'perGroupVolume', 'autoSkipDialog',
   'prefillFileName', 'extendedLetters',
   'coloredRupees', 'itemSheen', 'archeryNeedsBow', 'quickFloorSwitches', 'smoothShutters', 'wallmastersStayDefeated', 'groveGames',
-  'clearOldRoomEnemies', 'spriteReplacement',
+  'clearOldRoomEnemies', 'statuesAnyWay', 'spriteReplacement',
   'mapMemory',
   'langMenuScreens', 'langPauseWords', 'langMapLabels', 'langEndingCredits',
   'oppositeDirections',

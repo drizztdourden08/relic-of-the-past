@@ -69,6 +69,8 @@
   "more-active-bombs.description": "Plaats tot 4 actieve bommen tegelijk",
   "wallmasters-stay-defeated.label": "Wallmasters blijven verslagen",
   "wallmasters-stay-defeated.description": "Na het verslaan van een Wallmaster valt er geen nieuwe uit het plafond tot je de kamer verlaat.",
+  "statues-any-way.label": "Beelden alle kanten op bewegen",
+  "statues-any-way.description": "Houd een beeld vast met A om het in alle acht richtingen te duwen of te trekken. Muren, deuren en gaten houden het tegen.",
   "flying-tiles-mode.label": "Vliegende tegels",
   "flying-tiles-mode.description": "Wat de vloertegels doen die in sommige dungeonkamers opstijgen en op je afvliegen.",
   "flying-tiles-mode.option.vanilla": "Vanilla",

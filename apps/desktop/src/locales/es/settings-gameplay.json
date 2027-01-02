@@ -69,6 +69,8 @@
   "more-active-bombs.description": "Coloca hasta 4 bombas activas a la vez",
   "wallmasters-stay-defeated.label": "Los Wallmaster siguen derrotados",
   "wallmasters-stay-defeated.description": "Tras derrotar a un Wallmaster, no cae ninguno más del techo hasta que salgas de la sala.",
+  "statues-any-way.label": "Mover estatuas en cualquier dirección",
+  "statues-any-way.description": "Sujeta una estatua con A para empujarla o arrastrarla en las ocho direcciones. Las paredes, las puertas y los fosos la detienen.",
   "flying-tiles-mode.label": "Baldosas voladoras",
   "flying-tiles-mode.description": "Lo que hacen las baldosas que se levantan y vuelan hacia ti en algunas salas de las mazmorras.",
   "flying-tiles-mode.option.vanilla": "Vanilla",

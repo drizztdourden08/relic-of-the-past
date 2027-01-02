@@ -1,4 +1,6 @@
 {
+  "sprite.slidingTrap.label": "Gleitende Stachelfalle",
+  "sprite.slidingTrap.description": "Die Falle behält ihren eckigen Kern und ihre Stacheln, im Licht des Raums, und schlägt an der Wand Funken. Braucht den HD-Boden.",
   "section.rendering.title": "Darstellung",
   "section.rendering-engine.title": "Render-Engine",
   "new-renderer.label": "Optimierte PPU",

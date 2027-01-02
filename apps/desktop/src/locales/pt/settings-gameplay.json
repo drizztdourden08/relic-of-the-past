@@ -69,6 +69,8 @@
   "more-active-bombs.description": "Coloque até 4 bombas ativas ao mesmo tempo",
   "wallmasters-stay-defeated.label": "Wallmasters continuam derrotados",
   "wallmasters-stay-defeated.description": "Depois de derrotar um Wallmaster, nenhum outro cai do teto até você sair da sala.",
+  "statues-any-way.label": "Mover estátuas em qualquer direção",
+  "statues-any-way.description": "Segure uma estátua com A para empurrar ou puxar nas oito direções. Paredes, portas e buracos a detêm.",
   "flying-tiles-mode.label": "Ladrilhos voadores",
   "flying-tiles-mode.description": "O que fazem os ladrilhos que se erguem e voam na sua direção em algumas salas das masmorras.",
   "flying-tiles-mode.option.vanilla": "Vanilla",

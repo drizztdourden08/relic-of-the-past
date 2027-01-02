@@ -25,6 +25,7 @@ const SETTING_RACE_GROUPS = {
   quickFloorSwitches: 'gameplay',
   smoothShutters: 'gameplay',
   wallmastersStayDefeated: 'gameplay',
+  statuesAnyWay: 'gameplay',
   groveGames: 'gameplay',
   gbaRules: 'gameplay',
   walkSpeed: 'gameplay',

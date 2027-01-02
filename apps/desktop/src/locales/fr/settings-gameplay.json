@@ -69,6 +69,8 @@
   "more-active-bombs.description": "Posez jusqu'à 4 bombes actives à la fois",
   "wallmasters-stay-defeated.label": "Les Wallmasters restent vaincus",
   "wallmasters-stay-defeated.description": "Après avoir vaincu un Wallmaster, plus aucun ne tombe du plafond tant que vous restez dans la salle.",
+  "statues-any-way.label": "Déplacer les statues dans tous les sens",
+  "statues-any-way.description": "Tenez une statue avec A pour la pousser ou la tirer dans les huit directions. Les murs, les portes et les trous l'arrêtent.",
   "flying-tiles-mode.label": "Dalles volantes",
   "flying-tiles-mode.description": "Ce que font les dalles qui se soulèvent et vous foncent dessus dans certaines salles des donjons.",
   "flying-tiles-mode.option.vanilla": "Vanilla",

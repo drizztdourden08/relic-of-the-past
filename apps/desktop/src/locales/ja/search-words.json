@@ -90,6 +90,7 @@
   "setting.breakPotsWithSword": "つぼ, 壺, 割る, 壊す, 剣, 攻撃, 斬る, Break Pots with Sword, pots sword break level",
   "setting.moreActiveBombs": "ばくだん, 爆弾, 同時, 数, 上限, More Active Bombs, bombs active limit",
   "setting.wallmastersStayDefeated": "ウォールマスター, 手, 天井, 倒す, 復活, 敵, ダンジョン, 迷宮, Wallmasters Stay Defeated, wallmaster wall master hand ceiling respawn defeated kill dungeon",
+  "setting.statuesAnyWay": "石像, 像, 押す, 引く, つかむ, 横, ななめ, スイッチ, Move statues any way, statue statues push pull drag grab hold sideways diagonal move direction switch",
   "setting.flyingTilesMode": "飛ぶ床タイル, 床, 絵, 模様, ランダム, 部屋, わな, Flying Tiles, flying tiles floor tile design pattern shape vanilla one set random room trap",
   "setting.flyingTileDesign": "飛ぶ床タイル, 絵, トライフォース, 盾, コッコ, ムジュラ, Design, flying tiles design triforce shield cucco majora",
   "setting.flyingTileSet": "飛ぶ床タイル, 絵, 選択, ランダム, すべて, なし, 一覧, Designs in the set, flying tiles designs set random all none list",

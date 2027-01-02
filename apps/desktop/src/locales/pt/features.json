@@ -43,6 +43,8 @@
   "feature.walkSpeed.message": "Você anda 1,5 ou 2 vezes mais rápido. A corrida, o nado e o resto do mundo mantêm o ritmo. Deixe em Normal para manter a paridade com o original.",
   "feature.wallmastersStayDefeated.label": "Wallmasters continuam derrotados",
   "feature.wallmastersStayDefeated.message": "Depois de derrotar um Wallmaster, nenhum outro cai do teto até você sair da sala. Um que sobe de volta ainda retorna.",
+  "feature.statuesAnyWay.label": "Mover estátuas em qualquer direção",
+  "feature.statuesAnyWay.message": "Segure uma estátua com A para empurrar ou puxar nas oito direções. Paredes, portas e buracos a detêm.",
   "feature.flyingTilesMode.label": "Ladrilhos voadores",
   "feature.flyingTilesMode.message": "Os ladrilhos que voam na sua direção seguem um desenho de Zelda: primeiro ele enche o chão da sala, depois os seus ladrilhos se erguem no próprio ritmo. Deixe em Vanilla para jogar como no jogo original.",
   "feature.skullStatue.label": "Estátua de caveira na Floresta das Caveiras",

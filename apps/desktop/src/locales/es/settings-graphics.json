@@ -1,4 +1,6 @@
 {
+  "sprite.slidingTrap.label": "Trampa de púas deslizante",
+  "sprite.slidingTrap.description": "La trampa conserva su núcleo cuadrado y sus púas, con la luz de la sala, y suelta chispas en la pared. Necesita el suelo HD.",
   "section.rendering.title": "Renderizado",
   "section.rendering-engine.title": "Motor",
   "new-renderer.label": "PPU optimizada",

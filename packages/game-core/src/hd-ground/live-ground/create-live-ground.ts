@@ -27,8 +27,8 @@ const outdoorsAt = ({ room, area }: CoreLightFrame): number => (room ? NO_AREA :
 
 const showsAny = ({ hasGrass, hasStone, hasFloors, hasWalls, hasSpikes }: GroundParts, isRoom: boolean): boolean => hasWalls || (isRoom ? hasFloors || hasSpikes : hasGrass || hasStone);
 
-const canShow = ({ core, colors, parts }: GroundLook): boolean =>
-  core.isFresh && showsAny(parts, core.room !== null) && !LEFT_ALONE.has(outdoorsAt(core)) && colors.entries.length === core.mask.width * core.mask.height * ENTRY_BYTES;
+const canShow = ({ core, colors, parts, hasTraps }: GroundLook): boolean =>
+  core.isFresh && (showsAny(parts, core.room !== null) || (hasTraps && core.room !== null)) && !LEFT_ALONE.has(outdoorsAt(core)) && colors.entries.length === core.mask.width * core.mask.height * ENTRY_BYTES;
 
 const shadeOf = ({ core: { room, area }, hasShades, project, hour }: GroundLook): GroundScene['shade'] => (room || !hasShades ? NO_SHADE : shadeAt(project, area, hour));
 

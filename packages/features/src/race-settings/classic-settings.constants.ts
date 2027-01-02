@@ -27,6 +27,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   quickFloorSwitches: false,
   smoothShutters: false,
   wallmastersStayDefeated: false,
+  statuesAnyWay: false,
   groveGames: false,
   gbaRules: GBA_DEFAULTS.gbaRules,
   walkSpeed: 1,

@@ -68,6 +68,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   quickFloorSwitches: false,
   smoothShutters: true,
   wallmastersStayDefeated: false,
+  statuesAnyWay: false,
   groveGames: false,
   walkSpeed: 1,
   ...FLYING_TILES_DEFAULTS,

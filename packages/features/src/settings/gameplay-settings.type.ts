@@ -27,6 +27,7 @@ interface GameplaySettings {
   quickFloorSwitches: boolean;
   smoothShutters: boolean;
   wallmastersStayDefeated: boolean;
+  statuesAnyWay: boolean;
   groveGames: boolean;
   walkSpeed: number;
   itemSwitchLR: boolean;

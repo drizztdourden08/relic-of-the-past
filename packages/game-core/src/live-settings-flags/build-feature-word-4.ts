@@ -11,6 +11,7 @@ const buildFeatureWord4 = (s: GameSettings): number => {
   let flags = 0;
   if (effective.has('wallmastersStayDefeated')) flags |= FEATURE_FLAGS_4.wallmastersStayDefeated;
   if (effective.has('clearOldRoomEnemies')) flags |= FEATURE_FLAGS_4.clearOldRoomEnemies;
+  if (effective.has('statuesAnyWay')) flags |= FEATURE_FLAGS_4.statuesAnyWay;
   if (effective.has('walkSpeed')) flags |= walkSpeedMode(s.walkSpeed) << WALK_SPEED_SHIFT;
   if (effective.has('spriteReplacement')) flags |= FEATURE_FLAGS_4.spriteReplacement;
   for (const key of CUT_CONTENT_KEYS) if (effective.has(key)) flags |= CUT_CONTENT_FLAGS[key];

@@ -16,6 +16,7 @@ interface GroundWish {
   parts: GroundParts;
   isMoving: boolean;
   hasShades: boolean;
+  hasTraps: boolean;
 }
 
 interface GroundLook extends Omit<GroundWish, 'isMoving'> {

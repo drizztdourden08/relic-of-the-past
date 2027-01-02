@@ -1,4 +1,6 @@
 {
+  "sprite.slidingTrap.label": "Schuivende spiesenval",
+  "sprite.slidingTrap.description": "De val houdt zijn vierkante kern en zijn spiesen, in het licht van de kamer, en slaat vonken bij de muur. Heeft de HD-grond nodig.",
   "section.rendering.title": "Weergave",
   "section.rendering-engine.title": "Render-engine",
   "new-renderer.label": "Geoptimaliseerde PPU",
