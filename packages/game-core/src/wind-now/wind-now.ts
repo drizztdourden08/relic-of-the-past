@@ -18,7 +18,7 @@ const windNow = {
     const hours = gameTime.tick({ time, dayMinutes: settings.lightDayMinutes, isPlaying: PLAYED_MODULES.has(mainModule) });
     const air = wind.next({ hours, time, middle, shower: Math.max(rain, gloom), seed: gameTime.seed(), isSteady: !isPicturePartOn(settings, 'wind') });
     weatherNow.setAir(air);
-    tellBushes(air.strength);
+    tellBushes(air);
     return air;
   },
 };
