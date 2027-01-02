@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useEffect } from 'react';
 import type React from 'react';
-import { canvasSizes } from './lit-size';
+import { canvasSizes } from './canvas-sizes';
 import type { DisplaySize } from '../GameLayer.type';
 
 const useCanvasDisplaySize = (

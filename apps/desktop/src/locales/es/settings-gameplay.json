@@ -53,6 +53,10 @@
   "cancel-bird-travel.description": "Cancela el vuelo en curso con el botón X",
   "allow-diving.label": "Permitir bucear con las Aletas Zora",
   "allow-diving.description": "Pulsa B al nadar para sumergirte un momento, fuera del alcance de todo lo que pueda golpearte.",
+  "floor-switches.label": "Seguir andando sobre los interruptores",
+  "floor-switches.description": "Las placas de presión abren o cierran sus puertas mientras caminas. Un pequeño temblor y el sonido del interruptor marcan cada pulsación.",
+  "smooth-shutters.label": "Puertas que se deslizan",
+  "smooth-shutters.description": "Las puertas de las mazmorras se cierran en más pasos, y solo la que Link ha cruzado le hace esperar. Desactivado, se mueven como en el juego.",
   "walk-speed.label": "Velocidad al caminar",
   "walk-speed.description": "Lo rápido que caminas. La carrera, el nado y el resto del mundo mantienen su ritmo.",
   "walk-speed.normal": "Normal",
@@ -214,5 +218,16 @@
   "tracker-hides.label": "Ocultar objetos sin descubrir",
   "tracker-hides.description": "El tracker muestra un objeto cuando el juego ya te ha hablado de él. Desactivado, muestra lo que hay en cada check de una seed.",
   "tracker-hides-to.label": "Lo que sigue visible",
-  "tracker-hides-to.description": "Cuánto dice el tracker mientras oculta los objetos sin descubrir."
+  "tracker-hides-to.description": "Cuánto dice el tracker mientras oculta los objetos sin descubrir.",
+  "preset.on-quit": "Al salir",
+  "preset.five-minutes": "Cada 5 min",
+  "preset.one-minute": "Cada minuto",
+  "preset.announce": "Mostrar mensajes",
+  "preset.quiet": "Silencioso",
+  "preset.off": "No",
+  "preset.outdoors": "Solo al aire libre",
+  "preset.all": "Todas las transiciones",
+  "preset.normal": "Normal",
+  "preset.fast": "Rápido",
+  "preset.instant": "Al instante"
 }

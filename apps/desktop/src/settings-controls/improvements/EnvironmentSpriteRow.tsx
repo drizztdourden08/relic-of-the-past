@@ -2,7 +2,7 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { Image } from '@drizztdourden08/tessera/primitives';
 import { PreviewSelector } from '@drizztdourden08/tessera/composites';
-import { ENVIRONMENT_SPRITES } from '@app/game/environment-sprites/environment-sprites.constants';
+import type { ENVIRONMENT_SPRITES } from '@app/game/environment-sprites/environment-sprites.constants';
 import { publicAsset } from '@app/public-asset/public-asset';
 import { KeyedControlRow } from '../KeyedControlRow';
 import type { ControlContext } from '../settings-controls.type';

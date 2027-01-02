@@ -44,7 +44,7 @@ const createJoinedPlaces = (renderer: ShadowRenderer, builder: LandBuilder): Joi
       Object.assign(now, { project, area: core.area });
       layersReady.set('light', (area) => !project.screens[area] || now.laid.some((place) => place.area === area));
       const beside = landsAround(SEEN_BESIDE[reach()] + AHEAD_PX).filter((area) => project.screens[area]);
-      if (exit && exit.area === core.area && exit.project === project && !known.get(core.area)) {
+      if (exit?.area === core.area && exit.project === project && !known.get(core.area)) {
         const tiles = core.tiles();
         if (tiles && holdsGround(exit, tiles)) known.take(exit);
       }

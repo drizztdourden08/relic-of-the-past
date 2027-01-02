@@ -68,5 +68,19 @@
   "link-sprite.label": "Spelarsprite",
   "link-sprite.description": "Välj en egen spelarsprite från ditt bibliotek.",
   "sprite-replacement.label": "Sprite-paket",
-  "sprite-replacement.description": "Ritar personer, fiender, bossar och föremål med bilderna i dina sprite-paket. Bara bilden ändras"
+  "sprite-replacement.description": "Ritar personer, fiender, bossar och föremål med bilderna i dina sprite-paket. Bara bilden ändras",
+  "enhanced-sprites.title": "Förbättrade sprites",
+  "enhanced-sprites.environment": "Omgivningens bilder",
+  "enhanced-sprites.master": "Slår på de enskilda valen nedan.",
+  "enhanced-sprites.enhanced": "Förbättrad",
+  "sprite.treeCrowns.label": "Trädkronor",
+  "sprite.treeCrowns.description": "Jämför konturen där trädkronor möts.",
+  "sprite.treeRoots.label": "Trädrötter",
+  "sprite.treeRoots.description": "Jämför rötterna där träd möter en klippa.",
+  "sprite.cliffShade.label": "Klippornas skugga",
+  "sprite.cliffShade.description": "Jämför skuggningen längs klippkanten.",
+  "sprite.doorPosts.label": "Dörrstolpar",
+  "sprite.doorPosts.description": "Förlänger stolparna ner till tröskeln.",
+  "sprite.animatedBush.label": "Buske i vinden",
+  "sprite.animatedBush.description": "Busken vajar i vinden och böjer sig när du snuddar vid den."
 }

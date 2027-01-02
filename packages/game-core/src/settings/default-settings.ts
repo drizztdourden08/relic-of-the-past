@@ -66,6 +66,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   turnWhileDashing: false,
   allowDiving: false,
   quickFloorSwitches: false,
+  smoothShutters: true,
   wallmastersStayDefeated: false,
   groveGames: false,
   walkSpeed: 1,
@@ -107,6 +108,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   packReplaceSfx: true,
 
   overworldEdgeEffect: true,
+  enemyBurn: true,
   postProcessingShadows: false,
   hdWeather: false,
   rainShowers: 'normal',

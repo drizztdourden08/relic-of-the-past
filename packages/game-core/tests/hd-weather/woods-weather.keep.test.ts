@@ -1,10 +1,10 @@
 /* @layer test @kind test */
 import { expect, it } from 'vitest';
-import { nextWeather } from '../../../../packages/game-core/src/hd-weather/weather-now/next-weather';
-import { ALL_PARTS, NO_WEATHER } from '../../../../packages/game-core/src/hd-weather/weather-now/weather-now.constants';
-import type { CoreWeather, WeatherKind } from '../../../../packages/game-core/src/hd-weather/core-weather';
-import { CALM_AIR } from '../../../../packages/game-core/src/hd-weather/wind';
-import { NO_FLAME } from '../../../../packages/game-core/src/shadow-casting/flame-sway';
+import { nextWeather } from '../../src/hd-weather/weather-now/next-weather';
+import { ALL_PARTS, NO_WEATHER } from '../../src/hd-weather/weather-now/weather-now.constants';
+import type { CoreWeather, WeatherKind } from '../../src/hd-weather/core-weather';
+import { CALM_AIR } from '../../src/hd-weather/wind';
+import { NO_FLAME } from '../../src/shadow-casting/flame-sway';
 
 it.each([null, 'mist', 'canopy'] as const)('fades forest weather with native overlay %s', { tags: ['standard'] }, (kind) => {
   const hidden = new Set<WeatherKind>(kind ? [kind] : []);

@@ -2,13 +2,13 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { HudLayerCanvas } from '@app/primitives/HudLayerCanvas';
 import type { FairyProps, Mote } from './FairyCursor.type';
-import { fairyFrame } from './fairy-frame';
-import { dustOrigin } from './dust-origin';
-import { spawnDust } from './spawn-dust';
-import { drawDust } from './fairy-paint';
-import { paintFairy } from './paint-fairy';
+import { fairyFrame } from './behavior/fairy-frame';
+import { dustOrigin } from './behavior/dust-origin';
+import { spawnDust } from './behavior/spawn-dust';
+import { drawDust } from './behavior/fairy-paint';
+import { paintFairy } from './behavior/paint-fairy';
 import { useFileSelectStore } from '@app/stores/file-select-store';
-import { useReducedMotion } from '../../../../compounds/HudNodeRenderer';
+import { useReducedMotion } from '@app/compounds/HudNodeRenderer';
 
 const FairyCursor = ({ rect, pictures, scale, paused }: FairyProps) => {
   const canvas = useRef<HTMLCanvasElement>(null);

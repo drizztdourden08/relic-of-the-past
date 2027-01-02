@@ -7,4 +7,4 @@ interface HoleMood {
   life: number;
 }
 
-export type { HoleMood, Rgb };
+export type { HoleMood };

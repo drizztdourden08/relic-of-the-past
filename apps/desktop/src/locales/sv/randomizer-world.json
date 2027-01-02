@@ -1098,5 +1098,7 @@
   "block.tracker.tells.kinds.help": "Hittade föremål med namn. Det du sett eller hört om bara som viktigt, användbart eller annat.",
   "block.tracker.tells.places.help": "Kontrollerna och om de är öppna eller klara, aldrig ett föremål.",
   "block.tracker.tells.counts.help": "Hur många kontroller som är kvar i varje område. Inga namn och inte vad du kan nå.",
-  "block.tracker.preview.locked": "Spoilerloggen är stängd tills målet är nått."
+  "block.tracker.preview.locked": "Spoilerloggen är stängd tills målet är nått.",
+  "option.kakariko_painting": "Tavlan i Kakariko",
+  "desc.kakariko_painting": "Dra i tavlan i huset i nordöstra Kakariko för att få ett slumpat föremål."
 }

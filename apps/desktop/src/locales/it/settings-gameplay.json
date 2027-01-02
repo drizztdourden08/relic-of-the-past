@@ -53,6 +53,10 @@
   "cancel-bird-travel.description": "Annulla il volo in corso con l'anatra premendo il pulsante X",
   "allow-diving.label": "Consenti immersione con le Pinne",
   "allow-diving.description": "Premi B mentre nuoti per immergerti un momento, fuori portata di tutto ciò che potrebbe colpirti.",
+  "floor-switches.label": "Continua a muoverti sugli interruttori",
+  "floor-switches.description": "Le piastre a pressione aprono o chiudono le loro porte mentre cammini. Un piccolo scossone e il suono dell'interruttore segnano ogni pressione.",
+  "smooth-shutters.label": "Porte scorrevoli",
+  "smooth-shutters.description": "Le porte dei dungeon si chiudono in più passi, e solo quella da cui è passato Link lo fa aspettare. Se disattivato, si muovono come nel gioco.",
   "walk-speed.label": "Velocità di camminata",
   "walk-speed.description": "Quanto veloce cammini. Lo scatto, il nuoto e il resto del mondo mantengono il loro ritmo.",
   "walk-speed.normal": "Normale",
@@ -214,5 +218,16 @@
   "tracker-hides.label": "Nascondi gli oggetti non scoperti",
   "tracker-hides.description": "Il tracker mostra un oggetto quando il gioco te ne ha parlato. Disattivato, mostra cosa c'è in ogni check di un seed.",
   "tracker-hides-to.label": "Cosa resta visibile",
-  "tracker-hides-to.description": "Quanto dice il tracker mentre nasconde gli oggetti non scoperti."
+  "tracker-hides-to.description": "Quanto dice il tracker mentre nasconde gli oggetti non scoperti.",
+  "preset.on-quit": "All'uscita",
+  "preset.five-minutes": "Ogni 5 min",
+  "preset.one-minute": "Ogni minuto",
+  "preset.announce": "Mostra messaggi",
+  "preset.quiet": "Silenzioso",
+  "preset.off": "No",
+  "preset.outdoors": "Solo all'aperto",
+  "preset.all": "Tutte le transizioni",
+  "preset.normal": "Normale",
+  "preset.fast": "Veloce",
+  "preset.instant": "Immediato"
 }

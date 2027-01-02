@@ -11,7 +11,7 @@ const cases = [
   { name: 'Vanilla Safe', enabled: 1, vanillaSafe: 32, quick: false },
 ];
 
-test.skipIf(!assetBlobPath()).each(cases)('$name floor switch preserves the shutter operation', async ({ enabled, vanillaSafe, quick }) => {
+test.skipIf(!assetBlobPath()).each(cases)('$name floor switch preserves the shutter operation', { tags: ['standard'] }, async ({ enabled, vanillaSafe, quick }) => {
   const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'floor-switch');
   core.loadFixture('test-dam-lever');
   core.frames(90);

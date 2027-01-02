@@ -5,7 +5,7 @@ import { performanceQueue } from '../../src/views/GameLayer/behavior/performance
 
 describe('continuous gameplay performance recording', { tags: ['standard'] }, () => {
   it('records the room at the worst gap and excludes pause time on resuming', () => {
-    const add = vi.fn();
+    const add = vi.fn<(record: object) => void>();
     const sample = performanceWindow(add);
     const tick = (gapMs: number, roomId: number) => sample.push(gapMs, () => ({ gapMs, roomId }));
     for (let i = 0; i < 58; i++) tick(16, 1);
@@ -20,7 +20,7 @@ describe('continuous gameplay performance recording', { tags: ['standard'] }, ()
     ]);
   });
   it('retries an unavailable writer and sends bounded batches in sequence', async () => {
-    const write = vi.fn().mockResolvedValueOnce({ success: false }).mockResolvedValue({ success: true });
+    const write = vi.fn<(records: readonly object[]) => Promise<{ success: boolean }>>().mockResolvedValueOnce({ success: false }).mockResolvedValue({ success: true });
     const queue = performanceQueue(write);
     for (let i = 0; i < 48; i++) queue.add({ frame: i });
     await queue.flush();

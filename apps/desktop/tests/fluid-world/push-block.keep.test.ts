@@ -5,7 +5,7 @@ import { REPO_ROOT } from '../repo-root';
 import { assetBlobPath } from '../story-events/core-harness/asset-blob-path';
 import { Core } from '../story-events/core-harness/core';
 
-test.skipIf(!assetBlobPath())('keeps a sliding Dam block in its extended screen band', async () => {
+test.skipIf(!assetBlobPath())('keeps a sliding Dam block in its extended screen band', { tags: ['standard'] }, async () => {
   const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'dam-block');
   core.loadFixture('test-dam-lever');
   core.frames(90);

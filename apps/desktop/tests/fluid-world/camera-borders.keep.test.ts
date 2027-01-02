@@ -15,19 +15,18 @@ const touches = (a: AtlasPlaceRecord, b: AtlasPlaceRecord): boolean => {
 
 const OPENED = [0x222a, 0x2a2b, 0x000a, 0x1011, 0x404a, 0x5051, 0x181a, 0x1a22, 0x1b22, 0x585a, 0x5a62, 0x1e25, 0x2e2f, 0x5e65, 0x6e6f];
 const HIDDEN_AT_A_CORNER = [0x2a30, 0x6a70, 0x121b, 0x525b];
+const crosses = ({ ways }: AtlasPlaceRecord, id: string): boolean => ways.some((way) => way.kind === 'border' && way.to === id);
 
-it('keeps every crossing and the named views open, and hides what only touches at a corner', () => {
-  const closed = new Set<number>();
-  for (const world of ['light-world', 'dark-world']) {
-    const path = join(REPO_ROOT, 'packages/game-data/data/world-atlas', world + '.json');
-    const { places } = JSON.parse(readFileSync(path, 'utf8')) as AtlasFile;
-    for (const [from, a] of Object.entries(places)) for (const [to, b] of Object.entries(places)) {
-      const first = Number(from.split(':')[1]), second = Number(to.split(':')[1]);
-      if (first >= second || !touches(a, b)) continue;
-      const crosses = (record: AtlasPlaceRecord, id: string): boolean => record.ways.some((way) => way.kind === 'border' && way.to === id);
-      if (!crosses(a, to) && !crosses(b, from)) closed.add((first << 8) | second);
-    }
-  }
+const closedOf = (world: string): number[] => {
+  const { places } = JSON.parse(readFileSync(join(REPO_ROOT, 'packages/game-data/data/world-atlas', `${world}.json`), 'utf8')) as AtlasFile;
+  const all = Object.entries(places).map(([id, record]) => ({ id, record, area: Number(id.split(':')[1]) }));
+  return all.flatMap((one) => all
+    .filter((other) => one.area < other.area && touches(one.record, other.record) && !crosses(one.record, other.id) && !crosses(other.record, one.id))
+    .map((other) => (one.area << 8) | other.area));
+};
+
+it('keeps every crossing and the named views open, and hides what only touches at a corner', { tags: ['standard'] }, () => {
+  const closed = new Set(['light-world', 'dark-world'].flatMap(closedOf));
   for (const pair of OPENED) closed.delete(pair);
   for (const pair of HIDDEN_AT_A_CORNER) closed.add(pair);
   expect(CLOSED_BORDERS).toEqual(closed);

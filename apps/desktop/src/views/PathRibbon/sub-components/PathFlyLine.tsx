@@ -7,7 +7,7 @@ import type { PathFlyProps } from '../PathRibbon.type';
 const PathFlyLine = ({ landing }: PathFlyProps) => {
   const t = useT();
   const name = LANDING_NAMES[landing ?? -1];
-  return name && <Text className="path-ribbon__news" role="status">{t('path:news.fly', { place: t(name) })}</Text>;
+  return name && <Text className="game-layer__note path-ribbon__news" role="status">{t('path:news.fly', { place: t(name) })}</Text>;
 };
 
 export { PathFlyLine };

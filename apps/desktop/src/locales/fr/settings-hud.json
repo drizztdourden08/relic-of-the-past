@@ -227,5 +227,7 @@
   "minimap-turns.label": "La mini-carte tourne avec Link",
   "minimap-turns.description": "Le haut est la direction du regard de Link. Désactivé, le nord reste en haut.",
   "hud-button-size.label": "Taille des boutons",
-  "hud-button-size.description": "La taille des boutons avec vos objets."
+  "hud-button-size.description": "La taille des boutons avec vos objets.",
+  "glowing-fairy.label": "Curseur de fée lumineuse",
+  "glowing-fairy.description": "Une orbe ailée et lumineuse dans le menu de sauvegarde amélioré. Désactivé, la fée du jeu est utilisée."
 }

@@ -13,6 +13,7 @@ const loadRoom = async (fluid: number): Promise<Core> => {
   expect(core.call('WasmDevTeleportRoom', compassRoom, 8, 300, 120, 2, 3)).toBe(0);
   core.set8(0xee, 1);
   core.set8(0x476, 1);
+  core.call('WasmSetSmoothShutters', 1);
   core.call('WasmFluidSet', fluid);
   core.call('WasmFluidFrame', 0);
   return core;
@@ -30,6 +31,20 @@ test.skipIf(!assetBlobPath()).each([0, 4])('Compass Room west upper passage stay
     expect(arrived()).toBe(true);
     expect(core.get8(0xa9)).toBe(west ? 0 : 1);
   }
+});
+
+const original = [{ name: 'switched off', enabled: 0, vanillaSafe: 0 }, { name: 'Vanilla Safe', enabled: 1, vanillaSafe: 32 }];
+
+test.skipIf(!assetBlobPath()).each(original)('the original pause at the door stays with $name', { tags: ['standard'] }, async ({ enabled, vanillaSafe }) => {
+  const core = await loadRoom(0);
+  core.call('WasmSetSmoothShutters', enabled);
+  core.setGateWord(3, vanillaSafe);
+  let paused = 0;
+  for (let i = 0; i < 170; i++) {
+    core.call('WasmFluidFrame', 64);
+    if (core.get8(0x11) === 5) paused++;
+  }
+  expect(paused).toBeGreaterThan(8);
 });
 
 test.skipIf(!assetBlobPath())('a real Compass Room shutter advances through four closing poses with collision at impact', { tags: ['standard'] }, async () => {

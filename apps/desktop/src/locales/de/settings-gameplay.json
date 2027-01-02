@@ -53,6 +53,10 @@
   "cancel-bird-travel.description": "Bricht einen laufenden Entenflug mit der X-Taste ab",
   "allow-diving.label": "Tauchen mit Schwimmflossen erlauben",
   "allow-diving.description": "Drücke B beim Schwimmen, um kurz abzutauchen, außer Reichweite von allem, was dich treffen würde.",
+  "floor-switches.label": "Auf Bodenschaltern weitergehen",
+  "floor-switches.description": "Druckplatten öffnen oder schließen ihre Tore, während du weitergehst. Ein kleines Wackeln und der Schaltton zeigen jeden Druck an.",
+  "smooth-shutters.label": "Gleitende Falltore",
+  "smooth-shutters.description": "Falltore in Dungeons schließen sich in mehr Schritten, und nur das, durch das Link kam, lässt ihn warten. Aus: Sie bewegen sich wie im Spiel.",
   "walk-speed.label": "Gehgeschwindigkeit",
   "walk-speed.description": "Wie schnell du gehst. Sprint, Schwimmen und der Rest der Welt behalten ihr Tempo.",
   "walk-speed.normal": "Normal",
@@ -214,5 +218,16 @@
   "tracker-hides.label": "Unentdeckte Gegenstände verbergen",
   "tracker-hides.description": "Der Tracker zeigt einen Gegenstand, sobald das Spiel dir davon erzählt hat. Aus zeigt er, was in jedem Check eines Seeds liegt.",
   "tracker-hides-to.label": "Was sichtbar bleibt",
-  "tracker-hides-to.description": "Wie viel der Tracker verrät, während er unentdeckte Gegenstände verbirgt."
+  "tracker-hides-to.description": "Wie viel der Tracker verrät, während er unentdeckte Gegenstände verbirgt.",
+  "preset.on-quit": "Beim Beenden",
+  "preset.five-minutes": "Alle 5 Min.",
+  "preset.one-minute": "Jede Minute",
+  "preset.announce": "Meldungen zeigen",
+  "preset.quiet": "Still",
+  "preset.off": "Aus",
+  "preset.outdoors": "Nur im Freien",
+  "preset.all": "Alle Übergänge",
+  "preset.normal": "Normal",
+  "preset.fast": "Schnell",
+  "preset.instant": "Sofort"
 }

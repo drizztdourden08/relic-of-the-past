@@ -10,11 +10,13 @@ import { seenName } from './shelves/seen-name';
 import { shelfPosition } from './shelves/shelf-position';
 import { shownShelves } from './shelves/shown-shelves';
 
+const usualPrice = (check: CheckRecord): string => priceLabelOf({ currency: 'rupees', amount: modPrice(check) ?? check.price ?? 0 });
+
 const goodsOf = (check: CheckRecord, placement: Placement | null, sold: number): Pick<ShopOffer, 'steps' | 'item' | 'price'> => {
   const rows = [...ALL_SHOP_SLOT_LOCATIONS.values()].filter(({ slot, key }) =>
     slot.checkId === check.id && placement?.locations[key] !== undefined);
   const [vanilla] = check.vanillaItemIds;
-  const rupees = priceLabelOf({ currency: 'rupees', amount: modPrice(check) ?? check.price ?? 0 });
+  const rupees = usualPrice(check);
   if (rows.length === 0) return { steps: 0, item: vanilla === undefined ? null : itemKeyName(vanilla), price: rupees };
   const row = rows.find(({ depthIndex }) => depthIndex === sold);
   const item = row && placement ? seenItemAt(row.key, placement) : undefined;

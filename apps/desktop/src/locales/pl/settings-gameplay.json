@@ -53,6 +53,10 @@
   "cancel-bird-travel.description": "Anuluje trwający lot kaczką po naciśnięciu przycisku X",
   "allow-diving.label": "Zezwól na nurkowanie w płetwach",
   "allow-diving.description": "Naciśnij B podczas pływania, aby na chwilę zanurkować, poza zasięgiem wszystkiego, co by cię trafiło.",
+  "floor-switches.label": "Ruch na przełącznikach podłogowych",
+  "floor-switches.description": "Płyty naciskowe otwierają lub zamykają drzwi, gdy idziesz dalej. Każde naciśnięcie sygnalizują lekki wstrząs i dźwięk przełącznika.",
+  "smooth-shutters.label": "Płynne zasuwy",
+  "smooth-shutters.description": "Zasuwy w lochach zamykają się w większej liczbie kroków, a Link czeka tylko na tę, przez którą przeszedł. Gdy wyłączone, poruszają się jak w grze.",
   "walk-speed.label": "Szybkość chodzenia",
   "walk-speed.description": "Jak szybko chodzisz. Bieg, pływanie i reszta świata zachowują swoje tempo.",
   "walk-speed.normal": "Normalna",
@@ -214,5 +218,16 @@
   "tracker-hides.label": "Ukryj nieodkryte przedmioty",
   "tracker-hides.description": "Tracker pokazuje przedmiot, gdy gra już o nim powiedziała. Wyłączone pokazuje zawartość każdego checku seeda.",
   "tracker-hides-to.label": "Co pozostaje widoczne",
-  "tracker-hides-to.description": "Ile tracker mówi, gdy ukrywa nieodkryte przedmioty."
+  "tracker-hides-to.description": "Ile tracker mówi, gdy ukrywa nieodkryte przedmioty.",
+  "preset.on-quit": "Przy wyjściu",
+  "preset.five-minutes": "Co 5 min",
+  "preset.one-minute": "Co minutę",
+  "preset.announce": "Pokazuj komunikaty",
+  "preset.quiet": "Cicho",
+  "preset.off": "Wył.",
+  "preset.outdoors": "Tylko na zewnątrz",
+  "preset.all": "Wszystkie przejścia",
+  "preset.normal": "Normalnie",
+  "preset.fast": "Szybko",
+  "preset.instant": "Natychmiast"
 }

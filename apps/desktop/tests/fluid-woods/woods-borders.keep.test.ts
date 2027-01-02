@@ -5,16 +5,26 @@ import { REPO_ROOT } from '../repo-root';
 import { assetBlobPath } from '../story-events/core-harness/asset-blob-path';
 import { Core } from '../story-events/core-harness/core';
 
+const wasm = join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js');
+
 const crossings = [
   [17, 392, 42, 0, 0], [0, 904, 968, 1, 17],
   [16, 88, 42, 0, 0], [0, 88, 968, 1, 16],
   [16, 376, 42, 0, 0], [0, 376, 968, 1, 16],
   [2, 18, 160, 2, 0], [0, 980, 160, 3, 2],
   [2, 18, 116, 2, 0], [0, 980, 116, 3, 2],
-] as const;
+].map(([area = 0, x = 0, y = 0, facing = 0, destination = 0]) => ({ area, x, y, facing, destination }));
 
-test.skipIf(!assetBlobPath()).each(crossings)('walks the woods tunnel from area %i at (%i,%i) heading %i to %i', async (area, x, y, facing, destination) => {
-  const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'woods-border');
+const layGround = (core: Core, place: number, tiles: Uint8Array): void => {
+  const ground = core.heap(core.call('WasmFluidGroundBuffer'), 256 * 256 * 2);
+  const columns = place === 0 ? 64 : 32, worldX = (place % 8) * 32, worldY = Math.floor(place / 8) * 32;
+  for (let row = 0; row < columns; row += 1) {
+    ground.set(tiles.subarray(row * 128, row * 128 + columns * 2), ((worldY + row) * 256 + worldX) * 2);
+  }
+};
+
+const standAtBorder = async ({ area, x, y, facing, destination }: (typeof crossings)[number]): Promise<Core> => {
+  const core = await Core.load(wasm, 'woods-border');
   core.loadFixture('test-sanctuary-grounds');
   core.frames(90);
   expect(core.call('WasmDevTeleportOverworld', destination, -1, -1, facing, 1)).toBe(0);
@@ -22,63 +32,69 @@ test.skipIf(!assetBlobPath()).each(crossings)('walks the woods tunnel from area 
   expect(core.call('WasmDevTeleportOverworld', area, x, y, facing, 1)).toBe(0);
   core.call('WasmFluidSet', 1);
   core.call('WasmFluidFrame', 0);
-  const ground = core.heap(core.call('WasmFluidGroundBuffer'), 256 * 256 * 2);
-  const own = core.heap(core.call('WasmFluidSleepGround'), 8192);
-  for (const [place, tiles] of [[area, own], [destination, neighbor]] as const) {
-    const columns = place === 0 ? 64 : 32;
-    const worldX = (place % 8) * 32;
-    const worldY = Math.floor(place / 8) * 32;
-    for (let row = 0; row < columns; row += 1) {
-      ground.set(tiles.subarray(row * 128, row * 128 + columns * 2), ((worldY + row) * 256 + worldX) * 2);
-    }
-  }
-  let previous = core.get16(facing < 2 ? 0x20 : 0x22);
-  const direction = facing === 0 || facing === 2 ? -1 : 1;
-  let distance = 0;
-  let stopped = false;
-  const camera = (): number => {
-    const bytes = core.heap(core.call('WasmFluidInfo'), 32);
-    return new DataView(bytes.buffer, bytes.byteOffset).getInt32(facing < 2 ? 28 : 24, true);
-  };
-  let lastView = camera();
-  const areas = new Set<number>();
-  for (let frame = 0; frame < 100; frame += 1) {
-    core.call('WasmFluidFrame', 16 << facing);
-    const current = core.get16(facing < 2 ? 0x20 : 0x22);
-    const view = camera();
-    expect(Math.abs(view - lastView), 'camera displacement').toBeLessThanOrEqual(5);
-    lastView = view;
-    const step = (current - previous) * direction;
+  layGround(core, area, core.heap(core.call('WasmFluidSleepGround'), 8192));
+  layGround(core, destination, neighbor);
+  return core;
+};
+
+const placeOnWay = (core: Core, facing: number): { player: number; view: number } => {
+  const bytes = core.heap(core.call('WasmFluidInfo'), 32), isUpright = facing < 2;
+  return { player: core.get16(isUpright ? 0x20 : 0x22), view: new DataView(bytes.buffer, bytes.byteOffset).getInt32(isUpright ? 28 : 24, true) };
+};
+
+const hold = (core: Core, pad: number, frames: number): void => {
+  for (let i = 0; i < frames; i += 1) core.call('WasmFluidFrame', pad);
+};
+
+const turnBackAtSeam = (core: Core, { area, facing }: (typeof crossings)[number]): void => {
+  const { player } = placeOnWay(core, facing);
+  hold(core, 0, 8);
+  expect(placeOnWay(core, facing).player, 'stops at the seam').toBe(player);
+  hold(core, 16 << (facing ^ 1), 16);
+  expect(core.get8(0x8a), 'can return across the seam').toBe(area);
+  hold(core, 16 << facing, 16);
+};
+
+const walkAcross = (core: Core, crossing: (typeof crossings)[number]): { distance: number; areas: number[] } => {
+  const { facing, destination } = crossing, direction = facing % 2 === 0 ? -1 : 1, areas = new Set<number>();
+  let before = placeOnWay(core, facing), distance = 0, hasTurned = false, isDone = false;
+  for (let frame = 0; frame < 100 && !isDone; frame += 1) {
+    hold(core, 16 << facing, 1);
+    const now = placeOnWay(core, facing), step = (now.player - before.player) * direction;
+    expect(Math.abs(now.view - before.view), 'camera displacement').toBeLessThanOrEqual(5);
     expect(core.get8(0x11), 'visible native transition').toBe(0);
     expect(step, 'backtracking').toBeGreaterThanOrEqual(0);
     expect(step, 'visible displacement').toBeLessThanOrEqual(3);
-    if (!stopped && core.get8(0x8a) === destination) {
-      for (let i = 0; i < 8; i += 1) core.call('WasmFluidFrame', 0);
-      expect(core.get16(facing < 2 ? 0x20 : 0x22), 'stops at the seam').toBe(current);
-      const opposite = facing ^ 1;
-      for (let i = 0; i < 16; i += 1) core.call('WasmFluidFrame', 16 << opposite);
-      expect(core.get8(0x8a), 'can return across the seam').toBe(area);
-      for (let i = 0; i < 16; i += 1) core.call('WasmFluidFrame', 16 << facing);
-      previous = core.get16(facing < 2 ? 0x20 : 0x22);
-      lastView = camera();
-      stopped = true;
-      continue;
+    before = now;
+    if (!hasTurned && core.get8(0x8a) === destination) {
+      turnBackAtSeam(core, crossing);
+      before = placeOnWay(core, facing);
+      hasTurned = true;
+    } else {
+      distance += step;
+      areas.add(core.get8(0x8a));
+      isDone = hasTurned && distance >= 50;
     }
-    distance += step;
-    areas.add(core.get8(0x8a));
-    previous = current;
-    if (core.get8(0x8a) === destination && distance >= 50) break;
   }
-  expect([...areas]).toEqual([area, destination]);
+  return { distance, areas: [...areas] };
+};
+
+const overlayOf = (core: Core, area: number): number => {
+  if (area === 0) return core.get8(0xf300) & 0x40 ? 0x9e : 0x9d;
+  return core.get8(0xf3c5) < 2 ? 0x9f : 0x96;
+};
+
+test.skipIf(!assetBlobPath()).each(crossings)('walks the woods tunnel from area $area at ($x,$y) heading $facing to $destination', { tags: ['standard'] }, async (crossing) => {
+  const { area, destination } = crossing, core = await standAtBorder(crossing);
+  const { distance, areas } = walkAcross(core, crossing);
+  expect(areas).toEqual([area, destination]);
   expect(distance).toBeGreaterThanOrEqual(50);
   expect(core.get8(0x130), 'native destination music').toBe(core.get8(0x15b00 + destination) & 15);
-  const forestOverlay = core.get8(0xf300) & 0x40 ? 0x9e : 0x9d;
-  const fieldOverlay = core.get8(0xf3c5) < 2 ? 0x9f : 0x96;
-  expect(core.get8(0x8c), 'native destination overlay').toBe(destination === 0 ? forestOverlay : fieldOverlay);
+  expect(core.get8(0x8c), 'native destination overlay').toBe(overlayOf(core, destination));
 });
 
-test.skipIf(!assetBlobPath())('keeps the forest wall solid beside the tunnel', async () => {
-  const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'woods-wall');
+test.skipIf(!assetBlobPath())('keeps the forest wall solid beside the tunnel', { tags: ['standard'] }, async () => {
+  const core = await Core.load(wasm, 'woods-wall');
   core.loadFixture('test-sanctuary-grounds');
   core.frames(90);
   expect(core.call('WasmDevTeleportOverworld', 17, 360, 42, 0, 1)).toBe(0);
@@ -88,8 +104,8 @@ test.skipIf(!assetBlobPath())('keeps the forest wall solid beside the tunnel', a
   expect(core.get16(0x20)).toBeGreaterThanOrEqual(1024);
 });
 
-test.skipIf(!assetBlobPath())('continues the neighbouring tree crowns above all three southern mouths', async () => {
-  const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'woods-crowns');
+test.skipIf(!assetBlobPath())('continues the neighbouring tree crowns above all three southern mouths', { tags: ['standard'] }, async () => {
+  const core = await Core.load(wasm, 'woods-crowns');
   core.loadFixture('test-sanctuary-grounds');
   core.call('WasmFluidSet', 1);
   core.call('WasmLightSceneArm', 3);

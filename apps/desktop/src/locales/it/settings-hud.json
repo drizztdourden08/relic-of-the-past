@@ -227,5 +227,7 @@
   "minimap-turns.label": "La minimappa gira con Link",
   "minimap-turns.description": "In alto c'è la direzione in cui guarda Link. Se disattivato, il nord resta in alto.",
   "hud-button-size.label": "Dimensione dei pulsanti",
-  "hud-button-size.description": "Quanto sono grandi i pulsanti con i tuoi oggetti."
+  "hud-button-size.description": "Quanto sono grandi i pulsanti con i tuoi oggetti.",
+  "glowing-fairy.label": "Cursore a fata luminosa",
+  "glowing-fairy.description": "Una sfera alata e luminosa nel menu dei salvataggi migliorato. Se disattivato, resta la fata del gioco."
 }

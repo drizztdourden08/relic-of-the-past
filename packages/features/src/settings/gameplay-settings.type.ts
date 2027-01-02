@@ -25,6 +25,7 @@ interface GameplaySettings {
   archeryNeedsBow: boolean;
   extraDungeon: boolean;
   quickFloorSwitches: boolean;
+  smoothShutters: boolean;
   wallmastersStayDefeated: boolean;
   groveGames: boolean;
   walkSpeed: number;

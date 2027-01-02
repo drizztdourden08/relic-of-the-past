@@ -5,8 +5,7 @@ import type { AreaPixels } from '../../shadow-casting/area-tiles';
 import { tileCorners, tileIndex, tileKey } from '../../shadow-casting/object-finding';
 import type { FoundObject } from '../../shadow-casting/object-finding';
 import { COVERED_TREE, RIM_TILES } from './rimmed-land.constants';
-
-type TreeBox = readonly [left: number, top: number, right: number, bottom: number];
+import type { TreeBox } from './rimmed-land.type';
 
 const boxOf = ({ object: { cols, rows }, x, y }: FoundObject): TreeBox => {
   const left = x / TILE_PX + RIM_TILES, top = y / TILE_PX + RIM_TILES;

@@ -46,4 +46,4 @@ interface JoinedBake {
   dispose: () => void;
 }
 
-export type { BakeJob, BakeMove, JoinedBake, JoinedState, KnownPlace, LaidParts, ShownBakeNow };
+export type { BakeJob, BakeMove, JoinedBake, JoinedState, KnownPlace, LaidParts };

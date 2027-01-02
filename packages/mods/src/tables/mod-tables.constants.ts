@@ -5,6 +5,7 @@ const MOST_RUPEES = 999;
 const MOST_ENEMY_HEALTH = 240;
 const PACK_PLACES = 8;
 const LEAVE = 0xff;
+const TYPE_STEP = 0x100;
 
 const HOOK = { drop: 1 << 5, price: 1 << 6, shop: 1 << 16 } as const;
 
@@ -27,5 +28,5 @@ const ORDINARY_ENEMIES: ReadonlySet<number> = new Set([
 
 export {
   FIRST_PRIZE, GOODS, HOOK, LEAVE, MOST_ENEMY_HEALTH, MOST_RUPEES, ORDINARY_ENEMIES, PACK_PLACES, PRIZES, SELLERS, TABLE_FILE_BYTES,
-  TABLE_NAMES,
+  TABLE_NAMES, TYPE_STEP,
 };

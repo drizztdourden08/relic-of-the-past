@@ -16,7 +16,7 @@ const pull = (core: Core, entrance: number): void => {
 describe.skipIf(!existsSync(wasm) || assetBlobPath() === undefined)('Painting pickup on the game core', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it.each([false, true])('grants once, including after a reload (foreign item %s)', async (foreign) => {
+  it.each([false, true])('grants once, including after a reload (foreign item %s)', { tags: ['standard'] }, async (foreign) => {
     const core = await Core.load(wasm, 'painting');
     core.loadFixture('test-links-house');
     core.setGateWord(3, 1 << 20);

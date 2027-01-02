@@ -1,11 +1,16 @@
 {
   "title": "Mejoras",
-  "section.all": "Todo junto",
+  "section.all": "Aspecto general",
+  "section.compare": "Comparar con la imagen original",
+  "preset.subtle": "Sutil",
+  "preset.full": "Completo",
+  "preset.custom": "Personalizado",
   "section.light": "Luz",
   "section.ground": "Suelo",
   "section.water": "Agua",
   "section.weather": "Clima",
   "section.edge": "Borde del mapa",
+  "section.enemies": "Enemigos",
   "preset.label": "Ajuste rápido",
   "preset.description": "Cambia de una vez todas las opciones de esta página. Original guarda tus elecciones para después",
   "preset.original": "Original",
@@ -90,5 +95,7 @@
   "dark-winter.label": "Ceniza del Mundo Oscuro",
   "dark-winter.description": "En invierno cae ceniza oscura en el Mundo Oscuro y se arremolina con cada paso",
   "wind.label": "Viento cambiante",
-  "wind.description": "La fuerza y la dirección cambian cada hora, y las ráfagas recorren la hierba, las hojas, la lluvia, las nubes y la nieve. Desactivado, sopla siempre la misma brisa"
+  "wind.description": "La fuerza y la dirección cambian cada hora, y las ráfagas recorren la hierba, las hojas, la lluvia, las nubes y la nieve. Desactivado, sopla siempre la misma brisa",
+  "enemy-burn.label": "Enemigos en llamas",
+  "enemy-burn.description": "Un enemigo vencido arde antes de su nube de humo. Sin esto desaparece como en el juego"
 }

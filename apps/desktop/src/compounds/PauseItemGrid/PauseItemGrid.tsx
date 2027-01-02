@@ -3,8 +3,7 @@ import { HudBox } from '../../primitives/HudBox';
 import { PauseBorderBox } from '../../primitives/PauseBorderBox';
 import { PauseItemSlot } from '../../composites/PauseItemSlot';
 import { PauseButtonLabel } from '../../composites/PauseButtonLabel';
-import { PauseHeading } from '../../composites/PauseHeading';
-import { GLYPH_SIZE } from '../../composites/PauseText';
+import { PausePanelTitle } from '../../composites/PausePanelTitle';
 import { APART_SHAPE, GRID_ROWS, HEADING_INSET, INNER_ROWS, USUAL_SHAPE } from './PauseItemGrid.constants';
 import type { PauseItemGridProps } from './PauseItemGrid.type';
 
@@ -46,12 +45,7 @@ const PauseItemGrid = (props: PauseItemGridProps) => {
         ))}
       </HudBox>
     </PauseBorderBox>
-    <HudBox style={{ position: 'absolute', top: 0, left: tile * HEADING_INSET, zIndex: 1, background: 'black' }}>
-      <PauseHeading
-        name="item" tiles={2} word={headings?.item} fit={(innerCols - HEADING_INSET) * GLYPH_SIZE}
-        scale={scale} spritesBase={spritesBase}
-      />
-    </HudBox>
+    <PausePanelTitle name="item" word={headings?.item} cols={innerCols} inset={HEADING_INSET} scale={scale} spritesBase={spritesBase} />
     </HudBox>
   );
 };
