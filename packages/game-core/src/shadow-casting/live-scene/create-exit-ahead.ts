@@ -45,8 +45,6 @@ const createExitAhead = (renderer: ShadowRenderer, builder: LandBuilder) => {
       };
     }
     if (exit.ready) return;
-    // The core uses one scratch area for all predictions. Copy each neighbor
-    // before requesting another, spreading the reads across indoor frames.
     const next = exit.neighbors[exit.next];
     if (next !== undefined) {
       const tiles = core.nextTiles(next);

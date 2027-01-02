@@ -18,9 +18,24 @@
 #include "fluid_state.h"
 #include "oam_by_sprite.h"
 
-enum { kState_Choose = 5, kState_LoadLand = 7, kState_FadeIn = 9, kSubmodule_BirdMap = 10, kButton_Cancel = 0x40, kInTheAir = 0x20, kMountainPlace = 0,
-       kMostEntries = 480, kFullLight = 15, kHurry = 4, kLandingCap = 400, kHudLayer = 4, kBirdKind = 0x27,
-       kCallFrames = 40, kCall = 0x1e, kWhole = 1 << 20, kAncillas = 10, kMostWait = 40 };
+enum { kState_Choose = 5,
+       kState_LoadLand = 7,
+       kState_FadeIn = 9,
+       kSubmodule_BirdMap = 10,
+       kButton_Cancel = 0x40,
+       kInTheAir = 0x20,
+       kMountainPlace = 0,
+       kMostEntries = 480,
+       kFullLight = 15,
+       kHurry = 4,
+       kLandingCap = 400,
+       kHudLayer = 4,
+       kBirdKind = 0x27,
+       kCallFrames = 40,
+       kCall = 0x1e,
+       kWhole = 1 << 20,
+       kAncillas = 10,
+       kMostWait = 40 };
 
 typedef enum { kBird_Rests,
                kBird_Asks,
@@ -82,12 +97,10 @@ static int AskForWay(int place, bool is_choice) {
   int x = kBirdTravel_LinkXCoord[place], y = kBirdTravel_LinkYCoord[place], end_x, end_y;
   RestingView(place, x, y, &end_x, &end_y);
   if (is_choice) {
-    EM_ASM({ if (Module.fluidHost && Module.fluidHost.choice) Module.fluidHost.choice($0, $1, $2, $3, $4, $5, $6, $7); },
-           link_x_coord, link_y_coord, view_x, view_y, x, y, end_x, end_y);
+    EM_ASM({ if (Module.fluidHost && Module.fluidHost.choice) Module.fluidHost.choice($0, $1, $2, $3, $4, $5, $6, $7); }, link_x_coord, link_y_coord, view_x, view_y, x, y, end_x, end_y);
     return 0;
   }
-  return EM_ASM_INT({ return Module.fluidHost && Module.fluidHost.way ? Module.fluidHost.way($0, $1, $2, $3, $4, $5, $6, $7) : 0; },
-                    link_x_coord, link_y_coord, view_x, view_y, x, y, end_x, end_y);
+  return EM_ASM_INT({ return Module.fluidHost && Module.fluidHost.way ? Module.fluidHost.way($0, $1, $2, $3, $4, $5, $6, $7) : 0; }, link_x_coord, link_y_coord, view_x, view_y, x, y, end_x, end_y);
 }
 
 static void StandCameraOn(const FluidWayEntry *at) {
@@ -173,7 +186,7 @@ static void RiseFromHere(void) {
 static void Begin(void) {
   Fluid_RunHidden(&LandIsBack, kLandingCap);
   GameHook_MapClosed();
-  s_way[0] = (FluidWayEntry){ .shown = kWhole };
+  s_way[0] = (FluidWayEntry){.shown = kWhole};
   s_count = 1, s_at = s_frames = s_waited = 0;
   s_land_is_drawn = false;
   BirdDraw_Begin();

@@ -5,8 +5,6 @@ import type { WaterGround } from '../water-ground';
 import type { Body, LifeFrame } from './water-life.type';
 import { LINK } from './water-life.constants';
 
-// The tile, palette, flips and class are the same inputs as the room water class shader.
-// A quarter of a tile can show dry stones even when the other pixels are wet.
 const wetTileMask = (ground: WaterGround, cell: number): [number, number] => {
   const halves: [number, number] = [0, 0], word = ground.words[cell] ?? 0, tile = word & 1023;
   if (ground.depths[cell] !== SHALLOW || ground.natures[tile] !== TILE_NATURE.wet || ((word >> 10) & 7) !== WATER_ROW) return halves;

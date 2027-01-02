@@ -6,11 +6,19 @@
 #include "../game_hooks_internal.h"
 #include "fluid_state.h"
 
-enum { kCells = 9, kOwn = 4, kPerStep = 2, kFar = 1 << 20, kBaseWidth = 256, kBaseHeight = 224, kRim = 16,
-       kTrailNorth = 0x28, kDesert = 0x30, kTrailEnd = 72 };
+enum { kCells = 9,
+       kOwn = 4,
+       kPerStep = 2,
+       kFar = 1 << 20,
+       kBaseWidth = 256,
+       kBaseHeight = 224,
+       kRim = 16,
+       kTrailNorth = 0x28,
+       kDesert = 0x30,
+       kTrailEnd = 72 };
 
 // The mountain hides the land at its foot. From the land below the mountain may be seen.
-static const uint8 kHidesOneWay[][2] = { { 0x03, 0x02 }, { 0x03, 0x0a } };
+static const uint8 kHidesOneWay[][2] = {{0x03, 0x02}, {0x03, 0x0a}};
 
 typedef struct {
   int x, y;                // where he stands in his screen of 512 pixels
@@ -70,7 +78,7 @@ static int ShownOf(const Bounds *b, int cell) {
 static void LookAround(Bounds *b, int feet_x, int feet_y) {
   const int x0 = feet_x & ~(kFluid_AreaPixels - 1), y0 = feet_y & ~(kFluid_AreaPixels - 1);
   b->x = feet_x - x0, b->y = feet_y - y0, b->world_x = feet_x;
-  const int across[3] = { b->x, 0, kFluid_AreaPixels - b->x }, down[3] = { b->y, 0, kFluid_AreaPixels - b->y };
+  const int across[3] = {b->x, 0, kFluid_AreaPixels - b->x}, down[3] = {b->y, 0, kFluid_AreaPixels - b->y};
   for (int i = 0; i < kCells; i++) {
     const int middle = kFluid_AreaPixels / 2;
     b->head[i] = Fluid_AreaAt(x0 + (i % 3 - 1) * kFluid_AreaPixels + middle, y0 + (i / 3 - 1) * kFluid_AreaPixels + middle);
@@ -116,7 +124,7 @@ static int Between(int at, int low, int high) { return low > high ? (low + high)
 void Fluid_KeepInBounds(int feet_x, int feet_y, int *x, int *y) {
   const int wide = g_zenv.ppu->extraLeftRight, tall = g_zenv.ppu->extraTopBottom;
   const int below = tall ? tall : (g_config.extend_y ? kRim : 0);
-  Bounds b = { .half = kBaseWidth / 2 + wide + kRim, .left = -kFar, .top = -kFar, .right = kFar, .bottom = kFar };
+  Bounds b = {.half = kBaseWidth / 2 + wide + kRim, .left = -kFar, .top = -kFar, .right = kFar, .bottom = kFar};
   LookAround(&b, feet_x, feet_y);
   LimitX(&b, true, b.shown[3]), LimitX(&b, false, b.shown[5]), LimitY(&b, true, b.shown[1]), LimitY(&b, false, b.shown[7]);
   for (int i = 0; i < 4; i++) PassEnd(&b, (i & 1) != 0, (i & 2) != 0), PassCorner(&b, (i & 1) != 0, (i & 2) != 0);

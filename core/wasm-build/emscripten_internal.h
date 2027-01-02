@@ -52,6 +52,12 @@ void SetTurboSpeed(int percent);
 void SetTurboHeld(bool held);
 double TurboFactor(void);
 
+// ── The time a tick takes, for a profile that records it (defined in emscripten_performance.c) ──
+void PerformanceLog_TickStarted(void);
+void PerformanceLog_StepsStarted(void);
+void PerformanceLog_DrawStarted(void);
+void PerformanceLog_TickEnded(int steps);
+
 // ── Audio (defined in emscripten_main.c) ──
 extern uint8 *g_audiobuffer, *g_audiobuffer_cur, *g_audiobuffer_end;
 extern int g_frames_per_block;

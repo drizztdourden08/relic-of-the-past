@@ -209,8 +209,7 @@ bool FileSelectHost_HidesStartText(void) {
 bool FileSelectHost_CoversScreen(void) {
   if (main_module_index == MODULE_GAME_OVER)
     return FileSelectHost_On() && submodule_index >= GAME_OVER_SUB_LETTERS && submodule_index <= GAME_OVER_SUB_SAVE_MENU;
-  return FileSelectHost_On() && !ChoiceScreen_IsAsking() &&
-      ((main_module_index >= kModule_Files && main_module_index <= kModule_Name) || main_module_index == kModule_Start);
+  return FileSelectHost_On() && !ChoiceScreen_IsAsking() && ((main_module_index >= kModule_Files && main_module_index <= kModule_Name) || main_module_index == kModule_Start);
 }
 
 void FileSelectHost_FrameEnd(void) {
@@ -218,8 +217,7 @@ void FileSelectHost_FrameEnd(void) {
   // Keep the file theme through the start question. Give the destination's
   // own cue priority when the chosen save enters play directly.
   bool leaving = g_last_module == kModule_LoadFile || g_last_module == kModule_Start;
-  if (FileSelectHost_On() && leaving && main_module_index > kModule_LoadFile &&
-      main_module_index != kModule_Start && !music_control && last_music_control == kMusic_FileSelect)
+  if (FileSelectHost_On() && leaving && main_module_index > kModule_LoadFile && main_module_index != kModule_Start && !music_control && last_music_control == kMusic_FileSelect)
     music_control = kMusic_Fade;
   g_last_module = main_module_index;
   g_last_submodule = submodule_index;

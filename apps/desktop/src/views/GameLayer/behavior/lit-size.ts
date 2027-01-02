@@ -1,7 +1,6 @@
 /* @layer renderer-components @kind logic */
 import type { DisplaySize } from '../GameLayer.type';
 
-// The layer assigns the same CSS pixel size to every canvas in its stack.
 const canvasSizes = new WeakMap<HTMLCanvasElement, DisplaySize>();
 
 const litSize = (canvas: HTMLCanvasElement, longestSide: number): { width: number; height: number } => {

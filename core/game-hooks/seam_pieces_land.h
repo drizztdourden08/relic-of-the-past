@@ -6,6 +6,7 @@
 
 #include "seam_pieces.h"
 
+// clang-format off: a table, several pieces in a line.
 static const SeamPiece kPieces02[] = {
   {63, 0x4842, 0x89f2, 0}, {191, 0x4852, 0x09f2, 0}, {319, 0x4862, 0x89f2, 0}, {447, 0x4872, 0x09f2, 0},
   {575, 0x4842, 0x89f2, 0}, {703, 0x4852, 0x09f2, 0}, {831, 0x4862, 0x89f2, 0}, {959, 0x4872, 0x09f2, 0},
@@ -131,5 +132,6 @@ static const SeamPiece kPieces74[] = {
   {1464, 0x4863, 0x10b0, 0}, {1465, 0x4852, 0x10b1, 0}, {1466, 0x4843, 0x10b0, 0}, {1467, 0x085b, 0x10b1, 0},
   {1468, 0x0879, 0x10b0, 0}, {1469, 0x08ba, 0x10b1, 0}, {1470, 0x88ba, 0x10b0, 0}, {1471, 0xc8ba, 0x10b1, 0},
 };
+// clang-format on
 
 #endif  // GAME_HOOKS_SEAM_PIECES_LAND_H

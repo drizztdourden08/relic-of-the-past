@@ -5,7 +5,9 @@
 #include "../game_hooks_internal.h"
 #include "fluid_sight.h"
 
-enum { kQuarter = 256, kSoft = 28, kFirstLine = 1,  // the hardware shows a background from its second line on
+enum { kQuarter = 256,
+       kSoft = 28,
+       kFirstLine = 1,  // the hardware shows a background from its second line on
        kFar = 0x7fff };
 
 // Per column of the picture: how much of the black is gone, and the last uncovered pixel above and below, the one

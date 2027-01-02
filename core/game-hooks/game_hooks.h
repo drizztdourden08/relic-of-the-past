@@ -561,14 +561,8 @@ bool GameHook_OverrideCapacityGrant(int kind);
 // The demand visit both pond handlers share (pond_demand_visit.c): pond_demand_visit.h.
 #include "pond_demand_visit.h"
 
-// Whether the cave bat's grant was already substituted (ungated read of the
-// completion bit: once the check's item went out, the bat stays closed).
-bool GameHook_BatGrantTaken(void);
-
-// Bat seam: true when the meter-upgrade moment of sprite |k|'s cutscene was
-// substituted. The hook advances the cutscene state itself; the caller returns.
-bool GameHook_OverrideBatGrant(int k);
-bool GameHook_PaintingGrant(void);
+// The cave bat and the painting of eastern Kakariko (scripted_grants.c): scripted_grants.h.
+#include "scripted_grants.h"
 
 // Minigame seam: the prize id the once-only top roll |t| should grant, the armed
 // substitution for this room when one applies, |rv| unchanged otherwise.

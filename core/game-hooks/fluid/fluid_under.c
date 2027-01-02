@@ -8,7 +8,11 @@
 
 // A pixel of a sleeping place that stands in front of figures, a tree's crown for example, says so in the byte no
 // color uses. The true core hides its own figures there, as the place itself would.
-enum { kInFront = 1 << 24, kFrontOfLayer = 0xb1, kFigure = 0x400, kLayerBits = 0x500, kGap = 0x0501 };
+enum { kInFront = 1 << 24,
+       kFrontOfLayer = 0xb1,
+       kFigure = 0x400,
+       kLayerBits = 0x500,
+       kGap = 0x0501 };
 
 static uint32 *s_under;
 static int s_width, s_height;
@@ -36,7 +40,9 @@ void WasmFluidSleepUnder(uint32 *pixels) { s_under = pixels, s_lent = true; }
 
 // The sleeping places are drawn in full light. Under a screen that fades they fade with it.
 const uint32 *GameHook_FluidUnderRow(const Ppu *ppu, const uint32 *row) {
-  enum { kFull = 15, kRedAndBlue = 0xff00ff, kGreen = 0xff00 };
+  enum { kFull = 15,
+         kRedAndBlue = 0xff00ff,
+         kGreen = 0xff00 };
   static uint32 s_line[kPpuXPixels];
   if (ppu->brightness >= kFull) return row;
   const uint32 share = ppu->brightness * 256 / kFull;
@@ -72,7 +78,7 @@ void GameHook_FluidFront(uint16 *shown, int y) {
 void GameHook_FluidUnder(void) {
   Ppu *ppu = g_zenv.ppu;
   bool used = s_filled && s_under != NULL && Fluid_On(kFluid_All) && (s_lent || !Fluid_IsSleeping())
-      && s_width == 256 + 2 * ppu->extraLeftRight;
+           && s_width == 256 + 2 * ppu->extraLeftRight;
   ppu->underPixels = used ? s_under : NULL;
   ppu->underWidth = s_width, ppu->underHeight = s_height;
   ppu->farView = Fluid_MovesView();

@@ -13,10 +13,7 @@ const touches = (a: AtlasPlaceRecord, b: AtlasPlaceRecord): boolean => {
     || ((aEndY === by || bEndY === ay) && ax < bEndX && bx < aEndX);
 };
 
-// No way leads over these, and still the view goes on: the grove, the rim of the Lost Woods, the river east
-// of Kakariko, the land west and south of the Eastern Palace, and the same places of the Dark World.
 const OPENED = [0x222a, 0x2a2b, 0x000a, 0x1011, 0x404a, 0x5051, 0x181a, 0x1a22, 0x1b22, 0x585a, 0x5a62, 0x1e25, 0x2e2f, 0x5e65, 0x6e6f];
-// The desert, the castle and their dark twins, seen past the corner they share with another area.
 const HIDDEN_AT_A_CORNER = [0x2a30, 0x6a70, 0x121b, 0x525b];
 
 it('keeps every crossing and the named views open, and hides what only touches at a corner', () => {

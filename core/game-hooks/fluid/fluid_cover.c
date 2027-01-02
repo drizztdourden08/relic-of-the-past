@@ -8,7 +8,17 @@
 #include <stdlib.h>
 #include "fluid_sight.h"
 
-enum { kSoftEdge = 46, kFirstRing = 12, kWholePicture = 420, kDarkShare = 62, kFull = 256, kLinkSlots = 12, kWaveWidth = 14, kSamePixel = 128, kHudMark = 0xffff, kMost = 255, kHost_WithLight = 2 };
+enum { kSoftEdge = 46,
+       kFirstRing = 12,
+       kWholePicture = 420,
+       kDarkShare = 62,
+       kFull = 256,
+       kLinkSlots = 12,
+       kWaveWidth = 14,
+       kSamePixel = 128,
+       kHudMark = 0xffff,
+       kMost = 255,
+       kHost_WithLight = 2 };
 #define kPi 3.14159265f
 
 static uint32 *s_cover, *s_shares;
@@ -77,12 +87,13 @@ void Fluid_CoverStart(const FluidCover *cover) {
 // A sleeping copy was taken with the cover in it, and never draws it.
 bool Fluid_IsCovered(void) {
   if (Fluid_IsSleeping()) return false;
-  if (!s_open && Fluid_ShownFrames() - s_began  >= (uint32)(s_now.delay + s_now.frames)) s_open = true;
+  if (!s_open && Fluid_ShownFrames() - s_began >= (uint32)(s_now.delay + s_now.frames)) s_open = true;
   return !s_open;
 }
 
 static float Smooth(float t) {
-  t = t < 0 ? 0 : t > 1 ? 1 : t;
+  t = t < 0 ? 0 : t > 1 ? 1
+                        : t;
   return t * t * (3 - 2 * t);
 }
 

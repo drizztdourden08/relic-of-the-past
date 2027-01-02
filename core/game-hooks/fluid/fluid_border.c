@@ -5,7 +5,14 @@
 #include "src/overworld.h"
 #include "fluid_state.h"
 
-enum { kGridCells = 256, kUnknownGround = 0xffff, kStickPixels = 4, kStrange = 64, kFarTrigger = 484, kFarExtraX = 4, kSlopeFirst = 0x10, kSlopeEnd = 0x1c };
+enum { kGridCells = 256,
+       kUnknownGround = 0xffff,
+       kStickPixels = 4,
+       kStrange = 64,
+       kFarTrigger = 484,
+       kFarExtraX = 4,
+       kSlopeFirst = 0x10,
+       kSlopeEnd = 0x1c };
 
 typedef struct {
   uint16 x, y;
@@ -34,14 +41,7 @@ static int SideLeft(void) {
 }
 
 static void KeepPose(void) {
-  s_pose = (BorderPose){ .x = link_x_coord, .y = link_y_coord, .x_vel = link_x_vel, .y_vel = link_y_vel,
-                        .facing = link_direction_facing, .direction = link_direction, .last_direction = link_direction_last,
-                        .running = link_is_running, .speed = link_speed_setting, .sword = button_mask_b_y,
-                        .sword_frames = button_b_frames, .handler = link_player_handler_state,
-                        .dash_wait = link_countdown_for_dash, .dash_speed = link_dash_ctr,
-                        .dash_side = link_some_direction_bits, .keeps_facing = link_cant_change_direction,
-                        .held_high = joypad1H_last, .held_low = joypad1L_last,
-                        .held_high_before = joypad1H_last2, .held_low_before = joypad1L_last2 };
+  s_pose = (BorderPose){.x = link_x_coord, .y = link_y_coord, .x_vel = link_x_vel, .y_vel = link_y_vel, .facing = link_direction_facing, .direction = link_direction, .last_direction = link_direction_last, .running = link_is_running, .speed = link_speed_setting, .sword = button_mask_b_y, .sword_frames = button_b_frames, .handler = link_player_handler_state, .dash_wait = link_countdown_for_dash, .dash_speed = link_dash_ctr, .dash_side = link_some_direction_bits, .keeps_facing = link_cant_change_direction, .held_high = joypad1H_last, .held_low = joypad1L_last, .held_high_before = joypad1H_last2, .held_low_before = joypad1L_last2};
 }
 
 // The hidden frames run without a button. A button that is still held must not count as let go or pressed anew.

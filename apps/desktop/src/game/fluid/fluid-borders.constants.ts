@@ -1,6 +1,4 @@
 /* @layer bridge-wasm @kind constants */
-// Packed pairs of areas that are not seen from each other. The pairs that only touch at a corner keep
-// the desert, the castle and their dark twins out of the picture there.
 const CLOSED_BORDERS: ReadonlySet<number> = new Set([
   0x0313, 0x0314, 0x050f, 0x0515, 0x0516, 0x070f, 0x121b,
   0x131b, 0x141b, 0x161e, 0x171e, 0x1b1d,

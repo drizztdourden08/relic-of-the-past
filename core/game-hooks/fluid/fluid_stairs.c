@@ -4,12 +4,15 @@
 #include "../game_hooks_internal.h"
 #include "fluid_state.h"
 
-enum { kFatStairs = 6, kSpiral = 14, kStraightUp = 18, kStraightDown = 19, kStairsCap = 600 };
+enum { kFatStairs = 6,
+       kSpiral = 14,
+       kStraightUp = 18,
+       kStraightDown = 19,
+       kStairsCap = 600 };
 
 bool Fluid_StairsBegin(void) {
   if (!Fluid_On(kFluid_Stairs) || main_module_index != MODULE_DUNGEON || subsubmodule_index != 0) return false;
-  return submodule_index == kFatStairs || submodule_index == kSpiral ||
-         submodule_index == kStraightUp || submodule_index == kStraightDown;
+  return submodule_index == kFatStairs || submodule_index == kSpiral || submodule_index == kStraightUp || submodule_index == kStraightDown;
 }
 
 bool Fluid_RunStairs(int *shift_x, int *shift_y) {

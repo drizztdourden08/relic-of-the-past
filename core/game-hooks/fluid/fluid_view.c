@@ -5,9 +5,27 @@
 #include "../game_hooks_internal.h"
 #include "fluid_sight.h"
 
-enum { kRestLeft = 127, kRestRight = 129, kRestTop = 119, kRestBottom = 121, kFeetX = 8, kFeetY = 12, kSnapPixels = 96,
-       kGlidePixels = 5, kFastest = 2, kMostClosed = 128, kLeastBudgetX = 176, kLeastBudgetY = 160,
-       kDarkPair = 0x4000, kSettleShare = 7, kMostShift = 1024, kRowsOf240 = 16, kModule_SpecialArea = 11, kPictureWidth = 256, kPictureHeight = 224, kFirstPacked = 0x80, kMargin = 40 };
+enum { kRestLeft = 127,
+       kRestRight = 129,
+       kRestTop = 119,
+       kRestBottom = 121,
+       kFeetX = 8,
+       kFeetY = 12,
+       kSnapPixels = 96,
+       kGlidePixels = 5,
+       kFastest = 2,
+       kMostClosed = 128,
+       kLeastBudgetX = 176,
+       kLeastBudgetY = 160,
+       kDarkPair = 0x4000,
+       kSettleShare = 7,
+       kMostShift = 1024,
+       kRowsOf240 = 16,
+       kModule_SpecialArea = 11,
+       kPictureWidth = 256,
+       kPictureHeight = 224,
+       kFirstPacked = 0x80,
+       kMargin = 40 };
 
 static int s_x, s_y, s_closed_count;
 static bool s_known, s_glided;
@@ -33,7 +51,8 @@ void WasmFluidCloseBorder(int from, int to, int dark) {
 }
 
 static int Follow(int at, int feet, int low, int high) {
-  return feet - at < low ? feet - low : feet - at > high ? feet - high : at;
+  return feet - at < low ? feet - low : feet - at > high ? feet - high
+                                                         : at;
 }
 
 void Fluid_ViewSet(int x, int y) { s_x = x, s_y = y, s_known = true; }
@@ -179,8 +198,7 @@ static bool IsMapShown(void) { return main_module_index == MODULE_MENU && (BGMOD
 
 void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom) {
   if (IsMapShown()) return;
-  if (Fluid_On(kFluid_Land) && !player_is_indoors && overworld_screen_index >= kFirstPacked &&
-      (module == MODULE_OVERWORLD || module == kModule_SpecialArea)) {
+  if (Fluid_On(kFluid_Land) && !player_is_indoors && overworld_screen_index >= kFirstPacked && (module == MODULE_OVERWORLD || module == kModule_SpecialArea)) {
     KeepToCameraRange(&g_zenv.ppu->bgLayer[1]);
     Fluid_LockToPicture(left, right, top, bottom);
     return;

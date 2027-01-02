@@ -4,8 +4,17 @@
 #include "../game_hooks_internal.h"
 #include "bird_picture.h"
 
-enum { kCell = 16, kTileBytes = 32, kSheet = 0xb540, kSheetStep = 0x40, kSheetRow = 0x200, kWingPictures = 3,
-       kHeadSide = 8, kHeadColumn = 9, kHeadFrom = 8, kHeadMiddle = 12, kOutline = 5 };
+enum { kCell = 16,
+       kTileBytes = 32,
+       kSheet = 0xb540,
+       kSheetStep = 0x40,
+       kSheetRow = 0x200,
+       kWingPictures = 3,
+       kHeadSide = 8,
+       kHeadColumn = 9,
+       kHeadFrom = 8,
+       kHeadMiddle = 12,
+       kOutline = 5 };
 
 typedef struct HeadPlace {
   uint8 first, last;  // the rows its own head takes
@@ -15,23 +24,23 @@ typedef struct HeadPlace {
 static const HeadPlace kHeads[kWingPictures] = {{4, 13, 5}, {4, 13, 4}, {4, 14, 5}};
 
 static const char kHeadHere[] =
-    "..5555.."
-    ".511115."
-    "51511515"
-    "51511515"
-    "51111115"
-    ".566665."
-    ".567765."
-    "..5555..";
+  "..5555.."
+  ".511115."
+  "51511515"
+  "51511515"
+  "51111115"
+  ".566665."
+  ".567765."
+  "..5555..";
 static const char kHeadAway[] =
-    "..5555.."
-    ".511115."
-    "51111115"
-    "51111115"
-    "51111445"
-    ".514445."
-    "..5555.."
-    "........";
+  "..5555.."
+  ".511115."
+  "51111115"
+  "51111115"
+  "51111445"
+  ".514445."
+  "..5555.."
+  "........";
 
 int BirdPicture_Lift(int column, int lean) {
   static const int8 kSlope[kBirdPicture_MostLean + 1] = {0, 4, 7};  // of 32

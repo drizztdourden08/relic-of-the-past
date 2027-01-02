@@ -73,15 +73,16 @@ int CorrectedTiles_Find(uint16 word, const TilesAround *around) {
     const CorrectedRow *row = &kCorrectedRows[i];
     if (row->word != word || NeighborOf(word, row->side, around) != row->neighbor) continue;
     const int number = word & kNumberMask;
-    const int part = row->side == kLeft || row->side == kRight ? 4 :
-      (number >= kRoot_First && number <= kRoot_Last) || number == kEdgeWithRoot || number == kEdgeWithShade ? 2 : 1;
+    const int part = row->side == kLeft || row->side == kRight ? 4 : (number >= kRoot_First && number <= kRoot_Last) || number == kEdgeWithRoot || number == kEdgeWithShade ? 2
+                                                                                                                                                                            : 1;
     if (s_sprite_parts & part) return i;
   }
   return -1;
 }
 
 uint16 CorrectedTiles_Word(int row) {
-  return row < kCorrected_Rows ? kCorrectedRows[row].object : SeamLaid_Word(row - kCorrected_Rows); }
+  return row < kCorrected_Rows ? kCorrectedRows[row].object : SeamLaid_Word(row - kCorrected_Rows);
+}
 
 bool CorrectedTiles_IsWhole(int row) { return row < kCorrected_Rows && kCorrectedRows[row].ground == 0; }
 
