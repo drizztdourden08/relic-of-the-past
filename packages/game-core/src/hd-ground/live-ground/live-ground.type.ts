@@ -94,7 +94,6 @@ interface JoinedScenes extends Pick<JoinedGrounds, 'rest'> {
 }
 
 interface LiveGround {
-  isLeftAlone: () => boolean;
   follow: (look: GroundLook) => GroundScene | null;
   rest: () => void;
 }

@@ -5,8 +5,8 @@ import { isGroundStill } from './is-ground-still';
 import { GROUND_USER } from './useHdGround.constants';
 import type { LitPace } from './useShadowCastingLoop.type';
 
-const armGround = (wish: GroundWish | null, pace: LitPace, isLeftAlone: boolean): boolean | null => {
-  const isStill = !wish?.isMoving || isGroundStill(pace), record = isStill || isLeftAlone ? 'recordWithEntries' : 'recordBlades';
+const armGround = (wish: GroundWish | null, pace: LitPace): boolean | null => {
+  const isStill = !wish?.isMoving || isGroundStill(pace), record = isStill ? 'recordWithEntries' : 'recordBlades';
   armLightScene(GROUND_USER, wish ? record : 'off');
   return wish ? isStill : null;
 };

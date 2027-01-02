@@ -11,7 +11,7 @@ import { FIRST_GROUND_ROW } from './useShadowCastingLoop.constants';
 import type { GroundFrame } from './useHdGround.type';
 
 const paintHdGround = ({ renderer, live, picture, pace, time }: GroundFrame): GroundScene | null => {
-  const wish = asksGround(live), isStill = armGround(wish, pace, live.isLeftAlone());
+  const wish = asksGround(live), isStill = armGround(wish, pace);
   if (!wish || isStill === null) return null;
   const core = readCoreLight(), colors = readCoreColors(), viewport = wasmGetViewportInfo();
   if (!core || !colors || !viewport || picture.width === 0 || picture.height === 0) return null;

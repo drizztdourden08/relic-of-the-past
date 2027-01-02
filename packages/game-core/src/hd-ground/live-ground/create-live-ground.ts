@@ -16,25 +16,23 @@ import { createSpikeLife } from './create-spike-life';
 import { createGroundStore } from './create-ground-store';
 import { createJoinedScenes } from './create-joined-scenes';
 import { landNow } from './land-now';
-import { ENTRY_BYTES, LEFT_ALONE, ROOM_KEYS } from './live-ground.constants';
+import { ENTRY_BYTES, ROOM_KEYS } from './live-ground.constants';
 import type { GroundLook, LandNow, LiveGround } from './live-ground.type';
 import { shownTiles } from './shown-tiles';
 
 const inView = ({ home: [x, y], ground }: GroundPlace, { left, top, core: { mask } }: GroundLook): boolean =>
   x < left + mask.width && y < top + mask.height && x + ground.width > left && y + ground.height > top;
 
-const outdoorsAt = ({ room, area }: CoreLightFrame): number => (room ? NO_AREA : area);
-
 const showsAny = ({ hasGrass, hasStone, hasFloors, hasWalls, hasSpikes }: GroundParts, isRoom: boolean): boolean => hasWalls || (isRoom ? hasFloors || hasSpikes : hasGrass || hasStone);
 
 const canShow = ({ core, colors, parts }: GroundLook): boolean =>
-  core.isFresh && showsAny(parts, core.room !== null) && !LEFT_ALONE.has(outdoorsAt(core)) && colors.entries.length === core.mask.width * core.mask.height * ENTRY_BYTES;
+  core.isFresh && showsAny(parts, core.room !== null) && colors.entries.length === core.mask.width * core.mask.height * ENTRY_BYTES;
 
 const shadeOf = ({ core: { room, area }, hasShades, project, hour }: GroundLook): GroundScene['shade'] => (room || !hasShades ? NO_SHADE : shadeAt(project, area, hour));
 
 const createLiveGround = (): LiveGround => {
   const lifeAt = createGroundLife(), store = createGroundStore(), cuts = createCuts(), spikesAt = createSpikeLife(), bladesAt = createBladeLife(), joined = createJoinedScenes({ store, cuts, lifeAt, spikesAt, bladesAt });
-  const now: { ahead: readonly number[]; from: number; area: number; sinceAhead: number } = { ahead: [], from: NO_AREA, area: NO_AREA, sinceAhead: 0 };
+  const now: { ahead: readonly number[]; from: number; sinceAhead: number } = { ahead: [], from: NO_AREA, sinceAhead: 0 };
 
   const look = (core: CoreLightFrame, land: LandNow, time: number): void => {
     if (!land.isRoom && isLoading(core)) return;
@@ -60,9 +58,7 @@ const createLiveGround = (): LiveGround => {
       Object.assign(now, { ahead: [], from: NO_AREA, sinceAhead: 0 });
       joined.rest();
     },
-    isLeftAlone: () => LEFT_ALONE.has(now.area),
     follow: (wanted) => {
-      now.area = outdoorsAt(wanted.core);
       if (isPreparing()) return joined.prepare(wanted);
       const { core, colors, parts, isStill, left, top, time } = wanted, land = canShow(wanted) ? landNow(core) : null;
       if (!land) return null;
