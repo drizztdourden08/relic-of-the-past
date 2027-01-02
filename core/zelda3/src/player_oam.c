@@ -8,6 +8,8 @@
 #include "gba_alttp.h"
 #include "other_players.h"
 #include "light_scene.h"
+#include "hd_weather.h"
+#include "fluid/fluid_world.h"
 #include "handheld/shovel.h"
 
 static const int8 kPlayerOam_StairsOffsY[] = {
@@ -784,8 +786,8 @@ static void LinkOam_CarryWideHighX(void) {
   OamEnt *oam = &oam_buf[sort_sprites_offset_into_oam_buffer >> 2];
   int slot0 = (int)(oam - oam_buf);
   for (int i = 0; i < 12; i++) {
-    if (oam[i].y == 0xf0)
-      continue;  // hidden this frame: leave hidden, don't touch its high-X bits
+    if (oam[i].y == 0xf0 && g_oam_y_high[slot0 + i] == 0)
+      continue;  // A marked body piece on row -16 or 240 is still visible.
     int x = base + (int8)(oam[i].x - (uint8)base);
     bytewise_extended_oam[slot0 + i] = (bytewise_extended_oam[slot0 + i] & ~1) | (((uint16)x >> 8) & 1);
     g_oam_x_high[slot0 + i] = (uint8)((int16)x >> 9);
@@ -793,7 +795,9 @@ static void LinkOam_CarryWideHighX(void) {
 }
 
 void LinkOam_Main() {  // 8da18e
+  if (GameHook_FluidHidesPlayer()) return;
   uint16 y_coord_backup = link_y_coord;
+  if (!draw_water_ripples_or_grass) GameHook_PuddleFootstep();
 
   if (submodule_index == 18 || submodule_index == 19) {
     int t = submodule_index == 18 ? 0 : 12;
@@ -1183,6 +1187,7 @@ continue_after_set:
 
   // Runs after the hide block above so it sees this frame's final hidden state (the y == 0xf0 skip
   // inside it must not touch, or un-hide, an entry the hide block just hid).
+  Fluid_PlayerRows(g_link_hide_debug[0] != 0, kPose_Entries);
   LinkOam_CarryWideHighX();
   GameHook_PlayerDrawn(xcoord);  // for the games of other players (other_players_pose.c)
 

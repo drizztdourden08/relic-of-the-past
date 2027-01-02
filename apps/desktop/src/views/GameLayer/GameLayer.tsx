@@ -13,6 +13,7 @@ import { useCanvasDisplaySize } from './behavior/useCanvasDisplaySize';
 import { useCanvasBufferSize } from './behavior/useCanvasBufferSize';
 import { useEdgeGlowLoop } from './behavior/useEdgeGlowLoop';
 import { useEffectWarmup } from './behavior/useEffectWarmup';
+import { usePerformanceLog } from './behavior/usePerformanceLog';
 import { useGameBoot } from './behavior/useGameBoot';
 import { useGameViewFocus } from './behavior/useGameViewFocus';
 import { usePauseWhenAway } from './behavior/usePauseWhenAway';
@@ -39,18 +40,22 @@ const GameLayer = (props: GameLayerProps) => {
   const fxCanvasRef = useRef<HTMLCanvasElement>(null);
   const shadowCanvasRef = useRef<HTMLCanvasElement>(null);
   const groundCanvasRef = useRef<HTMLCanvasElement>(null);
+  const holesCanvasRef = useRef<HTMLCanvasElement>(null);
   const seasonCanvasRef = useRef<HTMLCanvasElement>(null);
   const snowCanvasRef = useRef<HTMLCanvasElement>(null);
   const snowfallCanvasRef = useRef<HTMLCanvasElement>(null);
   const waterCanvasRef = useRef<HTMLCanvasElement>(null);
   const weatherCanvasRef = useRef<HTMLCanvasElement>(null);
+  const coverCanvasRef = useRef<HTMLCanvasElement>(null);
   const glowRendererRef = useRef<EdgeGlowRenderer | null>(null);
   const edgeEffectRef = useEdgeEffectRef(edgeEffect);
-  const effects = effectsWanted(useSettings<AppSettings>().settings), { hasLight, hasGround, hasSeasons, hasWater, hasWeather } = effects;
-  const effectsKey = `${hasLight}-${hasGround}-${hasSeasons}-${hasWater}-${hasWeather}`;
+  const { settings } = useSettings<AppSettings>();
+  const effects = effectsWanted(settings), { hasLight, hasGround, hasHoles, hasSeasons, hasWater, hasWeather, hasCover } = effects;
+  const effectsKey = `${hasLight}-${hasGround}-${hasHoles}-${hasSeasons}-${hasWater}-${hasWeather}-${hasCover}`;
   const { status, error, start } = useGameState();
+  usePerformanceLog(status, settings.performanceLogging === true, profileId, canvasRef);
   const [canvasKey, setCanvasKey] = useState(0);
-  const { pictureKey, isPictureLost, reloadPicture } = usePictureRecovery({ status, canvasKey, effectsKey, canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, seasonCanvasRef, snowCanvasRef, waterCanvasRef, weatherCanvasRef });
+  const { pictureKey, isPictureLost, reloadPicture } = usePictureRecovery({ status, canvasKey, effectsKey, canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, waterCanvasRef, weatherCanvasRef, coverCanvasRef });
   const surfaceKey = canvasKey + pictureKey;
   const { bufSize, setBufSize } = useCanvasBufferSize(canvasRef, status, surfaceKey);
   const align = usePictureAlign();
@@ -59,13 +64,13 @@ const GameLayer = (props: GameLayerProps) => {
   const fitSize = useCanvasFit({ containerRef, bufW: shown.w, bufH: shown.h, stretch, pixelPerfect });
   const frameSize = useWindowPlace({ containerRef, bufSize, align, fitSize, isWindow });
 
-  useCanvasDisplaySize([canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, seasonCanvasRef, snowCanvasRef, snowfallCanvasRef, waterCanvasRef, weatherCanvasRef], frameSize, status, `${surfaceKey}-${effectsKey}`);
+  useCanvasDisplaySize([canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, snowfallCanvasRef, waterCanvasRef, weatherCanvasRef, coverCanvasRef], frameSize, status, `${surfaceKey}-${effectsKey}`);
   usePublishFitSize(fitSize);
 
   useEdgeGlowLoop({ status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, glowRendererRef, edgeEffectRef, setBufSize });
-  usePictureEffects({ ...effects, status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, seasonCanvasRef, snowCanvasRef, snowfallCanvasRef, waterCanvasRef, weatherCanvasRef });
+  usePictureEffects({ ...effects, status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, shadowCanvasRef, groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, snowfallCanvasRef, waterCanvasRef, weatherCanvasRef, coverCanvasRef });
   useEffectWarmup(effects, status);
-  usePictureLayers({ groundCanvasRef, seasonCanvasRef, snowCanvasRef, waterCanvasRef, shadowCanvasRef, snowfallCanvasRef, weatherCanvasRef });
+  usePictureLayers({ groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, waterCanvasRef, shadowCanvasRef, snowfallCanvasRef, weatherCanvasRef, coverCanvasRef });
   useGameBoot({ status, canvasKey, canvasRef, assetData, configIni, profileId, start, setCanvasKey });
   usePauseWhenAway(status);
   usePauseWhilePictureLost(isPictureLost);
@@ -83,7 +88,7 @@ const GameLayer = (props: GameLayerProps) => {
         running={status === 'running'}
         canvasRef={canvasRef}
         fxCanvasRef={fxCanvasRef}
-        {...shownCanvases(effects, { shadowCanvasRef, groundCanvasRef, seasonCanvasRef, snowCanvasRef, snowfallCanvasRef, waterCanvasRef, weatherCanvasRef })}
+        {...shownCanvases(effects, { shadowCanvasRef, groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, snowfallCanvasRef, waterCanvasRef, weatherCanvasRef, coverCanvasRef })}
       />
       <GameLayerOverlays status={status} gameCanvasRef={canvasRef} width={fitSize.width} height={fitSize.height} frameSize={frameSize} profileId={profileId} />
       {isPictureLost && <PictureLostOverlay onReload={reloadPicture} />}

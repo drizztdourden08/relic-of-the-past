@@ -4,6 +4,7 @@ import { fitLayer } from '../../shadow-casting/gl-passes';
 import type { Layer } from '../../shadow-casting/gl-passes';
 import { createTexture, destroyFBO } from '../../webgl/gl-helpers';
 import { closeWaterGl } from './close-water-gl';
+import { fieldsOf } from './fields-of';
 import { drawSurface } from './draw-surface';
 import { openWaterGl } from './open-water-gl';
 import { screenQuad } from './screen-quad';
@@ -11,7 +12,7 @@ import { uploadPicture } from './upload-picture';
 import type { WaterRenderer } from './water-renderer.type';
 
 const createWaterRenderer = (canvas: HTMLCanvasElement): WaterRenderer | null => {
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: false });
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true });
   if (!gl) return null;
   const quad = screenQuad(gl), water = openWaterGl(gl, quad);
   if (!water) return null;
@@ -19,6 +20,7 @@ const createWaterRenderer = (canvas: HTMLCanvasElement): WaterRenderer | null =>
   let whole: Layer | null = null;
   const drawn = createTexture(gl), mask = createTexture(gl, gl.NEAREST);
   return {
+    prepareExit: (ground) => { if (!gl.isContextLost()) fieldsOf(water, [], [ground]); },
     setEffects: (effects) => { water.effects = effects; },
     resize: (width, height) => {
       if (canvas.width !== width) canvas.width = width;

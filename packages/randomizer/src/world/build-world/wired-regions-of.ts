@@ -1,4 +1,5 @@
 /* @layer shared-game @kind logic */
+import { KAKARIKO_PAINTING } from '../kakariko-painting.constants';
 import { shopLocationsByRegion } from '../shops/shop-slots';
 import { movedPassagesOf } from '../entrances';
 import { markWorldZones } from '../world-zones';
@@ -34,6 +35,7 @@ const wiredRegionsOf = (options: WorldOptions): Map<RegionId, Region> => {
       .map((key) => buildLocation(key, record.id))
       .filter((location) => (keyDropShuffle || !location.kdsOnly)
         && (!location.pondSlot || pondPresent.has(location.key))
+        && (location.key !== KAKARIKO_PAINTING || options.kakarikoPainting === true)
         && palaceKeepsLocation(options, location.key)
         && minigameKeepsLocation(options.minigames, location.key));
     const slots = [

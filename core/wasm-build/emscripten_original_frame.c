@@ -12,6 +12,7 @@
 
 #include "src/types.h"
 #include "src/zelda_rtl.h"
+#include "enemies/enemy_burn.h"
 #include "hd_weather.h"
 #include "light_scene.h"
 
@@ -34,10 +35,12 @@ static bool EnsureOriginalFrameBuffer(size_t size) {
 void DrawOriginalPicture(uint8 *pixels, size_t pitch, uint32 more_flags) {
   uint16 light = g_light_scene_flags;
   uint8 weather = HdWeather_Swap(0);
+  bool burns = EnemyBurn_Swap(false);
   g_light_scene_flags = 0;
   ZeldaDrawPpuFrame(pixels, pitch, g_ppu_render_flags | more_flags);
   g_light_scene_flags = light;
   HdWeather_Swap(weather);
+  EnemyBurn_Swap(burns);
 }
 
 // Buffer pointer in the layout of the drawn picture with tight rows. |clean| leaves out the HUD and the sprites, for the

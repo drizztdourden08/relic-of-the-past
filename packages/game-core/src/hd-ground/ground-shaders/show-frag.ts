@@ -67,6 +67,7 @@ void main() {
   ivec2 frame = ivec2(v_at), at = frame + ivec2(u_view);
   vec3 color = pictureAt(v_at);
   o_color = vec4(color, 1.0);
+  if (u_size.x == 0.0) return;
   uvec2 owner = texelFetch(u_mask, frame, 0).rg;
   int tone = at == inside(at) ? toneOf(at, frame, owner) : 0;
   uint shown = shownAt(frame), clean = texelFetch(u_clean, inside(at), 0).r;

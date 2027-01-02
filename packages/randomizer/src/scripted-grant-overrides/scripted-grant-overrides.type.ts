@@ -5,6 +5,7 @@ type ScriptedGrantSurface =
   | { surface: 'capacity'; kind: 0 | 1 }
   | { surface: 'pond'; prize: number }
   | { surface: 'wish-pond'; pond: number; rung: number }
+  | { surface: 'painting' }
   | { surface: 'bat' }
   | { surface: 'riddle'; riddle: number }
   | { surface: 'minigame'; roomId: number }

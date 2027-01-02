@@ -45,6 +45,7 @@ static const SubstitutionBit kSubstitutionBits[] = {
   // Synthetic keys (no vanilla receive id exists for these grants at all):
   {0xf0, 2, 0x01},  // the upgrade pond's explosives-capacity purchase
   {0xf1, 2, 0x02},  // the upgrade pond's projectiles-capacity purchase
+  {0xf3, 2, 0x20},  // the painting in the eastern village house
   {0xf2, 2, 0x04},  // the cave bat's meter upgrade
   // Real receive id, filed after the synthetic keys because byte 2 had the free bits:
   {0x13, 2, 0x08},  // the haunted stump's digging tool

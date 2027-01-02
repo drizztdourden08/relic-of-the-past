@@ -36,6 +36,10 @@ static bool AtRest(void) {
 static void ToAnimationEnd(void) {
   if (intro_step_index == 0 || (intro_step_index == 1 && poly_config1 > kMusicAtDistance)) music_control = 1;
   for (int k = 0; k < 3; k++) {
+    // A confirm can arrive before the first animation frame initializes these pieces.
+    // Mark them as drawn so the next frame keeps their resting coordinates.
+    intro_sprite_isinited[k] = 2;
+    intro_sprite_subtype[k] = 0;
     intro_x_lo[k] = kPieceRestX[k];
     intro_x_hi[k] = 0;
     intro_y_lo[k] = kPieceRestY[k];

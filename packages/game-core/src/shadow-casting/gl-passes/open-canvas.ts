@@ -2,7 +2,7 @@
 import { QUAD_STRIP } from './gl-passes.constants';
 
 const openCanvas = (canvas: HTMLCanvasElement): { gl: WebGL2RenderingContext; quad: WebGLBuffer } | null => {
-  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: false });
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: true });
   if (!gl) return null;
   const quad = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, quad);

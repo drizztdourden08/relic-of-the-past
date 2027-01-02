@@ -6,6 +6,7 @@ import { DEFAULT_TURBO_SPEED } from '../turbo-speed';
 import { RUN_TIMER_DEFAULTS } from './run-timer-defaults.constants';
 import { ONLINE_NOTICE_DEFAULTS } from '../archipelago/online-notice-settings';
 import { CUT_CONTENT_DEFAULTS } from './cut-content-defaults.constants';
+import { FLUID_WORLD_DEFAULTS } from './fluid-world-defaults.constants';
 import { ORIGINAL_QUIRK_DEFAULTS } from './original-quirk-defaults.constants';
 import { QUIET_RECEIPT_DEFAULTS } from '@rotp/game-data';
 import { DEFAULT_TOUCH_CONTROLS } from '@rotp/input-mapping';
@@ -16,6 +17,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   autoSaveMaxEntries: 5,
   saveOnQuit: true,
   displayPerfInTitle: false,
+  performanceLogging: false,
   vsync: false,
   turboEnabled: false,
   turboSpeed: DEFAULT_TURBO_SPEED,
@@ -63,6 +65,8 @@ const DEFAULT_SETTINGS: GameSettings = {
   langEndingCredits: true,
   turnWhileDashing: false,
   allowDiving: false,
+  quickFloorSwitches: false,
+  smoothShutters: true,
   wallmastersStayDefeated: false,
   groveGames: false,
   walkSpeed: 1,
@@ -80,6 +84,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   carryMoreRupees: false,
   miscBugFixes: false,
   gameChangingBugFixes: false,
+  environmentSpriteToggles: {},
   cancelBirdTravel: false,
 
   enableAudio: true,
@@ -103,6 +108,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   packReplaceSfx: true,
 
   overworldEdgeEffect: true,
+  enemyBurn: true,
   postProcessingShadows: false,
   hdWeather: false,
   rainShowers: 'normal',
@@ -172,6 +178,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   minimapTurns: false,
   hudMenuOrder: { sorts: {}, orders: {}, choices: {} },
 
+  glowingFileFairy: false,
   fileSelectLook: 'match',
   nameKeyboard: 'modern',
   titleScreen: 'reimagined',
@@ -218,6 +225,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   ...GBA_DEFAULTS,
   ...CUT_CONTENT_DEFAULTS,
   ...ORIGINAL_QUIRK_DEFAULTS,
+  ...FLUID_WORLD_DEFAULTS,
   ...ONLINE_NOTICE_DEFAULTS,
   ...QUIET_RECEIPT_DEFAULTS,
   ...RUN_TIMER_DEFAULTS,

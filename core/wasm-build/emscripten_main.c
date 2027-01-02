@@ -86,6 +86,7 @@ void ZeldaApuUnlock(void) { /* no-op in WASM */ }
 void DrawGameFrame(void) {
   if (!SdlRenderer_IsReady())
     return;
+  EM_ASM({ if (Module.fluidHost) Module.fluidHost.beforePicture(); });
   int render_scale = PpuGetCurrentRenderScale(g_zenv.ppu, g_ppu_render_flags);
   uint8 *pixel_buffer = NULL;
   int pitch = 0;
@@ -104,6 +105,7 @@ void DrawGameFrame(void) {
 // Frame callback for emscripten_set_main_loop
 // ---------------------------------------------------------------------------
 static void MainFrameCallback(void) {
+  PerformanceLog_TickStarted();
   PaceTimerTick();
 
   // Apply deferred sub-volumes once the player/DSP are initialized
@@ -165,16 +167,20 @@ static void MainFrameCallback(void) {
   // More than one step happens when the display refreshes slower than the game runs, or while
   // turbo is held; the intermediate states are simulated but never drawn, which keeps the owed
   // speed without rendering frames nobody sees.
+  PerformanceLog_StepsStarted();
   int inputs = FileSelectHost_Input(g_input1_state);
   Replay_NoteTick(inputs, steps);
   for (int i = 0; i < steps; i++) {
     ZeldaRunFrame(inputs);
+    GameHook_FluidAfterFrame();
     g_frames_run++;
     Replay_AfterStep(i == steps - 1 && SdlRenderer_IsReady());
   }
 
+  PerformanceLog_DrawStarted();
   DrawGameFrame();
   Replay_EndTick();
+  PerformanceLog_TickEnded(steps);
 }
 
 // ---------------------------------------------------------------------------

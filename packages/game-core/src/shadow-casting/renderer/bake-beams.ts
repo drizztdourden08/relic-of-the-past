@@ -16,15 +16,15 @@ const sunAt = ([across, down]: SceneWindow['faces'], { way, rise }: RoomDay): { 
   };
 };
 
-const boxOf = ({ x, y, faces: [across, down], foot, halfWidth }: SceneWindow, size: number) => {
+const boxOf = ({ x, y, faces: [across, down], foot, halfWidth }: SceneWindow, { width, height }: { width: number; height: number }) => {
   const wide = halfWidth + BEAM_SIDE;
   const near = foot - BEAM_REACH.behind, far = foot + BEAM_REACH.ahead;
   const along = across === 0 ? x : y, sign = across + down;
   const [from, to] = [sign * near, sign * far].sort((one, other) => one - other);
-  const cut = (value: number): number => Math.min(size, Math.max(0, Math.round(value)));
+  const cut = (value: number, size: number): number => Math.min(size, Math.max(0, Math.round(value)));
   const [left, right] = across === 0 ? [along - wide, along + wide] : [from ?? 0, to ?? 0];
   const [top, bottom] = across === 0 ? [from ?? 0, to ?? 0] : [along - wide, along + wide];
-  return [cut(left), cut(top), Math.max(0, cut(right) - cut(left)), Math.max(0, cut(bottom) - cut(top))] as const;
+  return [cut(left, width), cut(top, height), Math.max(0, cut(right, width) - cut(left, width)), Math.max(0, cut(bottom, height) - cut(top, height))] as const;
 };
 
 const bakeBeams = ({ gl, passes }: Renderer, { scene, textures, layers, baked }: SceneSlot, day: RoomDay): void => {
@@ -41,7 +41,7 @@ const bakeBeams = ({ gl, passes }: Renderer, { scene, textures, layers, baked }:
   for (const window of scene.windows) {
     const { x, y, faces, foot, doorway, hasGlass, gain, color, share } = window, sun = sunAt(faces, day);
     passes.beam.run({
-      target, box: [0, 0, width, height], scissor: boxOf(window, width),
+      target, box: [0, 0, width, height], scissor: boxOf(window, { width, height }),
       textures: { u_surface: textures.surface, u_plan: textures.plan, u_glass: textures.glass },
       vectors: { u_size: [width, height], u_face: faces, u_middle: [x, y], u_sunlight: times(day.sun, share * gain * sun.share), u_skylight: times(day.sky, share, color), u_doorlight: [...day.door] },
       floats: { u_foot: foot, u_doorway: doorway, u_lean: sun.lean, u_steep: sun.steep, u_soft: day.soft, u_hasGlass: hasGlass && sun.share > 0 ? 1 : 0 },

@@ -57,6 +57,7 @@ void GameHook_LightSceneEnd(Ppu *ppu) {
   s_recording = false;
   g_light_owner_line = NULL;
   LightPlain_End(ppu);
+  Fluid_MergeLight(s_mask.data, LightEntries_Data(), s_mask.width, s_mask.height);
   LightUnpaint_End(ppu);
   LightCast_End(ppu);
 }
@@ -107,6 +108,7 @@ void GameHook_LightSceneLine(const Ppu *ppu, int y) {
     const uint8 cast = OwnerOf(x, s_owner_line[first + x], hidden);
     out[0] = LayerOf(z[x]);
     out[1] = cast;
-    if (cast != kLightCast_None) LightCast_Grow(cast, x, row, IsCovered(out[0], z[x], cast == LightCast_Hidden() && hidden != NULL ? hidden[x] : 0));
+    if (cast != kLightCast_None && cast != kLightCast_Air)
+      LightCast_Grow(cast, x, row, IsCovered(out[0], z[x], cast == LightCast_Hidden() && hidden != NULL ? hidden[x] : 0));
   }
 }

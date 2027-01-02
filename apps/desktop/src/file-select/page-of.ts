@@ -18,7 +18,7 @@ const startPage = (newGame: FileSelectFrame['newGame']): FilesPageId => (newGame
 
 const pageOf = ({ module, submodule, newGame }: Pick<FileSelectFrame, 'module' | 'submodule' | 'newGame'>): FilesPageId | null => {
   switch (module) {
-    case MODULE.files: return submodule === READY_AT.files ? 'files' : null;
+    case MODULE.files: return 'files';
     case MODULE.copy: return copyPage(submodule);
     case MODULE.erase: return erasePage(submodule);
     case MODULE.name: return submodule === READY_AT.name ? 'name' : null;

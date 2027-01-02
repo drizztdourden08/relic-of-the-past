@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind data */
+import { AIR_CAST } from '../../shadow-casting/gl-passes';
 import { SHOW_HEAD } from './show-head';
 import { SNOW_HEAD } from './snow-head';
 import { SNOW_LAY } from './snow-lay';
@@ -43,6 +44,7 @@ Laid laidAt(ivec2 at, uvec2 mask, vec3 color) {
   bool isBody = mask.r == BODY;
   if (u_isSnow < 0.5 && isBody) return bare();
   if (u_isSnow < 0.5) return ashLaid(at, world);
+  if (isBody && mask.g == ${AIR_CAST}) return bare();
   if (isBody) return bodyLaid(at, world, int(mask.g), color);
   return groundLaid(at, world, mask.r, color);
 }

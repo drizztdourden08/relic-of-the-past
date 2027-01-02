@@ -131,7 +131,7 @@ static void SdlRenderer_BeginDraw(int width, int height, uint8 **pixels, int *pi
 static void SdlRenderer_EndDraw(void) {
   SDL_UnlockTexture(g_texture);
   SDL_RenderClear(g_renderer);
-  SDL_RenderCopy(g_renderer, g_texture, &g_sdl_renderer_rect, NULL);
+  if (!FileSelectHost_CoversScreen()) SDL_RenderCopy(g_renderer, g_texture, &g_sdl_renderer_rect, NULL);
   SDL_RenderPresent(g_renderer);
 }
 

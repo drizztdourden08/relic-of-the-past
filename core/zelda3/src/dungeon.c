@@ -15,6 +15,8 @@
 #include "game_hooks.h"
 #include "handheld/world.h"
 #include "mods/missing_room.h"
+#include "floor_switch.h"
+#include "smooth_shutters.h"
 #include "shared_progress.h"
 #include "tagalong.h"
 #include "messaging.h"
@@ -2333,12 +2335,7 @@ void Sprite_HandlePushedBlocks_One(int i) {
   x -= BG2HOFS_copy2;
 
   if (pushedblocks_some_index < 3) {
-    uint8 *oam = &g_ram[oam_cur_ptr];
-    oam[0] = x;
-    oam[1] = y;
-    oam[2] = 12;
-    oam[3] = 0x20;
-    g_ram[oam_ext_cur_ptr] = 2;
+    SetPushBlockOam(GetOamCurPtr(), x, y, 12);
   }
 }
 
@@ -4551,44 +4548,49 @@ void RoomTag_SwitchTrigger_HoldDoor(int k) {  // 81c541
   }
   v = !dung_flag_somaria_block_switch && !dung_flag_statechange_waterpuzzle && !RoomTag_CheckForPressedSwitch(&tmp);
 shortcut:
-  if (v != dung_flag_trapdoors_down) {
+  if (v != dung_flag_trapdoors_down && !GameHook_FloorSwitchMoving()) {
     dung_flag_trapdoors_down = v;
     dung_cur_door_pos = 0;
     door_animation_step_indicator = 0;
     if (v == 0)
       sound_effect_2 = 0x25;
-    submodule_index = 5;
+    if (!GameHook_StartFloorSwitch(v == 0))
+      submodule_index = 5;
   }
 }
 
 void RoomTag_SwitchTrigger_ToggleDoor(int k) {  // 81c599
   uint8 attr;
-  if (!dung_door_switch_triggered) {
-    if (RoomTag_MaybeCheckShutters(&attr)) {
+  if (!(dung_door_switch_triggered & 1)) {
+    if (!GameHook_FloorSwitchMoving() && RoomTag_MaybeCheckShutters(&attr)) {
       dung_cur_door_pos = 0;
       door_animation_step_indicator = 0;
       sound_effect_2 = 0x25;
       PushPressurePlate(attr);
       dung_flag_trapdoors_down ^= 1;
-      dung_door_switch_triggered = 1;
+      dung_door_switch_triggered |= 1;
     }
   } else {
     if (!RoomTag_MaybeCheckShutters(&attr))
-      dung_door_switch_triggered = 0;
+      dung_door_switch_triggered &= ~1;
   }
 }
 
 void PushPressurePlate(uint8 attr) {  // 81c5cf
-  submodule_index = 5;
+  const bool quick = GameHook_StartFloorSwitch(true);
+  if (!quick)
+    submodule_index = 5;
   if (attr == 0x23 || !word_7E04B6)
     return;
-  saved_module_for_menu = submodule_index;
-  submodule_index = 23;
-  subsubmodule_index = 32;
-  link_y_coord += 2;
+  if (!quick) {
+    saved_module_for_menu = submodule_index;
+    submodule_index = 23;
+    subsubmodule_index = 32;
+    link_y_coord += 2;
+  }
   if ((WORD(dung_bg2_attr_table[word_7E04B6]) & 0xfe00) != 0x2400)
     word_7E04B6++;
-  Dungeon_UpdateTileMapWithCommonTile((word_7E04B6 & 0x3f) << 3, (word_7E04B6 >> 3) & 0x1f8, 0x10);
+  Dungeon_UpdateTileMapWithCommonTile((word_7E04B6 & 0x3f) << 3, (word_7E04B6 >> 3) & 0x1f8, quick ? 0xe : 0x10);
 }
 
 void RoomTag_TorchPuzzleDoor(int k) {  // 81c629
@@ -5333,6 +5335,7 @@ void Door_BlastWallExploding_Draw(int dsto) {  // 81d373
 }
 
 void OperateShutterDoors() {  // 81d38f
+  if (GameHook_OperateShutters()) return;
   int anim_dst = 0;
   uint8 y = 2;
 
@@ -6582,6 +6585,8 @@ void LoadOWMusicIfNeeded() {  // 82854c
 }
 
 void Module07_Dungeon() {  // 8287a2
+  if (GameHook_FluidSleeps() || GameHook_FluidWalksIn()) return;
+  GameHook_AdvanceFloorSwitch();
   Dungeon_HandleLayerEffect();
   kDungeonSubmodules[submodule_index]();
 
@@ -6605,6 +6610,8 @@ skip:
   GbaAlttp_RunRoomFade();
   OrientLampLightCone();
 
+  // A one-pixel pulse on each press. Keep it out of the world coordinates and the HUD.
+  int plate_shift = GameHook_FloorSwitchShift();
   int bg2x = BG2HOFS_copy2;
   int bg2y = BG2VOFS_copy2;
   int bg1x = BG1HOFS_copy2;
@@ -6620,6 +6627,8 @@ skip:
     BG1VOFS_copy2 = BG1VOFS_copy = bg1y = BG2VOFS_copy2 + dung_floor_y_offs;
   }
 
+  BG1HOFS_copy = (BG1HOFS_copy2 += plate_shift);
+  BG2HOFS_copy = (BG2HOFS_copy2 += plate_shift);
   Sprite_Dungeon_DrawAllPushBlocks();
   Sprite_Main();
 
@@ -6628,7 +6637,9 @@ skip:
   BG1HOFS_copy2 = bg1x;
   BG1VOFS_copy2 = bg1y;
 
+  BG2HOFS_copy2 += plate_shift;
   LinkOam_Main();
+  BG2HOFS_copy2 -= plate_shift;
   GbaAlttp_KeepSpritesBehindSheet();
   Hud_RefillLogic();
   Hud_FloorIndicator();
@@ -6740,7 +6751,7 @@ void DungeonTransition_Subtile_ApplyFilter() {  // 8289d8
 
 void DungeonTransition_Subtile_TriggerShutters() {  // 8289f0
   ResetThenCacheRoomEntryProperties();
-  if (!BYTE(dung_flag_trapdoors_down)) {
+  if (!BYTE(dung_flag_trapdoors_down) && !GameHook_CloseShutters()) {
     BYTE(dung_flag_trapdoors_down)++;
     BYTE(dung_cur_door_pos) = 0;
     BYTE(door_animation_step_indicator) = 0;
@@ -6914,7 +6925,7 @@ void Module07_02_FadedFilter() {  // 828b92
 
 void Dungeon_InterRoomTrans_State15() {  // 828bae
   ResetThenCacheRoomEntryProperties();
-  if (!BYTE(dung_flag_trapdoors_down) && !GbaAlttp_DoorsWaitForBoss() && (BYTE(dungeon_room_index) != 172 || dung_savegame_state_bits & 0x3000)) {
+  if (!BYTE(dung_flag_trapdoors_down) && !GbaAlttp_DoorsWaitForBoss() && (BYTE(dungeon_room_index) != 172 || dung_savegame_state_bits & 0x3000) && !GameHook_CloseShutters()) {
     BYTE(dung_flag_trapdoors_down) = 1;
     BYTE(dung_cur_door_pos) = 0;
     BYTE(door_animation_step_indicator) = 0;

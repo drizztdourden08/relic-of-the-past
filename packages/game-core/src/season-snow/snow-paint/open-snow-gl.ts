@@ -7,7 +7,7 @@ import { SHOW_FRAG } from './show-frag';
 import type { SnowGl } from './snow-paint.type';
 
 const openSnowGl = (canvas: HTMLCanvasElement): SnowGl | null => {
-  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: false, antialias: false, preserveDrawingBuffer: false });
+  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: false, antialias: false, preserveDrawingBuffer: true });
   if (!gl?.getExtension('EXT_color_buffer_float')) return null;
   const quad = screenQuad(gl), measure = createPass(gl, quad, DEPTH_FRAG), show = createPass(gl, quad, SHOW_FRAG);
   if (!measure || !show) return null;

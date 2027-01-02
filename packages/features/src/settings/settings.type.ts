@@ -9,6 +9,7 @@ import type { ControlSettings } from './control-settings.type';
 import type { CutContentSettings } from './cut-content-settings.type';
 import type { DeveloperSettings } from './developer-settings.type';
 import type { DialogSettings } from './dialog-settings.type';
+import type { FluidWorldSettings } from './fluid-world-settings.type';
 import type { GameplaySettings } from './gameplay-settings.type';
 import type { GeneralSettings } from './general-settings.type';
 import type { GraphicsSettings } from './graphics-settings.type';
@@ -25,6 +26,7 @@ interface GameSettings extends
   GraphicsSettings,
   GameplaySettings,
   CutContentSettings,
+  FluidWorldSettings,
   FlyingTilesSettings,
   GbaSettings,
   OriginalQuirkSettings,

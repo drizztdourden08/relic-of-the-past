@@ -49,7 +49,9 @@ enum { kNext_Tiles,
        kNext_Words };
 enum { kList_Count,
        kList_Areas,
-       kList_Words = kList_Areas + kWays };
+       kList_CenterX = kList_Areas + kWays,
+       kList_CenterY,
+       kList_Words };
 
 static int32 s_list[kList_Words];
 static uint8 s_ram[sizeof(g_ram)];
@@ -121,9 +123,17 @@ static void Insert(Side side) {
 // seed has moved leads elsewhere; then the host is late, not wrong.
 static int AreaOutside(void) {
   const int room = dungeon_room_index;
-  if (room != kHouse && room >= kFirstPlainRoom && room < kFirstSpecialRoom) return overworld_area_index_exit;
+  if (room != kHouse && room >= kFirstPlainRoom && room < kFirstSpecialRoom) {
+    s_list[kList_CenterX] = (int16)BG2HOFS_copy2_exit + 128;
+    s_list[kList_CenterY] = (int16)BG2VOFS_copy2_exit + 112;
+    return overworld_area_index_exit;
+  }
   for (int k = (int)(kExitDataRooms_SIZE / sizeof(uint16)) - 1; k >= 0; k--)
-    if (kExitDataRooms[k] == room) return kExitData_ScreenIndex[k];
+    if (kExitDataRooms[k] == room) {
+      s_list[kList_CenterX] = (int16)kExitData_ScrollX[k] + 128;
+      s_list[kList_CenterY] = (int16)kExitData_ScrollY[k] + 112;
+      return kExitData_ScreenIndex[k];
+    }
   return -1;
 }
 
@@ -138,6 +148,7 @@ static int ListOne(int area) {
 EMSCRIPTEN_KEEPALIVE
 int WasmNextLands(void) {
   s_list[kList_Count] = 0;
+  s_list[kList_CenterX] = s_list[kList_CenterY] = -1;
   if (IsInRoom()) return ListOne(AreaOutside());
   if (IsChoosingFlight()) return ListOne(HostBird_AreaAhead());
   if (!IsOutdoors()) return (int)(uintptr_t)s_list;
@@ -164,7 +175,9 @@ int WasmNextLands(void) {
 }
 
 // What the game does to come out of a room or down from the sky: all tiles and all colors of the outdoors.
-static void DrawAreaAnew(int area) {
+static void DrawAreaAnew(int area, bool leaving_room) {
+  // The exit loader restores the door position from the room or its cached entrance.
+  if (leaving_room) LoadOverworldFromDungeon();
   player_is_indoors = 0;
   BYTE(overworld_screen_index) = area;
   BYTE(overworld_area_index) = area;
@@ -175,7 +188,8 @@ static void DrawAreaAnew(int area) {
   Overworld_LoadPalettes(kOverworldBgPalettes[area], overworld_sprite_palettes[area]);
   Palette_SetOwBgColor();
   Overworld_CopyPalettesToCache();
-  SomeTileMapChange();
+  if (leaving_room) Overworld_DrawQuadrantsAndOverlays();
+  else SomeTileMapChange();
   if (sram_progress_indicator >= kStageAfterRain) Overworld_SetFixedColAndScroll();
 }
 
@@ -217,7 +231,7 @@ int WasmNextLandTiles(int area) {
   memcpy(s_kept_cgram, ppu->cgram, sizeof(s_kept_cgram));
   memcpy(s_colors_before, main_palette_buffer, sizeof(s_colors_before));
   const uint16 *shown = DimFlashes_ShownColors(ppu);
-  if (is_anew) DrawAreaAnew(area);
+  if (is_anew) DrawAreaAnew(area, IsInRoom());
   else DrawArea(area);
   LightTiles_Write(s_tiles);
   KeepColors(shown, is_anew);

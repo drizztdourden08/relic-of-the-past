@@ -1,4 +1,9 @@
 {
+  "performance-log.label": "Bildzeiten protokollieren",
+  "performance-log.description": "Protokolliert Bildzeiten, langsame Bilder und Links Position beim Spielen. Alte Protokolle werden automatisch ersetzt.",
+  "performance-log.open": "Leistungsprotokolle öffnen",
+  "performance-log.open-error": "Der Protokollordner konnte nicht geöffnet werden.",
+  "section.offscreen.title": "Jenseits des ursprünglichen Bildes",
   "option.offscreen-options.idle.label": "Untätig",
   "option.offscreen-options.idle.hint": "Gegner in der zusätzlichen Breite laufen und animieren normal, verfolgen, schießen oder verletzen dich aber nicht, bis sie den ursprünglichen 4:3-Bildschirm erreichen. Du kannst sie trotzdem treffen.",
   "option.offscreen-options.vanilla.label": "Normal handeln",

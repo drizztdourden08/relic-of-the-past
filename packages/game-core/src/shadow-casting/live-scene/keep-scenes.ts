@@ -2,7 +2,7 @@
 import type { LightScene } from '../height-scene';
 import type { ShadowRenderer } from './live-scene.type';
 
-const keepScenes = (renderer: ShadowRenderer): ((scenes: readonly LightScene[]) => void) => {
+const keepScenes = (renderer: Pick<ShadowRenderer, 'setScenes'>): ((scenes: readonly LightScene[]) => void) => {
   let held: readonly LightScene[] = [];
   return (scenes) => {
     if (scenes.length === held.length && scenes.every((scene, at) => scene === held[at])) return;

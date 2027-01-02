@@ -32,6 +32,7 @@ import GameGameplayNotificationsSettings, { meta as gameGameplayNotificationsSet
 import { meta as gameGameplayTricksCustomMeta } from '../src/screens/game/gameplay/tricks.custom';
 import { meta as gameHomeHeroMeta } from '../src/screens/game/home.hero';
 import GameVideoCameraSettings, { meta as gameVideoCameraSettingsMeta } from '../src/screens/game/video/camera.settings';
+import GameVideoEnhancedSpritesSettings, { meta as gameVideoEnhancedSpritesSettingsMeta } from '../src/screens/game/video/enhanced-sprites.settings';
 import GameVideoGraphicsSettings, { meta as gameVideoGraphicsSettingsMeta } from '../src/screens/game/video/graphics.settings';
 import GameVideoImprovementsSettings, { meta as gameVideoImprovementsSettingsMeta } from '../src/screens/game/video/improvements.settings';
 import GameVideoPictureSettings, { meta as gameVideoPictureSettingsMeta } from '../src/screens/game/video/picture.settings';
@@ -82,6 +83,7 @@ const screenTree = buildScreenTree(config, [
   { kind: 'custom', bucket: 'game', group: 'gameplay', id: 'tricks', component: lazyComponent(() => import('../src/screens/game/gameplay/tricks.custom')), meta: gameGameplayTricksCustomMeta },
   { kind: 'hero', bucket: 'game', id: 'home', component: lazyComponent(() => import('../src/screens/game/home.hero')), meta: gameHomeHeroMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'camera', sections: GameVideoCameraSettings, meta: gameVideoCameraSettingsMeta },
+  { kind: 'settings', bucket: 'game', group: 'video', id: 'enhanced-sprites', sections: GameVideoEnhancedSpritesSettings, meta: gameVideoEnhancedSpritesSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'graphics', sections: GameVideoGraphicsSettings, meta: gameVideoGraphicsSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'improvements', sections: GameVideoImprovementsSettings, meta: gameVideoImprovementsSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'picture', sections: GameVideoPictureSettings, meta: gameVideoPictureSettingsMeta },

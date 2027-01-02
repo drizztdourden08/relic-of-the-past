@@ -18,7 +18,18 @@ interface FallFoot {
   isJet: boolean;
 }
 
+interface WaterPart {
+  area: number;
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  kinds: WaterKinds;
+  palette: Uint16Array;
+}
+
 interface WaterGround {
+  parts?: readonly WaterPart[];
   cols: number;
   rows: number;
   words: Uint16Array;
@@ -45,4 +56,4 @@ interface WaterPlace {
   home: readonly [x: number, y: number];
 }
 
-export type { CellFacts, FallFoot, FallGround, WaterGround, WaterKinds, WaterLooks, WaterPlace, WaterPlane };
+export type { CellFacts, FallFoot, FallGround, WaterGround, WaterKinds, WaterLooks, WaterPart, WaterPlace, WaterPlane };

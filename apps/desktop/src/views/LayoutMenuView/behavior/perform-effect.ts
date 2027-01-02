@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind logic */
-import { saveHostMenu } from '@rotp/game-core';
+import { saveFromHud } from './save-from-hud';
 import type { HudMenuEffect } from '@rotp/hud';
 import type { MenuGame } from '@app/hud/menu-data';
 import { isMapEffect } from './is-map-effect';
@@ -11,7 +11,7 @@ const performEffect = (effect: HudMenuEffect, game: MenuGame): void => {
   if ('entry' in effect) return performEntryEffect(effect, game);
   if (isMapEffect(effect)) return performMapEffect(effect);
   switch (effect.do) {
-    case 'save': return saveHostMenu();
+    case 'save': return void saveFromHud();
     case 'options': return openOptions(effect.to);
     case 'save-quit':
     case 'file-line':

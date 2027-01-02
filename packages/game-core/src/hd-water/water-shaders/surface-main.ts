@@ -52,9 +52,11 @@ void asGame(vec2 area, uint layer, uint stamp, uint kind) {
 }
 
 void soak(vec2 area, uint layer) {
+  if (IS_RELIEF || u_still < 0.5 || layer != 1u || u_veil > 0.5) { leave(); return; }
   float away = -shoreOf(texture(u_field, area / u_size));
+  if (away <= 0.0 || away > 3.1) { leave(); return; }
   float reach = 2.2 + 0.9 * sin(u_time * 0.9 + noise((area + u_home) / 26.0) * 9.0);
-  if (IS_RELIEF || u_still < 0.5 || layer != 1u || u_veil > 0.5 || away <= 0.0 || away > reach) { leave(); return; }
+  if (away > reach) { leave(); return; }
   o_color = vec4(artAt(v_at) * mix(vec3(0.70, 0.78, 0.86), vec3(1.0), inSteps(away / reach, 0.0)), 1.0);
 }
 
@@ -90,8 +92,16 @@ void main() {
   vec2 area = frame + u_view;
   if (u_room * u_veil > 0.0) area = mod(area, u_size);
   if (any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size))) { leave(); return; }
+  if (u_room > 0.5 && u_veil < 0.5 && u_strength > 0.0 && (mask.r == 1u || mask.r == 2u)) {
+    float droplets = footDropsAt(frame);
+    if (droplets > 0.0) {
+      o_color = IS_RELIEF ? vec4(0.5, 0.5, 0.0, 0.0) : vec4(mix(plain, vec3(0.72, 0.86, 0.95) * u_bright, droplets * u_strength), 1.0);
+      return;
+    }
+  }
   float wet = texelFetch(u_field, ivec2(area), 0).r;
   bool isWet = wet > 0.5;
+  if (wet <= 0.01 && mask.r != 6u && textureSize(u_falls, 0).x == 1) { soak(area, mask.r); return; }
   uint found = stampAt(cell);
   if (!isWet && mask.r == 6u && found >= 16u && u_isFirst + u_veil < 1.5 && !IS_RELIEF) { o_color = vec4(groundUnder(area), 1.0); return; }
   uint stamp = isWet ? found : 0u, entry = waterAt(cell, mask.r, plain), kind = kindOf(entry, wet);

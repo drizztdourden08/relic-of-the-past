@@ -1,4 +1,9 @@
 {
+  "death.title": "Fin de partie",
+  "death.save-continue": "Sauvegarder et continuer",
+  "death.continue": "Continuer sans sauvegarder",
+  "save.done": "Partie sauvegardée.",
+  "save.failed": "Impossible de sauvegarder la partie.",
   "preset.arrow-indicator.name": "Indicateur de flèches",
   "preset.bomb-indicator.name": "Indicateur de bombes",
   "preset.dpad-group.name": "Groupe croix directionnelle",

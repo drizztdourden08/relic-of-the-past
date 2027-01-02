@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind data */
+import { AIR_CAST } from './air-cast.constants';
 import { FEET } from './feet';
 import { RECEIVE } from './receive';
 
@@ -27,6 +28,7 @@ uniform sampler2D u_added;
 uniform float u_hasAdded;
 uniform float u_fire;
 uniform float u_hidesBeyond;
+uniform float u_brightBeyond;
 uniform float u_isClosing;
 uniform float u_bright;
 uniform float u_isFirst;
@@ -53,7 +55,6 @@ const float UNDER_FEET = 0.55;
 const float UNDER_OVERHANG = 0.55;
 const float OWN_MARKS = 48.1;
 const float BEAM_ON_THINGS = 0.6;
-const float SKY_CAST = 0.42;
 const float FEET_CAST = 0.62;
 const float MOON_ON_WHITE = 0.45;
 
@@ -85,8 +86,8 @@ float cornered(vec2 area) {
 
 float shelter(vec2 area, vec2 frame) {
   vec4 room = texture(u_light, area / u_size), casts = texture(u_casts, frame / u_frame);
-  float under = max(casts.r * SKY_CAST, casts.g * FEET_CAST);
-  return (0.86 + 0.14 * room.r) * mix(0.72, 1.0, room.g) * overhead(room.a) * (1.0 - under);
+  // Indoor ambient light has no direction. Lamps and window beams apply their own shadow masks.
+  return mix(0.72, 1.0, room.g) * overhead(room.a) * (1.0 - casts.g * FEET_CAST);
 }
 
 vec3 litRoom(vec3 art, vec3 lamps, vec3 beams, float sheltered) {
@@ -136,15 +137,19 @@ void main() {
     o_color = vec4(mask.r == 4u ? art : art * (1.0 - u_hidesBeyond * u_strength), 1.0);
     return;
   }
-  bool isSprite = mask.r == 6u && mask.g > 0u, isGap = mask.r == 5u;
+  bool isSprite = mask.r == 6u && mask.g > 0u, isGap = mask.r == 5u, isAir = isSprite && mask.g == ${AIR_CAST};
+  int number = isAir ? 0 : int(mask.g);
   if (u_hasAdded > 0.5 && mask.r != 6u) {
     vec4 added = texelFetch(u_added, ivec2(area), 0) * vec4(vec3(u_bright), 1.0);
+    if (added.a > 0.7 && added.a < 0.8) added.a = u_hasGlass;
     if (added.a > 0.9) plain = added.rgb;
     art = added.a > 0.9 ? added.rgb : max(vec3(0.0), art - added.rgb * step(0.3, added.a));
   }
-  vec3 more = isSprite ? u_castLight[int(mask.g)].rgb : texture(u_live, v_at / u_frame).rgb * 4.0 - 2.0;
-  vec2 place = isSprite ? vec2(area.x, u_cast[int(mask.g)].y) : area;
-  bool isBeyond = !isSprite && (isGap || texelFetch(u_marks, ivec2(area), 0).a > 0.5);
+  vec3 more = isAir ? vec3(0.0) : isSprite ? u_castLight[number].rgb : texture(u_live, v_at / u_frame).rgb * 4.0 - 2.0;
+  vec2 place = isSprite && !isAir ? vec2(area.x, u_cast[number].y) : area;
+  float roofMark = texelFetch(u_marks, ivec2(area), 0).a;
+  bool tunnel = !isSprite && (abs(roofMark - 64.0 / 255.0) < 0.001 || abs(roofMark - 32.0 / 255.0) < 0.001);
+  bool isBeyond = !isSprite && !tunnel && (isGap || roofMark > 0.5);
   float open = isSprite ? 0.92 : isBeyond ? 0.0 : 1.0;
   place = clamp(place, vec2(0.5), u_size - 0.5);
   vec3 color;
@@ -156,8 +161,12 @@ void main() {
     if (!isSprite && isThing(area)) beams *= BEAM_ON_THINGS;
     color = litRoom(art, lampsAt(place, more) * open, mix(beams, min(beams, u_base * MOON_ON_WHITE), u_fire * smoothstep(0.45, 0.8, topOf(art))), sheltered * cornered(place));
   }
-  if (isBeyond) color = (u_isDark > 0.5 ? min(game, color) : art) * (1.0 - u_hidesBeyond);
-  if (isSprite && u_castLight[int(mask.g)].a > 0.5) color = u_isDark > 0.5 ? plain : art;
+  if (tunnel) {
+    vec3 spill = max(vec3(0.0), lampsAt(place, more) + texture(u_beams, place / u_size).rgb - 0.01);
+    color += (1.0 - smoothstep(0.01, 0.12, topOf(art))) * (roofMark * 0.6) * (1.0 - exp(-spill));
+  }
+  if (isBeyond) color = (u_isDark > 0.5 ? min(game, color) : mix(color, art, u_brightBeyond)) * (1.0 - u_hidesBeyond);
+  if (isSprite && !isAir && u_castLight[number].a > 0.5) color = u_isDark > 0.5 ? plain : art;
   float marked = isSprite ? 0.0 : texelFetch(u_marks, ivec2(area), 0).g, fire = glowOf(marked) * u_fire * u_bright;
   float band = texture(u_marks, area / u_size).b;
   float shade = u_feetLine * max(texture(u_casts, v_at / u_frame).a, thingShade(area, marked));

@@ -4,8 +4,8 @@ import { setPictureLayers } from '@rotp/game-core';
 import type { PictureLayerRefs } from './usePictureLayers.type';
 
 const usePictureLayers = (refs: PictureLayerRefs): void => {
-  const { groundCanvasRef, seasonCanvasRef, snowCanvasRef, waterCanvasRef, shadowCanvasRef, snowfallCanvasRef, weatherCanvasRef } = refs;
-  const layers = [groundCanvasRef, seasonCanvasRef, snowCanvasRef, waterCanvasRef, shadowCanvasRef, snowfallCanvasRef, weatherCanvasRef];
+  const { groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, waterCanvasRef, shadowCanvasRef, snowfallCanvasRef, weatherCanvasRef, coverCanvasRef } = refs;
+  const layers = [groundCanvasRef, holesCanvasRef, seasonCanvasRef, snowCanvasRef, waterCanvasRef, shadowCanvasRef, snowfallCanvasRef, weatherCanvasRef, coverCanvasRef];
   useEffect(() => setPictureLayers(() => layers
     .map(({ current }) => current)
     .filter((canvas) => canvas !== null)

@@ -1,0 +1,92 @@
+/* @layer renderer-hud @kind style */
+.death-choices {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  color: var(--death-text, var(--c-text));
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.death-choices h1 {
+  margin: 0 0 2.4cqh;
+  padding-top: 45cqh;
+  color: var(--death-accent, currentColor);
+  font: 500 5.6cqh/1.1 Georgia, serif;
+  letter-spacing: .35cqh;
+}
+
+.death-choices__list {
+  min-width: min(68cqw, 40cqh);
+  padding: 1cqh;
+  border-block: var(--border-width-thin) solid currentColor;
+}
+
+.death-choices button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 1.6cqh;
+  padding: 1.05cqh 2.4cqh;
+  font: inherit;
+  font-size: 2.7cqh;
+  line-height: 1.3;
+  text-align: start;
+  color: inherit;
+  background: transparent;
+  border: var(--border-width-thin) solid transparent;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.death-choices button::before {
+  content: '';
+  width: 1.13cqh;
+  height: 1.13cqh;
+  background: currentColor;
+  transform: rotate(45deg);
+  opacity: 0;
+}
+
+.death-choices button[aria-current="true"] {
+  color: var(--death-accent, currentColor);
+  background: var(--death-picked, transparent);
+}
+
+.death-choices button[aria-current="true"]::before { opacity: 1; }
+
+.death-choices button:hover { border-color: currentColor; }
+
+.death-choices[data-look="modern"] h1 {
+  font-family: inherit;
+  font-weight: var(--weight-medium);
+  letter-spacing: .11cqh;
+}
+
+.death-choices[data-look="modern"] .death-choices__list {
+  border: var(--border-width-thin) solid var(--death-rim);
+  border-radius: 1cqh;
+  background: var(--death-panel);
+}
+
+.death-choices[data-look="relic"] .death-choices__list {
+  border: .4cqh double var(--death-rim);
+  background: var(--death-panel);
+}
+
+.death-choices[data-look="relic"] button[aria-current="true"] {
+  background: var(--death-picked);
+  color: var(--death-on-paper);
+  text-shadow: none;
+}
+
+.death-choices[data-look="compact"] .death-choices__list {
+  padding: 0;
+  background: var(--death-panel);
+}
+
+.death-choices[data-look="default"] h1 { font-weight: var(--weight-bold); }

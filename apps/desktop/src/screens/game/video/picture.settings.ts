@@ -22,6 +22,7 @@ const sections: SectionDef[] = [
   {
     id: 'picture',
     title: msg('settings-picture:section.picture.title'),
+    bundle: {},
     items: [
       { key: 'extendedRendering', label: msg('settings-picture:extended-rendering.label'), description: msg('settings-picture:extended-rendering.description'), keywords: 'widescreen wide tall ultrawide extended aspect ratio ppu resolution vanilla' },
       { key: 'linearWorldTilemap', label: msg('settings-picture:linear-world-tilemap.label'), description: msg('settings-picture:linear-world-tilemap.description'), hint: msg('settings-picture:linear-world-tilemap.hint'), keywords: 'linear tilemap world bg wrap 21:9 ultrawide memory overworld' },
@@ -30,6 +31,13 @@ const sections: SectionDef[] = [
       { key: 'aspectRatio', label: msg('settings-picture:aspect-ratio.label'), description: msg('settings-picture:aspect-ratio.description'), keywords: 'original widescreen 4:3 16:9 16:10 21:9 32:9 tall 3:4 custom auto detect' },
       { key: 'pictureAlign', label: msg('settings-picture:picture-align.label'), description: msg('settings-picture:picture-align.description'), keywords: 'align alignment position top bottom left right center portrait vertical touch controls', control: { kind: 'choice', options: alignOptions, look: 'select' } },
       { key: 'extendY', label: msg('settings-picture:extend-y.label'), description: msg('settings-picture:extend-y.description'), keywords: 'height resolution vertical 240' },
+    ],
+  },
+  {
+    id: 'offscreen',
+    title: msg('settings-picture:section.offscreen.title'),
+    bundle: {},
+    items: [
       { key: 'widescreenVisualFixes', label: msg('settings-picture:widescreen-visual-fixes.label'), description: msg('settings-picture:widescreen-visual-fixes.description'), keywords: 'visual fixes widescreen tall tiles edges transitions iris link hide' },
       { key: 'widescreenSprites', label: msg('settings-picture:widescreen-sprites.label'), description: msg('settings-picture:widescreen-sprites.description'), hint: msg('settings-picture:widescreen-sprites.hint'), keywords: 'sprites widescreen spawn despawn ranges' },
       { key: 'widescreenPlayArea', label: msg('settings-picture:widescreen-play-area.label'), description: msg('settings-picture:widescreen-play-area.description'), keywords: 'play area hazards spawns room clear widescreen gameplay' },
@@ -41,6 +49,7 @@ const sections: SectionDef[] = [
     title: msg('settings-picture:section.performance.title'),
     items: [
       { key: 'displayPerfInTitle', label: msg('settings-picture:display-perf-in-title.label'), description: msg('settings-picture:display-perf-in-title.description'), keywords: 'fps performance frame rate counter refresh rate hz' },
+      { key: 'performanceLogging', label: msg('settings-picture:performance-log.label'), description: msg('settings-picture:performance-log.description'), keywords: 'fps performance frame drops stutter profile timing slow room coordinates log recording' },
       { key: 'vsync', label: msg('settings-picture:vsync.label'), description: msg('settings-picture:vsync.description'), hint: msg('settings-picture:vsync.hint'), keywords: 'vsync v-sync tearing judder stutter frame pacing refresh rate smooth scrolling 60hz' },
     ],
   },

@@ -27,12 +27,14 @@ const useHdWaterFeed = ({ status, isWanted, canvasKey }: WaterFeedParams): void 
       const parts = waterPartsNow();
       arm(wantsHdWater() && !effectsRest() ? waterRecord(parts, waterFeed.scene) : 'off');
       waterFeed.scene = armed === 'off' ? null : waterSceneNow(live, parts, stillness.matches ? STILL_TIME : time);
+      waterFeed.exit = armed === 'off' ? null : live.exitGround();
     };
     frame = requestAnimationFrame(follow);
     return () => {
       cancelAnimationFrame(frame);
       arm('off');
       waterFeed.scene = null;
+      waterFeed.exit = null;
     };
   }, [status, canvasKey, isWanted]);
 };

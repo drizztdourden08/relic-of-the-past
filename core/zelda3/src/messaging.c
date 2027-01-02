@@ -2,6 +2,7 @@
 #include "gba_alttp.h"
 #include "zelda_rtl.h"
 #include "variables.h"
+#include "snes/ppu.h"
 #include "snes/snes_regs.h"
 #include "dungeon.h"
 #include "hud.h"
@@ -31,8 +32,8 @@ static bool WorldMap_CalculateOamCoordinates(Point16U *pt);
 static void WorldMap_ShiftMarkerForWideView(Point16U *pt) {
   if (GameHook_FluteMapHoldsMapFrame())
     return;
-  pt->x += (uint16)g_oam_wide_budget;
-  pt->y += (uint16)g_oam_tall_budget;
+  pt->x += g_zenv.ppu->extraLeftRight;
+  pt->y += g_zenv.ppu->extraTopBottom;
 }
 
 static const int8 kDungMap_Tab0[15] = {-1, -1, -1, -1, -1, 2, 0, 10, 4, 8, -1, 6, 12, 14, -1};
@@ -944,6 +945,7 @@ void GameOver_ResituateLink() {  // 89f742
 void Module0E_0A_FluteMenu() {  // 8ab730
   if (GameHook_HostBirdMap()) return;  // the choice is made on a map of the host (host_bird_map.c)
   if (GameHook_FlightMap()) return;  // the choice of the other world's map (flight/flight_map.c)
+  if (GameHook_FluidFlight()) return;  // the flight over the land (fluid/fluid_bird.c)
   switch (overworld_map_state) {
   case 0:
     WorldMap_FadeOut();
@@ -2619,7 +2621,7 @@ void RenderText_Draw_Finish() {  // 8eca35
 
 void VWF_RenderSingle(int c) {  // 8ecab8
   if (GameHook_DialogWideGlyph(c)) return;
-  if (c != 0x59)
+  if (c != 0x59 && !FileSelectHost_HidesStartText())
     sound_effect_2 = 12;
   vwf_line_speed_cur = vwf_line_speed;
 

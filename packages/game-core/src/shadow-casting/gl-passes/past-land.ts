@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind data */
 import { LAND_FOLD } from '../../land-end/land-fold';
+import { AIR_CAST } from './air-cast.constants';
 
 const PAST_LAND = `
 const float STARTS_BEFORE = 9.0;
@@ -72,7 +73,7 @@ float pastEdge(vec2 area, vec2 low, vec2 high) {
 }
 
 float inBlur(uvec2 mask, float edge) {
-  bool isPlain = mask.r == 6u && (mask.g == 0u || u_castLight[int(mask.g)].a <= 0.5);
+  bool isPlain = mask.r == 6u && (mask.g == 0u || mask.g == ${AIR_CAST} || u_castLight[int(mask.g)].a <= 0.5);
   return isPlain ? 1.0 - smoothstep(-STARTS_BEFORE - 18.0, -STARTS_BEFORE, edge) : 1.0;
 }
 

@@ -11,6 +11,8 @@
 // screen or a loading frame, and never over the mode 7 plane.
 #include "game_hooks_internal.h"
 #include "other_players.h"
+#include "fluid/fluid_bird_draw.h"
+#include "fluid/smoke.h"
 
 enum { kEntryWords = 2 };  // OAM words per entry
 
@@ -79,10 +81,11 @@ void GameHook_OtherPlayersHandOver(Ppu *ppu) {
          kBefore,
          kAfter,
          kParts };
-  if (!OtherPlayers_IsOpen()) return;
+  const bool is_open = OtherPlayers_IsOpen(), has_smoke = Smoke_IsShown() || BirdDraw_IsShown();
+  if (!is_open && !has_smoke && !g_other_players_in_frame) return;
   OwnPlayer own = OtherPlayers_Own();
   int order[kOtherPlayers_Max];
-  int count = own.drawn && ppu->mode != 7 ? SortPlayers(order) : 0;
+  int count = is_open && own.drawn && ppu->mode != 7 ? SortPlayers(order) : 0;
   OtherLine_Begin();
   OtherPalette_FrameBegin();
   const int at[kParts] = {0, own.slot * kEntryWords, (own.slot + kPose_Entries) * kEntryWords};
@@ -96,6 +99,8 @@ void GameHook_OtherPlayersHandOver(Ppu *ppu) {
     }
     OtherLine_Range(at[part], from, OtherLine_Count());
   }
+  Smoke_HandOver(ppu);
+  BirdDraw_HandOver(ppu);
 }
 
 static bool ValidPlayer(int player) {

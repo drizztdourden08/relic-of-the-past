@@ -47,6 +47,7 @@ const fillFlagsOf = (snapshot: RandomizerOptionsSnapshot, shopSeed = ''): Snapsh
     itemPower: itemPowerFromSnapshot(snapshot),
     dungeonItems: dungeonItemSettingFromSnapshot(snapshot),
     accessibility: accessibilityFromSnapshot(snapshot),
+    kakarikoPainting: snapshot.values['kakariko_painting'] === true,
     fourSwordPalace: fourSwordPalaceOf(snapshot.values),
     dungeonKeys: dungeonKeysOf(snapshot.values),
     bossSpots: bossSpotsOf(snapshot.values),

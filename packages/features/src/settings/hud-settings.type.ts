@@ -46,6 +46,7 @@ interface HudSettings extends MinimapSettings {
   worldMapClouds: boolean;
   worldMapPins: WorldMapPin[];
   mapMemory: boolean;
+  glowingFileFairy: boolean;
   fileSelectLook: FileSelectLook;
   nameKeyboard: NameKeyboardKind;
   titleScreen: 'original' | 'reimagined';

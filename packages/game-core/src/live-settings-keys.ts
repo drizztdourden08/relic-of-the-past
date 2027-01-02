@@ -1,11 +1,13 @@
 /* @layer bridge-wasm @kind data */
-import { CUT_CONTENT_KEYS, GBA_STORES, ORIGINAL_QUIRK_KEYS, ORIGINAL_QUIRKS_MASTER } from '@rotp/features';
+import { CUT_CONTENT_KEYS, FLUID_WORLD_MASTER, FLUID_WORLD_PARTS, GBA_STORES, ORIGINAL_QUIRK_KEYS, ORIGINAL_QUIRKS_MASTER } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 import { ONLINE_NOTICE_SETTING_KEYS } from './archipelago/online-notice-settings';
 
 const LIVE_SETTING_KEYS = [
   'turnWhileDashing',
   'allowDiving',
+  'quickFloorSwitches',
+  'smoothShutters',
   'wallmastersStayDefeated',
   'groveGames',
   'walkSpeed',
@@ -37,6 +39,7 @@ const LIVE_SETTING_KEYS = [
   'offscreenAI',
   'widescreenSprites',
   'widescreenVisualFixes',
+  'environmentSpriteToggles',
   'bugFixToggles',
   'autoSkipDialog',
   'prefillFileName',
@@ -82,6 +85,7 @@ const LIVE_SETTING_KEYS = [
   'dialogTextureDensity',
   'dialogTextureScatter',
   'dialogGroundColor',
+  'glowingFileFairy',
   'fileSelectLook',
   'nameKeyboard',
   'titleScreen',
@@ -109,6 +113,7 @@ const LIVE_SETTING_KEYS = [
   'ambientVolume',
   'ambientMuted',
   'displayPerfInTitle',
+  'performanceLogging',
   'enhancedSaveSlotShortcut',
   'saveHoldDuration',
   'functionMappings',
@@ -118,6 +123,7 @@ const LIVE_SETTING_KEYS = [
   'inputWhileUnfocused',
   'oppositeDirections',
   'overworldEdgeEffect',
+  'enemyBurn',
   'postProcessingShadows',
   'hdWeather',
   'rainShowers',
@@ -187,6 +193,8 @@ const LIVE_SETTING_KEYS = [
   ...CUT_CONTENT_KEYS,
   ORIGINAL_QUIRKS_MASTER,
   ...ORIGINAL_QUIRK_KEYS,
+  FLUID_WORLD_MASTER,
+  ...FLUID_WORLD_PARTS,
   ...ONLINE_NOTICE_SETTING_KEYS,
 ] as const satisfies readonly (keyof GameSettings)[];
 

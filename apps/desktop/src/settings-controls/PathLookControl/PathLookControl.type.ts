@@ -11,7 +11,6 @@ interface PathLookControlProps {
 interface PathPreviewProps {
   look: PathLook;
   settings: GameSettings;
-  isActive: boolean;
 }
 
 export type { PathLookControlProps, PathPreviewProps };

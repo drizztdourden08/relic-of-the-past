@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { airWays } from '../../air-ways';
 import { lightSwitches } from '../../light-switches';
+import { DEGREES } from './renderer.constants';
 import { irisShare } from './iris-share';
 import { swayShare } from './sway-share';
 import { wetInputs } from '../../hd-weather/door-passes';
@@ -32,6 +33,7 @@ const layerTextures = ({ picture, mask, layers: { casts, tints, live, paint, rel
 
 const pictureInputs = (renderer: Renderer, frame: LightFrame, part: ShownPlace, { sun, mood, hasGround, hasSky, flash }: PictureLight) => {
   const { slot, scene, place, isGone } = part, { view, time, strength } = frame;
+  const angle = (mood.sun.rayDirection ?? mood.sun.direction) * DEGREES;
   const { colors } = mood, air = airOf(mood), beside = besideInputs(frame), wet = wetInputs(time), { crown, sky, more } = airWays.at(time);
   return {
     textures: layerTextures(renderer, slot),
@@ -43,7 +45,7 @@ const pictureInputs = (renderer: Renderer, frame: LightFrame, part: ShownPlace, 
       u_from: frame.pictureBox ?? [0, 0, view.width, view.height],
       u_drawn: drawnOf(frame),
       u_view: [place.left, place.top], u_home: place.home, u_frame: [view.width, view.height], u_size: [scene.width, scene.height],
-      u_sun: sun.vector, u_sunColor: colorOf(mood.sun.color, mood.sun.strength), u_shadeColor: colorOf(colors.shade, colors.shadeStrength),
+      u_rayWay: [-Math.sin(angle), Math.cos(angle)], u_sun: sun.vector, u_sunColor: colorOf(mood.sun.color, mood.sun.strength), u_shadeColor: colorOf(colors.shade, colors.shadeStrength),
       u_grade: [colors.saturation, colors.contrast, colors.exposure, colors.vignette],
       u_air: [air.shafts, air.clouds, air.depth, beside.isDrawn], u_circle: beside.circle, u_more: [mood.lamps, air.sparkle, air.bloom, air.dust],
     },

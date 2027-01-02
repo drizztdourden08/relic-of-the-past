@@ -1,12 +1,12 @@
 /* @layer bridge-wasm @kind logic */
 import type { RoomLight } from '@rotp/game-data';
-import { lightSwitches } from '../../light-switches';
-import { withoutFire } from '../../real-fire';
+import { withoutFire } from '../../real-fire/clean-tiles';
 import type { AreaTiles } from '../area-tiles';
 import { emptyDraft, faceSteps, groundHeights, packScene, withSlopes } from '../height-scene';
 import type { BaseStep, GroundBase } from '../height-scene';
 import { addedLamps } from './added-lamps';
 import { addedPicture } from './added-picture';
+import { doorFloorEdges } from './door-floor-edges';
 import { doorPixels } from './door-pixels';
 import { floorUnder } from './floor-under';
 import { fireGlow } from './fire-glow';
@@ -58,7 +58,9 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   keepDoorways(draft.sky, lights);
   for (const pixel of surround) draft.sky[pixel] = ROOF_MARK;
   draft.leaves.set(roomOpenness(levels.isWall));
-  const colorAt = roomColorAt(tiles), pixelsOf = (light: RoomLight): GlassPixel[] => [...glassPixels(light, colorAt), ...doorPixels(light, colorAt)];
+  const colorAt = roomColorAt(tiles), edges = doorFloorEdges(lights, colorAt);
+  const floorAt = (x: number, y: number) => edges.get(y * ROOM_SIDE + x) ?? colorAt(x, y);
+  const pixelsOf = (light: RoomLight): GlassPixel[] => [...glassPixels(light, colorAt), ...doorPixels(light, floorAt)];
   const isFire = ({ kind }: RoomLight): boolean => kind === 'hearth', panes = lights.filter((light) => !isFire(light));
   const floor = floorUnder(tiles, shown, levels.isStanding);
   const figures = findFigures(tiles, shown.words, levels.isStanding);
@@ -66,11 +68,11 @@ const packStep = (work: RoomWork, levels: RoomLevels, base: GroundBase): RoomSte
   markFigures(draft.feet, figures);
   const shade = overhangShade(levels);
   markOverhangs(draft.water, shade, draft.feet);
-  markFires(draft.glow, fireGlow(lights.filter(isFire), pixelsOf));
-  const lamps = [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...forgeLamps(lights, kinds), ...addedLamps(added, kinds)];
+  markFires(draft.glow, fireGlow(lights.filter(isFire), pixelsOf, work.realFire));
+  const lamps = [...flameLamps(shown.words, kinds), ...roomLamps(lights, kinds), ...forgeLamps(lights, kinds, work.realFire), ...addedLamps(added, kinds)];
   const reaching = lampsOverLedges(lamps, levels), gain = reachGain(lamps, reaching, levels);
   const packed = packScene(draft, underWalks(shapeFigures(openLedges(base), levels, figures), levels), reaching), lift = floorLift(shade, levels) / (1 + LEDGE_LAMP.dims * gain);
-  return { scene: { ...packed, lift, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, floor: [...floor, ...darkOpenings(levels, lights, colorAt)], posts: lights.filter(({ kind }) => kind === 'door').flatMap((door) => longerPosts(door, colorAt)) }) }, base };
+  return { scene: { ...packed, lift, windows: roomWindows(lights, levels, pixelsOf), glass: roomGlass(panes.flatMap(pixelsOf)), added: addedPicture(work, { surround, edges, floor: [...floor, ...darkOpenings(levels, lights, colorAt)], posts: lights.filter(({ kind }) => kind === 'door').flatMap((door) => longerPosts(door, colorAt, work.correctsSprites)) }) }, base };
 };
 
 const faceStep = (work: RoomWork, levels: RoomLevels, { plain, step }: { plain: GroundBase; step: BaseStep }): RoomStep => () => {
@@ -103,7 +105,7 @@ const levelStep = (work: RoomWork, known: GroundBase | null): RoomStep => () => 
 };
 
 const roomSceneInSteps = (tiles: AreaTiles, sources: RoomSources, known: GroundBase | null): RoomStep => () => {
-  const clean = lightSwitches.realFire ? withoutFire(tiles) : tiles;
+  const clean = sources.realFire && !sources.lights.some(({ kind }) => kind === 'furnace') ? withoutFire(tiles) : tiles;
   return levelStep({ tiles: clean, shown: shownTiles(clean), ...sources }, known);
 };
 

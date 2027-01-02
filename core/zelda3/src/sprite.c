@@ -19,6 +19,7 @@
 #include "game_hooks.h"
 #include "handheld/world.h"
 #include "mods/mod_answers.h"
+#include "enemies/enemy_burn.h"
 
 // True once a sprite is confirmed to sit in the wide/tall extra band (Sprite_PrepOamCoordOrDoubleRet)
 // and the idle-AI mode is selected: the sprite keeps running its handler (moves, animates, draws) but
@@ -754,7 +755,11 @@ void SpriteDeath_MainEx(int k, bool second_entry) {
   oam_ext_cur_ptr += 4;
   uint8 bak = sprite_flags2[k];
   sprite_flags2[k] -= 4;
-  SpriteActive_Main(k);
+  // The electric barrier, dispatched again by SpriteDeath_Func4, has its own appearance.
+  if (sprite_type[k] == 0x40 || sprite_type[k] == 0x1b || sprite_type[k] == 0xc)
+    SpriteActive_Main(k);
+  else
+    EnemyBurn_DrawBody(k, SpriteActive_Main);
   sprite_flags2[k] = bak;
 }
 
@@ -1229,7 +1234,7 @@ void Sprite_ExecuteSingle(int k) {  // 8684e2
   if (GbaAlttp_RiddleCatch(k))
     return;
   GameHook_SpriteStaysOut(k);
-  if (GameHook_GuestRests(k))
+  if (GameHook_GuestRests(k) || GameHook_FluidWaits(k))
     return;
   uint8 st = sprite_state[k];
   if (st != 0)
@@ -3283,12 +3288,11 @@ void Sprite_CorrectOamEntries(int k, int n, uint8 islarge) {  // 86febc
     }
     if (!Tall_Active()) {
       if ((uint16)(y + 0x10 - BG2VOFS_copy2) >= 0x100)
-        oam->y = 0xf0;
+        OamHide(oam);
     } else {
       // Same representable window OamSetY uses for a tall view, instead of hiding past the stock 256 rows.
       if (!OamTallYVisible((int16)(uint16)(y - BG2VOFS_copy2))) {
-        oam->y = 0xf0;
-        g_oam_y_high[oam - oam_buf] = kOamY_Stock;
+        OamHide(oam);
       }
     }
   } while (oam++, extp++, --n >= 0);

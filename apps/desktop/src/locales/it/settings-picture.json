@@ -1,4 +1,9 @@
 {
+  "performance-log.label": "Registra prestazioni",
+  "performance-log.description": "Registra i tempi dei fotogrammi, i rallentamenti e la posizione di Link durante il gioco. I registri più vecchi vengono sostituiti automaticamente.",
+  "performance-log.open": "Apri registri delle prestazioni",
+  "performance-log.open-error": "Impossibile aprire la cartella dei registri.",
+  "section.offscreen.title": "Oltre lo schermo originale",
   "option.offscreen-options.idle.label": "Inattivi",
   "option.offscreen-options.idle.hint": "I nemici nella larghezza extra camminano e si animano normalmente, ma non inseguono, non sparano e non ti feriscono finché non raggiungono lo schermo 4:3 originale. Puoi comunque colpirli.",
   "option.offscreen-options.vanilla.label": "Comportamento normale",

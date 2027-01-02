@@ -3,6 +3,7 @@
 #include "ancilla.h"
 #include "variables.h"
 #include "overworld.h"
+#include "game_hooks.h"
 #include "handheld/tower_stairs.h"
 #include "handheld/world.h"
 
@@ -251,7 +252,7 @@ void TileDetection_Execute(uint16 x, uint16 y, uint16 bits) {  // 87d9d8
       tile = 0;
     link_tile_below = tile;
   } else {
-    tile = Overworld_GetTileAttributeAtLocation(x, y);
+    tile = GameHook_FluidTile(x, y, Overworld_GetTileAttributeAtLocation(x, y));
   }
   TileDetect_ExecuteInner(tile, offs, bits, player_is_indoors);
 }

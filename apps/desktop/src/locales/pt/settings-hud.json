@@ -227,5 +227,7 @@
   "minimap-turns.label": "O minimapa gira com Link",
   "minimap-turns.description": "Em cima fica a direção para onde Link olha. Desligado, o norte fica em cima.",
   "hud-button-size.label": "Tamanho dos botões",
-  "hud-button-size.description": "O tamanho dos botões com seus itens."
+  "hud-button-size.description": "O tamanho dos botões com seus itens.",
+  "glowing-fairy.label": "Cursor de fada brilhante",
+  "glowing-fairy.description": "Um orbe alado e brilhante no menu de saves melhorado. Desativado, usa a fada do jogo."
 }

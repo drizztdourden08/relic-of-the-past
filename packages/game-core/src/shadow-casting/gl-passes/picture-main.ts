@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind data */
+import { AIR_CAST } from './air-cast.constants';
 import { PAST_LAND } from './past-land';
 
 const PICTURE_MAIN = `
@@ -16,6 +17,26 @@ vec3 artAt(vec2 frame) {
   float share = max(1.0, u_zoom * u_from.z / texels.x);
   vec2 between = clamp((fract(at) - 0.5) * share + 0.5, 0.0, 1.0);
   return texture(u_picture, (floor(at) + 0.5 + between) / texels).rgb;
+}
+
+// The light and contact shadow change at native pixel boundaries. Keep the
+// filtered picture on its own side where foliage meets the ground underneath.
+vec3 groundArtAt(vec2 frame) {
+  vec2 area = frame + u_view;
+  ivec2 cell = ivec2(floor(area));
+  int side = fract(area.y) < 0.5 ? -1 : 1;
+  ivec2 next = cell + ivec2(0, side);
+  vec2 density = vec2(textureSize(u_picture, 0)) / u_from.zw;
+  float share = max(1.0, u_zoom / density.x);
+  float toEdge = 0.5 - abs(fract(area.y) - 0.5);
+  if (density.y >= 1.0 && toEdge < 0.5 / (density.y * share) && next.y >= 0 && next.y < int(u_size.y)) {
+    bool leafy = texelFetch(u_marks, cell, 0).r > 0.5;
+    if (leafy != (texelFetch(u_marks, next, 0).r > 0.5)) {
+      float inset = 0.5 / density.y;
+      frame.y = floor(area.y) - u_view.y + clamp(fract(area.y), inset, 1.0 - inset);
+    }
+  }
+  return artAt(frame);
 }
 
 float paleAround(vec2 frame, float own) {
@@ -78,8 +99,8 @@ vec3 graded(vec3 color, vec2 frame) {
 }
 
 float shafts(vec2 area, vec2 frame) {
-  vec2 way = normalize(u_sun.xy);
-  float across = dot(area + u_home, vec2(-way.y, way.x));
+  if (u_air.x <= 0.0) return 0.0;
+  float across = dot(area + u_home - vec2(2048.0), u_rayWay) + 6.0 * sin(u_time * 0.09);
   float beam = noise(vec2(across / 34.0, u_time * 0.04)) * 0.7 + noise(vec2(across / 13.0 + 4.0, u_time * 0.07)) * 0.3;
   float fall = clamp(1.0 - dot(frame / u_frame, vec2(0.55, 0.85)), 0.0, 1.0);
   return smoothstep(0.42, 0.95, beam) * fall * fall * u_air.x;
@@ -106,7 +127,7 @@ void main() {
   uvec2 mask = texelFetch(u_mask, ivec2(clamp(frame, vec2(0.0), u_frame - 1.0)), 0).rg;
   vec3 art = artAt(frame);
   vec2 area = frame + u_view, wet = u_doors.x > 0.5 && (mask.r == 1u || mask.r == 2u || mask.r == 6u) ? frame : vec2(-1.0);
-  bool isHud = mask.r == 4u;
+  bool isHud = mask.r == 4u, isAir = mask.r == 6u && mask.g == ${AIR_CAST};
   bool isGone = u_isGone > 0.5;
   vec2 low = isGone ? vec2(0.0) : max(vec2(0.0), u_drawn.xy + u_view), high = isGone ? u_size : min(u_size, u_drawn.zw + u_view);
   if (isHud) { o_color = vec4(IS_SMALL ? vec3(0.0) : art, IS_SMALL ? 0.0 : 1.0); return; }
@@ -114,7 +135,10 @@ void main() {
   bool isOutside = max(past.x, past.y) > 0.0 && mask.r != 6u;
   bool isOthers = isOutside && !isGone && mask.r != 5u && all(greaterThanEqual(frame, u_drawn.xy)) && all(lessThan(frame, u_drawn.zw));
   bool isBeyond = isOutside && !isOthers;
-  if (!isOutside && !isGone && mask.r != 6u) art = artAt(clamp(frame, low - u_view + 0.5, high - u_view - 0.5));
+  if (!isOutside && !isGone && mask.r != 6u) {
+    vec2 inside = clamp(frame, low - u_view + 0.5, high - u_view - 0.5);
+    art = mask.r <= 2u ? groundArtAt(inside) : artAt(inside);
+  }
   float solid = u_gap > 0.0 ? (isBeyond ? gapShare(area, past) : 0.0) : 1.0;
   if (solid <= 0.0) discard;
   float edge = isBeyond ? max(past.x, past.y) : isGone || isOthers ? -1e3 : pastEdge(area, low, high);
@@ -140,7 +164,8 @@ void main() {
     color = art * art * u_shadeColor;
   } else {
     Spot spot;
-    if (mask.r == 6u && mask.g > 0u && paint.a < 0.5) spot = castSpot(area, frame, int(mask.g));
+    if (isAir) spot = airSpot(area, frame);
+    else if (mask.r == 6u && mask.g > 0u && paint.a < 0.5) spot = castSpot(area, frame, int(mask.g));
     else if (isOthers) spot = openSpot(area, frame);
     else spot = groundSpot(clamp(area, low + 0.5, high - 0.5), v_at);
     if (isBeyond) spot = withoutLamps(spot);
@@ -156,7 +181,7 @@ void main() {
     }
     color = shine(art, spot, area, frame) * (1.0 - UNDER_FEET * spot.feet);
     if (isWet(mask.r) && spot.water < 0.5 && paint.a < 0.5) color = wetGround(color, max(vec3(0.0), g_light - spot.lamps * u_more.x), area, frame);
-    if (mask.r == 6u && mask.g > 0u && paint.a < 0.5 && u_castLight[int(mask.g)].a > 0.5) color = art * art;
+    if (!isAir && mask.r == 6u && mask.g > 0u && paint.a < 0.5 && u_castLight[int(mask.g)].a > 0.5) color = art * art;
     if (paint.a > 0.0) color += glitter(texture(u_relief, wet / u_frame).a);
   }
   if (mask.r != 5u) color += u_sunColor * shafts(v_at + u_view, v_at) * max(0.0, 1.0 - topOf(color));

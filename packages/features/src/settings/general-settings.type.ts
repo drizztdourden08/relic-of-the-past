@@ -4,6 +4,7 @@ interface GeneralSettings {
   autoSaveIntervalSeconds: number;
   autoSaveMaxEntries: number;
   saveOnQuit: boolean;
+  performanceLogging: boolean;
   displayPerfInTitle: boolean;
   vsync: boolean;
   turboEnabled: boolean;

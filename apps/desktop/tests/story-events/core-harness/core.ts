@@ -33,6 +33,10 @@ class Core {
     return this.raw.ccall(name, 'number', args.map(() => 'number'), args);
   }
 
+  onFluidLeaving(leaving: (place: number) => void): void {
+    Object.assign(this.raw, { fluidHost: { leaving, arrived: () => undefined, forget: () => undefined } });
+  }
+
   get8(addr: number): number { return required(this.raw.HEAPU8[this.ram + addr], `WRAM byte ${addr}`); }
   heap(ptr: number, length: number): Uint8Array { return this.raw.HEAPU8.subarray(ptr, ptr + length); }
   set8(addr: number, value: number): void { this.raw.HEAPU8[this.ram + addr] = value & 0xff; }
@@ -54,9 +58,13 @@ class Core {
   }
 
   loadFixtureFile(path: string): void {
-    this.raw.FS.writeFile('/saves/save0.sav', readFileSync(path));
-    this.call('WasmLoadState', 0);
+    this.loadStateBytes(readFileSync(path));
     this.frames(2);
+  }
+
+  loadStateBytes(state: Uint8Array): void {
+    this.raw.FS.writeFile('/saves/save0.sav', state);
+    this.call('WasmLoadState', 0);
   }
 
   saveStateBytes(slot: number): Uint8Array {

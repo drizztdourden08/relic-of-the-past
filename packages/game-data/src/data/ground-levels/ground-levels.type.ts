@@ -22,6 +22,16 @@ interface GroundLevelFile {
   changed: Record<string, GroundLevelEntry | undefined>;
 }
 
+interface BorderCells {
+  open?: readonly number[];
+  cliff?: readonly number[];
+}
+
+interface BorderCellFile {
+  version: number;
+  areas: Record<string, BorderCells | undefined>;
+}
+
 interface RoomGroundLevels {
   upper: GroundLevels<RoomGroundCell>;
   lower: GroundLevels<RoomGroundCell> | null;
@@ -38,5 +48,5 @@ interface RoomGroundFile {
 }
 
 export type {
-  GroundCell, GroundLevelEntry, GroundLevelFile, GroundLevels, RoomGroundCell, RoomGroundFile, RoomGroundLevels,
+  BorderCellFile, GroundCell, GroundLevelEntry, GroundLevelFile, GroundLevels, RoomGroundCell, RoomGroundFile, RoomGroundLevels,
 };

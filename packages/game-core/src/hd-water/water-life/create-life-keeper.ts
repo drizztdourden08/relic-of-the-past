@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind logic */
+import { footDrops } from '../../hd-weather/puddles/foot-drops';
+import { NO_DROPS } from '../../hd-weather/puddles/puddles.constants';
 import { blueCasts } from './blue-casts';
 import { bodiesOf } from './bodies-of';
 import { followBody } from './follow-body';
@@ -9,11 +11,26 @@ import { isNewSplash } from './is-new-splash';
 import { lifeLists } from './life-lists';
 import { crownSplash, CROWNS, runOff } from './splashes';
 import { pushesOf } from './pushes-of';
+import { roomWetTile } from './room-wet-tile';
 import { stampBody } from './stamp-body';
 import { stripSplashes } from './strip-splashes';
 import { wakesOf } from './wakes-of';
-import { PARTS, PUSH_LIMIT } from './water-life.constants';
+import { LINK, PARTS, PUSH_LIMIT } from './water-life.constants';
 import type { Body, BodyPast, LifeFrame, LifeKeeper, Push, Splash, StampLayer } from './water-life.type';
+
+const wadeOnFloor = (frame: LifeFrame, bodies: readonly Body[]): Body | undefined => {
+  const link = bodies.find(({ cast }) => cast.kind === LINK);
+  if (roomWetTile(frame, bodies) && link) Object.assign(link, { isAtWater: false, depth: 'dry', sunk: 0 } satisfies Partial<Body>);
+  return link;
+};
+
+const dropsAt = ({ shown, places }: LifeFrame, link: Body | undefined): readonly number[] =>
+  (shown.hasSplashes && link && places.some(({ isRoom }) => isRoom) ? footDrops(link.x, link.foot - 1) : NO_DROPS);
+
+const stampMoved = (stamps: StampLayer, { shown, time }: LifeFrame, { body, past }: Pick<Followed, 'past'> & { body: Body }): void => {
+  if (shown.hasWake && body.isAtWater && !body.isFlat && !body.isWhirl) stampBody(stamps, body, past, time);
+  if (shown.hasSplashes && !body.isWhirl) runOff(stamps, body, time - past.roseAt);
+};
 
 const createLifeKeeper = (): LifeKeeper => {
   const pasts = new Map<string, BodyPast>(), froth = createFroth();
@@ -37,19 +54,17 @@ const createLifeKeeper = (): LifeKeeper => {
 
   return {
     follow: (frame) => {
-      const { width, height, time, shown } = frame, bodies = bodiesOf(frame, blueCasts(frame));
+      const { width, height, shown } = frame, bodies = bodiesOf(frame, blueCasts(frame));
+      const drops = dropsAt(frame, wadeOnFloor(frame, bodies));
       const stamps: StampLayer = { data: new Uint8Array(width * height), width, height };
       stripSplashes(frame, bodies, stamps);
       const moved = bodies.map((body) => follow(frame, body));
-      for (const { body, past } of moved) {
-        if (shown.hasWake && body.isAtWater && !body.isFlat && !body.isWhirl) stampBody(stamps, body, past, time);
-        if (shown.hasSplashes && !body.isWhirl) runOff(stamps, body, time - past.roseAt);
-      }
+      for (const one of moved) stampMoved(stamps, frame, one);
       const landed = froth.follow(frame, stamps);
       stampSplashes(stamps, frame);
       const list = new Float32Array(PUSH_LIMIT * PARTS);
       list.set([...moved.flatMap(({ pushes }) => pushes), ...landed, ...footPushes(frame)].slice(0, PUSH_LIMIT).flat());
-      return { stamps, ...lifeLists(bodies.filter(({ cast }) => !cast.isHidden), shown), pushes: list, ...wakesOf(shown.hasWake ? moved : [], frame.places) };
+      return { stamps, footDrops: drops, ...lifeLists(bodies.filter(({ cast }) => !cast.isHidden), shown), pushes: list, ...wakesOf(shown.hasWake ? moved : [], frame.places) };
     },
   };
 };

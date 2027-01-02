@@ -18,19 +18,25 @@ import { drawPicture } from './draw-picture';
 import { drawSky } from './draw-sky';
 import { drawTints } from './draw-tints';
 import { drawWindows } from './draw-windows';
+import { followJoined } from './joined-slot';
 import type { Renderer } from './renderer-state.type';
-import type { LightFrame, ShownPlace } from './renderer.type';
+import type { LightFrame, ShownPlace, SunLight } from './renderer.type';
 import { skyLight } from './sky-light';
+
+const bakePlaces = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], sun: SunLight): void => {
+  const isBaked = shown.map(({ slot }) => {
+    bakeLamps(renderer, slot, frame.clock.hour);
+    return bakeSky(renderer, slot, sun, { into: 'light' });
+  });
+  if (!isBaked.includes(true)) bakeAhead(renderer, sun, frame.clock.hour);
+  for (const part of shown) bakeSeam(renderer, part, shown);
+};
 
 const drawOutside = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], mood: ShadowMood): void => {
   const sun = skyLight(mood.sun), inputs = doorInputs(renderer, frame, shown.filter(({ isGone }) => !isGone));
   const hasGround = drawGround(renderer, inputs);
-  const isBaked = shown.map(({ slot }) => {
-    bakeLamps(renderer, slot, frame.clock.hour);
-    return bakeSky(renderer, slot, sun, 'light');
-  });
-  if (!isBaked.includes(true)) bakeAhead(renderer, sun, frame.clock.hour);
-  for (const part of shown) bakeSeam(renderer, part, shown);
+  if (renderer.isJoined) followJoined(renderer, renderer.joined, frame, sun);
+  else bakePlaces(renderer, frame, shown, sun);
   const hasSky = drawSky(renderer, inputs);
   const flash = renderer.doors.sky.map((pass) => pass.flash?.(inputs) ?? null).find((found) => found !== null) ?? null;
   const light = { flat: sun.flat, share: 1, lamp: null };

@@ -23,10 +23,12 @@ interface LitDoorInputs extends DoorInputs {
 }
 
 interface DoorPass {
+  prepareExit?: () => void;
   isNeeded: (inputs: DoorInputs) => boolean;
 }
 
 interface GroundPass {
+  prepareExit?: () => void;
   isNeeded: (inputs: DoorInputs) => boolean;
   draw: (inputs: DoorInputs, targets: { paint: Layer; relief: Layer }) => void;
   dispose: () => void;

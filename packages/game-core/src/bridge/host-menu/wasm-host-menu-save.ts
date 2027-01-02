@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import { voidCall } from '../wasm-call';
+import { numberCall } from '../wasm-call';
 
-const wasmHostMenuSave = (): void => voidCall('WasmHostMenuSave');
+const wasmHostMenuSave = (): boolean => numberCall('WasmHostMenuSave', 0) !== 0;
 
 export { wasmHostMenuSave };

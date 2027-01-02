@@ -1,11 +1,10 @@
 /* @layer renderer-components @kind component */
+import { DialogOrDeathChoices } from './DialogOrDeathChoices';
 import { QuickMenuLayer } from '@app/hud';
 import { ValueBox } from '@app/primitives/ValueBox';
-import { useDialogSettingsStore } from '@app/stores/dialog-settings-store';
 import { useTitleSettingsStore } from '@app/stores/title-settings-store';
 import { TitleView } from '@app/title';
 import { DeliveryQueueIndicator } from '../../DeliveryQueueIndicator';
-import { DialogView } from '../../DialogView';
 import { FileSelectView } from '../../FileSelectView';
 import { GoalCountPicture } from '../../HudLayoutView';
 import { LocationNotification } from '../../LocationNotification';
@@ -17,7 +16,6 @@ import { PauseLayer } from './PauseLayer';
 
 const PictureLayers = ({ width, height, profileId, mainHud, children }: PictureLayersProps) => {
   const hud = useHudRenderable();
-  const enhancedDialogBox = useDialogSettingsStore((s) => s.box) === 'enhanced';
   const reimaginedTitle = useTitleSettingsStore((s) => s.screen) === 'reimagined';
   const showsGoalCount = useShowsGoalCount(hud);
   const slide = useMenuSlide(hud.enhancedHudMode && hud.spriteHudRenderable);
@@ -30,7 +28,7 @@ const PictureLayers = ({ width, height, profileId, mainHud, children }: PictureL
       {showsGoalCount && <GoalCountPicture />}
       {hud.showMainSlot && hud.enhancedRenderable && <QuickMenuLayer />}
       {reimaginedTitle && hud.gameMode === 'title' && <TitleView profileId={profileId} />}
-      {enhancedDialogBox && <DialogView />}
+      <DialogOrDeathChoices gameMode={hud.gameMode} />
       <FileSelectView />
       <LocationNotification height={height} />
       <DeliveryQueueIndicator />

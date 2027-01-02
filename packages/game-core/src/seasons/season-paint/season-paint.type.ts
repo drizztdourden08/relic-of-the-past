@@ -9,6 +9,7 @@ import type { SeasonShares } from '../season-calendar';
 import type { SeasonLand } from '../season-land';
 
 interface SeasonScene {
+  paletteOf?: ((area: number) => Uint16Array | null) | null;
   lands: readonly SeasonLand[];
   shares: SeasonShares;
   isDark: boolean;
@@ -41,4 +42,9 @@ interface SeasonRenderer {
   dispose: () => void;
 }
 
-export type { SeasonGl, SeasonRenderer, SeasonScene };
+interface LandRun {
+  isFirst: boolean;
+  target: { width: number; height: number };
+}
+
+export type { LandRun, SeasonGl, SeasonRenderer, SeasonScene };

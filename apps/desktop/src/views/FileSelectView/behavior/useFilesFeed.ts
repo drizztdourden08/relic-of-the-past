@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind hook */
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { createFilePictures, createFilesReader, isFileSelect } from '@app/file-select';
 import { useFedCoreStore } from '@app/stores/fed-core-store';
 import { useFileSelectStore } from '@app/stores/file-select-store';
@@ -13,7 +13,7 @@ const useFilesFeed = (isHosted: boolean): void => {
   const isLoading = module === LOADING_MODULE;
   const [pictures] = useState(createFilePictures);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen) return undefined;
     const read = createFilesReader(pictures, () => useFileSelectStore.getState().language);
     let raf = 0;
@@ -22,7 +22,7 @@ const useFilesFeed = (isHosted: boolean): void => {
       const view = read();
       if (view && view !== useFileSelectStore.getState().view) useFileSelectStore.getState().show(view);
     };
-    raf = requestAnimationFrame(tick);
+    tick();
     return () => cancelAnimationFrame(raf);
   }, [isOpen, pictures]);
 

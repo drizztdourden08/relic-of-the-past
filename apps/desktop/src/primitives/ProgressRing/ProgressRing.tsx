@@ -4,7 +4,7 @@ import type { ProgressRingProps } from './ProgressRing.type';
 import './ProgressRing.css';
 
 const ProgressRing = (props: ProgressRingProps) => {
-  const { size, progress, className, style } = props;
+  const { size, progress, className, style, durationMs } = props;
   const mid = size / 2;
   const radius = size * RING_RADIUS_RATIO;
   const circumference = 2 * Math.PI * radius;
@@ -12,7 +12,7 @@ const ProgressRing = (props: ProgressRingProps) => {
 
   return (
     <svg
-      className={['rotp-hold-arc', className].filter(Boolean).join(' ')}
+      className={['rotp-hold-arc', durationMs && 'rotp-hold-arc--timed', className].filter(Boolean).join(' ')}
       style={{ ...style, width: size, height: size }}
       viewBox={`0 0 ${size} ${size}`}
       aria-hidden
@@ -23,7 +23,9 @@ const ProgressRing = (props: ProgressRingProps) => {
         cx={mid}
         cy={mid}
         r={radius}
-        strokeDasharray={`${filled} ${circumference}`}
+        pathLength={durationMs ? 1 : undefined}
+        style={durationMs ? { animationDuration: `${durationMs}ms` } : undefined}
+        strokeDasharray={durationMs ? '1' : `${filled} ${circumference}`}
         transform={`rotate(-90 ${mid} ${mid})`}
       />
     </svg>

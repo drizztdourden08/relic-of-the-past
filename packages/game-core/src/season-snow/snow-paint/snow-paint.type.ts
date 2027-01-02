@@ -14,6 +14,7 @@ interface ShownCover {
 }
 
 interface SnowScene {
+  paletteOf?: ((area: number) => Uint16Array | null) | null;
   covers: readonly ShownCover[];
   cover: CoverKind;
   amount: number;
@@ -53,4 +54,10 @@ interface SnowRenderer {
   dispose: () => void;
 }
 
-export type { LandTextures, ShownCover, SnowGl, SnowRenderer, SnowScene, Tone };
+interface CoverRun {
+  depth: Layer;
+  isFirst: boolean;
+  scissor?: readonly [x: number, y: number, width: number, height: number];
+}
+
+export type { CoverRun, LandTextures, ShownCover, SnowGl, SnowRenderer, SnowScene, Tone };

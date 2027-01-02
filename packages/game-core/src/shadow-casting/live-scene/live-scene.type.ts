@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { LandOrder } from '../../land-builder';
 import type { FireAir, FireSpot } from '../../real-fire';
 import type { AddedLamp } from '@rotp/game-data';
 import type { ClockSetting, ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
@@ -8,7 +9,8 @@ import type { FlameNow, FlameWish } from '../flame-sway';
 import type { BladeNow, BladeWish } from '../../sword-glow';
 import type { GroundBase, LightScene, SceneLamp } from '../height-scene';
 import type { MixedLights } from '../moving-lights';
-import type { ShadowRenderer, WaterOver } from '../renderer';
+import type { Rect } from '../joined-land';
+import type { LightFrame, ShadowRenderer, WaterOver } from '../renderer';
 import type { RoomStep } from '../room-scene';
 
 interface LiveView {
@@ -58,6 +60,7 @@ interface PastRoom {
 }
 
 interface LiveRoom {
+  leave: () => void;
   draw: (frame: LiveFrame, room: CoreRoom, hour: number) => boolean;
   rest: () => void;
 }
@@ -81,6 +84,7 @@ interface RoomState {
   lampMark: number;
   hasLamps: boolean;
   hasFire: boolean;
+  doorPosts: boolean;
   base: GroundBase | null;
   coming: RoomStep | null;
   isDark: boolean;
@@ -88,6 +92,32 @@ interface RoomState {
   flames: number;
   strength: number;
   lastTime: number;
+}
+
+interface LiveOutside {
+  lookAhead: (frame: LiveFrame) => void;
+  clear: () => void;
+  drop: () => void;
+  isEmpty: () => boolean;
+  isThere: (core: CoreLightFrame) => boolean;
+  places: (frame: LiveFrame) => ReturnType<JoinedPlaces['frame']>;
+  follow: (frame: LiveFrame, isWanted: boolean) => boolean;
+}
+
+interface AskedLands {
+  has: (area: number) => boolean;
+  hasRoom: () => boolean;
+  ask: (order: LandOrder) => void;
+  clear: () => void;
+  built: (isAnew: (area: number) => boolean) => readonly LivePlace[];
+}
+
+interface KnownPlaces {
+  take: (place: LivePlace) => void;
+  look: (project: ShadowCastingProject, core: CoreLightFrame, beside: readonly number[]) => void;
+  get: (area: number) => LivePlace | undefined;
+  keep: (wanted: readonly number[]) => void;
+  drop: () => void;
 }
 
 interface LiveScene {
@@ -106,11 +136,13 @@ interface LiveState {
 }
 
 interface LivePlace {
+  beside?: number;
   area: number;
   project: ShadowCastingProject;
   scene: LightScene;
   words: Uint16Array;
   pictures: Uint16Array;
+  aboveWater?: Uint8Array;
   isFlat?: boolean;
 }
 
@@ -137,6 +169,23 @@ interface LivePlaces {
   clear: () => void;
 }
 
+interface JoinedState {
+  project: ShadowCastingProject | null;
+  window: Rect | null;
+  wished: Rect | null;
+  scene: LightScene | null;
+  laid: readonly LivePlace[];
+  area: number;
+}
+
+interface JoinedPlaces {
+  isThere: () => boolean;
+  follow: (project: ShadowCastingProject, core: CoreLightFrame, view: LiveView, exit: LivePlace | null) => void;
+  frame: (frame: LiveFrame) => LightFrame['places'];
+  clear: () => void;
+  drop: () => void;
+}
+
 interface RoomParts {
   room: CoreRoom;
   hour: number;
@@ -146,7 +195,7 @@ interface RoomParts {
 
 interface OutsideParts {
   state: LiveState;
-  places: readonly LivePlace[];
+  places: LightFrame['places'];
   air: FireAir;
   mixed: MixedLights;
   drift: ReturnType<AirDrift>;
@@ -155,6 +204,6 @@ interface OutsideParts {
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 export type {
-  AirDrift, Arrival, FreshTiles, LitWhere, LiveAsk, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveScene, LiveState,
+  AirDrift, Arrival, AskedLands, FreshTiles, JoinedPlaces, JoinedState, LitWhere, LiveAsk, LiveFrame, LivePlace, LivePlaces, LiveRoom, LiveOutside, LiveScene, KnownPlaces, LiveState, LiveView,
   OutsideParts, PlaceShelf, RoomParts, RoomState, ShadowRenderer, Story, SwordFrame,
 };

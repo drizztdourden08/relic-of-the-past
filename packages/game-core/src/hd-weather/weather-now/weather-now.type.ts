@@ -41,6 +41,8 @@ interface WeatherState {
 }
 
 interface WeatherParts {
+  canopy: boolean;
+  mist: boolean;
   showers: boolean;
   wetGround: boolean;
   lightning: boolean;
@@ -63,6 +65,11 @@ interface NextFrame {
   cold: number;
   air: Air;
   flame: FlameNow;
+}
+
+interface LayerStep {
+  passed: number;
+  wanted?: number | undefined;
 }
 
 interface FrameMark {
@@ -89,4 +96,4 @@ interface WeatherNow {
 
 type WeatherWish = Omit<NextFrame, 'time'>;
 
-export type { FrameMark, NextFrame, SkyWish, WeatherNow, WeatherParts, WeatherState, WeatherWish };
+export type { FrameMark, LayerStep, NextFrame, SkyWish, WeatherNow, WeatherParts, WeatherState, WeatherWish };

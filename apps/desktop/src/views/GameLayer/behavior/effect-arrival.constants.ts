@@ -4,10 +4,12 @@ import type { Message } from '@drizztdourden08/brock-core/i18n';
 import type { EffectName } from './useCanvasOverlayLoop.type';
 
 const EFFECT_WORDS: Readonly<Record<EffectName, string>> = {
-  ground: 'Ground', seasons: 'Seasons', snow: 'Snow', light: 'Light and shadows', water: 'Water', weather: 'Weather',
+  ground: 'Ground', holes: 'Holes', cover: 'Transitions', seasons: 'Seasons', snow: 'Snow', light: 'Light and shadows', water: 'Water', weather: 'Weather',
 };
 
 const EFFECT_NAMES: Readonly<Record<EffectName, Message>> = {
+  holes: msg('settings-gameplay:fluid-stairs.label'),
+  cover: msg('settings-gameplay:fluid-world.label'),
   ground: msg('settings-graphics:hd-ground.label'),
   seasons: msg('settings-graphics:seasons.label'),
   snow: msg('settings-graphics:seasons.label'),

@@ -2,7 +2,7 @@
 import type { ShadowCastingProject } from '../shadow-casting-types';
 
 interface ProjectOrder {
-  project: ShadowCastingProject;
+  project: ShadowCastingProject | null;
 }
 
 type WorkerSlip<Order extends ProjectOrder> = Omit<Order, 'project'> & { id: number; project: ShadowCastingProject | null };

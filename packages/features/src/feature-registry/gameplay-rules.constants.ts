@@ -4,6 +4,32 @@ import type { FeatureDef } from '../feature.type';
 
 const GAMEPLAY_RULE_FEATURES: FeatureDef[] = [
   {
+    id: 'quickFloorSwitches',
+    label: msg('settings-gameplay:floor-switches.label'),
+    description: 'Pressure plate shutters update while the player keeps walking.',
+    userMessage: msg('settings-gameplay:floor-switches.description'),
+    group: 'Quality of life',
+    kind: 'host-event',
+    origin: 'relic',
+    default: false,
+    requires: [],
+    affectsVanillaParity: true,
+    live: true,
+  },
+  {
+    id: 'smoothShutters',
+    label: msg('settings-gameplay:smooth-shutters.label'),
+    description: 'Dungeon shutters close in four steps, and entering a room pauses only for a shutter at the passage the player used.',
+    userMessage: msg('settings-gameplay:smooth-shutters.description'),
+    group: 'Quality of life',
+    kind: 'host-event',
+    origin: 'relic',
+    default: true,
+    requires: [],
+    affectsVanillaParity: true,
+    live: true,
+  },
+  {
     id: 'wallmastersStayDefeated',
     label: msg('features:feature.wallmastersStayDefeated.label'),
     description:

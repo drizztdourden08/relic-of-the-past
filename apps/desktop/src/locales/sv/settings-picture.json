@@ -1,4 +1,9 @@
 {
+  "performance-log.label": "Logga bildrutetider",
+  "performance-log.description": "Registrerar bildrutetider, långsamma bildrutor och Links position under spelet. Äldre loggar ersätts automatiskt.",
+  "performance-log.open": "Öppna prestandaloggar",
+  "performance-log.open-error": "Kunde inte öppna loggmappen.",
+  "section.offscreen.title": "Bortom originalskärmen",
   "option.offscreen-options.idle.label": "Overksam",
   "option.offscreen-options.idle.hint": "Fiender i extrabredden går och animeras som vanligt, men jagar, skjuter eller skadar dig inte förrän de når den ursprungliga 4:3-skärmen. Du kan fortfarande träffa dem.",
   "option.offscreen-options.vanilla.label": "Agera normalt",

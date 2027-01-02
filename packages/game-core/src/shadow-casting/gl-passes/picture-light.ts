@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind data */
+import { LEAF_SHADE } from './leaf-shade';
 import { FEET } from './feet';
 
-const PICTURE_LIGHT = `${FEET}struct Spot { vec3 normal; float lit; float corner; float leaves; float glow; float water; vec3 lamps; vec4 sky; float mirror; float feet; float flashLit; vec3 passed; };
+const PICTURE_LIGHT = `${FEET}${LEAF_SHADE}struct Spot { vec3 normal; float lit; float corner; float leaves; float glow; float water; vec3 lamps; vec4 sky; float mirror; float feet; float flashLit; vec3 passed; };
 
 float clouds(vec2 area) {
   vec2 at = (area + u_home - u_skyWay) / 150.0;
@@ -108,6 +109,13 @@ Spot openSpot(vec2 area, vec2 frame) {
   return Spot(vec3(0.0, 0.0, 1.0), 1.0, 1.0, 0.0, 0.0, 0.0, vec3(0.0), skyAt(area, frame), 0.0, 0.0, 1.0, vec3(0.0));
 }
 
+Spot airSpot(vec2 area, vec2 frame) {
+  Spot spot = openSpot(area, frame);
+  spot.normal = normalize(vec3(0.0, 0.45, 0.8));
+  spot.lamps = texture(u_lamps, area / u_size).rgb * 4.0 * texture(u_live, frame / u_frame).a;
+  return spot;
+}
+
 Spot castSpot(vec2 area, vec2 frame, int number) {
   Spot spot;
   vec4 stand = u_cast[number];
@@ -115,9 +123,13 @@ Spot castSpot(vec2 area, vec2 frame, int number) {
   float up = max(0.0, foot - area.y);
   vec2 there = vec2(area.x, foot + 0.5) / u_size;
   vec4 shade = texture(u_shade, there);
-  float shadeHeight = (shade.r - shade.g) * 255.0;
+  vec3 heights = shade.rgb * 255.0 - 64.0;
+  float receiver = up + 1.0;
+  float depth = min(receiver - heights.g, heights.b - receiver);
   spot.normal = normalize(vec3(clamp((area.x - stand.x) / max(stand.w, 1.0), -1.0, 1.0) * 0.75, 0.45, 0.8));
-  spot.lit = shade.r < 0.001 ? 1.0 : smoothstep(shadeHeight - 3.0, shadeHeight + 4.0, up + 1.0);
+  float solid = smoothstep(heights.r - 3.0, heights.r + 4.0, receiver);
+  float foliage = smoothstep(-2.0, 2.0, depth) * leafShade(depth);
+  spot.lit = solid * (1.0 - foliage);
   spot.lit = mix(1.0, spot.lit, stays(vec2(area.x, foot), 0.0) * u_parts.x);
   spot.corner = mix(0.82, 1.0, smoothstep(0.0, 7.0, up)) * mix(1.0, texture(u_light, there).g, 0.6 * u_parts.x);
   spot.leaves = 0.0;

@@ -1,4 +1,5 @@
 /* @layer renderer-hud @kind component */
+import { FairyCursor } from '../FairyCursor';
 import { useMemo } from 'react';
 import { useNavigationStore } from '@drizztdourden08/brock-react';
 import { useFedCoreStore } from '@app/stores/fed-core-store';
@@ -13,13 +14,20 @@ import { useNamePad } from '../../behavior/useNamePad';
 import { useNameTyping } from '../../behavior/useNameTyping';
 import { useOfferShown } from '../../behavior/useOfferShown';
 import { KEYBOARD_PAGE, LEAST_WIDE } from '../../FileSelectView.constants';
-import type { FilesSessionProps } from '../../FileSelectView.type';
+import type { FilesEngine, FilesSessionProps } from '../../FileSelectView.type';
+
+const fairyNodes = (placed: FilesEngine['placed']) => {
+  const fairy = placed.find(({ node }) => node.id === 'fairy-up');
+  const nodes = fairy ? placed.filter(({ node }) => !['fairy-up', 'fairy-down', 'fairy-dust', 'fairy-glow'].includes(node.id)) : placed;
+  return { fairy, nodes };
+};
 
 const FilesSession = ({ files, view, open, fade, glyphPack }: FilesSessionProps) => {
   const { containerRef, scale, view: size, isMeasured } = useHudViewport(LEAST_WIDE);
   const { ctx, art } = useHudDrawing(scale, glyphPack);
   const engine = useFilesEngine({ files, view, size, ctx });
   const { placed, focus, numbers } = engine;
+  const { fairy, nodes } = useMemo(() => fairyNodes(placed), [placed]);
   const isFed = useFedCoreStore((s) => s.fed !== null);
   const isCovered = useNavigationStore((s) => s.active !== null);
   const isInUse = open && !isCovered && !isFed;
@@ -37,7 +45,8 @@ const FilesSession = ({ files, view, open, fade, glyphPack }: FilesSessionProps)
 
   return (
     <HudSessionBox ref={containerRef} touchable={open} reacts={reacts} fade={fade} handlers={handlers}>
-      <HudNodeRenderer nodes={isMeasured ? placed : []} {...art} dataScope={dataScope} menu={drawing} clockOverrideMs={isCovered ? 0 : null} />
+      <HudNodeRenderer nodes={isMeasured ? nodes : []} {...art} dataScope={dataScope} menu={drawing} clockOverrideMs={isCovered ? 0 : null} />
+      {fairy && <FairyCursor rect={fairy.rect} scale={scale} pictures={view.pictures} paused={isCovered} />}
     </HudSessionBox>
   );
 };

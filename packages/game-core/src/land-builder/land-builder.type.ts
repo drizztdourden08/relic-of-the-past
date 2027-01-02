@@ -10,7 +10,13 @@ interface BuiltLand {
   aboveWater: Uint8Array;
 }
 
+interface LandBeside {
+  area: number;
+  tiles: AreaTiles;
+}
+
 interface LandOrder {
+  beside?: readonly LandBeside[];
   area: number;
   project: ShadowCastingProject;
   tiles: AreaTiles;
@@ -38,9 +44,10 @@ interface LandColumn {
 type LandMaker = (order: LandOrder) => Promise<BuiltLand | null>;
 
 interface LandBuilder {
+  atOnce: () => number;
   of: (wish: LandOrder & { isAhead?: boolean }) => BuiltLand | null;
   before: (order: LandOrder) => { scene: LightScene; words: Uint16Array } | null;
   renew: (before: LightScene, scene: LightScene, words: Uint16Array) => void;
 }
 
-export type { BuiltLand, KnownLand, LandAnswer, LandBuilder, LandColumn, LandJob, LandMaker, LandOrder, LandSlip, Shore };
+export type { BuiltLand, KnownLand, LandAnswer, LandBeside, LandBuilder, LandColumn, LandJob, LandMaker, LandOrder, LandSlip, Shore };

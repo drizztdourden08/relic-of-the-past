@@ -1,15 +1,19 @@
 /* @layer renderer-components @kind logic */
-import { PACE_FRAMES, PICTURE_STEPS, SLOW_FRAME_MS, SLOW_SHARE } from './useShadowCastingLoop.constants';
+import { CALM_SHARE, PACE_FRAMES, PICTURE_STEPS, SLOW_FRAME_MS, SLOW_SHARE } from './useShadowCastingLoop.constants';
 import type { LitPace } from './useShadowCastingLoop.type';
 
 const stepDown = (pace: LitPace): void => {
   if (pace.isTrying) pace.patience *= 2;
   pace.isTrying = false;
-  pace.step = Math.min(PICTURE_STEPS.length, pace.step + 1);
+  pace.step = Math.min(PICTURE_STEPS.length - 1, pace.step + 1);
   pace.calmRounds = 0;
 };
 
 const stayCalm = (pace: LitPace): void => {
+  if (pace.slowFrames > PACE_FRAMES * CALM_SHARE) {
+    pace.calmRounds = 0;
+    return;
+  }
   pace.calmRounds += 1;
   if (pace.step === 0 || pace.calmRounds < pace.patience) return;
   pace.step -= 1;

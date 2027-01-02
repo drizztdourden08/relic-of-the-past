@@ -54,6 +54,7 @@ interface WorldOptions extends SeedParts {
   retroBow?: RetroBowSetting;
   itemPower?: ItemPowerSetting;
   unlitEscapeExempt?: boolean;
+  kakarikoPainting?: boolean;
   fourSwordPalace?: boolean;
   dungeonItems?: DungeonItemSetting;
   accessibility?: AccessibilityMode;

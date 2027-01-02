@@ -1,9 +1,11 @@
 /* @layer bridge-wasm @kind types */
-import type { ShadowObject, ShadowPart } from '../../shadow-casting-types';
+import type { GroundLevels } from '@rotp/game-data';
+import type { ScreenShadowData, ShadowObject, ShadowPart } from '../../shadow-casting-types';
 import type { AreaPixels } from '../area-tiles';
 import type { FoundObject } from '../object-finding';
 import type { LightSpot, SceneWindows } from '../windows';
 import type { SceneLamp } from './scene-lamp.type';
+import type { ScenePiece } from './scene-piece.type';
 
 type LevelCell = number | null | 'cliff' | 'eased';
 
@@ -87,6 +89,7 @@ interface LampPicture {
 }
 
 interface LightScene {
+  pieces?: readonly ScenePiece[];
   width: number;
   height: number;
   surface: Float32Array;
@@ -159,7 +162,10 @@ interface GroundBase {
 
 type ObjectTint = readonly [red: number, green: number, blue: number];
 
+type GroundScreen = ScreenShadowData & { grid?: GroundLevels };
+
 interface BuiltFrom {
+  isRimmed?: boolean;
   objects: readonly FoundObject[];
   base: GroundBase;
   lamps: readonly SceneLamp[];
@@ -219,6 +225,6 @@ type LaidLip = Pick<GroundBase, 'heights' | 'normalX' | 'normalY'> & { faces: Fl
 
 export type {
   BuiltFrom,
-  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DeckSpan, DrawnObjects, FaceLooks, GroundBase, LaidGround, LaidLip, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
+  AreaSize, BaseStep, BrowRules, CliffFaces, CliffSides, ColumnProfile, DeckSpan, DrawnObjects, FaceLooks, GroundBase, GroundScreen, LaidGround, LaidLip, LevelCell, LampPicture, LightScene, Nearest, NearestRules, NearestSearch, ObjectSize, ObjectTint, ObjectWork, PartColumn, PartPlace, PixelBox, SceneDraft,
   SceneWindow, SceneStep, SeenLevel, StairCells, SteppedPoint, SurfacePoint, TierEdge, WallInk,
 };

@@ -9,7 +9,7 @@ interface PointerSearch { kinds: readonly HudTouchTarget['kind'][]; reach: numbe
 
 interface TouchTargetSet { spots: readonly HudTouchSpot[]; nodes: readonly PlacedNode[] }
 
-interface HeldPointer { id: number; start: Spot; from: string | null; isMouse: boolean; isDragging: boolean }
+interface HeldPointer { id: number; start: Spot; since: number; over: string; completed: boolean; from: string | null; isMouse: boolean; isDragging: boolean }
 
 interface MenuDrag { from: string; by: Spot }
 
@@ -17,6 +17,7 @@ interface MenuPointerInput extends MenuEngine {
   menu: HudMenu;
   open: boolean;
   scale: number;
+  setAssigningSlot: (slot: number) => void;
   spots: readonly HudTouchSpot[];
   containerRef: RefObject<HTMLElement | null>;
 }
@@ -35,7 +36,7 @@ interface MouseLead {
 
 type PointerHandlers = Pick<
   HTMLAttributes<HTMLElement>,
-  'onClickCapture' | 'onContextMenu' | 'onPointerCancel' | 'onPointerDown' | 'onPointerLeave' | 'onPointerMove' | 'onPointerUp'
+  'onLostPointerCapture' | 'onClickCapture' | 'onContextMenu' | 'onPointerCancel' | 'onPointerDown' | 'onPointerLeave' | 'onPointerMove' | 'onPointerUp'
 >;
 
 interface MenuPointer { drag: MenuDrag | null; reacts: boolean; showsButtons: boolean; handlers: PointerHandlers }

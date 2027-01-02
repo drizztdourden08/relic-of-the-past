@@ -9,7 +9,7 @@ const useNamePad = (isActive: boolean, onPress: NameKeys['onPress']): void => {
   useEffect(() => {
     if (!isActive) return undefined;
     const before = schemeRuntime.menuSink.reader;
-    setMenuSinkReader(createMenuReader({ onTap: ({ presses }) => { presses.some(onPress); }, onHeld: createPressRepeat(onPress) }));
+    setMenuSinkReader(createMenuReader({ navigatePad: true, onTap: ({ presses }) => { presses.some(onPress); }, onHeld: createPressRepeat(onPress) }));
     setMenuSinkOpen(true);
     return () => {
       setMenuSinkOpen(false);

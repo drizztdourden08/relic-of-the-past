@@ -26,7 +26,7 @@ const sections: SectionDef[] = [
     title: msg('settings-audio:section.msu.title'),
     subsections: [
       {
-        id: 'msu-mode',
+        id: 'msu-mode', bundle: {},
         title: msg('settings-audio:section.msu-mode.title'),
         items: [
           { key: 'msuConfigMode', label: msg('settings-audio:msu-config-mode.label'), description: msg('settings-audio:msu-config-mode.description'), keywords: 'auto manual automatic config msu pack', control: { kind: 'choice', options: configModes } },
@@ -36,7 +36,7 @@ const sections: SectionDef[] = [
         ],
       },
       {
-        id: 'msu-sounds',
+        id: 'msu-sounds', bundle: {},
         title: msg('settings-audio:section.msu-sounds.title'),
         items: [
           { key: 'packReplaceAmbient', label: msg('settings-audio:pack-replace-ambient.label'), description: msg('settings-audio:pack-replace-ambient.description'), keywords: 'ambient bed loop background rain water hum pack replace sound' },
@@ -46,7 +46,7 @@ const sections: SectionDef[] = [
     ],
   },
   {
-    id: 'playback',
+    id: 'playback', bundle: {},
     title: msg('settings-audio:section.playback.title'),
     items: [
       { key: 'audioFreq', label: msg('settings-audio:audio-freq.label'), description: msg('settings-audio:audio-freq.description'), keywords: 'frequency sample rate hz automatic output' },

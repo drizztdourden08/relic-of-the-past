@@ -20,6 +20,10 @@ The behaviour of the first Japanese version travels apart from the feature words
 `WasmSetOriginalQuirks` and kept in one recorded WRAM byte (`core/game-hooks/original_quirks.h`). Its last
 bit is `oppositeDirections`: left with right, and up with down, reach the core.
 
+The fluid world travels the same way: `fluidWorld` and the parts of `fluid-world.constants.ts` become one mask
+(`buildFluidWorld`, bit 0 to 5 in the order of `FLUID_WORLD_PARTS`), sent with `WasmFluidSet`. It is 0 without
+the master, under Vanilla Safe and in a race. The core takes a new mask over at the next change of place.
+
 `tricks/tricks.constants.ts` is the one list of speedrun tricks the game allows. An entry enters it only with a
 recording that was replayed in the core. `needs` holds the items, `removedBy` the bug fixes that end the trick
 and `requires` the switch it cannot do without. `trickStanding` in `@rotp/game-core` turns that and the

@@ -4,6 +4,7 @@ import type { InputBinding, SlotIndex } from '@rotp/game-data';
 import type { ExtraVerbUse } from '@rotp/input-mapping';
 
 interface MenuTap {
+  assignment?: string;
   presses: readonly HudMenuPress[];
   slot: SlotIndex | null;
 }
@@ -25,10 +26,14 @@ interface HoldWatch {
 interface StickTilt { x: number; y: number }
 
 interface MenuReaderInput {
+  onShort?: MenuTapListener;
+  assignmentOf?: (tap: MenuTap) => string | null;
+  onAssigning?: (slot: number) => void;
   onTap: MenuTapListener;
   onHeld?: MenuHeldListener;
   onTilt?: (tilt: StickTilt) => void;
   roleButtons?: boolean;
+  navigatePad?: boolean;
   holdsForSecond?: (use: ExtraVerbUse) => boolean;
 }
 

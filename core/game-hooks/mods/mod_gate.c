@@ -5,6 +5,7 @@
 // A table of a mod answers first (mod_answers.h). The answer of its rules comes from a function on the module object of this core, onModHook(hook, value, about). A
 // page can hold a second core that plays a race again, and each of them asks its own rules.
 #include "../calculation.h"
+#include "../fluid/fluid_state.h"
 #include "../game_hooks_internal.h"
 #include "mod_answers.h"
 #include "mod_hooks.h"
@@ -52,8 +53,9 @@ void Mods_Close(void) {
   g_live = 0;
 }
 
+// A sleeping copy of the core has no host to ask.
 bool Mods_Wants(uint32 hook) {
-  return (g_live & hook) != 0 && !Calculation_IsRunning();
+  return (g_live & hook) != 0 && !Calculation_IsRunning() && !Fluid_IsSleeping();
 }
 
 bool Mods_WantsAtChip(uint32 hook) {

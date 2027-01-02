@@ -6,13 +6,15 @@ import { windowLevel } from '../windows';
 import { paneShare } from './pane-share';
 import { patchSway } from './patch-sway';
 import { ON_BODY, WAY_POWER } from './renderer.constants';
+import { panePlaces } from './joined-slot';
 import type { Renderer } from './renderer-state.type';
 import type { LightFrame, ShownPlace, SunLight } from './renderer.type';
 import type { LitPatch } from './window-light.type';
 import { windowPower } from './window-power';
 import { windowScissor } from './window-scissor';
 
-const drawWindows = ({ gl, passes, picture, mask }: Renderer, frame: LightFrame, shown: readonly ShownPlace[], sun: SunLight): void => {
+const drawWindows = ({ gl, passes, picture, mask, joined, isJoined }: Renderer, frame: LightFrame, all: readonly ShownPlace[], sun: SunLight): void => {
+  const shown = isJoined ? all.flatMap((part) => panePlaces(joined, part)) : all;
   const { view, clock, time, dim } = frame, { core, halo, glint } = windowPower(frame);
   const target = { framebuffer: null, width: gl.drawingBufferWidth, height: gl.drawingBufferHeight };
   const drawPatch = ({ slot, scene: { panes }, place }: ShownPlace, patch: WindowPatch, powers: Record<'u_core' | 'u_halo' | 'u_glint', number>, { x, y }: Sway): void => {

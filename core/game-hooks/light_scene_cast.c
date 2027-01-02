@@ -40,6 +40,8 @@ static uint8 s_cast_body[kLightCast_Max];
 // much as the one above it.
 static CastFeet s_feet[kLightCast_Max];
 static int s_count;
+// The figures of this picture's own place; behind them stand those of the sleeping places (fluid_light.c).
+static int s_own;
 static uint8 s_of_slot[kOwners];
 static uint16 s_hidden_word[kSlots];
 static uint8 s_hidden_high[kSlots];
@@ -53,6 +55,7 @@ const LightCast *LightCast_All(int *count) {
 }
 
 uint8 LightCast_OfSlot(int slot) {
+  if (slot == kLightOwner_Air - 1) return kLightCast_Air;
   return slot < 0 || slot >= kOwners ? kLightCast_None : s_of_slot[slot];
 }
 
@@ -124,11 +127,11 @@ static int OvalRow(const Ppu *ppu, int slot) {
   const OamEnt *entry = (const OamEnt *)&ppu->oam[slot * 2];
   const bool large = (ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2 + 1)) & 1;
   const uint16 first = (entry->flags & 1) ? ppu->objTileAdr2 : ppu->objTileAdr1;
-  const int high = ppu->oamHighY[slot] ? (int8_t)(uint8_t)(ppu->oamHighY[slot] - 0x80) * 256 : 0;
+  const int top = LightParts_PictureY(ppu, slot, entry->y);
   for (int row = large ? 15 : 7; row >= 0; row--) {
     const int word = first + entry->charnum * 16 + (row >> 3) * 256 + (row & 7);
     if (ppu->vram[word & 0x7fff] | ppu->vram[(word + 8) & 0x7fff])
-      return entry->y + high + row + ppu->extraTopBottom + ppu->cameraLockShiftY;
+      return top + row;
   }
   return -1;
 }
@@ -136,10 +139,7 @@ static int OvalRow(const Ppu *ppu, int slot) {
 // The first column of the oval in the picture.
 static int OvalLeft(const Ppu *ppu, int slot) {
   const int ninth = (ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2)) & 1;
-  int x = (ppu->oam[slot * 2] & 0xff) + ninth * 256;
-  if (ppu->extraLeftRight) x += (int8_t)ppu->oamHighX[slot] * 512;
-  else if (x >= 256) x -= 512;
-  return x + ppu->extraLeftRight + ppu->cameraLockShiftX;
+  return LightParts_PictureX(ppu, slot, ppu->oam[slot * 2] & 0xff, ninth != 0);
 }
 
 // The large ovals come in two halves, so an oval grows by each part.
@@ -200,6 +200,7 @@ void LightCast_Begin(Ppu *ppu) {
   LightBodies_Begin(ppu);
   for (int slot = 0; slot < kSlots; slot++) {
     const OamEnt *entry = (const OamEnt *)&ppu->oam[slot * 2];
+    if (LightParts_IsHidden(ppu, slot, entry->y)) continue;
     const int drawn = Looks_DrawnFor(slot);
     const uint8 *owner = ReplaceWatch_Owner(drawn);
     const bool nobody = owner[0] == 0xff;
@@ -231,8 +232,16 @@ void LightCast_Begin(Ppu *ppu) {
   LightParts_Keep(ppu);
 }
 
+int LightCast_Append(const LightCast *more, int count) {
+  const int first = s_own = s_count;
+  for (int i = 0; i < count && s_count < kLightCast_Max; i++) s_cast[s_count++] = more[i];
+  return first;
+}
+
+int LightCast_Own(void) { return s_own; }
+
 void LightCast_End(Ppu *ppu) {
-  for (int i = 0; i < s_count; i++) s_cast[i].under = s_feet[i].covered * 2 > s_feet[i].pixels;
+  for (int i = 0; i < s_own; i++) s_cast[i].under = s_feet[i].covered * 2 > s_feet[i].pixels;
   for (int i = 0; i < s_hidden_count; i++) {
     ppu->oam[s_hidden[i] * 2] = s_hidden_word[i];
     ppu->oamHighY[s_hidden[i]] = s_hidden_high[i];

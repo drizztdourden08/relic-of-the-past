@@ -22,7 +22,7 @@ const READ_CALLS: readonly string[] = [
   'WasmGetRoomWalkBoundariesFor', 'WasmGetRunFrames', 'WasmGetRunSlot', 'WasmGetRunSlotHash', 'WasmGetScreenOfPlace', 'WasmGetShopDigitTile', 'WasmGetShopSlotSold',
   'WasmGetSpriteCombat', 'WasmGetStaircaseType', 'WasmGetStoryStatusByteCount', 'WasmGetStoryStatusBytes', 'WasmGetTellerByte', 'WasmGetTitleFrame',
   'WasmGetTitleHidden', 'WasmGetTitlePalette', 'WasmGetTitlePoly', 'WasmGetToggleFloorPositions', 'WasmGetTurboFactorPercent',
-  'WasmGetUIOverlayMode', 'WasmGetViewportInfo', 'WasmGetVsync', 'WasmHdWeatherArm', 'WasmHdWeatherFrame', 'WasmHostBirdAsked', 'WasmHostGearOwned',
+  'WasmGetUIOverlayMode', 'WasmGetViewportInfo', 'WasmGetVsync', 'WasmPuddleStep', 'WasmRoomWetTile', 'WasmWeatherPuddleCells', 'WasmHdWeatherArm', 'WasmHdWeatherFrame', 'WasmHostBirdAsked', 'WasmHostGearOwned',
   'WasmHostMapAsked', 'WasmHostMenuIsHolding', 'WasmLetterBankSlots', 'WasmLetterBankTable', 'WasmLightParts', 'WasmLightSceneArm',
   'WasmLightSceneEntries', 'WasmLightSceneFrame', 'WasmLightSceneTiles', 'WasmLightTilesCorrected', 'WasmLightTilesWithoutShadows', 'WasmMapLivePits', 'WasmMapMemory',
   'WasmMinigameItemsGiven', 'WasmMinigameResultsRead', 'WasmMovedDoorUsed', 'WasmNinthLandingOffered',
@@ -33,7 +33,7 @@ const READ_CALLS: readonly string[] = [
   'WasmSetPathView', 'WasmSharedDoorTwin', 'WasmSoundPreviewBank', 'WasmSoundPreviewBuffer', 'WasmSoundPreviewMaxFrames', 'WasmSoundPreviewRate',
   'WasmSoundPreviewReady', 'WasmStreamFrameInfo', 'WasmTellerSees', 'WasmTrapsWaiting', 'WasmWishPondThrowsTaken', 'WasmWorldMapFacts',
   'WasmGetFileSelect', 'WasmGetFileSelectPicture', 'WasmGetFileSelectRunPicture', 'WasmGetHandheldWindow', 'WasmFileSelectRuns', 'WasmGetHeroPose', 'WasmGetNameGrid', 'WasmPathHasSprite', 'WasmPathLayout',
-  'WasmPathRoomSecret', 'WasmPathRoomTiles', 'WasmBlowFacts', 'WasmCorrectsSprites', 'WasmGetGameTime', 'WasmGetGameTimeSeed', 'WasmNextLands', 'WasmNextLandTiles',
+  'WasmPathRoomSecret', 'WasmPathRoomTiles', 'WasmBlowFacts', 'WasmEnvironmentSpriteParts', 'WasmCorrectsSprites', 'WasmGetGameTime', 'WasmGetGameTimeSeed', 'WasmNextLands', 'WasmNextLandTiles',
 ];
 
 export { READ_CALLS };

@@ -1098,5 +1098,7 @@
   "block.tracker.tells.kinds.help": "Znalezione z nazwą. Widziane lub zdradzone tylko jako ważne, przydatne lub inne.",
   "block.tracker.tells.places.help": "Checki i to, czy są otwarte lub zrobione, nigdy przedmiot.",
   "block.tracker.tells.counts.help": "Ile checków zostało w każdym obszarze. Bez nazw i bez tego, co jest dostępne.",
-  "block.tracker.preview.locked": "Dziennik spoilerów pozostaje zamknięty do osiągnięcia celu."
+  "block.tracker.preview.locked": "Dziennik spoilerów pozostaje zamknięty do osiągnięcia celu.",
+  "option.kakariko_painting": "Obraz w Kakariko",
+  "desc.kakariko_painting": "Pociągnij za obraz w domu w północno-wschodniej części Kakariko, aby zdobyć losowy przedmiot."
 }

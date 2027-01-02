@@ -1,4 +1,6 @@
 /* @layer shared-types @kind types */
+import type { EnvironmentSpriteId } from '../environment-sprite-id.type';
+
 interface GameplaySettings {
   autoSkipDialog: boolean;
   prefillFileName: boolean;
@@ -18,9 +20,12 @@ interface GameplaySettings {
   miscBugFixes: boolean;
   gameChangingBugFixes: boolean;
   cancelBirdTravel: boolean;
+  environmentSpriteToggles?: Partial<Record<EnvironmentSpriteId, boolean>>;
   bugFixToggles?: Record<string, boolean>;
   archeryNeedsBow: boolean;
   extraDungeon: boolean;
+  quickFloorSwitches: boolean;
+  smoothShutters: boolean;
   wallmastersStayDefeated: boolean;
   groveGames: boolean;
   walkSpeed: number;

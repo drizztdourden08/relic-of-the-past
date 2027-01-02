@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { JoinedBake, JoinedGround } from '../joined-ground';
 import type { CoreColors } from '../../hd-water/live-water/live-water.type';
 import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
 import type { FrameMask, PlainPicture } from '../../shadow-casting/renderer';
@@ -13,6 +14,9 @@ import type { SpikeScene } from '../ground-spikes';
 import type { Press } from '../ground-sway';
 
 interface GroundScene {
+  joined?: JoinedGround;
+  exit?: JoinedGround;
+  isPreparing?: boolean;
   shown: readonly GroundPlace[];
   ahead: readonly GroundPlace[];
   isUnseen: boolean;
@@ -91,6 +95,8 @@ interface GroundGl {
   veil: GlPass;
   blades: BladePasses;
   keeper: BakeKeeper;
+  joined: JoinedBake;
+  joinedRooms: JoinedBake;
   living: Living | null;
   textures: GroundTextures;
 }

@@ -12,7 +12,10 @@ enum {
   kModule_Copy = 2,
   kModule_Erase = 3,
   kModule_Name = 4,
+  kModule_LoadFile = 5,
   kModule_Start = 27,
+  kMusic_FileSelect = 11,
+  kMusic_Fade = 0xf1,
   kCopy_From = 3,
   kCopy_To = 4,
   kCopy_Question = 5,
@@ -165,6 +168,11 @@ static bool LineOpen(int line) {
 EMSCRIPTEN_KEEPALIVE
 int WasmFileSelectPoint(int line) {
   if (!FileSelectHost_On() || line < 0) return 0;
+  if (main_module_index == MODULE_GAME_OVER && submodule_index == GAME_OVER_SUB_SAVE_MENU && line < 3) {
+    if (subsubmodule_index != line) sound_effect_2 = 0x20;
+    subsubmodule_index = (uint8)line;
+    return 1;
+  }
   if (main_module_index == kModule_Start) return FileSelectHost_PointAtStart(line);
   if (!LineOpen(line)) return 0;
   if (selectfile_R16 != line) sound_effect_2 = 0x20;
@@ -194,8 +202,23 @@ static bool QuestionDestroys(void) {
   return main_module_index == kModule_Copy && submodule_index == kCopy_Question && HoldsGame(selectfile_R18 >> 1);
 }
 
+bool FileSelectHost_HidesStartText(void) {
+  return main_module_index == kModule_Start && FileSelectHost_On() && !ChoiceScreen_IsAsking();
+}
+
+bool FileSelectHost_CoversScreen(void) {
+  if (main_module_index == MODULE_GAME_OVER)
+    return FileSelectHost_On() && submodule_index >= GAME_OVER_SUB_LETTERS && submodule_index <= GAME_OVER_SUB_SAVE_MENU;
+  return FileSelectHost_On() && !ChoiceScreen_IsAsking() && ((main_module_index >= kModule_Files && main_module_index <= kModule_Name) || main_module_index == kModule_Start);
+}
+
 void FileSelectHost_FrameEnd(void) {
   bool is_new = main_module_index != g_last_module || submodule_index != g_last_submodule;
+  // Keep the file theme through the start question. Give the destination's
+  // own cue priority when the chosen save enters play directly.
+  bool leaving = g_last_module == kModule_LoadFile || g_last_module == kModule_Start;
+  if (FileSelectHost_On() && leaving && main_module_index > kModule_LoadFile && main_module_index != kModule_Start && !music_control && last_music_control == kMusic_FileSelect)
+    music_control = kMusic_Fade;
   g_last_module = main_module_index;
   g_last_submodule = submodule_index;
   if (is_new && FileSelectHost_On() && QuestionDestroys()) selectfile_R16 = 1;

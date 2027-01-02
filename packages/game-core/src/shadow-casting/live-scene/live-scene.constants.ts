@@ -14,13 +14,14 @@ const WAVING_STEPS: ReadonlySet<number> = new Set([35, 44]);
 const LOADING_STEPS = [[1, 3], [13, 17]] as const;
 const LAST_SCROLL_STEP = 8;
 const LONGEST_COVER_MS = 2500;
-const HURRY_MS = 45;
+const HURRY_MS = 4;
 const FADE_PER_MS = 1 / 260;
 const LOOK_EVERY_FRAMES = 6;
 const BRIGHTENING_STEP = 0x0a;
 const EMBER_MS = 320;
-const LOOK_AHEAD_FRAMES = 15;
+const LOOK_AHEAD_FRAMES = 6;
 const LANDS_AHEAD = 2;
+const AHEAD_PX = 192;
 const MOST_CHANGED = 400;
 const LONGEST_STEP_MS = 100;
 const AREA_GRID = 8;
@@ -34,7 +35,7 @@ const ROOM_MODULES: ReadonlySet<number> = new Set([DUNGEON_MODULE, 0x11]);
 const ROOM_GRID = 16;
 const PLAYED_MODULES: ReadonlySet<number> = new Set([0x07, 0x09, 0x0b]);
 const EMPTY_ROOM: RoomState = {
-  index: NO_AREA, words: null, seen: null, colors: null, before: null, scene: null, added: [], fires: [], burnt: null, embers: [], lampMark: 0, hasLamps: true, hasFire: true, base: null, coming: null, isDark: false, sinceLook: 0, flames: 0, strength: 0, lastTime: 0,
+  index: NO_AREA, words: null, seen: null, colors: null, before: null, scene: null, added: [], fires: [], burnt: null, embers: [], lampMark: 0, hasLamps: true, hasFire: true, doorPosts: true, base: null, coming: null, isDark: false, sinceLook: 0, flames: 0, strength: 0, lastTime: 0,
 };
 
 const NO_ROOM_BASE: RoomBase = { day: '#ffffff', dayStrength: 0.62, night: '#ffffff', nightStrength: 0.62, nightAlone: 0.62, corners: 0.8, lampsByDay: 1, lamps: 1, windows: 1 };
@@ -59,7 +60,7 @@ const DRIFT_SHARE = 1.1;
 const DRIFT_PICTURE_MS = 1000 / 60;
 
 export {
-  AREA_GRID, AREA_PX, BRIGHTENING_STEP, CARRIED_LEVEL, CLOUDED, DARK_WORLD_BIT, DRIFT_PICTURE_MS, DRIFT_SHARE, DRY_STAGE, DUNGEON_MODULE, EMBER_MS, EMPTY_ROOM, FADE_PER_MS,
+  AHEAD_PX, AREA_GRID, AREA_PX, BRIGHTENING_STEP, CARRIED_LEVEL, CLOUDED, DARK_WORLD_BIT, DRIFT_PICTURE_MS, DRIFT_SHARE, DRY_STAGE, DUNGEON_MODULE, EMBER_MS, EMPTY_ROOM, FADE_PER_MS,
   FIRST_SCROLL_STEP, FULL_MOON, FULL_SUN, GAME_OVER, GROUND_COLORS, GROUND_GONE, HOUR_STEPS, HURRY_MS, IRIS_MODULES, LANDING_WIPE_STEP, LANDS_AHEAD, LAST_SCROLL_STEP,
   LIT_MODULES, LOADING_STEPS, LONGEST_COVER_MS, LONGEST_STEP_MS, LOOK_AHEAD_FRAMES, LOOK_EVERY_FRAMES, MOST_CARRIED, MOST_CHANGED, NO_AREA,
   NO_DAY, NO_ROOM_BASE, NO_SUN, OVERCAST_STEPS, PANE_TINT, PAUSE_MODULE, PLAYED_MODULES, RAIN_LIFT, 

@@ -3,35 +3,18 @@ import type { BurningFire, FireAir } from '../../real-fire';
 import type { ShadowMood } from '../../shadow-casting-types';
 import type { FlameNow } from '../flame-sway';
 import type { Layer } from '../gl-passes';
+import type { JoinedLand } from '../joined-land';
 import type { LampPicture, LightScene } from '../height-scene';
+import type { JoinedRoom } from './joined-room.type';
+import type { LampSpot, StandingCast } from './standing-cast.type';
 import type { FrameBlade, FrameClock, FrameFlash, FrameLight, FrameWeather, PlacedLight, PlainPicture, SpriteGlow, PixelPart } from './frame-light.type';
 
-interface StandingCast {
-  number: number;
-  x: number;
-  foot: number;
-  ground: number;
-  halfWidth: number;
-  girth: number;
-  lowest: number;
-  height: number;
-  top: number;
-  upright: number;
-  neverOn: number;
-  base: number;
-  lift: number;
-  isRound: boolean;
-  isHidden: boolean;
-}
-
-interface LampSpot {
-  x: number;
-  y: number;
-  isCovered: boolean;
-  body: StandingCast | undefined;
-}
-
 type FrameMask = PlainPicture;
+
+interface LitPart {
+  home: readonly [x: number, y: number];
+  fires: readonly BurningFire[];
+}
 
 interface LitPlace {
   left: number;
@@ -39,6 +22,7 @@ interface LitPlace {
   home: readonly [x: number, y: number];
   casts: readonly StandingCast[];
   fires: readonly BurningFire[];
+  parts?: readonly LitPart[];
 }
 
 type LightColor = readonly [red: number, green: number, blue: number];
@@ -82,6 +66,7 @@ interface LightFrame {
   mask: FrameMask | null;
   mood: ShadowMood | null;
   room?: RoomLook;
+  rooms?: readonly JoinedRoom[];
   lights: readonly FrameLight[];
   glows: readonly SpriteGlow[];
   air?: FireAir;
@@ -99,6 +84,10 @@ type ShadowQuality = 'high' | 'low';
 
 interface ShadowRenderer {
   setScenes: (scenes: readonly LightScene[]) => void;
+  setJoined: (land: JoinedLand | null) => void;
+  prepareOutdoor: (land: JoinedLand) => void;
+  prepareJoined: (land: Pick<JoinedLand, 'window' | 'isInside'>) => boolean;
+  quality: () => ShadowQuality;
   prepareScene: (scene: LightScene) => void;
   changeScene: (before: LightScene, now: LightScene, part: PixelPart) => void;
   setQuality: (quality: ShadowQuality) => void;
@@ -153,7 +142,7 @@ interface SceneSlot {
   scene: LightScene | null;
   textures: SceneTextures;
   layers: BakedLayers;
-  baked: { light: string; seam: string; flash: string; lamps: string; beams: string };
+  baked: { pending: { key: string; top: number } | null; light: string; seam: string; flash: string; lamps: string; beams: string };
   shownFrom: number | null;
   goneFrom: number | null;
 }
@@ -217,7 +206,12 @@ interface Dust {
   at: (name: string) => WebGLUniformLocation | null;
 }
 
+interface SkyBake {
+  into: 'light' | 'flash';
+  isAhead?: boolean;
+}
+
 export type {
   CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LampSpot, LightColor, LightFrame, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
-  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
+  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SkyBake, SunLight, WaterOver,
 };

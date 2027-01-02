@@ -29,7 +29,9 @@ const createFilePictures = (): PictureTaker => {
 
   return {
     read: ({ module, submodule, files }) => {
-      if (module !== MODULE.files || submodule !== READY_AT.files) return taken;
+      if (module !== MODULE.files) return taken;
+      if (submodule === 3 && taken.revision === 0) take();
+      if (submodule !== READY_AT.files) return taken;
       const gear = files.map(({ isUsed, sword, shield, mail, gloves }) => [isUsed, sword, shield, mail, gloves]);
       const key = JSON.stringify([wasmFileSelectRuns(), gear]);
       steady = key === gearKey ? steady + 1 : 0;

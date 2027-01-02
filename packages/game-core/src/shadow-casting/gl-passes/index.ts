@@ -1,17 +1,22 @@
 /* @layer bridge-wasm @kind barrel */
+export { AIR_CAST } from './air-cast.constants';
 export { BEAM_FRAG } from './beam-frag';
 export { BLUR_FRAG } from './blur-frag';
 export { CAST_FRAG } from './cast-frag';
 export { COVER_FRAG } from './cover-frag';
 export { createPass } from './create-pass';
 export { createRunningField } from './create-running-field';
+export { disposeDrawing } from './dispose-drawing';
 export { DUST_FRAG, DUST_VERT } from './dust-shaders';
+export { createLayer } from './create-layer';
 export { fitFineLayer } from './fit-fine-layer';
 export { fitLayer } from './fit-layer';
 export type { Box, GlPass, Layer, PassRun, PassTarget } from './gl-pass.type';
 export { FIELD_STEP_MS, PASS_LABEL, QUAD_STRIP } from './gl-passes.constants';
 export { LAMPS_FRAG } from './lamps-frag';
 export { LIVE_FRAG } from './live-frag';
+export { copyMoved } from './copy-moved';
+export { makeFine } from './make-fine';
 export { openCanvas } from './open-canvas';
 export { pictureFrag } from './picture-frag';
 export { ROOM_FRAG } from './room-frag';

@@ -14,12 +14,15 @@ vec2 across(ivec2 at) {
 }
 void main() {
   ivec2 at = ivec2(v_at), way = ivec2(u_step);
-  vec2 nearest = vec2(FAR);
-  for (int away = -REACH; away <= REACH; away += 1) {
-    vec2 there = across(at + way * away);
-    nearest = min(nearest, sqrt(float(away * away) + there * there));
+  vec2 center = across(at);
+  vec2 nearest = center * center;
+  for (int away = 1; away <= REACH; away += 1) {
+    float squared = float(away * away);
+    if (squared >= max(nearest.x, nearest.y)) break;
+    vec2 there = min(across(at - way * away), across(at + way * away));
+    nearest = min(nearest, squared + there * there);
   }
-  o_color = vec4(nearest / FAR, 0.0, 1.0);
+  o_color = vec4(sqrt(nearest) / FAR, 0.0, 1.0);
 }
 `;
 

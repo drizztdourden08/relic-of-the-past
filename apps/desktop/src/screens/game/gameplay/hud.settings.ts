@@ -35,7 +35,7 @@ const degrees = (value: number): string => `${value}°`;
 
 const sections: SectionDef[] = [
   {
-    id: 'hud-title',
+    id: 'hud-title', bundle: {},
     title: msg('settings-hud:section.hud-title.title'),
     items: [
       { key: 'titleScreen', label: msg('settings-hud:title-screen.label'), description: msg('settings-hud:title-screen.description'), hint: msg('settings-hud:title-screen.hint'), keywords: 'title screen intro reimagined original scene logo sword', control: { kind: 'choice', options: titleScreens } },
@@ -44,12 +44,13 @@ const sections: SectionDef[] = [
       { key: 'titleSword', label: msg('settings-hud:title-sword.label'), description: msg('settings-hud:title-sword.description'), hint: msg('settings-hud:title-sword.hint'), keywords: 'title sword fighter master tempered golden progress' },
       { key: 'titleFollowsProgress', label: msg('settings-hud:title-follows-progress.label'), description: msg('settings-hud:title-follows-progress.description'), keywords: 'title progress save sword tier dark world' },
       { key: 'fileSelectLook', label: msg('settings-hud:file-select-look.label'), description: msg('settings-hud:file-select-look.description'), keywords: 'file select save copy erase name entry enhanced majora modern relic original japanese look menu' },
+      { key: 'glowingFileFairy', label: msg('settings-hud:glowing-fairy.label'), description: msg('settings-hud:glowing-fairy.description'), keywords: 'save file fairy cursor orb wings particles' },
       { key: 'nameKeyboard', label: msg('settings-hud:name-keyboard.label'), description: msg('settings-hud:name-keyboard.description'), keywords: 'name keyboard type letters modern classic grid', control: { kind: 'choice', options: nameKeyboards } },
       { key: 'prefillFileName', label: msg('settings-gameplay:prefill-file-name.label'), description: msg('settings-gameplay:prefill-file-name.description'), keywords: 'name file link new save naming end default' },
     ],
   },
   {
-    id: 'hud-language',
+    id: 'hud-language', bundle: {},
     title: msg('settings-hud:section.hud-language.title'),
     items: [
       { key: 'langMenuScreens', label: msg('settings-hud:lang-menu-screens.label'), description: msg('settings-hud:lang-menu-screens.description'), keywords: 'language file select name entry copy erase menu screens translation graphics' },
@@ -59,7 +60,7 @@ const sections: SectionDef[] = [
     ],
   },
   {
-    id: 'hud-display',
+    id: 'hud-display', bundle: {},
     title: msg('settings-hud:section.hud-display.title'),
     items: [
       { key: 'hudMode', label: msg('settings-hud:hud-mode.label'), description: msg('settings-hud:hud-mode.description'), hint: msg('settings-hud:hud-mode.hint'), keywords: 'hud mode original enhanced overlay', control: { kind: 'choice', options: drawChoices } },
@@ -71,7 +72,7 @@ const sections: SectionDef[] = [
     ],
   },
   {
-    id: 'hud-main',
+    id: 'hud-main', bundle: {},
     title: msg('settings-hud:section.hud-main.title'),
     items: [
       { key: 'hudHeartMode', label: msg('settings-hud:hud-heart-mode.label'), description: msg('settings-hud:hud-heart-mode.description'), keywords: 'heart life health style smooth', control: { kind: 'choice', options: heartModes } },
@@ -83,7 +84,7 @@ const sections: SectionDef[] = [
     ],
   },
   {
-    id: 'hud-maps',
+    id: 'hud-maps', bundle: {},
     title: msg('settings-hud:section.hud-maps.title'),
     items: [
       { key: 'hudMaps', label: msg('settings-hud:hud-maps.label'), description: msg('settings-hud:hud-maps.description'), keywords: 'map dungeon world screen original', control: { kind: 'choice', options: mapLooks } },
@@ -104,7 +105,7 @@ const sections: SectionDef[] = [
     title: msg('settings-hud:section.hud-dialog.title'),
     subsections: [
       {
-        id: 'hud-dialog-box',
+        id: 'hud-dialog-box', bundle: {},
         title: msg('settings-hud:section.hud-dialog-box.title'),
         items: [
           { key: 'dialogBox', label: msg('settings-hud:dialog-box.label'), description: msg('settings-hud:dialog-box.description'), keywords: 'dialog box message text overlay enhanced original', control: { kind: 'choice', options: drawChoices } },
@@ -113,7 +114,7 @@ const sections: SectionDef[] = [
         ],
       },
       {
-        id: 'hud-dialog-text',
+        id: 'hud-dialog-text', bundle: {},
         title: msg('settings-hud:section.hud-dialog-text.title'),
         items: [
           { key: 'dialogFont', label: msg('settings-hud:dialog-font.label'), description: msg('settings-hud:dialog-font.description'), keywords: 'dialog font glyph modern original text', control: { kind: 'choice', options: fonts } },
@@ -124,7 +125,7 @@ const sections: SectionDef[] = [
         ],
       },
       {
-        id: 'hud-dialog-highlight',
+        id: 'hud-dialog-highlight', bundle: {},
         title: msg('settings-hud:section.hud-dialog-highlight.title'),
         items: [
           { key: 'hudHighlightPrimary', label: msg('settings-hud:hud-highlight-primary.label'), description: msg('settings-hud:hud-highlight-primary.description'), keywords: 'dialog highlight primary color colour item name randomizer message gold' },
@@ -132,7 +133,7 @@ const sections: SectionDef[] = [
         ],
       },
       {
-        id: 'hud-dialog-border',
+        id: 'hud-dialog-border', bundle: {},
         title: msg('settings-hud:section.hud-dialog-border.title'),
         items: [
           { key: 'dialogBorder', label: msg('settings-hud:dialog-border.label'), description: msg('settings-hud:dialog-border.description'), hint: msg('settings-hud:dialog-border.hint'), keywords: 'dialog box border frame single double none original', control: { kind: 'choice', options: borders } },
@@ -144,7 +145,7 @@ const sections: SectionDef[] = [
         ],
       },
       {
-        id: 'hud-dialog-background',
+        id: 'hud-dialog-background', bundle: {},
         title: msg('settings-hud:section.hud-dialog-background.title'),
         items: [
           { key: 'dialogGroundColor', label: msg('settings-hud:dialog-ground-color.label'), description: msg('settings-hud:dialog-ground-color.description'), keywords: 'dialog box background color colour ground' },
@@ -155,7 +156,7 @@ const sections: SectionDef[] = [
         ],
       },
       {
-        id: 'hud-dialog-texture',
+        id: 'hud-dialog-texture', bundle: {},
         title: msg('settings-hud:section.hud-dialog-texture.title'),
         items: [
           { key: 'dialogTexture', label: msg('settings-hud:dialog-texture.label'), description: msg('settings-hud:dialog-texture.description'), hint: msg('settings-hud:dialog-texture.hint'), keywords: 'dialog box texture pattern triforce hex scanlines stripes', control: { kind: 'choice', options: textures } },
@@ -166,7 +167,7 @@ const sections: SectionDef[] = [
         ],
       },
       {
-        id: 'hud-dialog-pattern',
+        id: 'hud-dialog-pattern', bundle: {},
         title: msg('settings-hud:section.hud-dialog-pattern.title'),
         items: [
           { key: 'dialogTextureScale', label: msg('settings-hud:dialog-texture-scale.label'), description: msg('settings-hud:dialog-texture-scale.description'), keywords: 'dialog box texture pattern size scale' },

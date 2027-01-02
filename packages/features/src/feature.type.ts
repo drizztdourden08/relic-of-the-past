@@ -19,6 +19,7 @@ type FeatureGroup =
   | 'Dialog'
   | 'Bug fixes'
   | 'Original quirks'
+  | 'Fluid world'
   | 'Cheats'
   | 'Dev';
 

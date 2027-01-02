@@ -10,6 +10,15 @@ import type { SchemeRuntime, InputSample, FunctionMask } from '@rotp/input-mappi
 import type { ModernBindings } from '@rotp/game-data';
 import type { InputManager } from '@app/input/input-manager/input-manager';
 
+import { SDL_BUTTON, SNES_BUTTON_BITS } from '@rotp/game-data';
+import { isFileSelect } from '@app/file-select/is-file-select';
+import { useGameUIStore } from '@app/stores/game-ui-store';
+
+const menuDpad = [
+  [SDL_BUTTON.DPAD_UP, SNES_BUTTON_BITS.Up], [SDL_BUTTON.DPAD_DOWN, SNES_BUTTON_BITS.Down],
+  [SDL_BUTTON.DPAD_LEFT, SNES_BUTTON_BITS.Left], [SDL_BUTTON.DPAD_RIGHT, SNES_BUTTON_BITS.Right],
+] as const;
+
 const sampleOf = (m: InputManager): InputSample =>
   buildInputSample(m.allPressedKeys, m.hidStates, m.allowed);
 
@@ -71,12 +80,35 @@ const routeClassic = (m: InputManager, runtime: SchemeRuntime): void => {
   m.setInputFn?.(mask | itemPressMask());
 };
 
+const routeFileOrDeathMenu = (m: InputManager, runtime: SchemeRuntime): boolean => {
+  const { gameMode, mode } = useGameUIStore.getState();
+  if (isFileSelect(gameMode.mainModule) || (mode === 'game_over' && gameMode.subModule === 9)) {
+    const sample = sampleOf(m);
+    const directions = menuDpad.reduce((mask, [button, bit]) =>
+      sample.pads.some(pad => pad.buttons[button]) ? mask | (1 << bit) : mask, 0);
+    if (directions) {
+      m.setInputFn?.(directions);
+      return true;
+    }
+    if (modernActive(runtime) && runtime.bindings) {
+      const pressed = readFunctionMask(sample, runtime.bindings);
+      m.setInputFn?.(pressed.dpad | (Number(pressed.menu.confirm) << SNES_BUTTON_BITS.A)
+        | (Number(pressed.menu.cancel) << SNES_BUTTON_BITS.B) | (Number(pressed.pause) << SNES_BUTTON_BITS.Start)
+        | (Number(pressed.map) << SNES_BUTTON_BITS.Select));
+      runtime.prev = pressed;
+      return true;
+    }
+  }
+  return false;
+};
+
 const routeInputFrame = (m: InputManager): void => {
   const runtime = schemeRuntime;
   if (runtime.menuSink.open) {
     routeToMenu(m, runtime);
     return;
   }
+  if (routeFileOrDeathMenu(m, runtime)) return;
   const bindings = runtime.bindings;
   if (modernActive(runtime) && bindings) routeModern(m, runtime, bindings);
   else routeClassic(m, runtime);

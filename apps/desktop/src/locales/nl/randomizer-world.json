@@ -1098,5 +1098,7 @@
   "block.tracker.tells.kinds.help": "Gevonden voorwerpen met naam. Wat je zag of hoorde alleen als belangrijk, nuttig of iets anders.",
   "block.tracker.tells.places.help": "De checks en of ze open of gedaan zijn, nooit een voorwerp.",
   "block.tracker.tells.counts.help": "Hoeveel checks er in elk gebied over zijn. Geen namen en niet wat bereikbaar is.",
-  "block.tracker.preview.locked": "Het spoilerlogboek blijft dicht tot het doel is bereikt."
+  "block.tracker.preview.locked": "Het spoilerlogboek blijft dicht tot het doel is bereikt.",
+  "option.kakariko_painting": "Schilderij in Kakariko",
+  "desc.kakariko_painting": "Trek aan het schilderij in het huis in het noordoosten van Kakariko voor een willekeurig voorwerp."
 }

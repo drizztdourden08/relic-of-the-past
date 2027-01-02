@@ -24,6 +24,11 @@ typedef struct LightPart {
   uint8 cast, size, row, flip;
 } LightPart;
 
+// Shared with the shadow anchors so both use the same OAM wrapping and fluid camera shift.
+int LightParts_PictureX(const struct Ppu *ppu, int slot, int low, bool high);
+int LightParts_PictureY(const struct Ppu *ppu, int slot, int low);
+bool LightParts_IsHidden(const struct Ppu *ppu, int slot, int low);
+
 // One entry of the sprite list as the game wrote it: |high| holds its size and ninth bit, |wide| the bits of
 // the column above them, |look| tile and flags.
 typedef struct LightEntry {

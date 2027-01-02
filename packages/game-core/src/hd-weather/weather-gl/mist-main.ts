@@ -14,7 +14,7 @@ uniform vec4 u_trail[6];
 const float THICKEST = 0.62;
 ${MIST_LIMIT}
 float aboveFoot(vec2 frame, vec2 area, uvec2 mask) {
-  if (mask.r == 6u && mask.g > 0u) return max(0.0, u_feet[int(min(mask.g, 48u))].x - frame.y) * 1.3;
+  if (mask.r == 6u && mask.g > 0u && mask.g < 49u) return max(0.0, u_feet[int(mask.g)].x - frame.y) * 1.3;
   return texelFetch(u_standing, ivec2(area), 0).r * 255.0;
 }
 
@@ -60,7 +60,7 @@ void main() {
   vec3 lit = litAt(clamp(isLand ? v_at : v_at + inside - area, vec2(1.0), u_frame - 1.0));
   vec3 color = sqrt(min(vec3(1.0), u_mistColor * (0.3 + lit * 0.8))) * (0.88 + 0.12 * noise(world / vec2(19.0, 8.0)));
   color = mix(color, DEEP_MIST, u_goesOn > 0.5 ? 0.0 : deepness(past, wall));
-  float grain = (hash(floor(v_at * 3.0)) - 0.5) / 255.0, whole = u_mist * u_open * u_share;
+  float grain = (hash(floor(v_at * 3.0)) - 0.5) / 255.0, whole = u_mist * u_open * u_share * nearWoods(world);
   if (!isBeyond) { o_color = vec4(color * veil + grain * step(0.01, veil), veil) * whole; return; }
   vec3 land = texelFetch(u_landColors, ivec2(inside), 0).rgb;
   o_color = vec4(mix(sqrt(land * land * lit * (1.0 - 0.45 * smoothstep(0.0, 95.0, past))), color, veil) + grain, 1.0) * whole;

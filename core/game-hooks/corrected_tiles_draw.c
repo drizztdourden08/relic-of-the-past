@@ -3,6 +3,10 @@
 // (corrected_tiles.h). They stand in tiles that nothing on the two ground layers shows in this frame.
 #include "game_hooks_internal.h"
 #include "corrected_tiles.h"
+#include "animated_bush.h"
+#include "seam_colors.h"
+#include "seam_pieces.h"
+#include "shown_area.h"
 
 enum {
   kGroundTiles = 512,
@@ -12,6 +16,8 @@ enum {
   kNumberMask = 0x3ff,
   kPriorityAndPalette = 0x3c00,
   kNone = 0xffff,
+  // A place whose new word needs no tile of its own.
+  kNoRow = -1,
 };
 
 // The map a layer is drawn from: the game's own in the video memory, or the whole area of the wide view.
@@ -34,10 +40,10 @@ typedef struct KeptTile {
 
 static Place s_places[kCorrected_MaxPlaces];
 static int s_place_count;
-static KeptTile s_kept[kCorrected_Rows];
+static KeptTile s_kept[kCorrected_AllRows];
 static int s_kept_count;
 static bool s_is_used[kGroundTiles];
-static uint16 s_number[kCorrected_Rows];
+static uint16 s_number[kCorrected_AllRows];
 
 static TileMap MapOf(Ppu *ppu, const BgLayer *layer) {
   if (layer->useWorld && layer->world != NULL) return (TileMap){layer->world, layer->worldW, layer->worldH, 0, true};
@@ -59,10 +65,47 @@ static uint16 Look(const TileMap *map, int x, int y) {
   return word != NULL ? *word : kNone;
 }
 
-static void FindPlaces(const TileMap *map) {
+// The finished border of the area. Only the wide picture holds the area as a whole, and only there a border shows.
+static void LayBorder(const TileMap *map) {
+  if (!map->is_world || !SeamPieces_On()) return;
+  const SeamCell *cells;
+  const int count = SeamPieces_Find(ShownArea(), map->words, map->across, map->down, &cells);
+  for (int i = 0; i < count && s_place_count < kCorrected_MaxPlaces; i++) {
+    uint16 *word = WordAt(map, cells[i].cell % kSeam_Side, cells[i].cell / kSeam_Side);
+    s_places[s_place_count++] = (Place){word, *word, cells[i].laid >= 0 ? kCorrected_Rows + cells[i].laid : kNoRow};
+    *word = cells[i].word;
+  }
+}
+
+static int BushRow(const TileMap *map, uint16 word, int quarter, int x, int y, int hero_x, int hero_y, int direction) {
+  const int bx = x - (quarter & 1), by = y - (quarter >> 1);
+  int dx = bx * 8 + 8 - hero_x, dy = by * 8 + 8 - hero_y;
+  if (!map->is_world) {
+    const int w = map->across * 8, h = map->down * 8;
+    dx = ((dx + w / 2) & (w - 1)) - w / 2;
+    dy = ((dy + h / 2) & (h - 1)) - h / 2;
+  }
+  const int bend = BushBend(bx, by, dx, dy, direction, frame_counter);
+  if (!bend || (quarter >= 2 && abs(bend) < 2)) return kNoRow;
+  const int family = (word & 0x3ff) == 0x183 || (word & 0x3ff) == 0x193;
+  const int pose = bend < 0 ? bend + 2 : bend + 1;
+  return kCorrected_Bush + family * 16 + pose * 4 + quarter;
+}
+
+static void FindPlaces(const TileMap *map, const BgLayer *layer) {
+  const bool bushes = (WasmEnvironmentSpriteParts() & 16) != 0;
+  const int hero_x = link_x_coord + 8 + (map->is_world ? layer->worldOffX - (BG2HOFS_copy2 & ~0x3ff) : 0);
+  const int hero_y = link_y_coord + 12 + (map->is_world ? layer->worldOffY - (BG2VOFS_copy2 & ~0x3ff) : 0);
+  const int direction = (main_module_index == MODULE_OVERWORLD || main_module_index == MODULE_OVERWORLD_SPECIAL_AREA) && submodule_index == 0 ? joypad1H_last & 15 : 0;
   for (int y = 0; y < map->down; y++) {
     for (int x = 0; x < map->across; x++) {
       uint16 *word = WordAt(map, x, y);
+      const int quarter = bushes ? BushQuarter(*word) : -1;
+      if (quarter >= 0) {
+        const int row = BushRow(map, *word, quarter, x, y, hero_x, hero_y, direction);
+        if (row >= 0 && s_place_count < kCorrected_MaxPlaces) s_places[s_place_count++] = (Place){word, *word, row};
+        continue;
+      }
       if (!CorrectedTiles_MayBeWrong(*word)) continue;
       const TilesAround around = {Look(map, x, y - 1), Look(map, x, y + 1), Look(map, x - 1, y), Look(map, x + 1, y)};
       const int row = CorrectedTiles_Find(*word, &around);
@@ -97,13 +140,16 @@ static void WriteTile(uint16 *tile, const uint8 *pixels) {
 }
 
 // The word that shows a row in this frame, or 0 with every tile in use: then the game's own stays.
-static uint16 LayRow(uint16 *pictures, int row) {
+static uint16 LayRow(uint16 *pictures, int row, uint16 before) {
   if (CorrectedTiles_IsWhole(row)) return CorrectedTiles_Word(row);
   if (s_number[row] == 0) {
     const int number = FreeTile();
     if (number == 0) return 0;
     uint8 pixels[kCorrected_Pixels];
-    CorrectedTiles_Compose(row, pictures, pixels);
+    if (row >= kCorrected_Bush) {
+      const int pose = ((row - kCorrected_Bush) / 4) & 3;
+      BushGroundPixels(pictures, before, pose < 2 ? pose - 2 : pose - 1, pixels);
+    } else CorrectedTiles_Compose(row, pictures, pixels);
     KeptTile *kept = &s_kept[s_kept_count++];
     kept->at = &pictures[number * kCorrected_TileWords];
     memcpy(kept->words, kept->at, sizeof(kept->words));
@@ -111,7 +157,7 @@ static uint16 LayRow(uint16 *pictures, int row) {
     s_is_used[number] = true;
     s_number[row] = (uint16)number;
   }
-  return (CorrectedTiles_Word(row) & kPriorityAndPalette) | s_number[row];
+  return ((row >= kCorrected_Bush ? before : CorrectedTiles_Word(row)) & kPriorityAndPalette) | s_number[row];
 }
 
 // The tiles the objects are laid together from are read and not shown, so they must stay too.
@@ -126,20 +172,22 @@ static void MarkAllUsed(Ppu *ppu) {
 
 void GameHook_CorrectedTilesBegin(Ppu *ppu) {
   s_place_count = s_kept_count = 0;
-  if (!CorrectedTiles_On() || ppu->forcedBlank || ppu->mode == 7) return;
+  SeamColors_Begin(ppu);
+  if ((!CorrectedTiles_On() && !SeamPieces_On()) || ppu->forcedBlank || ppu->mode == 7) return;
   const TileMap map = MapOf(ppu, &ppu->bgLayer[1]);
-  FindPlaces(&map);
+  LayBorder(&map);
+  if (CorrectedTiles_On()) FindPlaces(&map, &ppu->bgLayer[1]);
   if (s_place_count == 0) return;
   MarkAllUsed(ppu);
   memset(s_number, 0, sizeof(s_number));
   for (int i = 0; i < s_place_count; i++) {
-    const uint16 word = LayRow(&ppu->vram[ppu->bgLayer[1].tileAdr], s_places[i].row);
+    if (s_places[i].row == kNoRow) continue;
+    const uint16 word = LayRow(&ppu->vram[ppu->bgLayer[1].tileAdr], s_places[i].row, s_places[i].before);
     if (word != 0) *s_places[i].word = word;
   }
 }
 
 void GameHook_CorrectedTilesEnd(Ppu *ppu) {
-  (void)ppu;
   while (s_place_count > 0) {
     const Place *place = &s_places[--s_place_count];
     *place->word = place->before;

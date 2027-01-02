@@ -4873,7 +4873,7 @@ void Guard_AnimateBody(int k, int oam_idx, const PrepOamCoordsRet *poc) {  // 85
     SetOamHelper0(oam, poc->x + kSoldier_Draw2_Xd[j], poc->y + kSoldier_Draw2_Yd[j],
                   kSoldier_Draw2_Char[j], flags, kSoldier_Draw2_Big[j]);
     if (oam->charnum == 0x20 && type == 0x46)
-      oam->y = 0xf0;
+      OamHide(oam);
     oam++;
   }
 }
@@ -8852,7 +8852,7 @@ void Moblin_Draw(int k) {  // 869bc4
   if (sprite_delay_aux1[k]) {
     for (int i = 0; i < 4; i++, oam++) {
       if (!(bytewise_extended_oam[oam - oam_buf] & 2))
-        oam->y = 0xf0;
+        OamHide(oam);
     }
   }
   oam = GetOamCurPtr() + kMoblin_ObjOffs[sprite_graphics[k]];
@@ -11065,7 +11065,7 @@ void Sprite_33_RupeePull(int k) {  // 86c017
       link_need_for_pullforrupees_sprite = 0;
       if (link_state_bits & 1) {
         sprite_state[k] = 0;
-        RupeePull_SpawnPrize(k);
+        if (!GameHook_PaintingGrant()) RupeePull_SpawnPrize(k);
         Sprite_SpawnPoofGarnish(k);
       }
     }
@@ -12296,7 +12296,7 @@ void BuzzBlob_Draw(int k) {  // 86d953
                   kBuzzBlob_DrawChar[g * 3 + i],
                   kBuzzBlob_DrawFlags[g * 3 + i] | info.flags, kBuzzBlob_DrawExt[i]);
     if (oam->charnum == 0)
-      oam->y = 240;
+      OamHide(oam);
   }
   SpriteDraw_Shadow(k, &info);
 }
@@ -16077,7 +16077,7 @@ void Blind_Draw(int k) {  // 9dac6c
   OamEnt *oam = GetOamCurPtr();
   if (sprite_wallcoll[k] == 0) {
     if (sprite_C[k] == 6) {
-      oam[6].y = 0xf0;
+      OamHide(&oam[6]);
       return;
     }
     if (sprite_C[k] == 4)
@@ -22252,7 +22252,7 @@ void Arrghus_Draw(int k) {  // 9eb840
   for (int i = 0; i < 4; i++)
     oam[i].charnum += chr;
   if (sprite_ai_state[k] == 5)
-    oam[4].y = 0xf0;
+    OamHide(&oam[4]);
   if (sprite_subtype2[k] & 8)
     oam[4].flags |= 0x40;
 
@@ -22796,7 +22796,7 @@ void Sprite_86_Kodongo(int k) {  // 9ec103
       j = sprite_D[k];
       sprite_x_vel[k] = kKodondo_Xvel[j];
       sprite_y_vel[k] = kKodondo_Yvel[j];
-      if (!Sprite_CheckTileCollision(k))
+      if (!Sprite_CheckTileCollision(k) || GameHook_NoSideFree(k))
         break;
       sprite_D[k] = (sprite_D[k] + 1) & 3;
     }

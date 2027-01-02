@@ -5,6 +5,7 @@
 #include "corrected_tiles.h"
 #include "light_scene.h"
 #include "light_scene_tiles.h"
+#include "seam_pieces.h"
 
 enum { kRecord_Count,
        kRecord_Places,
@@ -37,23 +38,38 @@ static int RowAt(const uint16 *tile, int x, int y, int side) {
   return CorrectedTiles_Find(*tile, &around);
 }
 
-int CorrectedArea_Read(CorrectedArea *area, const uint16 *tiles, const uint16 *pictures, const uint16 *bare) {
-  if (!CorrectedTiles_On()) return 0;
+static bool s_is_read[kCorrected_AllRows];
+static int s_count;
+
+static void AddPlace(CorrectedArea *area, int place, int row, const uint16 *pictures, const uint16 *bare) {
+  if (s_count == kCorrected_MaxPlaces) return;
+  area->places[s_count * 2] = (uint16)place;
+  area->places[s_count * 2 + 1] = (uint16)row;
+  s_count++;
+  if (s_is_read[row]) return;
+  s_is_read[row] = true;
+  ReadRow(row, pictures, area->drawn);
+  ReadRow(row, bare != NULL ? bare : pictures, area->bare);
+}
+
+// The host reads the places in order, so a row of the table wins over a tile laid together for the border.
+int CorrectedArea_Read(CorrectedArea *area, uint16 *tiles, const uint16 *pictures, const uint16 *bare) {
+  if (!CorrectedTiles_On() && !SeamPieces_On()) return 0;
   const int side = BYTE(overworld_area_is_big) ? kLightTiles_Side : kLightTiles_Side / 2;
-  bool is_read[kCorrected_Rows] = {false};
-  int count = 0;
-  for (int i = 0; i < side * side && count < kCorrected_MaxPlaces; i++) {
-    const int row = RowAt(&tiles[i / side * kLightTiles_Side + i % side], i % side, i / side, side);
-    if (row < 0) continue;
-    area->places[count * 2] = (uint16)i;
-    area->places[count * 2 + 1] = (uint16)row;
-    count++;
-    if (is_read[row]) continue;
-    is_read[row] = true;
-    ReadRow(row, pictures, area->drawn);
-    ReadRow(row, bare != NULL ? bare : pictures, area->bare);
+  const SeamCell *cells;
+  const int seams = SeamPieces_Find(BYTE(overworld_area_index), tiles, kLightTiles_Side, kLightTiles_Side, &cells);
+  memset(s_is_read, 0, sizeof(s_is_read));
+  s_count = 0;
+  for (int i = 0; i < seams; i++) {
+    tiles[cells[i].cell] = cells[i].word;
+    const int place = cells[i].cell / kLightTiles_Side * side + cells[i].cell % kLightTiles_Side;
+    if (cells[i].laid >= 0) AddPlace(area, place, kCorrected_Rows + cells[i].laid, pictures, bare);
   }
-  area->record[kRecord_Count] = count;
+  for (int i = 0; CorrectedTiles_On() && i < side * side; i++) {
+    const int row = RowAt(&tiles[i / side * kLightTiles_Side + i % side], i % side, i / side, side);
+    if (row >= 0) AddPlace(area, i, row, pictures, bare);
+  }
+  area->record[kRecord_Count] = s_count;
   area->record[kRecord_Places] = (int32)(uintptr_t)area->places;
   area->record[kRecord_Drawn] = (int32)(uintptr_t)area->drawn;
   area->record[kRecord_Bare] = (int32)(uintptr_t)area->bare;
@@ -64,7 +80,7 @@ int CorrectedArea_Read(CorrectedArea *area, const uint16 *tiles, const uint16 *p
 // of the rows with and without painted shade. 0 while nothing is recorded, indoors, and with the option off.
 EMSCRIPTEN_KEEPALIVE
 int WasmLightTilesCorrected(void) {
-  if (!(g_light_scene_flags & kLightScene_Record) || !CorrectedTiles_On()) return 0;
+  if (!(g_light_scene_flags & kLightScene_Record) || (!CorrectedTiles_On() && !SeamPieces_On())) return 0;
   const Ppu *ppu = g_zenv.ppu;
   LightTiles_Write(s_tiles);
   const uint16 *bare = (const uint16 *)(uintptr_t)WasmLightTilesWithoutShadows();

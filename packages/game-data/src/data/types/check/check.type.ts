@@ -90,7 +90,7 @@ interface CheckRecord {
   subArea?: string;
   name: string;
   vanillaItemIds: ItemId[];
-  scope?: 'npc' | 'world-item' | 'key-drop' | 'capacity' | 'fixed';
+  scope?: 'npc' | 'world-item' | 'key-drop' | 'capacity' | 'painting' | 'fixed';
   price?: number;
   shop?: CheckShop;
   pond?: CheckPond;

@@ -561,13 +561,8 @@ bool GameHook_OverrideCapacityGrant(int kind);
 // The demand visit both pond handlers share (pond_demand_visit.c): pond_demand_visit.h.
 #include "pond_demand_visit.h"
 
-// Whether the cave bat's grant was already substituted (ungated read of the
-// completion bit: once the check's item went out, the bat stays closed).
-bool GameHook_BatGrantTaken(void);
-
-// Bat seam: true when the meter-upgrade moment of sprite |k|'s cutscene was
-// substituted. The hook advances the cutscene state itself; the caller returns.
-bool GameHook_OverrideBatGrant(int k);
+// The cave bat and the painting of eastern Kakariko (scripted_grants.c): scripted_grants.h.
+#include "scripted_grants.h"
 
 // Minigame seam: the prize id the once-only top roll |t| should grant, the armed
 // substitution for this room when one applies, |rv| unchanged otherwise.
@@ -624,6 +619,7 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 #include "enemies/enemy_drops.h"
 #include "enemies/thieves.h"
 #include "enemies/enemy_places.h"
+#include "enemies/enemy_way_out.h"
 #include "one_hit.h"
 #include "traps/seed_traps.h"
 #include "enemies/boss_arenas.h"
@@ -1084,5 +1080,8 @@ void GameHook_StreamFramePresented(const uint8 *pixels, int pitch, int width, in
 
 // ─── The bird in both worlds, as a seed wants it (flight/) ───
 #include "flight/flight.h"
+
+// ─── The world without transitions, trials (fluid/) ───
+#include "fluid/fluid_world.h"
 
 #endif // GAME_HOOKS_H

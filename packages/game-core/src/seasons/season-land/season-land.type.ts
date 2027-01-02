@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind types */
+import type { LandBeside } from '../../land-builder';
 import type { ShadowCastingProject } from '../../shadow-casting-types';
 import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import type { LeafLand } from '../leaf-land';
@@ -22,6 +23,8 @@ interface LandDraft {
 }
 
 interface SeasonOrder {
+  besideCount?: number;
+  beside?: readonly LandBeside[];
   area: number;
   tiles: AreaTiles;
   project: ShadowCastingProject;
@@ -39,8 +42,11 @@ type SeasonLandMaker<Land = SeasonLand> = (order: SeasonOrder) => Promise<Land |
 interface SeasonLands<Land = SeasonLand> {
   of: (order: SeasonOrder) => Land | null;
   find: (area: number) => Land | null;
+  holds: (order: SeasonOrder) => boolean;
   keep: (areas: readonly number[]) => void;
   isWorking: () => boolean;
+  isFull: () => boolean;
+  isAsked: (area: number) => boolean;
   clear: () => void;
 }
 

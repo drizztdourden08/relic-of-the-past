@@ -1,4 +1,6 @@
 {
+  "option.kakariko_painting": "Kakariko painting",
+  "desc.kakariko_painting": "Pull the painting in the northeast Kakariko house to collect a randomized item.",
   "choice.any_world": "Any World",
   "choice.free": "free",
   "choice.full": "Full",

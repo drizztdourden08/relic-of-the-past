@@ -15,10 +15,17 @@ const farFrom = (cells: Iterable<number>): Float32Array => {
     near(at, -way * (FRAMED + 1), DIAGONAL_STEP);
     near(at, -way * (FRAMED - 1), DIAGONAL_STEP);
   };
-  const last = ROOM_SIDE * ROOM_SIDE - 1;
-  for (let at = 0; at <= last; at += 1) pass(place(at), 1);
-  for (let at = last; at >= 0; at -= 1) pass(place(at), -1);
-  return Float32Array.from({ length: last + 1 }, (_, at) => framed[place(at)] ?? Infinity);
+  const out = new Float32Array(ROOM_SIDE * ROOM_SIDE);
+  for (let y = 0; y < ROOM_SIDE; y += 1) {
+    const first = (y + 1) * FRAMED + 1;
+    for (let at = first; at < first + ROOM_SIDE; at += 1) pass(at, 1);
+  }
+  for (let y = ROOM_SIDE - 1; y >= 0; y -= 1) {
+    const first = (y + 1) * FRAMED + 1;
+    for (let at = first + ROOM_SIDE - 1; at >= first; at -= 1) pass(at, -1);
+    out.set(framed.subarray(first, first + ROOM_SIDE), y * ROOM_SIDE);
+  }
+  return out;
 };
 
 export { farFrom };

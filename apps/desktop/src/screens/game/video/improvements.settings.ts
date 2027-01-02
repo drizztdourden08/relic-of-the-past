@@ -9,6 +9,8 @@ import { RAIN_SHOWER_CHOICES } from '@app/settings-controls/graphics/rain-shower
 import { SEASON_CHOICES } from '@app/settings-controls/graphics/season-choices.constants';
 import { asSwipeTime } from '@app/settings-controls/original-picture/as-swipe-time';
 
+import { PICTURE_BUNDLES } from '@app/settings-controls/improvements/picture-bundles.constants';
+
 const meta: ScreenMeta = { title: msg('settings-improvements:title'), icon: 'sparkles', order: 2, keywords: ['improvements', 'effects', 'light', 'shadows', 'water', 'weather', 'original'] };
 
 const sections: SectionDef[] = [
@@ -17,6 +19,13 @@ const sections: SectionDef[] = [
     title: msg('settings-improvements:section.all'),
     items: [
       { key: 'picturePreset', label: msg('settings-improvements:preset.label'), description: msg('settings-improvements:preset.description'), keywords: 'preset original calm everything all effects' },
+    ],
+  },
+  {
+    id: 'picture-comparison',
+    title: msg('settings-improvements:section.compare'),
+    bundle: {},
+    items: [
       { key: 'pictureSwipe', label: msg('settings-graphics:picture-swipe.label'), description: msg('settings-graphics:picture-swipe.description'), keywords: 'original vanilla compare swipe before after effects off' },
       { key: 'pictureSwipeSeconds', label: msg('settings-graphics:picture-swipe-seconds.label'), description: msg('settings-graphics:picture-swipe-seconds.description'), keywords: 'swipe time speed seconds original', control: { kind: 'range', min: 0, max: 4, step: 0.2, format: asSwipeTime } },
       { key: 'pictureSwipeKey', label: msg('settings-graphics:picture-swipe-key.label'), description: msg('settings-graphics:picture-swipe-key.description'), keywords: 'key button shortcut original swipe' },
@@ -24,6 +33,7 @@ const sections: SectionDef[] = [
   },
   {
     id: 'improvements-light',
+    bundle: PICTURE_BUNDLES.light,
     title: msg('settings-improvements:section.light'),
     items: [
       { key: 'postProcessingShadows', label: msg('settings-graphics:light-and-shadows.label'), description: msg('settings-graphics:light-and-shadows.description'), keywords: 'light shadow shadows sun lamp window night rain dawn evening 2d hd' },
@@ -50,6 +60,7 @@ const sections: SectionDef[] = [
   },
   {
     id: 'improvements-ground',
+    bundle: PICTURE_BUNDLES.ground,
     title: msg('settings-improvements:section.ground'),
     items: [
       { key: 'hdGround', label: msg('settings-graphics:hd-ground.label'), description: msg('settings-graphics:hd-ground.description'), keywords: 'ground floor grass stone sand wall cliff earth hd shader' },
@@ -64,6 +75,7 @@ const sections: SectionDef[] = [
   },
   {
     id: 'improvements-water',
+    bundle: PICTURE_BUNDLES.water,
     title: msg('settings-improvements:section.water'),
     items: [
       { key: 'hdWater', label: msg('settings-graphics:hd-water.label'), description: msg('settings-graphics:hd-water.description'), keywords: 'water lake river sea fall falls waterfall swamp waves hd shader' },
@@ -76,6 +88,7 @@ const sections: SectionDef[] = [
   },
   {
     id: 'improvements-weather',
+    bundle: PICTURE_BUNDLES.weather,
     title: msg('settings-improvements:section.weather'),
     items: [
       { key: 'hdWeather', label: msg('settings-graphics:hd-weather.label'), description: msg('settings-graphics:hd-weather.description'), keywords: 'rain storm lightning thunder mist fog cloud clouds forest woods sky weather wind 2d hd' },
@@ -91,6 +104,7 @@ const sections: SectionDef[] = [
   },
   {
     id: 'improvements-seasons',
+    bundle: PICTURE_BUNDLES.seasons,
     title: msg('settings-graphics:seasons.label'),
     items: [
       { key: 'seasons', label: msg('settings-graphics:seasons.label'), description: msg('settings-graphics:seasons.description'), keywords: 'season seasons summer autumn fall winter spring leaves blossom year calendar trees grass colors', control: { kind: 'choice', options: SEASON_CHOICES } },
@@ -98,6 +112,13 @@ const sections: SectionDef[] = [
       { key: 'pictureParts.winter', label: msg('settings-improvements:winter.label'), description: msg('settings-improvements:winter.description'), keywords: 'winter snow footprints flakes cold' },
       { key: 'pictureParts.darkWinter', label: msg('settings-improvements:dark-winter.label'), description: msg('settings-improvements:dark-winter.description'), keywords: 'winter ash cinder dark world' },
       { key: 'pictureParts.wind', label: msg('settings-improvements:wind.label'), description: msg('settings-improvements:wind.description'), keywords: 'wind breeze gust grass clouds rain' },
+    ],
+  },
+  {
+    id: 'improvements-enemies',
+    title: msg('settings-improvements:section.enemies'),
+    items: [
+      { key: 'enemyBurn', label: msg('settings-improvements:enemy-burn.label'), description: msg('settings-improvements:enemy-burn.description'), keywords: 'enemy enemies defeat death burn fire embers ash puff' },
     ],
   },
   {

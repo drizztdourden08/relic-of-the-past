@@ -10,14 +10,15 @@ interface OverlayLoopContext {
   fxCanvas: HTMLCanvasElement;
 }
 
-type EffectName = 'ground' | 'seasons' | 'snow' | 'light' | 'water' | 'weather';
+type EffectName = 'ground' | 'holes' | 'cover' | 'seasons' | 'snow' | 'light' | 'water' | 'weather';
 
-type EffectArrival = () => 'building' | 'ready' | 'failed';
+type EffectArrival = (time: number) => 'building' | 'ready' | 'failed';
 
 interface CanvasOverlayLoopConfig<R extends Disposable> {
   status: string;
   effect?: EffectName;
   isWanted?: boolean;
+  isLast?: boolean;
   canvasKey: number;
   gameCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   fxCanvasRef: React.RefObject<HTMLCanvasElement | null>;

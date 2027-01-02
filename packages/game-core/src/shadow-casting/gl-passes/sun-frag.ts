@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind data */
+import { LEAF_SHADE } from './leaf-shade';
 import { OVERHEAD } from './overhead';
 import { STANDS_AT } from './stands-at';
 
@@ -18,8 +19,8 @@ const int RAYS = 9;
 const int STEPS = 64;
 const int SIDES = 10;
 const float FACE_CORNER = 0.9;
-const vec2 LEAF_VEIL = vec2(0.85, 0.5);
-const vec2 CROWN_BLUR = vec2(1.6, 6.5);
+${LEAF_SHADE}
+const vec2 CROWN_BLUR = vec2(1.4, 3.0);
 ${STANDS_AT}
 struct Found { float open; float reach; float leaves; };
 
@@ -33,6 +34,7 @@ float hides(vec4 there, float from, float reach, float wide) {
 
 Found toward(vec3 from, vec2 toSun, float start, float wide) {
   vec3 ground = vec3(-1e3, 0.0, 0.0), crown = vec3(0.0);
+  float foliage = 0.0;
   float reach = 1.2 + 0.9 * start;
   for (int i = 0; i < STEPS; i += 1) {
     vec2 at = from.xy + toSun * reach;
@@ -41,13 +43,16 @@ Found toward(vec3 from, vec2 toSun, float start, float wide) {
     float slope = (there.r - from.z - 0.8) / reach;
     if (slope > ground.x) ground = vec3(slope, reach, there.a);
     float veil = hides(there, from.z, reach, wide);
+    float stride = max(0.9, reach * 0.042);
+    // A ray crossing the middle of a crown passes through more leaves than a grazing ray.
+    foliage += veil * there.a * stride;
     if (veil > crown.x) crown = vec3(veil, reach, there.a);
     if (from.z + reach * u_sun.z > u_highest) break;
-    reach += max(0.9, reach * 0.042);
+    reach += stride;
   }
   float shut = smoothstep(u_sun.z - wide, u_sun.z + wide, ground.x);
   float high = smoothstep(10.0, 24.0, crown.y * u_sun.z);
-  float veiled = crown.x * mix(1.0, mix(LEAF_VEIL.x, LEAF_VEIL.y, high), crown.z);
+  float veiled = crown.x * mix(1.0, leafShade(foliage), crown.z);
   bool isCrown = veiled > shut;
   return Found((1.0 - shut) * (1.0 - veiled), isCrown ? crown.y * mix(CROWN_BLUR.x, CROWN_BLUR.y, high * crown.z) : ground.y, isCrown ? crown.z : ground.z);
 }

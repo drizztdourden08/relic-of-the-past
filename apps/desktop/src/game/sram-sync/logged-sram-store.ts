@@ -2,6 +2,8 @@
 import type { SramStore } from '@drizztdourden08/brock-port-kit';
 import { log } from '../../log-bus';
 import { errorMessage } from '../../storage/error-message';
+import { bytesEqual } from '../../storage/sram-backups/bytes-equal';
+import { queueSramWrite } from './queue-sram-write';
 import { isSeedMissing } from '../room-seed/is-seed-missing';
 
 const loggedSramStore = (sram: SramStore): SramStore => ({
@@ -12,7 +14,9 @@ const loggedSramStore = (sram: SramStore): SramStore => ({
       return;
     }
     try {
-      await sram.write(profileId, bytes);
+      await queueSramWrite(async () => {
+        if (!bytesEqual(await sram.read(profileId), bytes)) await sram.write(profileId, bytes);
+      });
       log.app(`[SRAM] Synced ${bytes.byteLength} bytes to disk`);
     } catch (err) {
       log.app(`[SRAM] Sync failed: ${errorMessage(err)}`, 'warn');

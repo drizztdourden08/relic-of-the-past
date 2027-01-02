@@ -713,6 +713,7 @@ void ResetAncillaAndCutscene() {  // 829e6e
 }
 
 void Module09_Overworld() {  // 82a475
+  if (GameHook_FluidSleeps()) return;
   kOverworldSubmodules[submodule_index]();
   GameHook_SparklingRock();
 
@@ -800,6 +801,7 @@ void Module09_00_PlayerControl() {  // 82a53c
 }
 
 void OverworldHandleTransitions() {  // 82a9c4
+  if (GameHook_FluidBorder()) return;
   if (BYTE(overworld_screen_trans_dir_bits2))
     OverworldHandleMapScroll();
   int dir;

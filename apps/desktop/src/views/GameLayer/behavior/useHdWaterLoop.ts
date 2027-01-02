@@ -1,13 +1,13 @@
 /* @layer renderer-components @kind hook */
 import { useRef } from 'react';
-import { createWaterRenderer, waterFeed } from '@rotp/game-core';
+import { createWaterRenderer } from '@rotp/game-core';
 import type { WaterRenderer } from '@rotp/game-core';
 import { drawHdWater } from './draw-hd-water';
 import { keepPace } from './keep-pace';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
 import type { WaterLoopParams } from './useHdWater.type';
 import { waterOfRoom } from './water-of-room';
-import { FIRST_PATIENCE, PICTURE_STEPS } from './useShadowCastingLoop.constants';
+import { FIRST_PATIENCE } from './useShadowCastingLoop.constants';
 import type { LitPace } from './useShadowCastingLoop.type';
 
 const useHdWaterLoop = (params: WaterLoopParams): void => {
@@ -38,8 +38,7 @@ const useHdWaterLoop = (params: WaterLoopParams): void => {
       const draw = { renderer, canvas: fxCanvas, picture: pictureNow(time), step: pace.step };
       roomWaterRef.current = (plain) => waterOfRoom({ ...draw, plain });
       const isDrawn = drawHdWater({ ...draw, isLit });
-      const isResting = waterFeed.scene !== null && pace.step >= PICTURE_STEPS.length;
-      if (isDrawn || isResting) keepPace(pace, time);
+      if (isDrawn) keepPace(pace, time);
     },
   });
 };

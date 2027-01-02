@@ -72,6 +72,7 @@ interface OldWaterOwners {
 }
 
 interface WaterLife {
+  footDrops: readonly number[];
   stamps: StampLayer;
   bodies: Float32Array;
   outlines: Float32Array;

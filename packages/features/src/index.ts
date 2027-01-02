@@ -13,6 +13,7 @@ export {
   KEPT_BY_PRESETS, SWORD_TIERS, wantsSecondCartridge,
 } from './gba';
 export type { GbaControl, GbaEntry, GbaGroup, GbaNeed, GbaPreset, GbaSettings, GbaStore, GbaValue, GbaValues } from './gba';
+export { FLUID_WORLD_MASTER, FLUID_WORLD_PARTS } from './fluid-world/fluid-world-keys.constants';
 export { FLYING_TILE_DESIGNS } from './flying-tiles/flying-tile-designs.constants';
 export { flyingTileDesignsOn } from './flying-tiles/flying-tile-designs-on';
 export { FLYING_TILES_DEFAULTS } from './flying-tiles/flying-tiles.constants';
@@ -74,3 +75,4 @@ export { trickLocksOf } from './tricks/trick-locks-of';
 export { withTrickSettings } from './tricks/with-trick-settings';
 export { TRICKS } from './tricks/tricks.constants';
 export { isVanillaSafeLockedSetting } from './vanilla-safe-settings/is-vanilla-safe-locked-setting';
+export type { EnvironmentSpriteId } from './environment-sprite-id.type';

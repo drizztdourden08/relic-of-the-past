@@ -1,16 +1,17 @@
 /* @layer bridge-wasm @kind logic */
-import { PLAN_CHANNELS } from '../height-scene';
+import { sceneValue } from '../height-scene';
 import type { LightScene } from '../height-scene';
 import { NEAR_SIDE_PX, WAY_STEPS } from './renderer.constants';
 import type { PlacedLight } from './frame-light.type';
 import type { StandingCast } from './renderer.type';
 
-const isOpen = ({ plan, width, height }: LightScene, { x: fromX, foot, ground }: StandingCast, light: PlacedLight): boolean => {
+const isOpen = (scene: LightScene, { x: fromX, foot, ground }: StandingCast, light: PlacedLight): boolean => {
+  const { width, height } = scene;
   for (let step = 1; step < WAY_STEPS; step += 1) {
     const share = step / WAY_STEPS;
     const x = Math.round(fromX + (light.x - fromX) * share), y = Math.round(foot + (light.y - foot) * share);
     if (x < 0 || y < 0 || x >= width || y >= height) continue;
-    if ((plan[(y * width + x) * PLAN_CHANNELS] ?? 0) > ground + 8 + (light.height - ground) * share) return false;
+    if (sceneValue(scene, 'plan', 0, [x, y]) > ground + 8 + (light.height - ground) * share) return false;
   }
   return true;
 };

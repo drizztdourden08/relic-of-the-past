@@ -47,6 +47,7 @@ interface ObjectLamp {
 }
 
 interface ShadowObject {
+  litOvernight?: boolean;
   id: string;
   name: string;
   cols: number;

@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import { numberCall } from '../../bridge/wasm-call';
+import { environmentSpriteParts } from './environment-sprite-parts';
 
-const correctsSprites = (): boolean => numberCall('WasmCorrectsSprites', 0) !== 0;
+const correctsSprites = (): boolean => (environmentSpriteParts() & 8) !== 0;
 
 export { correctsSprites };

@@ -5,23 +5,29 @@ in vec2 v_at;
 out vec4 o_height;
 uniform highp sampler2D u_plan;
 uniform vec2 u_size;
-float topAt(vec2 at) {
-  vec4 there = texture(u_plan, at / u_size);
-  return there.b - there.g > 1.0 ? max(there.r, there.b) : there.r;
-}
-
 uniform vec3 u_sun;
 void main() {
-  float highest = 0.0;
+  float here = texture(u_plan, v_at / u_size).r;
+  // Bias receiver-relative heights so they also fit RGBA8 targets.
+  float solidTop = 0.0, leafTop = 0.0, leafBottom = 255.0;
   float reach = 2.0;
   for (int i = 0; i < 48; i += 1) {
     vec2 at = v_at + u_sun.xy * reach;
-    if (any(lessThan(at, vec2(0.0))) || any(greaterThan(at, u_size))) break;
-    highest = max(highest, topAt(at) + 64.0 - reach * u_sun.z);
+    if (any(lessThan(at, vec2(0.0))) || any(greaterThanEqual(at, u_size))) break;
+    vec4 plan = texture(u_plan, at / u_size);
+    float offset = 64.0 - here - reach * u_sun.z;
+    solidTop = max(solidTop, plan.r + offset);
+    if (plan.b - plan.g > 1.0) {
+      if (plan.a > 0.5) {
+        leafBottom = min(leafBottom, plan.g + offset);
+        leafTop = max(leafTop, plan.b + offset);
+      } else {
+        solidTop = max(solidTop, plan.b + offset);
+      }
+    }
     reach += max(1.0, reach * 0.06);
   }
-  float here = texture(u_plan, v_at / u_size).r + 64.0;
-  o_height = vec4(highest / 255.0, here / 255.0, 0.0, 1.0);
+  o_height = vec4(solidTop, leafBottom, leafTop, 255.0) / 255.0;
 }
 `;
 

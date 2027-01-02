@@ -16,6 +16,9 @@ interface DevToolsInvokeContract {
   'recommendations:decide': (kind: EntityKind, id: string,
     state: 'accepted' | 'dismissed') => Promise<readonly Recommendation[]>;
 
+  'performance:append': (input: { profileId: string; records: readonly object[] }) => Promise<InvokeResult>;
+  'performance:openFolder': (profileId: string) => Promise<InvokeResult>;
+
   'test:getArgs': () => Promise<TestArgs>;
   'eventLog:append': (event: EventLogEntry) => Promise<InvokeResult>;
 

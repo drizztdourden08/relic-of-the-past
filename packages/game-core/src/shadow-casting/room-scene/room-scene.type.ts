@@ -63,6 +63,8 @@ interface StandingBase {
 type ColorAt = (x: number, y: number) => GlassPixel['color'];
 
 interface RoomWork {
+  realFire: boolean;
+  correctsSprites: boolean;
   room: number;
   tiles: AreaTiles;
   shown: ShownTiles;
@@ -122,11 +124,17 @@ interface RoomScene {
   base: GroundBase;
 }
 
-type RoomSources = Pick<RoomWork, 'room' | 'kinds' | 'lights' | 'added' | 'fix' | 'painted'>;
+type RoomSources = Pick<RoomWork, 'room' | 'kinds' | 'lights' | 'added' | 'fix' | 'painted' | 'realFire' | 'correctsSprites'>;
+
+interface RoomEdit {
+  project: null;
+  tiles: AreaTiles;
+  sources: RoomSources;
+}
 
 type RoomStep = () => RoomStep | RoomScene;
 
 export type {
   ColorAt, CornerLook, FloorBeside, FloorBorder, FloorColors, GlassPixel, GroundKind, IsPixel, KeptPixel, Ledge, PictureKind,
-  RoomFloor, RoomFloors, RoomLevels, RoomSources, RoomStep, RoomWork, SeenFloor, ShownTiles, StandingBase, TileColors, TilePixel, Way,
+  RoomEdit, RoomFloor, RoomFloors, RoomLevels, RoomScene, RoomSources, RoomStep, RoomWork, SeenFloor, ShownTiles, StandingBase, TileColors, TilePixel, Way,
 };

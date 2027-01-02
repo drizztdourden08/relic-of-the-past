@@ -29,6 +29,10 @@ interface OriginalRoom {
 }
 
 interface CoreRoom {
+  kinds: () => Uint8Array;
+  doorTypes: Uint16Array;
+  doorAddresses: Uint16Array;
+  doorDirections: Uint16Array;
   index: number;
   isDark: boolean;
   hasCone: boolean;
@@ -83,6 +87,11 @@ interface CastView {
   mask: CoreLightFrame['mask'];
 }
 
+interface CoreReader {
+  call: (name: string) => number;
+  bytes: () => Uint8Array;
+}
+
 interface TileAddresses {
   tiles: number;
   withoutShadows: () => number;
@@ -92,4 +101,4 @@ interface TileAddresses {
   isBig: boolean;
 }
 
-export type { CastCover, CastView, CoreCast, CoreLightFrame, CoreRoom, FrameCircle, HeaderReader, Standing, TileAddresses };
+export type { CastCover, CastView, CoreCast, CoreLightFrame, CoreReader, CoreRoom, FrameCircle, HeaderReader, Standing, TileAddresses };

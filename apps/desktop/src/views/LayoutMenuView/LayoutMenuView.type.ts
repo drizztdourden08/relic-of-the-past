@@ -38,6 +38,10 @@ interface GameSnapshot {
 }
 
 interface TapRelay {
+  onShort: MenuTapListener;
+  assignmentOf: (tap: MenuTap) => string | null;
+  onAssigning: (slot: number) => void;
+  setAssignment: (read: ((tap: MenuTap) => string | null) | null, show?: (slot: number) => void) => void;
   onTap: MenuTapListener;
   onHeld: MenuHeldListener;
   onTilt: (tilt: StickTilt) => void;
@@ -93,7 +97,8 @@ interface MenuEngine {
   numbers: Record<string, number>;
   canPress: (on: HudMenuPress) => boolean;
   zoomWay: (held: readonly HudMenuPress[]) => number;
-  send: (eventOf: MenuEventOf) => void;
+  assignment: (eventOf: MenuEventOf) => string | null;
+  send: (eventOf: MenuEventOf, approval?: string | number) => void;
 }
 
 export type {
