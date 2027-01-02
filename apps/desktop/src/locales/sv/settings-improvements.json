@@ -1,11 +1,16 @@
 {
   "title": "Förbättringar",
-  "section.all": "Allt tillsammans",
+  "section.all": "Helhetsintryck",
+  "section.compare": "Jämför med originalbilden",
+  "preset.subtle": "Diskret",
+  "preset.full": "Fullt",
+  "preset.custom": "Anpassat",
   "section.light": "Ljus",
   "section.ground": "Mark",
   "section.water": "Vatten",
   "section.weather": "Väder",
   "section.edge": "Kartans kant",
+  "section.enemies": "Fiender",
   "preset.label": "Förval",
   "preset.description": "Ställer alla reglage på sidan på en gång. Original sparar dina egna val till senare",
   "preset.original": "Original",
@@ -90,5 +95,7 @@
   "dark-winter.label": "Mörka världens aska",
   "dark-winter.description": "På vintern faller mörk aska i Mörka världen och virvlar upp vid varje steg",
   "wind.label": "Växlande vind",
-  "wind.description": "Styrka och riktning ändras varje timme, och vindbyar drar genom gräs, löv, regn, moln och snö. Av: en lätt bris förblir alltid densamma"
+  "wind.description": "Styrka och riktning ändras varje timme, och vindbyar drar genom gräs, löv, regn, moln och snö. Av: en lätt bris förblir alltid densamma",
+  "enemy-burn.label": "Brinnande fiender",
+  "enemy-burn.description": "En besegrad fiende brinner upp före sitt rökmoln. Av: den försvinner som i spelet"
 }

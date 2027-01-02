@@ -2,6 +2,7 @@
 import type { ScenePiece } from '../../height-scene';
 import { rectShared } from '../../joined-land';
 import type { Rect } from '../../joined-land';
+import { unpackPart } from '../unpack-part';
 import type { JoinedSources } from './joined-slot.type';
 
 const bytesOf = (land: Uint8ClampedArray | null): Uint8Array | null => land && new Uint8Array(land.buffer);
@@ -15,11 +16,7 @@ const layPiece = (gl: WebGL2RenderingContext, sources: JoinedSources, piece: Sce
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, cut.left, cut.top + down, cut.right - cut.left, cut.bottom - cut.top, gl.RGBA, type, data);
   };
-  gl.activeTexture(gl.TEXTURE0);
-  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-  gl.pixelStorei(gl.UNPACK_ROW_LENGTH, scene.width);
-  gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, cut.left - left);
-  gl.pixelStorei(gl.UNPACK_SKIP_ROWS, cut.top - top);
+  unpackPart(gl, { across: scene.width, left: cut.left - left, top: cut.top - top });
   put(sources.surface.texture, gl.FLOAT, surface);
   put(sources.plan.texture, gl.FLOAT, plan);
   if (sources.marks) {

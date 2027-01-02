@@ -2,9 +2,9 @@
 import { readU8 } from '../wasm-call';
 import { decodeSaveFile } from './decode-save-file';
 import { ASKS_SAVED, FILES_AT, FILE_COUNT, FILE_VIEW_BYTES, OFFER_BITS, PLACES_MASK } from './file-select.constants';
-import type { FileSelectFrame, NewGamePage } from './file-select.type';
+import type { FileSelectFrame, OfferPage } from './file-select.type';
 
-const newGameOf = (bits: number): NewGamePage | null => {
+const newGameOf = (bits: number): OfferPage | null => {
   if ((bits & OFFER_BITS.question) !== 0) return 'question';
   return (bits & OFFER_BITS.refused) !== 0 ? 'refused' : null;
 };

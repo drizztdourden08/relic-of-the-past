@@ -1,8 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { LIGHT_PIXEL } from '../places/places.constants';
+import { AIR } from './land-pictures.constants';
 import type { ShiftNames } from './shift-names.type';
-
-const AIR = 255;
 
 const shiftNames = (mask: Uint8Array, { across, part, by }: ShiftNames): void => {
   if (by === 0) return;

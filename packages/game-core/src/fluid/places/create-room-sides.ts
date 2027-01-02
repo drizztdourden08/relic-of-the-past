@@ -11,11 +11,13 @@ import { sidesNow } from './sides-now';
 
 const moved = ({ place, sleeper, x, y, part }: ShownRoom, right: number, down: number): ShownRoom => ({ place, sleeper, x: x + right, y: y + down, part: { ...part, x: part.x + right, y: part.y + down }, share: 1 });
 
+const isThere = ({ sleeper, place }: BesideRoom): boolean => sleeper.place === place;
+
+const free = (room: BesideRoom): void => { if (isThere(room)) room.sleeper.place = null; };
+
 const createRoomSides = (core: TrueCore, sleepers: Sleepers): RoomSides => {
   const beside = new Map<number, BesideRoom>(), refused = new Set<number>(), now: { further: readonly ShownRoom[]; seen: readonly ShownRoom[] } = { further: [], seen: [] };
   let lastPreview = -1;
-  const isThere = ({ sleeper, place }: BesideRoom): boolean => sleeper.place === place;
-  const free = (room: BesideRoom): void => { if (isThere(room)) room.sleeper.place = null; };
   const near = (): readonly number[] => [...beside.values()].filter(isThere).map(({ place }) => place);
   const held = (): readonly number[] => [...near(), ...now.further.filter(isThere).map(({ place }) => place)];
 

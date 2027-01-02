@@ -3,8 +3,7 @@ import { HudBox } from '../../primitives/HudBox';
 import { PauseBorderBox } from '../../primitives/PauseBorderBox';
 import { PauseButtonLabel } from '../../composites/PauseButtonLabel';
 import { PauseEquipSlot } from '../../composites/PauseEquipSlot';
-import { PauseHeading } from '../../composites/PauseHeading';
-import { GLYPH_SIZE } from '../../composites/PauseText';
+import { PausePanelTitle } from '../../composites/PausePanelTitle';
 import { GRID_INSET, HEADING_INSET, INNER_COLS, INNER_ROWS, WIDE_COLS } from './PauseAbilitiesPanel.constants';
 import type { PauseAbilitiesPanelProps } from './PauseAbilitiesPanel.type';
 import { AbilityGrid } from './sub-components/AbilityGrid';
@@ -43,12 +42,7 @@ const PauseAbilitiesPanel = (props: PauseAbilitiesPanelProps) => {
         <PauseEquipSlot type="moonPearl" level={moonPearl} scale={scale} spritesBase={spritesBase} />
       </HudBox>
     </PauseBorderBox>
-    <HudBox style={{ position: 'absolute', top: 0, left: tile * HEADING_INSET, zIndex: 1, background: 'black' }}>
-      <PauseHeading
-        name="do" tiles={2} word={headings?.do} fit={(cols - HEADING_INSET) * GLYPH_SIZE}
-        scale={scale} spritesBase={spritesBase}
-      />
-    </HudBox>
+    <PausePanelTitle name="do" word={headings?.do} cols={cols} inset={HEADING_INSET} scale={scale} spritesBase={spritesBase} />
     </HudBox>
   );
 };

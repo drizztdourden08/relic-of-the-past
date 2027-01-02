@@ -3,6 +3,7 @@
   "performance-log.description": "Registreert frametijden, haperingen en Links positie tijdens het spelen. Oude logboeken worden automatisch vervangen.",
   "performance-log.open": "Prestatielogboeken openen",
   "performance-log.open-error": "De logboekmap kon niet worden geopend.",
+  "section.offscreen.title": "Voorbij het originele scherm",
   "option.offscreen-options.idle.label": "Inactief",
   "option.offscreen-options.idle.hint": "Vijanden in de extra breedte lopen en animeren normaal, maar achtervolgen, schieten of deren je niet tot ze het originele 4:3-scherm bereiken. Je kunt ze wel raken.",
   "option.offscreen-options.vanilla.label": "Normaal handelen",

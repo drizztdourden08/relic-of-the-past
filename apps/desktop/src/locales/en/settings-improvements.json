@@ -10,6 +10,7 @@
   "section.water": "Water",
   "section.weather": "Weather",
   "section.edge": "Edge of the map",
+  "section.enemies": "Enemies",
   "preset.label": "Preset",
   "preset.description": "Sets every switch on this page at once. Original keeps your single choices for later",
   "preset.original": "Original",
@@ -94,5 +95,7 @@
   "dark-winter.label": "Ash of the Dark World",
   "dark-winter.description": "In winter dark ash falls in the Dark World and swirls up under every step",
   "wind.label": "Changing wind",
-  "wind.description": "Strength and direction change every hour, and gusts run through grass, leaves, rain, clouds and snow. Off, a light breeze always stays the same"
+  "wind.description": "Strength and direction change every hour, and gusts run through grass, leaves, rain, clouds and snow. Off, a light breeze always stays the same",
+  "enemy-burn.label": "Burning enemies",
+  "enemy-burn.description": "A defeated enemy burns away before its puff of smoke. Off, it vanishes as in the game"
 }

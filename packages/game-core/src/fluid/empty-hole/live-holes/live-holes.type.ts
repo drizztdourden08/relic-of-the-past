@@ -39,4 +39,4 @@ interface LiveHoles {
 type RoomTiles = Pick<CoreRoom, 'index' | 'tiles'>;
 type HoleRoomLight = Pick<CoreRoom, 'index' | 'isDark'>;
 
-export type { HoleLook, HoleRoomLight, KnownRoom, LiveHoles, RoomTiles, RoomView };
+export type { HoleRoomLight, KnownRoom, LiveHoles, RoomTiles, RoomView };

@@ -1,11 +1,16 @@
 {
   "title": "Melhorias",
-  "section.all": "Tudo junto",
+  "section.all": "Aparência geral",
+  "section.compare": "Comparar com a imagem original",
+  "preset.subtle": "Sutil",
+  "preset.full": "Completo",
+  "preset.custom": "Personalizado",
   "section.light": "Luz",
   "section.ground": "Chão",
   "section.water": "Água",
   "section.weather": "Clima",
   "section.edge": "Borda do mapa",
+  "section.enemies": "Inimigos",
   "preset.label": "Predefinição",
   "preset.description": "Muda de uma vez todas as opções desta página. Original guarda suas escolhas para depois",
   "preset.original": "Original",
@@ -90,5 +95,7 @@
   "dark-winter.label": "Cinza do Mundo Sombrio",
   "dark-winter.description": "No inverno cai cinza escura no Mundo Sombrio, que se levanta a cada passo",
   "wind.label": "Vento variável",
-  "wind.description": "A força e a direção mudam a cada hora, e as rajadas atravessam a relva, as folhas, a chuva, as nuvens e a neve. Desligado, sopra sempre a mesma brisa leve"
+  "wind.description": "A força e a direção mudam a cada hora, e as rajadas atravessam a relva, as folhas, a chuva, as nuvens e a neve. Desligado, sopra sempre a mesma brisa leve",
+  "enemy-burn.label": "Inimigos em chamas",
+  "enemy-burn.description": "Um inimigo derrotado queima antes da nuvem de fumaça. Sem isso, some como no jogo"
 }

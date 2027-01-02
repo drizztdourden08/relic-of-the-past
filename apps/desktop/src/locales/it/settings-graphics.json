@@ -68,5 +68,19 @@
   "link-sprite.label": "Sprite del giocatore",
   "link-sprite.description": "Scegli uno sprite del giocatore personalizzato dalla tua libreria.",
   "sprite-replacement.label": "Pacchetti di sprite",
-  "sprite-replacement.description": "Disegna persone, nemici, boss e oggetti con le immagini dei tuoi pacchetti di sprite. Cambia solo l'immagine"
+  "sprite-replacement.description": "Disegna persone, nemici, boss e oggetti con le immagini dei tuoi pacchetti di sprite. Cambia solo l'immagine",
+  "enhanced-sprites.title": "Sprite migliorati",
+  "enhanced-sprites.environment": "Disegni dell'ambiente",
+  "enhanced-sprites.master": "Attiva le singole scelte qui sotto.",
+  "enhanced-sprites.enhanced": "Migliorato",
+  "sprite.treeCrowns.label": "Chiome degli alberi",
+  "sprite.treeCrowns.description": "Confronta il contorno dove le chiome si toccano.",
+  "sprite.treeRoots.label": "Radici degli alberi",
+  "sprite.treeRoots.description": "Confronta le radici dove gli alberi toccano una rupe.",
+  "sprite.cliffShade.label": "Ombra delle rupi",
+  "sprite.cliffShade.description": "Confronta la sfumatura lungo il bordo della rupe.",
+  "sprite.doorPosts.label": "Stipiti delle porte",
+  "sprite.doorPosts.description": "Allunga gli stipiti fino alla soglia.",
+  "sprite.animatedBush.label": "Cespuglio nella brezza",
+  "sprite.animatedBush.description": "Il cespuglio ondeggia nella brezza e si piega quando lo sfiori."
 }

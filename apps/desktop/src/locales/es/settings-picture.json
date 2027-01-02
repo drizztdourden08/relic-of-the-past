@@ -3,6 +3,7 @@
   "performance-log.description": "Registra los tiempos de fotograma, las caídas de rendimiento y la posición de Link. Los registros antiguos se reemplazan automáticamente.",
   "performance-log.open": "Abrir registros de rendimiento",
   "performance-log.open-error": "No se pudo abrir la carpeta de registros.",
+  "section.offscreen.title": "Más allá de la pantalla original",
   "option.offscreen-options.idle.label": "Inactivos",
   "option.offscreen-options.idle.hint": "Los enemigos del ancho extra caminan y se animan con normalidad, pero no te perseguirán, dispararán ni herirán hasta llegar a la pantalla 4:3 original. Aun así puedes golpearlos.",
   "option.offscreen-options.vanilla.label": "Actuar con normalidad",

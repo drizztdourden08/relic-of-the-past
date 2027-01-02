@@ -1,11 +1,16 @@
 {
   "title": "Ulepszenia",
-  "section.all": "Wszystko razem",
+  "section.all": "Ogólny wygląd",
+  "section.compare": "Porównaj z oryginalnym obrazem",
+  "preset.subtle": "Delikatny",
+  "preset.full": "Pełny",
+  "preset.custom": "Własny",
   "section.light": "Światło",
   "section.ground": "Ziemia",
   "section.water": "Woda",
   "section.weather": "Pogoda",
   "section.edge": "Krawędź mapy",
+  "section.enemies": "Wrogowie",
   "preset.label": "Zestaw",
   "preset.description": "Ustawia naraz wszystkie przełączniki tej strony. Oryginał zachowuje twoje wybory na później",
   "preset.original": "Oryginał",
@@ -90,5 +95,7 @@
   "dark-winter.label": "Popiół Mrocznego Świata",
   "dark-winter.description": "Zimą w Mrocznym Świecie pada ciemny popiół, który unosi się przy każdym kroku",
   "wind.label": "Zmienny wiatr",
-  "wind.description": "Siła i kierunek zmieniają się co godzinę, a podmuchy przebiegają przez trawę, liście, deszcz, chmury i śnieg. Po wyłączeniu wieje zawsze ten sam lekki wiatr"
+  "wind.description": "Siła i kierunek zmieniają się co godzinę, a podmuchy przebiegają przez trawę, liście, deszcz, chmury i śnieg. Po wyłączeniu wieje zawsze ten sam lekki wiatr",
+  "enemy-burn.label": "Płonący wrogowie",
+  "enemy-burn.description": "Pokonany wróg spala się, zanim zostanie po nim kłąb dymu. Bez tego znika jak w grze"
 }

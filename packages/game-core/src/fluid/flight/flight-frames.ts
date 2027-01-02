@@ -8,7 +8,7 @@ import { lengthsOf } from './lengths-of';
 import { openScales } from './open-scales';
 import { playersAlong } from './players-along';
 import { softFloor } from './soft-floor';
-import { softStep } from './soft-step';
+import { softStep } from '../../seasons/season-calendar';
 
 const framesFor = (length: number): number => Math.round(Math.min(FRAMES.most, Math.max(FRAMES.least, FRAMES.start + length * FRAMES.perPx)));
 

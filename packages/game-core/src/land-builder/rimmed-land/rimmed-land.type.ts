@@ -26,4 +26,6 @@ interface RimSource {
 
 type RimLook = (col: number, row: number) => RimSource;
 
-export type { AreaLevels, LandPart, RimLook, RimSource };
+type TreeBox = readonly [left: number, top: number, right: number, bottom: number];
+
+export type { AreaLevels, LandPart, RimLook, TreeBox };

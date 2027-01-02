@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import { footDrops, NO_DROPS } from '../puddles/foot-drops';
+import { footDrops } from '../puddles/foot-drops';
+import { NO_DROPS } from '../puddles/puddles.constants';
 import { LINK_FOOT } from '../mist/mist.constants';
 import { puddleFootsteps } from '../puddles/puddle-footsteps';
 import { puddles } from '../puddles';

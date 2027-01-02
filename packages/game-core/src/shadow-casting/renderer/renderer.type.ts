@@ -205,7 +205,12 @@ interface Dust {
   at: (name: string) => WebGLUniformLocation | null;
 }
 
+interface SkyBake {
+  into: 'light' | 'flash';
+  isAhead?: boolean;
+}
+
 export type {
-  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LampSpot, LightColor, LightFrame, LitPart, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
-  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight, WaterOver,
+  CastDraw, CastLight, CastPair, Dust, FrameLayers, FrameMask, LampSpot, LightColor, LightFrame, LitPlace, LiveLights, PictureLight, RoomDay, RoomLook,
+  SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SkyBake, SunLight, WaterOver,
 };

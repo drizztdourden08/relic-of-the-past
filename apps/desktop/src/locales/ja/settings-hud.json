@@ -227,5 +227,7 @@
   "minimap-turns.label": "リンクの向きに回す",
   "minimap-turns.description": "リンクの向いている方が上になります。オフなら北が上のままです。",
   "hud-button-size.label": "ボタンの大きさ",
-  "hud-button-size.description": "アイテムが付いたボタンの大きさ。"
+  "hud-button-size.description": "アイテムが付いたボタンの大きさ。",
+  "glowing-fairy.label": "光る妖精のカーソル",
+  "glowing-fairy.description": "改良版のセーブ画面で、羽のある光る玉を使います。オフのときはゲームの妖精です。"
 }

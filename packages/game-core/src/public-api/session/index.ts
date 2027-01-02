@@ -33,7 +33,7 @@ export {
   wasmFileSelectShown, wasmGetFileSelect, wasmGetFileSelectPicture, wasmGetFileSelectRun, wasmGetNameGrid,
 } from '../../bridge/file-select';
 export type {
-  FileSelectFrame, FileSelectPicture, FileSelectPictureKind, NameCell, NameCellKind, NameGrid, NewGamePage,
+  FileSelectFrame, FileSelectPicture, FileSelectPictureKind, NameCell, NameCellKind, NameGrid, OfferPage,
   SaveFileView,
 } from '../../bridge/file-select';
 export { wasmGetHeroPose } from '../../bridge/hero-pose';

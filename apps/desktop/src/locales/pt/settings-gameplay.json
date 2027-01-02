@@ -53,6 +53,10 @@
   "cancel-bird-travel.description": "Cancela o voo em andamento ao pressionar o botão X",
   "allow-diving.label": "Permitir mergulho com Nadadeiras",
   "allow-diving.description": "Pressione B ao nadar para mergulhar por um instante, fora do alcance de qualquer coisa que o atinja.",
+  "floor-switches.label": "Continuar andando sobre os botões do chão",
+  "floor-switches.description": "As placas de pressão abrem ou fecham as portas enquanto você anda. Um pequeno tremor e o som do botão marcam cada pisada.",
+  "smooth-shutters.label": "Portas que deslizam",
+  "smooth-shutters.description": "As portas das masmorras se fecham em mais passos, e só aquela por onde Link passou o faz esperar. Desativado, elas se movem como no jogo.",
   "walk-speed.label": "Velocidade de caminhada",
   "walk-speed.description": "A rapidez com que você anda. A corrida, o nado e o resto do mundo mantêm o ritmo.",
   "walk-speed.normal": "Normal",
@@ -214,5 +218,16 @@
   "tracker-hides.label": "Esconder itens não descobertos",
   "tracker-hides.description": "O rastreador mostra um item quando o jogo já falou dele. Desativado, mostra o que há em cada check de uma seed.",
   "tracker-hides-to.label": "O que continua visível",
-  "tracker-hides-to.description": "Quanto o rastreador diz enquanto esconde itens não descobertos."
+  "tracker-hides-to.description": "Quanto o rastreador diz enquanto esconde itens não descobertos.",
+  "preset.on-quit": "Ao sair",
+  "preset.five-minutes": "A cada 5 min",
+  "preset.one-minute": "A cada minuto",
+  "preset.announce": "Mostrar mensagens",
+  "preset.quiet": "Silencioso",
+  "preset.off": "Não",
+  "preset.outdoors": "Só ao ar livre",
+  "preset.all": "Todas as transições",
+  "preset.normal": "Normal",
+  "preset.fast": "Rápido",
+  "preset.instant": "Instantâneo"
 }

@@ -5,7 +5,7 @@ import { assetBlobPath } from '../story-events/core-harness/asset-blob-path';
 import { Core } from '../story-events/core-harness/core';
 import { REPO_ROOT } from '../repo-root';
 
-test.skipIf(!assetBlobPath())('wet artwork on a dry dungeon floor emits directional droplets at the native slosh cadence', async () => {
+test.skipIf(!assetBlobPath())('wet artwork on a dry dungeon floor emits directional droplets at the native slosh cadence', { tags: ['standard'] }, async () => {
   const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'puddle-footsteps');
   core.loadFixture('test-dam-lever');
   core.frames(90);
@@ -46,7 +46,7 @@ test.skipIf(!assetBlobPath())('wet artwork on a dry dungeon floor emits directio
   }
 });
 
-test.skipIf(!assetBlobPath())('leaves a generated puddle while walking across the Sanctuary grounds', async () => {
+test.skipIf(!assetBlobPath())('leaves a generated puddle while walking across the Sanctuary grounds', { tags: ['standard'] }, async () => {
   const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'rain-puddle');
   core.loadFixture('test-sanctuary-grounds');
   core.frames(90);
@@ -65,7 +65,7 @@ test.skipIf(!assetBlobPath())('leaves a generated puddle while walking across th
   expect(samples.slice(-6)).toEqual([0, 0, 0, 0, 0, 0]);
 });
 
-test.skipIf(!assetBlobPath())('native Swamp Palace shallows keep their wading frames without emitting shader droplets', async () => {
+test.skipIf(!assetBlobPath())('native Swamp Palace shallows keep their wading frames without emitting shader droplets', { tags: ['standard'] }, async () => {
   const core = await Core.load(join(REPO_ROOT, 'apps/desktop/public/wasm/zelda3.js'), 'swamp-shallows');
   core.loadFixture('test-sanctuary-grounds');
   core.frames(90);

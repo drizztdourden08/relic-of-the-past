@@ -1098,5 +1098,7 @@
   "block.tracker.tells.kinds.help": "Les objets trouvés par leur nom. Ce que vous avez vu ou appris est seulement important, utile ou autre.",
   "block.tracker.tells.places.help": "Les checks et s'ils sont ouverts ou faits, jamais un objet.",
   "block.tracker.tells.counts.help": "Combien de checks restent dans chaque zone. Pas de noms, ni ce qui est accessible.",
-  "block.tracker.preview.locked": "Le journal des spoilers reste fermé jusqu'à ce que l'objectif soit atteint."
+  "block.tracker.preview.locked": "Le journal des spoilers reste fermé jusqu'à ce que l'objectif soit atteint.",
+  "option.kakariko_painting": "Tableau de Kakariko",
+  "desc.kakariko_painting": "Tirez sur le tableau de la maison au nord-est de Kakariko pour obtenir un objet aléatoire."
 }
