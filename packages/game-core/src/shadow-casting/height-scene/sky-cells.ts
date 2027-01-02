@@ -15,7 +15,9 @@ const skyCells = ({ screenId, grid, levels }: GroundScreen, cols: number, rows: 
     }
     return false;
   };
-  return isSky.map((sky, cell) => (sky === 1 || (typeof known[cell] !== 'number' && isNear(cell)) ? 1 : 0));
+  const isToward = (cell: number, step: number): boolean => Array.from({ length: SKY_RIM }, (_, away) => cell + step * (away + 1)).some((at) => isSky[at] === 1);
+  const isOverSky = (cell: number): boolean => [1, cols].some((step) => isToward(cell, step) && isToward(cell, -step));
+  return isSky.map((sky, cell) => (sky === 1 || (typeof known[cell] === 'number' ? isOverSky(cell) : isNear(cell)) ? 1 : 0));
 };
 
 export { skyCells };
