@@ -778,7 +778,6 @@
       "index": 8,
       "locations": [
         "check-041",
-        "cave-shop-lake-hylia-shelf_right-slot_1",
         "check-060",
         "check-061"
       ]
@@ -788,6 +787,7 @@
       "locations": [
         "check-071",
         "kakariko-shop-shelf_left-slot_1",
+        "cave-shop-lake-hylia-shelf_right-slot_1",
         "check-135",
         "check-136"
       ]
