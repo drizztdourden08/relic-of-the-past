@@ -35,8 +35,16 @@ typedef struct Leaf {
 } Leaf;
 
 static const Leaf kLeaves[] = {
-  {4, 2, -1, -1, 1}, {11, 2, 1, -1, 5}, {3, 5, -1, 0, 0}, {12, 5, 1, 0, 6}, {8, 5, 0, -1, 3},
-  {3, 9, -1, 1, 1}, {12, 9, 1, 1, 5}, {8, 11, 0, 1, 4}, {4, 13, -1, 1, 2}, {12, 13, 1, 1, 4},
+  {4, 2, -1, -1, 1},
+  {11, 2, 1, -1, 5},
+  {3, 5, -1, 0, 0},
+  {12, 5, 1, 0, 6},
+  {8, 5, 0, -1, 3},
+  {3, 9, -1, 1, 1},
+  {12, 9, 1, 1, 5},
+  {8, 11, 0, 1, 4},
+  {4, 13, -1, 1, 2},
+  {12, 13, 1, 1, 4},
 };
 
 static int s_wind = kUsualWind;
@@ -73,16 +81,21 @@ static bool LeafShift(int pose, int leaf, int *across, int *down) {
   if (pose < kBush_WindPoses) return pose >= at->turn && pose < at->turn + kStepsOut;
   const int touch = pose - kBush_WindPoses, way = touch >> 1;
   if (((leaf + touch) & 1) == 0) return true;
-  *across = way == 0 ? 1 : way == 1 ? -1 : 0;
-  *down = way == 2 ? 1 : way == 3 ? -1 : 0;
+  *across = way == 0 ? 1 : way == 1 ? -1
+                                    : 0;
+  *down = way == 2 ? 1 : way == 3 ? -1
+                                  : 0;
   return true;
 }
 
 // How often a breeze goes through in the 256 ticks of the clock.
-static int BreezesIn(int wind) { return wind < 2 ? 1 : wind < 5 ? 2 : 4; }
+static int BreezesIn(int wind) { return wind < 2 ? 1 : wind < 5 ? 2
+                                                                : 4; }
 
 int BushTouchPose(int direction, int half) {
-  const int way = direction & 1 ? 0 : direction & 2 ? 1 : direction & 4 ? 2 : 3;
+  const int way = direction & 1 ? 0 : direction & 2 ? 1
+                                  : direction & 4   ? 2
+                                                    : 3;
   return kBush_WindPoses + way * 2 + (half & 1);
 }
 
