@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { LeafDice } from '../leaf-land';
-import { DRAG, FALL_DRAG, FLUTTER, FRICTION, GRAVITY, HOP, WATER_FRICTION } from './leaf-bodies.constants';
+import { AFLOAT, DRAG, FALL_DRAG, FLUTTER, FRICTION, GRAVITY, HOP, WATER_FRICTION } from './leaf-bodies.constants';
 import type { LeafBody, Push } from './leaf-bodies.type';
 
 const float = (body: LeafBody, { up }: Push, picture: number): void => {
@@ -11,20 +11,28 @@ const float = (body: LeafBody, { up }: Push, picture: number): void => {
   body.up -= body.up * Math.abs(body.up) * (body.up < 0 ? FALL_DRAG.sinking : FALL_DRAG.rising) / body.mass;
 };
 
-const slide = (body: LeafBody, push: Push, isWet: boolean, { next }: LeafDice): void => {
-  const lift = push.up + (next() < HOP.share ? (push.x * push.x + push.y * push.y) * HOP.perSquare : 0), kept = isWet ? WATER_FRICTION : FRICTION;
+const swim = (body: LeafBody, picture: number): void => {
+  const beat = body.phase + picture * (AFLOAT.turn + body.grip * AFLOAT.perGrip);
+  body.across = body.across * WATER_FRICTION + Math.cos(beat) * AFLOAT.across;
+  body.down = body.down * WATER_FRICTION + Math.sin(beat * AFLOAT.slow) * AFLOAT.down;
+};
+
+const slide = (body: LeafBody, push: Push, { next }: LeafDice): void => {
+  const lift = push.up + (next() < HOP.share ? (push.x * push.x + push.y * push.y) * HOP.perSquare : 0);
   if (lift > GRAVITY * body.mass * HOP.least) body.up = Math.min(HOP.most, lift * (HOP.base + next() * HOP.more));
-  body.across *= kept;
-  body.down *= kept;
+  body.across *= FRICTION;
+  body.down *= FRICTION;
 };
 
 const pushBody = (body: LeafBody, push: Push, { picture, isWet, dice }: { picture: number; isWet: boolean; dice: LeafDice }): void => {
   const isFlying = body.z > 0.02 || body.up > 0, acrossAir = push.x - body.across, downAir = push.y - body.down;
-  const drag = Math.min(DRAG.most, (isFlying ? DRAG.flying : DRAG.lying) * Math.hypot(acrossAir, downAir) / body.mass + (isFlying ? DRAG.always : 0));
+  const isAfloat = isWet && !isFlying && !push.isHit;
+  const drag = (isAfloat ? AFLOAT.air : 1) * Math.min(DRAG.most, (isFlying ? DRAG.flying : DRAG.lying) * Math.hypot(acrossAir, downAir) / body.mass + (isFlying ? DRAG.always : 0));
   body.across += acrossAir * drag;
   body.down += downAir * drag;
   if (isFlying) float(body, push, picture);
-  else slide(body, push, isWet, dice);
+  else if (isAfloat) swim(body, picture);
+  else slide(body, push, dice);
 };
 
 export { pushBody };

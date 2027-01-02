@@ -128,6 +128,7 @@ void main() {
     else leave();
     return;
   }
+  if (kind > 0u && !isOver && mask.r < 3u && liesOnWater(entry, plain)) { leave(); return; }
   area = (floor((area + u_home) * GRAIN) + 0.5) / GRAIN - u_home;
   g_push = pushAt(area + u_home);
   vec4 field = texture(u_field, area / u_size);

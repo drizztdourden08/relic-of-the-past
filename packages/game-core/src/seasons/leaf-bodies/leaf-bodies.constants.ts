@@ -3,12 +3,13 @@ const MOST_BODIES = 15000;
 const PLACE_PARTS = 4;
 const SPEED_PARTS = 3;
 const MAKE = { mass: 0, grip: 1, phase: 2, tumble: 3 } as const;
-const LOOK = { tone: 0, drawing: 1, resting: 3 } as const;
+const LOOK = { tone: 0, drawing: 1, afloat: 2, resting: 3 } as const;
 const MASS = { least: 0.75, more: 0.6 } as const;
 const GRIP = { least: 0.6, more: 0.8 } as const;
 const GRAVITY = 0.055;
 const FRICTION = 0.8;
 const WATER_FRICTION = 0.97;
+const AFLOAT = { across: 0.0055, down: 0.0035, turn: 0.021, perGrip: 0.012, slow: 0.63, air: 0.35, shore: -0.25 } as const;
 const LOW_AIR = 0.55;
 const LOW_PX = 1;
 const STILL_SPEED = 0.035;
@@ -34,6 +35,6 @@ const EDGE_VIEW = 2;
 const LEFT_OUT = 0.61803;
 
 export {
-  BLOWING, BOUNCE, DRAG, EDGE_VIEW, FACE_SLIDE, FALL_DRAG, FALLING, FLUTTER, FRICTION, GRAVITY, GRIP, HOP, KICK, LEFT_OUT, LOOK, LOW_AIR, LOW_PX, MAKE, MASS, MOST_BODIES, PLACE_PARTS,
+  AFLOAT, BLOWING, BOUNCE, DRAG, EDGE_VIEW, FACE_SLIDE, FALL_DRAG, FALLING, FLUTTER, FRICTION, GRAVITY, GRIP, HOP, KICK, LEFT_OUT, LOOK, LOW_AIR, LOW_PX, MAKE, MASS, MOST_BODIES, PLACE_PARTS,
   SEEN_MARGIN, SPEED_PARTS, STILL_SPEED, STILL_WIND, STREAM, TUMBLE, WAKE_AT, WALL_STEP, WATER_FRICTION,
 };

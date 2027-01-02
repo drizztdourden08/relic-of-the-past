@@ -4,6 +4,10 @@ const float SEEN_ROWS = 14.0;
 
 bool isSeasoned() { return u_room < 0.5 && u_season.x + u_season.y + u_season.z > 0.01; }
 
+bool liesOnWater(uint entry, vec3 plain) {
+  return isSeasoned() && u_mixed > 0.99 && u_bright > 0.3 && distance(plain, colorOf(entry)) > 0.3 * u_bright;
+}
+
 vec3 seasoned(vec3 color) {
   float light = dot(color, vec3(0.299, 0.587, 0.114)), top = max(color.r, max(color.g, color.b)), green = (color.g - max(color.r, color.b)) / max(top, 0.01);
   bool isDark = u_season.w > 0.5;
