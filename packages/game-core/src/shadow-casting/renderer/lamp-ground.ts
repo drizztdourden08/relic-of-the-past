@@ -8,6 +8,7 @@ import type { LampSpot } from './renderer.type';
 const landBeside = (scene: LightScene, x: number, y: number): number => Math.min(...BESIDE_COVER.map((down) => groundAt(scene, x, y + down)));
 
 const lampGround = (scene: LightScene, { x, y, isCovered, body }: LampSpot): number => {
+  if (body && !isCovered) return body.ground;
   const ground = isCovered ? landBeside(scene, x, y) : groundAt(scene, x, y);
   if (!body) return ground;
   const col = Math.min(scene.width - 1, Math.max(0, Math.round(x))), row = Math.min(scene.height - 1, Math.max(0, Math.round(y)));
