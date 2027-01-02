@@ -16,9 +16,19 @@ enum {
   kBush_Still = -1,
 };
 
+// The bush's picture: one tile word for each of its four quarters.
+typedef struct BushArt {
+  const uint16 *pictures;
+  uint16 words[kBush_Quarters];
+} BushArt;
+
 int BushQuarter(uint16 word);
 // The pose of the bush at (x, y), in tiles, with the hero at (-dx, -dy) from its middle, or kBush_Still.
 int BushPose(int x, int y, int dx, int dy, int direction, int tick);
+// The pose of a bush that is pushed the way of |direction|, in one of its two halves.
+int BushTouchPose(int direction, int half);
 bool BushPoseMoves(int pose, int quarter);
-void BushGroundPixels(const uint16 *pictures, uint16 word, int pose, uint8 *out);
+// The art of the bush on the ground that |word| is a quarter of.
+BushArt BushGroundArt(const uint16 *pictures, uint16 word);
+void BushPixels(const BushArt *art, int quarter, int pose, uint8 *out);
 #endif

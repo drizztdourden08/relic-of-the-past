@@ -42,6 +42,8 @@ uint16 CorrectedTiles_Word(int row);
 bool CorrectedTiles_IsWhole(int row);
 // The color number of one pixel of a word, as the tile stands in the picture.
 uint8 CorrectedTiles_Pixel(const uint16 *pictures, uint16 word, int x, int y);
+// Writes 64 color numbers as a tile.
+void CorrectedTiles_Write(uint16 *tile, const uint8 *pixels);
 // Whether some row is laid together from the ground tile |number|.
 bool CorrectedTiles_IsSource(int number);
 // The color numbers 0 to 15 of a row, as the tile stands in the picture, from the ground's tile pictures.

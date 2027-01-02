@@ -6,6 +6,7 @@
 enum {
   kSide = 16,
   kMirrorX = 0x4000,
+  kRowOfTiles = 0x10,
   kTouchAcross = 18,
   kTouchDown = 17,
   kTouchBehind = -4,
@@ -16,6 +17,7 @@ enum {
   kStepsOut = 2,
   kLastTurn = 6,
   kUsualWind = 3,
+  kFirstStep = 14,
   kLeafReach = 2,
   // A pixel of the dark line between the leaves, the same in both bushes.
   kLineX = 2,
@@ -79,15 +81,19 @@ static bool LeafShift(int pose, int leaf, int *across, int *down) {
 // How often a breeze goes through in the 256 ticks of the clock.
 static int BreezesIn(int wind) { return wind < 2 ? 1 : wind < 5 ? 2 : 4; }
 
+int BushTouchPose(int direction, int half) {
+  const int way = direction & 1 ? 0 : direction & 2 ? 1 : direction & 4 ? 2 : 3;
+  return kBush_WindPoses + way * 2 + (half & 1);
+}
+
 int BushPose(int x, int y, int dx, int dy, int direction, int tick) {
   const int horizontal = (direction & 1) - ((direction >> 1) & 1);
   const int vertical = ((direction >> 2) & 1) - ((direction >> 3) & 1);
   const bool is_near = abs(dx) <= kTouchAcross && abs(dy) <= kTouchDown;
   if ((horizontal || vertical) && is_near && dx * horizontal + dy * vertical >= kTouchBehind) {
-    const int way = horizontal ? (horizontal > 0 ? 0 : 1) : vertical > 0 ? 2 : 3;
-    return kBush_WindPoses + way * 2 + ((tick / kTicksATouch) & 1);
+    return BushTouchPose(direction, tick / kTicksATouch);
   }
-  const int first = x / 2 * 7 + y / 2 * 13, step = (tick / kTicksAPose + first) % (kSteps / BreezesIn(s_wind));
+  const int first = kFirstStep + x / 2 * 7 + y / 2 * 13, step = (tick / kTicksAPose + first) % (kSteps / BreezesIn(s_wind));
   return step <= kLastTurn + 1 ? step : kBush_Still;
 }
 
@@ -101,34 +107,37 @@ bool BushPoseMoves(int pose, int quarter) {
   return false;
 }
 
-static uint8 PixelOf(const uint16 *pictures, uint16 word, int quarter, int x, int y) {
-  // The lower half has the tiles that stand one row further in the tile memory.
-  const uint16 upper = (word & ~kMirrorX) - ((quarter >> 1) ? 0x10 : 0), half = upper + (y >= 8 ? 0x10 : 0);
-  return CorrectedTiles_Pixel(pictures, half | (x >= 8 ? kMirrorX : 0), x & 7, y & 7);
+BushArt BushGroundArt(const uint16 *pictures, uint16 word) {
+  // The lower half has the tiles that stand one row further in the tile memory, and the right half is the left mirrored.
+  const uint16 upper = (word & ~kMirrorX) - (BushQuarter(word) >= 2 ? kRowOfTiles : 0), lower = upper + kRowOfTiles;
+  return (BushArt){pictures, {upper, upper | kMirrorX, lower, lower | kMirrorX}};
+}
+
+static uint8 PixelOf(const BushArt *art, int x, int y) {
+  return CorrectedTiles_Pixel(art->pictures, art->words[(y >> 3) * 2 + (x >> 3)], x & 7, y & 7);
 }
 
 // Whether the leaf itself is at (x, y): inside the bush's dark line, and not on it. Its light spots can be see-through.
-static bool IsLeafPixel(const uint16 *pictures, uint16 word, int quarter, int leaf, int x, int y, uint8 line) {
+static bool IsLeafPixel(const BushArt *art, int leaf, int x, int y, uint8 line) {
   if (x < 0 || y < 0 || x >= kSide || y >= kSide || LeafAt(x, y) != leaf) return false;
   if (abs(x - kLeaves[leaf].x) > kLeafReach || abs(y - kLeaves[leaf].y) > kLeafReach) return false;
-  if (PixelOf(pictures, word, quarter, x, y) == line) return false;
+  if (PixelOf(art, x, y) == line) return false;
   const int step = x < kSide / 2 ? -1 : 1;
   for (int side = x + step; side >= 0 && side < kSide; side += step)
-    if (PixelOf(pictures, word, quarter, side, y) == line) return true;
+    if (PixelOf(art, side, y) == line) return true;
   return false;
 }
 
-void BushGroundPixels(const uint16 *pictures, uint16 word, int pose, uint8 *out) {
-  const int quarter = BushQuarter(word);
-  const uint8 line = PixelOf(pictures, word, quarter, kLineX, kLineY), green = PixelOf(pictures, word, quarter, kGreenX, kGreenY);
+void BushPixels(const BushArt *art, int quarter, int pose, uint8 *out) {
+  const uint8 line = PixelOf(art, kLineX, kLineY), green = PixelOf(art, kGreenX, kGreenY);
   for (int i = 0; i < kCorrected_Pixels; i++) {
     const int x = (quarter & 1) * 8 + i % 8, y = (quarter >> 1) * 8 + i / 8, leaf = LeafAt(x, y);
     int across, down;
-    out[i] = PixelOf(pictures, word, quarter, x, y);
+    out[i] = PixelOf(art, x, y);
     if (!LeafShift(pose, leaf, &across, &down)) continue;
-    const bool is_leaf = IsLeafPixel(pictures, word, quarter, leaf, x, y, line);
+    const bool is_leaf = IsLeafPixel(art, leaf, x, y, line);
     if (!is_leaf && out[i] != line) continue;
-    if (IsLeafPixel(pictures, word, quarter, leaf, x - across, y - down, line)) out[i] = PixelOf(pictures, word, quarter, x - across, y - down);
+    if (IsLeafPixel(art, leaf, x - across, y - down, line)) out[i] = PixelOf(art, x - across, y - down);
     else if (is_leaf) out[i] = green;
   }
 }

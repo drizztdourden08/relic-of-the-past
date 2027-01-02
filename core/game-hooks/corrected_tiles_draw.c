@@ -2,6 +2,7 @@
 // Lays the corrected tiles into the tile memory for the draw of one frame and takes them out again
 // (corrected_tiles.h). They stand in tiles that nothing on the two ground layers shows in this frame.
 #include "game_hooks_internal.h"
+#include "carried_bush.h"
 #include "corrected_tiles.h"
 #include "seam_colors.h"
 #include "seam_pieces.h"
@@ -129,7 +130,7 @@ static int FreeTile(void) {
   return 0;
 }
 
-static void WriteTile(uint16 *tile, const uint8 *pixels) {
+void CorrectedTiles_Write(uint16 *tile, const uint8 *pixels) {
   memset(tile, 0, kCorrected_TileWords * sizeof(uint16));
   for (int i = 0; i < kCorrected_Pixels; i++) {
     const int y = i / kCorrected_Side, bit = 7 - i % kCorrected_Side;
@@ -145,12 +146,14 @@ static uint16 LayRow(uint16 *pictures, int row, uint16 before) {
     const int number = FreeTile();
     if (number == 0) return 0;
     uint8 pixels[kCorrected_Pixels];
-    if (row >= kCorrected_Bush) BushGroundPixels(pictures, before, (row - kCorrected_Bush) / kBush_Quarters % kBush_Poses, pixels);
-    else CorrectedTiles_Compose(row, pictures, pixels);
+    if (row >= kCorrected_Bush) {
+      const BushArt art = BushGroundArt(pictures, before);
+      BushPixels(&art, BushQuarter(before), (row - kCorrected_Bush) / kBush_Quarters % kBush_Poses, pixels);
+    } else CorrectedTiles_Compose(row, pictures, pixels);
     KeptTile *kept = &s_kept[s_kept_count++];
     kept->at = &pictures[number * kCorrected_TileWords];
     memcpy(kept->words, kept->at, sizeof(kept->words));
-    WriteTile(kept->at, pixels);
+    CorrectedTiles_Write(kept->at, pixels);
     s_is_used[number] = true;
     s_number[row] = (uint16)number;
   }
@@ -173,6 +176,7 @@ void GameHook_CorrectedTilesBegin(Ppu *ppu) {
   if ((!CorrectedTiles_On() && !SeamPieces_On()) || ppu->forcedBlank || ppu->mode == 7) return;
   const TileMap map = MapOf(ppu, &ppu->bgLayer[1]);
   LayBorder(&map);
+  if (CorrectedTiles_On()) CarriedBush_Begin(ppu);
   if (CorrectedTiles_On()) FindPlaces(&map, &ppu->bgLayer[1]);
   if (s_place_count == 0) return;
   MarkAllUsed(ppu);
@@ -185,6 +189,7 @@ void GameHook_CorrectedTilesBegin(Ppu *ppu) {
 }
 
 void GameHook_CorrectedTilesEnd(Ppu *ppu) {
+  CarriedBush_End();
   while (s_place_count > 0) {
     const Place *place = &s_places[--s_place_count];
     *place->word = place->before;
