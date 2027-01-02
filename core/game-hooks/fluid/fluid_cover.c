@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include "fluid_sight.h"
 
-enum { kSoftEdge = 46, kFirstRing = 12, kWholePicture = 420, kDarkShare = 62, kFull = 256, kLinkSlots = 12, kWaveWidth = 14, kSamePixel = 128, kHudMark = 0xffff, kMost = 255, kHost_WithLight = 2, kMostHold = 60 };
+enum { kSoftEdge = 46, kFirstRing = 12, kWholePicture = 420, kDarkShare = 62, kFull = 256, kLinkSlots = 12, kWaveWidth = 14, kSamePixel = 128, kHudMark = 0xffff, kMost = 255, kHost_WithLight = 2, kMostHold = 90 };
 #define kPi 3.14159265f
 
 static uint32 *s_cover, *s_shares;
