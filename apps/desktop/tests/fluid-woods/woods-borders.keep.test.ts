@@ -106,7 +106,6 @@ test.skipIf(!assetBlobPath())('continues the neighbouring tree crowns above all 
       expect(map[center - 1]).toBe(word | 0x4000);
     });
   }
-  // Two crowns beside the eastern tunnel start at different heights and both continue below the border.
   const southRecord = core.heap(core.call('WasmNextLandTiles', 17), 4);
   const southPointer = new DataView(southRecord.buffer, southRecord.byteOffset).getUint32(0, true);
   const south = new Uint16Array(southRecord.buffer, southPointer, 64 * 128);

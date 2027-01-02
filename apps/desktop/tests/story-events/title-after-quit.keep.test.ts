@@ -11,7 +11,6 @@ test.skipIf(!assetBlobPath())('a buffered confirm after quitting leaves all thre
   core.frames(90);
   core.call('WasmSetGateWord', 2, core.call('WasmGetGateWord', 2) | (1 << 26));
   core.call('WasmSetTitleHidden', 1);
-  // Save and Quit returns to module 0, submodule 10 (Death_Func31).
   core.set8(0x10, 0);
   core.set8(0x11, 10);
   core.set8(0x12, 10);

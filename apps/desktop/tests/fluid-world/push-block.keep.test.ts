@@ -15,7 +15,6 @@ test.skipIf(!assetBlobPath())('keeps a sliding Dam block in its extended screen 
   core.call('WasmDevSetTallBudget', 56);
   for (let tick = 0; tick < 90 && !core.get8(0x5fd); tick++) core.call('WasmFluidFrame', 16);
   expect(core.get8(0x5fd)).toBe(2);
-  // Move the live slide to X=300 and Y=-8 relative to the stock camera.
   const x = core.get16(0xe2) + 300, y = core.get16(0xe8) - 8;
   core.set16(0x5e6, x & 255); core.set16(0x5e2, x >> 8);
   core.set16(0x5f2, y & 255); core.set16(0x5ee, y >> 8);

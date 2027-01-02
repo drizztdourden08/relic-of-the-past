@@ -25,8 +25,6 @@ it('keeps atlas crossings and the grove views open, and hides the mismatched des
       if (!crosses(a, to) && !crosses(b, from)) closed.add((first << 8) | second);
     }
   }
-  // The grove can see its unwalkable north/east borders. The desert's
-  // northeast corner is visible diagonally from the grove through two open sides.
   closed.delete(0x222a);
   closed.delete(0x2a2b);
   closed.add(0x2a30);

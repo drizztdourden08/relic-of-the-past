@@ -30,8 +30,6 @@ const createFilePictures = (): PictureTaker => {
   return {
     read: ({ module, submodule, files }) => {
       if (module !== MODULE.files) return taken;
-      // The native menu has loaded its graphics and palette by step 3.
-      // Warm the pictures before selection opens, then refresh the settled art.
       if (submodule === 3 && taken.revision === 0) take();
       if (submodule !== READY_AT.files) return taken;
       const gear = files.map(({ isUsed, sword, shield, mail, gloves }) => [isUsed, sword, shield, mail, gloves]);
