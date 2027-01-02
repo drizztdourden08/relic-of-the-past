@@ -3,7 +3,7 @@ import { TILE_PX } from '../../area-tiles';
 import { SCREEN_TILES } from '../../core-frame/core-frame.constants';
 import type { LightScene } from '../../height-scene';
 import { PLAN_CHANNELS } from '../../height-scene';
-import { LINTEL_PX, OVER_LINTEL_PX } from './joined-rooms.constants';
+import { LINTEL_PX, OVER_LINTEL_PX, SHOWN_MARK } from './joined-rooms.constants';
 import type { RoomWay } from './joined-rooms.type';
 
 const withOpenWays = (scene: LightScene, ways: readonly RoomWay[]): LightScene => {
@@ -26,7 +26,7 @@ const withOpenWays = (scene: LightScene, ways: readonly RoomWay[]): LightScene =
       plan[at + 2] = top;
       surface[at] = surface[at + 2] = surface[at + 3] = 0;
       surface[at + 1] = floor;
-      marks[at + 3] = opening.mark;
+      if ((marks[at + 3] ?? 0) <= SHOWN_MARK) marks[at + 3] = opening.mark;
     }
   };
   for (const { cells, before, vertical, shutterCells } of ways) {
