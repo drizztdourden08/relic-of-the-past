@@ -39,7 +39,6 @@ void Fluid_BirdForget(void);
 // fluid_lock.c
 void Fluid_RestingPlace(int *x, int *y);
 void Fluid_LockToPicture(int *left, int *right, int *top, int *bottom);
-void Fluid_EndWithArea(int x, int y, int *left, int *right, int *top, int *bottom);
 
 // fluid_border.c
 bool Fluid_BorderBegins(void);
@@ -145,6 +144,7 @@ typedef struct {
   int delay, frames;  // how long the old one stays whole, and how long it takes to give way
   int zoom;           // by how many percent the old one grows (or shrinks) meanwhile
   int look;           // it opens around that point, or both waver and the old one goes over into the new
+  bool is_elsewhere;  // the player stands at another spot of the picture then, so he stays in the old one until it goes
 } FluidCover;
 
 void Fluid_CoverStart(const FluidCover *cover);
@@ -183,6 +183,7 @@ void Fluid_ClimbOnOldFloor(void);  // the same in the sleeping copy of the floor
 // fluid_places.c
 bool Fluid_PlaceBegins(void);
 bool Fluid_RunPlace(int *shift_x, int *shift_y);
+bool Fluid_GoesBesideMap(void);
 bool Fluid_HoldFrame(void);  // the beat before the new place shows: everything stands still
 
 // fluid_player.c

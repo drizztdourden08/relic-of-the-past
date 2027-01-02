@@ -10,6 +10,7 @@
 #include "../dev_teleport.h"
 #include "fluid_sight.h"
 
+enum { kModule_SpecialArea = 11 };
 enum { kSleep_No,
        kSleep_Ahead,
        kSleep_Left,
@@ -29,6 +30,8 @@ enum { kSleep_No,
 static int s_sleep, s_walked;
 static uint16 s_strangers;  // slots with something that belongs to nobody and was there when the player left
 static int32 s_part[4];
+static bool s_shows_player;  // as he stood when he left, until the next place has opened over him
+static FluidPose s_player;
 static bool s_loading;  // the copy is on its way, and no part of the fluid world acts in it
 
 bool Fluid_IsSleeping(void) { return s_sleep != kSleep_No || s_loading; }
@@ -94,6 +97,7 @@ bool GameHook_FluidSleeps(void) {
   else Sprite_Main();
   NoNewShots();
   Fluid_ClimbOnOldFloor();
+  if (s_shows_player) Fluid_DrawPose(&s_player);
   return true;
 }
 
@@ -105,7 +109,8 @@ static void FallAsleep(int kind) {
   // In the original a drop is gone with the change. Here it blinks out as one does whose time is over.
   for (int k = 0; k < kFluid_Sprites; k++)
     if (Fluid_IsPassingDrop(k)) sprite_stunned[k] = (uint8)FluidMin(sprite_stunned[k], kLastBlinks);
-  main_module_index = player_is_indoors ? MODULE_DUNGEON : MODULE_OVERWORLD;
+  // An area beside the map is drawn from its own corner of a shared map only under its own module.
+  if (player_is_indoors || main_module_index != kModule_SpecialArea) main_module_index = player_is_indoors ? MODULE_DUNGEON : MODULE_OVERWORLD;
   submodule_index = subsubmodule_index = 0;
   follower_indicator = 0;
 }
@@ -118,6 +123,8 @@ int WasmFluidSleepHere(int place) {
     dungeon_room_index = dungeon_room_index2 = (uint16)(place - kFluid_RoomPlace);
     Fluid_RestoreRoomView();
   }
+  s_shows_player = Fluid_GoesBesideMap();
+  if (s_shows_player) Fluid_KeepPose(&s_player);
   if (player_is_indoors && submodule_index == kSpiralStairs) SpiralStairs_MakeNearbyWallsHighPriority_Entering();
   if (Fluid_LeftPlace(Fluid_PlaceNow()) == NULL) Fluid_NoteLeaving(Fluid_PlaceNow());
   FallAsleep(kSleep_Left);
@@ -143,7 +150,7 @@ int WasmFluidSleepInArea(int area, int x, int y) {
 }
 
 void Fluid_SleepOnTheWay(bool on) {
-  s_sleep = kSleep_No, s_loading = on;
+  s_sleep = kSleep_No, s_loading = on, s_shows_player = false;
 }
 
 void Fluid_SleepAhead(void) { FallAsleep(kSleep_Ahead); }

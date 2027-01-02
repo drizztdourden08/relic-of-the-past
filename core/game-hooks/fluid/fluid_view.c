@@ -23,7 +23,6 @@ enum { kRestLeft = 127,
        kDarkPair = 0x4000,
        kEdgePoints = 4,
        kSettleShare = 7,
-       kQuickShare = 4,
        kMostShift = 1024,
        kRowsOf240 = 16,
        kModule_SpecialArea = 11,
@@ -110,16 +109,15 @@ bool Fluid_ViewIsKnown(void) { return s_known; }
 static uint32 s_moved_at;
 
 static uint16 s_place;
-static bool s_waits;  // for the place he left to be gone, before the view goes to its rest
 
 static bool IsBesideMap(uint16 place) { return place >= kFirstPacked && place < kFluid_RoomPlace; }
 
-// A door lies on itself in both places, so the view waits there. An area beside the map has its picture far from his
-// own, and the view goes to it under the old one.
+// A door lies on itself in both places. An area beside the map has its picture far from his own, and its borders and
+// fog lie where it rests. So on the way there and back the new place is seen at rest from the first picture on.
 void Fluid_ViewMove(int x, int y) {
+  if (IsBesideMap(s_place) || IsBesideMap(Fluid_PlaceNow())) s_known = false;
   if (!s_known) return;
   s_moved_at = Fluid_ShownFrames();
-  s_waits = !IsBesideMap(s_place) && !IsBesideMap(Fluid_PlaceNow());
   Fluid_ViewSet(s_x + x, s_y + y);
 }
 
@@ -166,7 +164,7 @@ static void FollowOverLand(void) {
 // Slowly at first: behind a door the old place still lies there, and it was drawn for the view it was left in.
 static int Settle(int at, int goal) {
   const int passed = (int)(Fluid_ShownFrames() - s_moved_at);
-  int way = goal - at, step = FluidMin(FluidMax(1, abs(way) / (IsBesideMap(Fluid_PlaceNow()) ? kQuickShare : kSettleShare)), 1 + passed / 3);
+  int way = goal - at, step = FluidMin(FluidMax(1, abs(way) / kSettleShare), 1 + passed / 3);
   if (player_is_indoors) step = FluidMin(step, kGlidePixels);
   return clampi(goal, at - step, at + step);
 }
@@ -197,7 +195,8 @@ void Fluid_ViewFollow(void) {
   const bool has_glided = s_glided;
   s_glided = false;
   if (has_glided || main_module_index == MODULE_MENU) return;
-  if (s_known && s_waits && Fluid_OldIsSeen()) {
+  // The place he left is gone before the view goes to its rest.
+  if (s_known && Fluid_OldIsSeen()) {
     s_moved_at = Fluid_ShownFrames();
     NotePlayer();
     return;
@@ -236,7 +235,6 @@ static bool IsMapShown(void) { return main_module_index == MODULE_MENU && (BGMOD
 
 void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom) {
   if (IsMapShown()) return;
-  // In an area beside the map it stands at rest, once it has come there from where the player walked in.
   if (Fluid_On(kFluid_Land) && !s_known && !player_is_indoors && overworld_screen_index >= kFirstPacked && (module == MODULE_OVERWORLD || module == kModule_SpecialArea)) {
     KeepToCameraRange(&g_zenv.ppu->bgLayer[1]);
     Fluid_LockToPicture(left, right, top, bottom);
@@ -258,7 +256,6 @@ void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom
   *left = *right = g_zenv.ppu->extraLeftRight;
   *top = *bottom = g_zenv.ppu->extraTopBottom;
   if (*top == 0 && (g_zenv.ppu->renderFlags & kPpuRenderFlags_Height240)) *bottom = kRowsOf240;
-  if (!player_is_indoors && overworld_screen_index >= kFirstPacked) Fluid_EndWithArea(x, y, left, right, top, bottom);
 }
 
 void Fluid_ViewForget(void) { s_known = s_glided = false; }

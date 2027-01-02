@@ -19,7 +19,6 @@ enum { kSoftEdge = 46,
        kHudMark = 0xffff,
        kMost = 255,
        kHost_WithLight = 2 };
-enum { kFirstBesideMap = 0x80 };
 #define kPi 3.14159265f
 
 static uint32 *s_cover, *s_shares;
@@ -84,7 +83,7 @@ static bool IsPlayer(uint8 owner) {
 // 11 and 12 are ground (LayerOf in light_scene_mask.c).
 static bool IsPlayerSeen(uint16 shown, const uint8 *owner) {
   const int layer = shown >> 12;
-  return owner != NULL && layer != 0 && layer != 7 && layer != 8 && layer != 11 && layer != 12 && IsPlayer(*owner);
+  return owner != NULL && !(s_now.is_elsewhere && !s_open) && layer != 0 && layer != 7 && layer != 8 && layer != 11 && layer != 12 && IsPlayer(*owner);
 }
 
 // Where the new picture stays on top. The HUD is marked, so the host does not show a second one from the old picture,
@@ -126,10 +125,6 @@ void GameHook_FluidCoverSprites(void) {
   if (g_light_owner_line == s_owner) memset(s_owner, 0, sizeof(s_owner));
 }
 
-void GameHook_FluidCoverEnd(void) {
-  if (g_light_owner_line == s_owner) g_light_owner_line = NULL;
-}
-
 bool Fluid_StandsAbove(uint16 shown, const uint8 *owner) { return IsHud(shown) || IsPlayerSeen(shown, owner); }
 
 static uint32 Mix(uint32 own, uint32 old, int share, int dark) {
@@ -161,10 +156,6 @@ static void WaveLine(uint32 *line, const uint16 *shown, const uint8 *owner, int 
   }
 }
 
-// An area beside the map is a small picture with nothing around it. There the old place stays until it is dark, and
-// then gives way to what the host lays around it.
-static bool IsNothing(uint32 pixel) { return !player_is_indoors && overworld_screen_index >= kFirstBesideMap && (pixel & 0xffffff) == 0; }
-
 static void CoverLine(uint32 *line, const uint16 *shown, const uint8 *owner, int row) {
   if (s_open || Fluid_IsSleeping() || s_cover == NULL || row < 0 || row >= s_height) return;
   const Ppu *ppu = g_zenv.ppu;
@@ -191,12 +182,30 @@ static void CoverLine(uint32 *line, const uint16 *shown, const uint8 *owner, int
     if (Fluid_StandsAbove(shown[i], owner != NULL ? &owner[i] : NULL)) continue;
     float dx = (float)(i - middle_x);
     int from = middle_x + (int)(dx / scale);
-    int share = IsNothing(line[i]) ? (int)(kFull * Smooth((t * 100 - kDarkShare) / (100 - kDarkShare))) : (int)(kFull * Smooth((radius - sqrtf(dx * dx + dy * dy)) / kSoftEdge + 0.5f));
+    int share = (int)(kFull * Smooth((radius - sqrtf(dx * dx + dy * dy)) / kSoftEdge + 0.5f));
     if (share >= kFull) continue;
     from = clampi(from, 0, s_width - 1);
     shares[i] = (shares[i] & kMost << 8) | (ShareWord((kFull - share) * kMost / kFull, from - i, old_row - row) & ~(uint32)(kMost << 8));
     if (!s_by_host) line[i] = Mix(line[i], old[from], share, dark);
   }
+}
+
+// Rows past the end of a small area are not drawn. The old place lies over them too.
+static void CoverEmptyRows(void) {
+  static uint32 line[kPpuXPixels];
+  static uint16 shown[kPpuXPixels];
+  const Ppu *ppu = g_zenv.ppu;
+  const int first = ppu->extraTopBottom - ppu->extraTopCur, end = ppu->extraTopBottom + 224 + ppu->extraBottomCur;
+  for (int row = 0; row < s_height; row++) {
+    if (row >= first && row < end) continue;
+    for (int i = 0; i < s_width; i++) s_shares[(size_t)row * s_width + i] = AboveWord(0, false);
+    CoverLine(line, shown, NULL, row);
+  }
+}
+
+void GameHook_FluidCoverEnd(void) {
+  if (Fluid_HostCovers() && Fluid_IsCovered()) CoverEmptyRows();
+  if (g_light_owner_line == s_owner) g_light_owner_line = NULL;
 }
 
 // One finished line of the picture. |row| counts from the top of the frame.

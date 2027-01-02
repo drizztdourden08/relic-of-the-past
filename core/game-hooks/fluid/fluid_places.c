@@ -41,6 +41,9 @@ static const Way *WayNow(void) {
   return NULL;
 }
 
+// The ways on foot. They lead into an area beside the map or back from it.
+bool Fluid_GoesBesideMap(void) { return WayNow() != NULL && WayNow()->beat == 0; }
+
 bool Fluid_PlaceBegins(void) { return Fluid_On(kFluid_Places) && subsubmodule_index <= 1 && WayNow() != NULL; }
 
 static bool IsThrough(void) {
@@ -56,7 +59,7 @@ bool Fluid_RunPlace(int *shift_x, int *shift_y) {
   if (!IsThrough()) return false;
   *shift_x = link_x_coord - x, *shift_y = link_y_coord - y;
   s_held_until = Fluid_ShownFrames() + way->beat;
-  Fluid_CoverStart(&(FluidCover){.x = link_x_coord + kFluid_FeetX, .y = link_y_coord + kFeetY, .delay = way->beat, .frames = way->frames, .look = way->look});
+  Fluid_CoverStart(&(FluidCover){.x = link_x_coord + kFluid_FeetX, .y = link_y_coord + kFeetY, .delay = way->beat, .frames = way->frames, .look = way->look, .is_elsewhere = way->beat == 0});
   return true;
 }
 
