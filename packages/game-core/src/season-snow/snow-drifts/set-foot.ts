@@ -25,7 +25,7 @@ const setFoot = (state: DriftState, { x, y, weight, across, down }: Body, tread:
   const size = Math.min(SOLE.mostSize, SOLE.size + weight * SOLE.sizeWeight);
   pressPrint(state, { x: footX, y: footY, halfWidth: (SOLE.wide + Math.abs(aheadX) * SOLE.long) * size, halfDepth: (SOLE.deep + Math.abs(aheadY) * SOLE.long) * size, press: SOLE.press });
   if (Math.hypot(across, down) > FAST) spraySnow(state, { x: footX, y: footY }, aheadX, aheadY);
-  else if (state.dice() < SOFT_STEP.chance) throwPowder(state, { x: footX, y: footY, many: 1, up: SOFT_STEP.up, spread: SOFT_STEP.spread });
+  else if (state.dice() < SOFT_STEP.chance) throwPowder(state, { x: footX, y: footY, many: SOFT_STEP.many + Math.round(state.dice() * SOFT_STEP.more), across: -aheadX * SOFT_STEP.back, down: -aheadY * SOFT_STEP.back, up: SOFT_STEP.up, spread: SOFT_STEP.spread });
 };
 
 export { setFoot };

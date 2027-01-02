@@ -73,6 +73,7 @@ interface Burst {
   down?: number;
   up: number;
   spread: number;
+  z?: number;
 }
 
 interface SettlePlace {

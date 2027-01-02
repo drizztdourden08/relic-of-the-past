@@ -20,6 +20,16 @@ vec3 painted(vec3 color, ivec2 at, uint layer) {
   return spot.sort >= CROWN && spot.sort <= BUSH ? paintLeaves(spot) : layer <= GROUND_OVER ? paintGrass(spot) : color;
 }
 
+vec3 paintedPlant(vec3 color, ivec2 frame, uint number) {
+  for (int at = 0; at < 4; at += 1) {
+    if (int(u_plants[at].x) != int(number)) continue;
+    vec2 own = u_plantOwn[at].xy;
+    ivec2 world = frame - ivec2(u_plants[at].yz) + ivec2(own * 255.0);
+    return paintLeaves(Spot(color, lightOf(color), topOf(color), world, BUSH, vec3(own, fract(own.x * 7.31 + own.y * 3.17)), 0.5, false));
+  }
+  return color;
+}
+
 vec3 paintedUnderVeil(vec3 color, ivec2 frame, ivec2 at, uint layer) {
   if (u_veil > 0.99) return painted(color, at, layer);
   vec3 before = texelFetch(u_palette, ivec2(int(texelFetch(u_entries, frame, 0).r), 0), 0).rgb;
@@ -31,12 +41,14 @@ void main() {
   ivec2 frame = ivec2(v_at), at = frame + ivec2(u_view);
   vec3 color = texelFetch(u_picture, ivec2(v_at * vec2(textureSize(u_picture, 0)) / vec2(textureSize(u_mask, 0))), 0).rgb;
   o_color = vec4(color, 1.0);
-  uint layer = texelFetch(u_mask, frame, 0).r;
+  uvec2 mask = texelFetch(u_mask, frame, 0).rg;
+  uint layer = mask.r;
   bool isInside = all(greaterThanEqual(at, ivec2(0))) && all(lessThan(at, ivec2(u_size)));
   if (!isInside && u_isFirst < 0.5) discard;
   if (layer == HUD || layer == GAP || u_bright < 0.02) return;
   vec3 full = min(vec3(1.0), color / u_bright);
-  if (isInside) full = paintedUnderVeil(full, frame, at, layer);
+  if (layer == BODY) full = paintedPlant(full, frame, mask.g);
+  else if (isInside) full = paintedUnderVeil(full, frame, at, layer);
   o_color.rgb = seasonLook(full) * u_bright;
 }
 `;
