@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind config */
 const holeMistGlsl = `
-const float FAR_SHARE = 0.06, NEAR_SHARE = 0.03;
+const float FAR_SHARE = 0.06, NEAR_SHARE = 0.03, BELOW_SIZE = 0.84;
 float wispAt(vec2 at, float time, int salt) {
   vec2 bend = vec2(drift(at / vec2(41.0, 23.0) + time * 0.011, salt), drift(at / vec2(29.0, 31.0) - time * 0.013, salt + 3)) * 2.0 - 1.0;
   vec2 p = at + bend * vec2(17.0, 9.0) + vec2(time * 0.42, 0.0);
@@ -23,16 +23,23 @@ vec3 wallAt(vec2 at, vec2 far) {
 vec3 mistColor(float tone) {
   return tone < 1.0 ? vec3(0.0) : tone < 2.0 ? u_mist[0] * u_bright : tone < 3.0 ? u_mist[1] * u_bright : u_mist[2] * u_bright;
 }
+vec3 inkBelow(ivec2 place) {
+  return texelFetch(u_below, clamp(place, ivec2(0), textureSize(u_below, 0) - 1), 0).rgb;
+}
+vec3 softBelow(vec2 place) {
+  vec2 part = fract(place - 0.5);
+  ivec2 cell = ivec2(floor(place - 0.5));
+  return mix(mix(inkBelow(cell), inkBelow(cell + ivec2(1, 0)), part.x), mix(inkBelow(cell + ivec2(0, 1)), inkBelow(cell + 1), part.x), part.y);
+}
 vec3 belowAt(vec2 at, vec2 far, vec3 wall) {
-  ivec2 place = ivec2(at - u_below_at);
-  ivec2 size = textureSize(u_below, 0);
-  vec3 floor_ = place == clamp(place, ivec2(0), size - 1) ? texelFetch(u_below, place, 0).rgb : vec3(0.0);
-  if (far.y < 14.0) return wall;
-  float grey = dot(floor_, vec3(0.3, 0.59, 0.11)), sunk = floor(clamp((far.y - 14.0) / 20.0, 0.0, 1.0) * 6.0 + gridAt(at) * 0.8 + 0.5) / 6.0;
-  float cloud = floor(drift(at / vec2(46.0, 27.0) + vec2(u_step * 0.016, 0.0), 53) * 5.0 + gridAt(at) + 0.5) / 5.0;
-  vec3 pale = mix(floor_, vec3(grey), 0.25), air = mix(mix(u_mist[2] * 1.25, vec3(0.34, 0.37, 0.46), 0.3) * u_bright, floor_, 0.3);
-  vec3 seen = mix(pale * 0.7, air, 0.2 + 0.14 * cloud);
-  return max(seen * mix(0.4, 1.0, sunk) * (far.x < 3.0 ? 0.5 : far.x < 6.0 ? 0.75 : 1.0), wall);
+  vec2 middle = u_corner + vec2(textureSize(u_mask, 0)) * 0.5, place = middle + (at + 0.5 - middle) / BELOW_SIZE - u_below_at;
+  vec3 floor_ = softBelow(place), around = vec3(0.0);
+  for (int i = 0; i < 9; i += 1) around += inkBelow(ivec2(place) + ivec2(i % 3 - 1, i / 3 - 1) * 11) / 9.0;
+  float grain = gridAt(at), rim = smoothstep(1.0, 8.0, far.x + grain * 2.0), top = smoothstep(9.0, 25.0, far.y + grain * 3.0);
+  float depth = floor(rim * top * 6.0 + 0.5) / 6.0, cloud = floor(drift(at / vec2(34.0, 22.0) + vec2(u_step * 0.008, 0.0), 53) * 4.0 + grain + 0.5) / 4.0;
+  vec3 air = (around * 1.5 + vec3(0.06, 0.065, 0.085)) * u_bright, pale = around + (floor_ - around) * 1.7;
+  vec3 seen = mix(pale * 1.05, air, 0.24 + 0.12 * cloud);
+  return max(seen * mix(0.13, 0.76, depth), wall);
 }
 vec3 deepAt(vec2 at, vec2 far) {
   vec2 low = at - floor(u_camera * FAR_SHARE), high = at - floor(u_camera * NEAR_SHARE);
