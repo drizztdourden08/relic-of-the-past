@@ -31,3 +31,10 @@ void Fluid_LockToPicture(int *left, int *right, int *top, int *bottom) {
   *left = x - ow_scroll_vars0.xstart, *right = ow_scroll_vars0.xend - x;
   *top = IntMax(0, y - ow_scroll_vars0.ystart), *bottom = ow_scroll_vars0.yend - y;
 }
+
+// On its way into an area beside the map the picture ends where the area does, as it will at rest.
+void Fluid_EndWithArea(int x, int y, int *left, int *right, int *top, int *bottom) {
+  *left = clampi(x - ow_scroll_vars0.xstart, 0, *left), *right = clampi(ow_scroll_vars0.xend - x, 0, *right);
+  if (Fluid_IsCovered()) return;  // the old place needs every row
+  *top = clampi(y - ow_scroll_vars0.ystart, 0, *top), *bottom = clampi(ow_scroll_vars0.yend - y, 0, *bottom);
+}

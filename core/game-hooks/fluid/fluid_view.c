@@ -260,11 +260,7 @@ void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom
   *left = *right = g_zenv.ppu->extraLeftRight;
   *top = *bottom = g_zenv.ppu->extraTopBottom;
   if (*top == 0 && (g_zenv.ppu->renderFlags & kPpuRenderFlags_Height240)) *bottom = kRowsOf240;
-  // On its way into an area beside the map the picture ends where the area does, as it will at rest.
-  if (player_is_indoors || overworld_screen_index < kFirstPacked) return;
-  *left = clampi(x - ow_scroll_vars0.xstart, 0, *left), *right = clampi(ow_scroll_vars0.xend - x, 0, *right);
-  if (Fluid_IsCovered()) return;  // the old place needs every row
-  *top = clampi(y - ow_scroll_vars0.ystart, 0, *top), *bottom = clampi(ow_scroll_vars0.yend - y, 0, *bottom);
+  if (!player_is_indoors && overworld_screen_index >= kFirstPacked) Fluid_EndWithArea(x, y, left, right, top, bottom);
 }
 
 void Fluid_ViewForget(void) { s_known = s_glided = false; }

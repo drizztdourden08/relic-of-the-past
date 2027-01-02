@@ -39,6 +39,7 @@ void Fluid_BirdForget(void);
 // fluid_lock.c
 void Fluid_RestingPlace(int *x, int *y);
 void Fluid_LockToPicture(int *left, int *right, int *top, int *bottom);
+void Fluid_EndWithArea(int x, int y, int *left, int *right, int *top, int *bottom);
 
 // fluid_border.c
 bool Fluid_BorderBegins(void);
