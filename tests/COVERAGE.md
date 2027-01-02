@@ -6,11 +6,11 @@
 
 | Verdict | Areas | % |
 |---|---|---|
-| covered | 102 | 60% |
-| partial | 25 | 15% |
-| none | 43 | 25% |
+| covered | 114 | 62% |
+| partial | 28 | 15% |
+| none | 43 | 23% |
 
-170 areas counted (one row per table row above, not weighted by file count). 2 rows excluded from the count: presentational primitives (n/a, not a real gap) and shadow-casting (unclear, needs a follow-up pass, covered in the Electron section).
+185 areas counted (one row per table row above, not weighted by file count). 2 rows excluded from the count: presentational primitives (n/a, not a real gap) and shadow-casting (unclear, needs a follow-up pass, covered in the Electron section).
 
 ## UI views (`apps/desktop/src/views/`)
 
@@ -70,6 +70,9 @@
 | §45. The keyboard path (`behavior/{step-intent,use-outline-keys}.ts`, `OutlineRowMenu`, the lattice's co-place cell) | apps/desktop/tests/hud/hud-keyboard-move/ | covered. The four directions as tree arithmetic (reorder, promote out beside the old parent, demote into the previous sibling) and the difference between NOWHERE TO GO (`null`, a shake, no write, no sentence) and a refusal; the announcement asserted as a PROPERTY of the ghost's own model instead of as a duplicated string, plus two readings of it as sentences; all four arrows driven through the real `OutlinePanel` with the modifier, and a bare/Shift/Alt arrow left alone; the context menu opened by right-click AND by both keyboard menu gestures, printing each key, dimming what cannot happen and running the same operation (the lattice's occupied cell as a destination is not covered; its test was removed in the test clean-up) |
 | Enhanced pause menu (`packages/game-data/src/logic/pause` reducer + item cells + gear ladders, `pause-menu-store`, `EnhancedPauseView`) | none | none. `reducePause`, `buildItemCells` and the gear ladders are pure; the split save slot 12 rule (tool vs. instrument) is the specific case that already drifted from the core once |
 | Glyph packs (`packages/input-mapping/src/glyphs` resolve chain, `apps/desktop/src/hud/custom-glyph-store`) | none | none. The `'auto'` -> family -> declared-fallback -> generic chain and the custom-pack override are untested in both directions |
+| Room choice on the drawn dungeon map (`packages/hud`, `apps/desktop/src/views/EnhancedPauseView`) | apps/desktop/tests/hud/dungeon-room-navigation.keep.test.ts | covered. The D-pad and the left stick both move the choice, and floor and zoom keep their own controls in two looks |
+| The choice after a game over (`core/game-hooks/file_select_host.c`) | apps/desktop/tests/hud/game-over-choice.keep.test.ts | covered. The drawn menu and the game share one choice, and every line is confirmed. Needs the game assets, skipped without them. |
+| Giving a button to an item in the menu (`apps/desktop/src/input/menu-presses/assignment-hold.ts`) | apps/desktop/tests/hud/menu-assignment-hold.keep.test.ts | covered. Half a second of holding assigns once; letting go, another button or another item cancels |
 
 ## Widgets (`apps/desktop/src/nav-widget/` and the widget folders of `apps/desktop/src/views/`)
 
@@ -116,6 +119,8 @@ RotP's own copy of the design system is gone. Every primitive, composite, field 
 | dialogs, github, languages ipc-handlers, sessions, sprites ipc-handlers, storage file-handlers, ui-views ipc-handlers, wasm ipc-handlers, connections, protocol, instance-config/identity, updater | none directly | none/partial |
 | Automation-launch predicate | none here. Brock owns it now (`createAutomationFlags` in brock-core, tested in Brock) | covered in Brock |
 | Shadow-casting (electron store and renderer split) | not confidently traced this pass | **flagged. Needs a dedicated follow-up pass** |
+| The frame time log of a profile (main process writer) | apps/desktop/tests/electron/performance-log.keep.test.ts | covered. Order, three archives, refused paths and sizes, and writing again after a failure |
+| The frame time recorder in the renderer (`apps/desktop/src/views/GameLayer/behavior/performance-*.ts`) | apps/desktop/tests/performance/performance-monitor.keep.test.ts | covered. The room of the longest gap, pauses left out, bounded batches in order |
 
 ## Shared game logic (`packages/game-data/src/` and `packages/game-core/src/`)
 
@@ -192,6 +197,7 @@ RotP's own copy of the design system is gone. Every primitive, composite, field 
 | Wishing-pond model (`packages/randomizer/src/world/pond/`): the rupee decomposition and its volleys, the three modes' throw/price/prize schedules, the snapshot adapter and its fallbacks (a retired mode included), the worst-case wallet reading of a prize, the pond's own receipt lines, the one ramp every counted demand reads (each kind reaching its own two ends at the same two rungs, a rupee demand staying the throw price, the bottle carrying a count), and the item demand's eligibility rule, its early-to-late ranking and its fallback when nothing is eligible | apps/desktop/tests/randomizer/pond-model/ | covered |
 | Fairy-pond generation: the six native slots each a location the graph declares, each named for its pond and its number, a wish pond's pair asserted to BE rungs 1 and 2 of her ladder while no plain prize rung is any record's name, every mode beatable over many seeds, prize slots carrying pool items, the wallet rule gating them, the shared switch giving all three ponds the capacity pond settings without rewriting their own rows, and the demands a mixed ask rolls reading back identical to what the options panel previews from the same seed, on seeds that needed a retry too | apps/desktop/tests/randomizer/pond-generation/ | covered |
 | Wishing-pond core seams (pond_plan.c, pond_toss_draw.c) in the built wasm, gate on and gate off: price/amount/bank/wait, the throw counter's once-each anti-farm property, the refund of a throw that wins nothing, the gem decomposition and the mixed volley each gem is drawn in, the price the vanilla cost prompt quotes, the hold that keeps the player inside the closing palette fade, and the host lines replacing the vanilla wording, the award line's reading of what the water has left included | apps/desktop/tests/randomizer/pond-core-probe/ | covered. Skips without the wasm, asset blob or vault fixture |
+| The painting of eastern Kakariko as a place of the seed | apps/desktop/tests/randomizer/kakariko-painting.keep.test.ts, apps/desktop/tests/randomizer/kakariko-painting-core.keep.test.ts | covered. One place and one filler only with the option on, and one grant also after a load. The half on the core needs the game assets |
 
 ## Asset extraction (`packages/asset-extraction/src/`) is the largest raw gap by file count
 
@@ -234,6 +240,15 @@ compile path itself, which remains untested.
 | **GameHook_\* event surface (cheats, check_triggers, item_overrides, haptic_events, transition_events, sim_triggers, sim_queries)** | none. Neither the C symbols nor their 2 JS call sites (packages/game-core/src/events/transition-events, packages/navigation/src/simulator/interactables) are referenced by any test | **none. Untested end to end** |
 | player_sprite.c, num_util.h, wasm_buf.h | none | none (lower risk, pure utilities) |
 | Story events: byte parity with the master core (every story field at zero) on every save-state fixture, through the headless harness in apps/desktop/tests/story-events/core-harness/ | apps/desktop/tests/story-events/t1-parity.keep.test.ts (skips without a baseline core; recipe in the file header) | covered |
+| The camera of the fluid world: borders, corners, ledges and the first room (`core/game-hooks/fluid/fluid_view.c`, `fluid_corners.c`, `packages/game-core/src/fluid`) | apps/desktop/tests/fluid-world/camera-borders.keep.test.ts, apps/desktop/tests/fluid-world/desert-camera.keep.test.ts, apps/desktop/tests/fluid-world/pond-camera.keep.test.ts, apps/desktop/tests/fluid-world/ledge-camera.keep.test.ts, apps/desktop/tests/fluid-world/first-room-camera.keep.test.ts | partial. The desert, grove, pond and first Eastern Palace room only. Needs the game assets, skipped without them. |
+| Doors, stairs and shutters of the fluid world (`core/game-hooks/fluid/fluid_{door,stairs,room}.c`, the shutters in `dungeon.c`) | apps/desktop/tests/fluid-world/indoor-door-walk.keep.test.ts, apps/desktop/tests/fluid-world/indoor-stairs.keep.test.ts, apps/desktop/tests/fluid-world/dungeon-shutters.keep.test.ts, apps/desktop/tests/fluid-world/dungeon-neighbour-enemies.keep.test.ts, apps/desktop/tests/fluid-world/push-block.keep.test.ts | partial. Chosen rooms in both directions. Needs the game assets, skipped without them. |
+| Light and black between two rooms (`packages/game-core/src/shadow-casting`, `core/game-hooks/fluid/fluid_light.c`) | apps/desktop/tests/fluid-world/dark-room-transition.keep.test.ts, apps/desktop/tests/fluid-world/door-light-inspection.keep.test.ts, packages/game-core/tests/lighting/doorway-light.keep.test.ts | partial. The openings of a shutter, the black of an unloaded room and the shading of the room beside it |
+| Pressure plates while Link walks on (`core/game-hooks/floor_switch.c`) | apps/desktop/tests/fluid-world/floor-switch-feedback.keep.test.ts | covered. On, off and in Vanilla Safe. Needs the game assets, skipped without them. |
+| The Lost Woods: borders, crowns and weather (`core/game-hooks/seam_crowns.c`, `packages/game-core/src/hd-weather`) | apps/desktop/tests/fluid-woods/woods-borders.keep.test.ts, apps/desktop/tests/fluid-world/woods-weather.keep.test.ts | covered. The tunnels are walked both ways, and mist and canopy fade in. The walks need the game assets |
+| Redrawn places and the moving bush (`core/game-hooks/corrected_tiles*.c`, `animated_bush.c`) | apps/desktop/tests/environment-sprites/environment-sprites.keep.test.ts, apps/desktop/tests/environment-sprites/native-bush.keep.test.ts | covered. Each place by its own switch, and the bush in the wind, touched and cut. Needs the game assets, skipped without them. |
+| The burning of a defeated enemy (`core/game-hooks/enemies/enemy_burn.c`) | apps/desktop/tests/environment-sprites/enemy-burn.keep.test.ts | covered. On, off and in Vanilla Safe. Needs the game assets, skipped without them. |
+| Steps in puddles (`core/game-hooks/puddle_steps.c`, `packages/game-core/src/hd-weather/puddles`) | apps/desktop/tests/wet-footsteps/wet-footsteps.keep.test.ts | covered. Drops in drawn puddles, and none in the shallows of the game itself. Needs the game assets, skipped without them. |
+| The title after Save and Quit (`core/game-hooks/title_skip.c`) | apps/desktop/tests/story-events/title-after-quit.keep.test.ts | covered. An early confirm leaves the three pieces at rest. Needs the game assets, skipped without them. |
 
 ## Global stores (`apps/desktop/src/stores/`)
 
