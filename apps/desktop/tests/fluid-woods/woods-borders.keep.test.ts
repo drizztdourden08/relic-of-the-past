@@ -57,8 +57,8 @@ const turnBackAtSeam = (core: Core, { area, facing }: (typeof crossings)[number]
 
 const walkAcross = (core: Core, crossing: (typeof crossings)[number]): { distance: number; areas: number[] } => {
   const { facing, destination } = crossing, direction = facing % 2 === 0 ? -1 : 1, areas = new Set<number>();
-  let before = placeOnWay(core, facing), distance = 0, hasTurned = false;
-  for (let frame = 0; frame < 100 && distance < 50; frame += 1) {
+  let before = placeOnWay(core, facing), distance = 0, hasTurned = false, isDone = false;
+  for (let frame = 0; frame < 100 && !isDone; frame += 1) {
     hold(core, 16 << facing, 1);
     const now = placeOnWay(core, facing), step = (now.player - before.player) * direction;
     expect(Math.abs(now.view - before.view), 'camera displacement').toBeLessThanOrEqual(5);
@@ -70,10 +70,10 @@ const walkAcross = (core: Core, crossing: (typeof crossings)[number]): { distanc
       turnBackAtSeam(core, crossing);
       before = placeOnWay(core, facing);
       hasTurned = true;
-      distance = 0;
     } else {
-      distance += hasTurned ? step : 0;
+      distance += step;
       areas.add(core.get8(0x8a));
+      isDone = hasTurned && distance >= 50;
     }
   }
   return { distance, areas: [...areas] };
