@@ -5,7 +5,8 @@
 #include "../game_hooks_internal.h"
 #include "fluid_sight.h"
 
-enum { kRoomTiles = 64, kBlankTile = 0x1ec,
+enum { kRoomTiles = 64,
+       kBlankTile = 0x1ec,
        kScrollBlock = 1024,
        kTilePixels = 8,
        kPictureWidth = 256,
@@ -102,8 +103,6 @@ static void LayPart(BgLayer *bg, const uint16 *words, FluidRect part, FluidRect 
     memcpy(bg->world + y * kRoomTiles + left, words + y * kRoomTiles + left, (size_t)(part.w / kTilePixels) * sizeof(uint16));
 }
 
-// A floor that is only added to the picture from the sub screen (the scene of a maiden in her crystal) may not have
-// holes: the mark of a hole would be added as a colour. It gets the game's own blank tile there.
 static bool Lay(BgLayer *bg, const uint16 *words, FluidRect room, bool is_added) {
   if (!PpuEnsureWorldTilemap(bg)) return false;
   for (int i = 0; i < kRoomTiles * kRoomTiles; i++) bg->world[i] = is_added ? kBlankTile : 0;
