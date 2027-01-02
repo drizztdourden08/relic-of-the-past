@@ -20,7 +20,6 @@ test.skipIf(!assetBlobPath()).each(cases)('$name floor switch preserves the shut
   expect(core.call('WasmDevTeleportRoom', 0x1e, 8, 120, 120, 2, 3)).toBe(0);
   core.frames(35);
 
-  // The southeast toggle plate in room 0x1e and its native shutter collision mask.
   expect(core.get8(0x12000 + 0xc34)).toBe(0x24);
   const startX = (core.get16(0x22) & ~511) + 417;
   core.set16(0x22, startX);

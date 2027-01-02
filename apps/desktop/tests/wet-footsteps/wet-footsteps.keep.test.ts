@@ -56,7 +56,6 @@ test.skipIf(!assetBlobPath())('leaves a generated puddle while walking across th
   const nativeRipple = core.get8(0x356);
   const samples: number[] = [];
   for (let i = 0; i < 32; i += 1) {
-    // A full-size puddle in shader cell (45, 40). The player crosses its center heading east.
     core.call('WasmWeatherPuddleCells', 44, 39, 1 << 8, 1);
     core.frames(1, 128);
     samples.push(core.call('WasmPuddleStep'));

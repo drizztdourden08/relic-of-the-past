@@ -10,8 +10,17 @@
 #include "src/sprite.h"
 #include "fluid_sight.h"
 
-enum { kScrollHalf = 1, kScrollRoom = 2, kShutters = 5, kRoomCap = 400, kSlowest = 24, kStepShare = 3, kDashShare = 6,
-       kInFront = 0x2000, kRoomPixels = 512, kLinkWidth = 16, kLinkHeight = 24 };
+enum { kScrollHalf = 1,
+       kScrollRoom = 2,
+       kShutters = 5,
+       kRoomCap = 400,
+       kSlowest = 24,
+       kStepShare = 3,
+       kDashShare = 6,
+       kInFront = 0x2000,
+       kRoomPixels = 512,
+       kLinkWidth = 16,
+       kLinkHeight = 24 };
 
 static int s_from_x, s_from_y, s_to_x, s_to_y, s_step, s_steps, s_view_x, s_view_y;
 static bool s_in_wall;

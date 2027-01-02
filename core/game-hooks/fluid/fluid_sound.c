@@ -6,7 +6,9 @@
 #include "fluid_state.h"
 #include <stdlib.h>
 
-enum { kPorts = 4, kHalfFade = 15, kFadeFrames = 2 * kHalfFade };
+enum { kPorts = 4,
+       kHalfFade = 15,
+       kFadeFrames = 2 * kHalfFade };
 
 static uint8 s_kept[kPorts];
 static uint8 s_later_song;

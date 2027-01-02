@@ -6,6 +6,7 @@
 
 #include "seam_pieces.h"
 
+// clang-format off: a table, several pieces in a line.
 static const SeamRun kRuns03[] = {
   {896, 18, 1, 0x0dc5, 0x0dd4}, {7036, 22, 1, 0x4864, 0x4874}, {7037, 22, 1, 0x4865, 0x4875},
   {7038, 22, 1, 0x4864, 0x4874}, {7039, 22, 1, 0xc84f, 0x484f}, {16002, 20, 0, 0x0d5a, 0x4d5a},
@@ -85,5 +86,6 @@ static const SeamRun kRuns47[] = {
   {7999, 2, 1, 0x485c, 0x4874}, {8064, 8, 0, 0x0874, 0x0875}, {8072, 44, 0, 0x09f0, 0x49f0},
   {8116, 9, 0, 0x4875, 0x4874}, {8125, 2, 0, 0x4875, 0x08ba},
 };
+// clang-format on
 
 #endif  // GAME_HOOKS_SEAM_PIECES_MOUNTAIN_H

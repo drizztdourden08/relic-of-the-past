@@ -96,8 +96,7 @@ static void FindPlaces(const TileMap *map, const BgLayer *layer) {
   const bool bushes = (WasmEnvironmentSpriteParts() & 16) != 0;
   const int hero_x = link_x_coord + 8 + (map->is_world ? layer->worldOffX - (BG2HOFS_copy2 & ~0x3ff) : 0);
   const int hero_y = link_y_coord + 12 + (map->is_world ? layer->worldOffY - (BG2VOFS_copy2 & ~0x3ff) : 0);
-  const int direction = (main_module_index == MODULE_OVERWORLD || main_module_index == MODULE_OVERWORLD_SPECIAL_AREA) &&
-                        submodule_index == 0 ? joypad1H_last & 15 : 0;
+  const int direction = (main_module_index == MODULE_OVERWORLD || main_module_index == MODULE_OVERWORLD_SPECIAL_AREA) && submodule_index == 0 ? joypad1H_last & 15 : 0;
   for (int y = 0; y < map->down; y++) {
     for (int x = 0; x < map->across; x++) {
       uint16 *word = WordAt(map, x, y);
@@ -150,8 +149,7 @@ static uint16 LayRow(uint16 *pictures, int row, uint16 before) {
     if (row >= kCorrected_Bush) {
       const int pose = ((row - kCorrected_Bush) / 4) & 3;
       BushGroundPixels(pictures, before, pose < 2 ? pose - 2 : pose - 1, pixels);
-    }
-    else CorrectedTiles_Compose(row, pictures, pixels);
+    } else CorrectedTiles_Compose(row, pictures, pixels);
     KeptTile *kept = &s_kept[s_kept_count++];
     kept->at = &pictures[number * kCorrected_TileWords];
     memcpy(kept->words, kept->at, sizeof(kept->words));

@@ -13,11 +13,39 @@
 #include "fluid_bird_draw.h"
 #include "fluid_state.h"
 
-enum { kPlayerCells = 2, kAllCells = 7, kCellWords = 4, kEntryWords = 2, kBig = 2, kAway = 0xf0, kCellReach = 32, kMirrored = 0x40, kFront = 0x30,
-       kShadowBelow = 28, kShadowChar = 0x6c, kShadowFlags = 0x28, kBirdChar = 0xe, kBirdFlags = 0x22, kPlayerFlags = 0x2e, kBirdRow = 1,
-       kFlapFrames = 4, kFlapBeats = 4, kGlideFrames = 26, kClimbFrames = 40, kLandFrames = 24,
-       kSeenFrames = 8, kLookAhead = 20, kStillPixels = 8, kTurnPixels = 16, kPoseFrames = 5, kLookFrames = 12, kFastPixels = 96,
-       kGlanceEvery = 150, kGlanceFrom = 70, kGlanceFrames = 22, kFeetColumn = 4, kMostSwing = 2 };
+enum { kPlayerCells = 2,
+       kAllCells = 7,
+       kCellWords = 4,
+       kEntryWords = 2,
+       kBig = 2,
+       kAway = 0xf0,
+       kCellReach = 32,
+       kMirrored = 0x40,
+       kFront = 0x30,
+       kShadowBelow = 28,
+       kShadowChar = 0x6c,
+       kShadowFlags = 0x28,
+       kBirdChar = 0xe,
+       kBirdFlags = 0x22,
+       kPlayerFlags = 0x2e,
+       kBirdRow = 1,
+       kFlapFrames = 4,
+       kFlapBeats = 4,
+       kGlideFrames = 26,
+       kClimbFrames = 40,
+       kLandFrames = 24,
+       kSeenFrames = 8,
+       kLookAhead = 20,
+       kStillPixels = 8,
+       kTurnPixels = 16,
+       kPoseFrames = 5,
+       kLookFrames = 12,
+       kFastPixels = 96,
+       kGlanceEvery = 150,
+       kGlanceFrom = 70,
+       kGlanceFrames = 22,
+       kFeetColumn = 4,
+       kMostSwing = 2 };
 
 static BirdPose s_pose;
 static uint8 s_pixels[kBirdPicture_Side * kBirdPicture_Side];
@@ -50,7 +78,8 @@ static int LeanAlong(const FluidWayEntry *from, const FluidWayEntry *to) {
 static int StepTo(int now, int wish) { return now + (wish > now) - (wish < now); }
 
 static int LookFor(int lean, int next) {
-  const int turn = next != lean ? next - lean : abs(lean) == kBirdPicture_MostLean ? lean : 0;
+  const int turn = next != lean ? next - lean : abs(lean) == kBirdPicture_MostLean ? lean
+                                                                                   : 0;
   if (turn != 0) return turn < 0 ? kBirdLook_Here : kBirdLook_Away;
   const int at = s_frames % kGlanceEvery;
   return at >= kGlanceFrom && at < kGlanceFrom + kGlanceFrames ? kBirdLook_Here : kBirdLook_Side;
@@ -65,7 +94,9 @@ static void TakePose(void) {
   if (abs(first) >= kTurnPixels) s_pose.to_left = first < 0;
   if (s_frames % kPoseFrames == 0) {
     s_pose.lean = (int8)StepTo(s_pose.lean, lands || rises ? IntMax(lean, 1) : lean);
-    s_swing = StepTo(s_swing, lands ? -1 : way < kStillPixels ? 0 : way < kFastPixels ? 1 : kMostSwing);
+    s_swing = StepTo(s_swing, lands ? -1 : way < kStillPixels ? 0
+                                         : way < kFastPixels  ? 1
+                                                              : kMostSwing);
   }
   const int look = lands ? kBirdLook_Side : LookFor(lean, next);
   if (look != s_pose.look && s_frames - s_looked >= kLookFrames) s_pose.look = (uint8)look, s_looked = s_frames;
@@ -77,7 +108,8 @@ static void TakePose(void) {
 // The map screen has put another picture of the player into his tiles. The game's own drawing code chooses the one he
 // has under the bird, for the rabbit too, and draws nothing itself.
 static void HoldPlayersPose(void) {
-  enum { kHoldsUp = 1, kUnseen = 12 };
+  enum { kHoldsUp = 1,
+         kUnseen = 12 };
   const uint8 pose = link_pose_for_item, seen = link_visibility_status;
   link_pose_for_item = kHoldsUp, link_visibility_status = kUnseen;
   LinkOam_Main();

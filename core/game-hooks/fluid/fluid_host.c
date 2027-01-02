@@ -5,7 +5,24 @@
 #include <unistd.h>
 #include "fluid_state.h"
 
-enum { kInfo_Parts, kInfo_Place, kInfo_Left, kInfo_Top, kInfo_Width, kInfo_Height, kInfo_ViewX, kInfo_ViewY, kInfo_Frames, kInfo_Busy, kInfo_Covered, kInfo_Story, kInfo_Shown, kInfo_Cloud, kInfo_FlightAt, kInfo_LinkX, kInfo_LinkY, kInfo_Count };
+enum { kInfo_Parts,
+       kInfo_Place,
+       kInfo_Left,
+       kInfo_Top,
+       kInfo_Width,
+       kInfo_Height,
+       kInfo_ViewX,
+       kInfo_ViewY,
+       kInfo_Frames,
+       kInfo_Busy,
+       kInfo_Covered,
+       kInfo_Story,
+       kInfo_Shown,
+       kInfo_Cloud,
+       kInfo_FlightAt,
+       kInfo_LinkX,
+       kInfo_LinkY,
+       kInfo_Count };
 
 static int32 s_info[kInfo_Count];
 
