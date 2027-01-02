@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { GROUND } from '../leaf-land';
 import type { LeafLand } from '../leaf-land';
-import { BOUNCE, FACE_SLIDE, WALL_STEP } from './leaf-bodies.constants';
+import { AFLOAT, BOUNCE, FACE_SLIDE, WALL_STEP } from './leaf-bodies.constants';
 import type { LeafBody } from './leaf-bodies.type';
 
 const cellOf = ({ width, height }: LeafLand, x: number, y: number): number => (x < 0 || y < 0 || x >= width || y >= height ? -1 : Math.floor(y) * width + Math.floor(x));
@@ -24,10 +24,18 @@ const passWalls = (body: LeafBody, land: LeafLand, high: number): void => {
   else body.y = y;
 };
 
+const stayAfloat = (body: LeafBody, land: LeafLand): void => {
+  const isWater = (x: number, y: number): boolean => land.ground[cellOf(land, x, y)] === GROUND.water;
+  if (!isWater(body.x, body.y)) return;
+  if (!isWater(body.x + body.across, body.y)) body.across *= AFLOAT.shore;
+  if (!isWater(body.x, body.y + body.down)) body.down *= AFLOAT.shore;
+};
+
 const keptIn = (at: number, size: number, isJoined: boolean): number => (isJoined ? ((at % size) + size) % size : Math.min(size - 1, Math.max(0, at)));
 
 const moveBody = (body: LeafBody, land: LeafLand): number => {
   const high = body.z + body.up;
+  if (high <= 0 && body.z <= 0) stayAfloat(body, land);
   passWalls(body, land, high);
   body.x = keptIn(body.x, land.width, land.isJoined);
   body.y = keptIn(body.y, land.height, land.isJoined);

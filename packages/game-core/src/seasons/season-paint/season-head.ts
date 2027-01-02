@@ -15,6 +15,7 @@ uniform vec2 u_view;
 uniform vec2 u_home;
 uniform vec2 u_size;
 uniform float u_isFirst;
+uniform float u_isBare;
 uniform float u_isDark;
 uniform float u_bright;
 uniform float u_autumn;
@@ -22,16 +23,20 @@ uniform float u_spring;
 uniform vec3 u_gain;
 uniform vec3 u_shade;
 uniform float u_saturation;
+uniform vec4 u_plants[4];
+uniform vec4 u_plantOwn[4];
 const int CROWN = 1;
 const int SHRUB = 2;
 const int BUSH = 3;
 const int HEDGE = 4;
 const int GRASS = 5;
+const uint CROWN_ROW = 4u;
 const uint GROUND = 1u;
 const uint GROUND_OVER = 2u;
 const uint OVERLAY = 3u;
 const uint HUD = 4u;
 const uint GAP = 5u;
+const uint BODY = 6u;
 
 struct Spot { vec3 color; float light; float top; ivec2 world; int sort; vec3 own; float sunny; bool isOpen; };
 

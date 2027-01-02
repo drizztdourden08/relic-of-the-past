@@ -11,6 +11,7 @@ interface SnowLand {
   height: number;
   hold: Float32Array;
   look: Uint8Array;
+  isBare?: boolean;
 }
 
 interface LandFacts {
@@ -47,6 +48,7 @@ interface SnowDraft extends LandFacts {
   soils: Uint8Array;
   edges: Uint8Array;
   walls: Uint8Array;
+  roads: Uint8Array;
   own: Float32Array;
   veils: Float32Array;
 }

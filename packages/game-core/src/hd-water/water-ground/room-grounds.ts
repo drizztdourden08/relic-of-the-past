@@ -3,6 +3,7 @@ import type { AreaTiles } from '../../shadow-casting/area-tiles';
 import { calmOver } from './calm-over';
 import { cellFacts } from './cell-facts';
 import { hasFalls } from './has-falls';
+import { isFiery } from './is-fiery';
 import { roomFlow } from './room-flow';
 import { roomNatures } from './room-natures';
 import { tileAtlas } from './tile-atlas';
@@ -18,7 +19,8 @@ const sameField = (one: WaterGround, other: WaterGround): boolean =>
   sameBytes(one.atlas, other.atlas) && sameBytes(one.depths, other.depths) && sameBytes(one.solid, other.solid) && sameBytes(one.open, other.open);
 
 const roomGrounds = (tiles: AreaTiles, layers: Uint16Array, kinds: WaterKinds, previous: readonly WaterGround[] = []): WaterGround[] => WATER_PLANES.flatMap((plane, at) => {
-  const { cols, rows, attributes } = tiles;
+  const { cols, rows, attributes, cgram } = tiles;
+  if (isFiery(cgram)) return [];
   const words = layers.subarray(at * cols * rows, (at + 1) * cols * rows), natures = roomNatures(attributes);
   const known = previous.find((ground) => ground.plane === plane && ground.cols === cols && ground.rows === rows);
   if (!wetCells(words, attributes).includes(true) && !hasFalls({ words, natures })) return [];

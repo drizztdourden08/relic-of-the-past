@@ -42,6 +42,12 @@ vec2 rocked(vec2 place) {
   return swing > 0.42 ? place + sign(u_windWay) * step(0.38, abs(u_windWay)) : place;
 }
 
+vec2 afloat(vec2 place) {
+  float first = own(0.0), beat = u_seconds * (1.3 + 0.8 * first) + first * 40.0, rock = sin(beat), kind = floor(a_look.y / 4.0) * 4.0;
+  v_look.y = kind + (rock > 0.45 ? 1.0 : rock < -0.45 ? 3.0 : 0.0);
+  return place + vec2(0.0, step(0.5, sin(beat * 0.71 + 2.0)));
+}
+
 vec2 shadeOf(vec2 place, float high) {
   bool hasSun = u_sun.w > 0.25;
   vec2 side = sign(u_sun.xy) * step(0.38 * length(u_sun.xy), abs(u_sun.xy)), at = place;
@@ -61,8 +67,10 @@ void main() {
   v_look = a_look.xy;
   v_shade = vec2(0.0);
   float high = a_place.z;
-  vec2 place = a_look.w > 0.5 ? rocked(a_place.xy) : a_place.xy;
+  bool isAfloat = a_look.z > 0.5;
+  vec2 place = a_look.w > 0.5 ? rocked(a_place.xy) : isAfloat ? afloat(a_place.xy) : a_place.xy;
   if (u_isShade > 0.5) place = shadeOf(place, high);
+  if (isAfloat) v_shade.x *= 0.55;
   v_foot = place.y;
   v_at = ivec2(floor(vec2(place.x, place.y - (u_isShade > 0.5 ? 0.0 : high)) - u_view));
   vec2 middle = (vec2(v_at) + 0.5) / u_frame * 2.0 - 1.0;

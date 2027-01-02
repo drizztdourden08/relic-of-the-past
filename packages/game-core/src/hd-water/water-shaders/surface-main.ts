@@ -35,7 +35,7 @@ vec4 reliefAt(vec2 area, float share) {
 
 vec3 groundUnder(vec2 area) {
   uint entry = uint(round(texelFetch(u_mirror, ivec2(area), 0).b * 255.0));
-  return colorOf(entry);
+  return isSeasoned() ? seasoned(colorOf(entry) / max(u_bright, 0.1)) * u_bright : colorOf(entry);
 }
 
 void leave() {
@@ -128,6 +128,7 @@ void main() {
     else leave();
     return;
   }
+  if (kind > 0u && !isOver && mask.r < 3u && liesOnWater(entry, plain)) { leave(); return; }
   area = (floor((area + u_home) * GRAIN) + 0.5) / GRAIN - u_home;
   g_push = pushAt(area + u_home);
   vec4 field = texture(u_field, area / u_size);

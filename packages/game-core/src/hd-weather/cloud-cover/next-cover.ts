@@ -5,7 +5,7 @@ import { FULL_CHANGE_MS, MOST_COVER } from './cloud-cover.constants';
 import { openCover } from './open-cover';
 import { showerCover } from './shower-cover';
 
-const coverAt = (scene: ShowerScene, { now, chance }: ShowerStep): number => showersNear(now, chance).reduce((most, shower) => {
+const coverAt = (scene: ShowerScene, { now, chance, gapMs }: ShowerStep): number => showersNear({ now, chance, gapMs }).reduce((most, shower) => {
   const { cover, share } = showerCover(shower, now);
   return most + Math.max(0, cover - most) * share * landShare(scene, shower.number).gloom;
 }, openCover(now));

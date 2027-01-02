@@ -45,7 +45,8 @@ const createLeafBodies = (first: LeafLand, home: readonly [x: number, y: number]
     const cell = Math.floor(body.y) * now.land.width + Math.floor(body.x), isWet = now.land.ground[cell] === GROUND.water;
     pushBody(body, push, { picture: now.picture, isWet, dice });
     const ground = moveBody(body, now.land), speed = Math.hypot(body.across, body.down) + Math.abs(body.up);
-    saveBody(store, slot, body, body.z <= 0 && speed < STILL_SPEED && ground !== GROUND.water && ground !== GROUND.face);
+    const isLying = body.z <= 0, isAfloat = isLying && ground === GROUND.water;
+    saveBody(store, slot, body, { isResting: isLying && speed < STILL_SPEED && !isAfloat && ground !== GROUND.face, isAfloat });
   };
 
   const isOut = (slot: number, [left, top, right, bottom]: LeafStep['seen']): boolean => {

@@ -16,12 +16,12 @@ import type { NextFrame, WeatherState } from './weather-now.type';
 import { woodsCover } from './woods-cover';
 
 const nextWeather = (before: WeatherState, core: CoreWeather, frame: NextFrame): WeatherState => {
-  const { time, isGentle, hour, chance, parts, cold, air, flame } = frame;
+  const { time, isGentle, hour, chance, gapMs, parts, cold, air, flame } = frame;
   const { area, around, brightness, clock, hasLamp, hasOwnBed, link, place, stage } = core;
   const passed = Math.min(LONGEST_STEP_MS, Math.max(0, time - before.time));
   const woods = woodsCover(core, parts);
   const dark = layerShare('rain', before.dark, core, { passed }), storm = nextStormClock(before.storm, clock);
-  const scene = { area: around, stage, isCovered: core.hasStoryWeather }, step = { now: Date.now(), passed, chance: parts.showers ? chance : 'off' } as const;
+  const scene = { area: around, stage, isCovered: core.hasStoryWeather }, step = { now: Date.now(), passed, chance: parts.showers ? chance : 'off', gapMs } as const;
   const shower = nextShower(before.shower, scene, step), sky = shownSky(place, shower, { dark, isSoaked: parts.wetGround, cold });
   return {
     time, area, link, hasLamp, flame, storm, dark, shower, place, hasOwnBed, ...sky,

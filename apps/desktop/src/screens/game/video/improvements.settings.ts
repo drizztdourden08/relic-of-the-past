@@ -93,6 +93,7 @@ const sections: SectionDef[] = [
     items: [
       { key: 'hdWeather', label: msg('settings-graphics:hd-weather.label'), description: msg('settings-graphics:hd-weather.description'), keywords: 'rain storm lightning thunder mist fog cloud clouds forest woods sky weather wind 2d hd' },
       { key: 'rainShowers', label: msg('settings-graphics:rain-showers.label'), description: msg('settings-graphics:rain-showers.description'), keywords: 'rain shower showers storm thunder lightning puddle wet weather random often rare', control: { kind: 'choice', options: RAIN_SHOWER_CHOICES } },
+      { key: 'showerGapMinutes', label: msg('settings-graphics:shower-gap-minutes.label'), description: msg('settings-graphics:shower-gap-minutes.description'), keywords: 'rain snow shower showers time between gap dry minutes weather often rare', control: { kind: 'range', min: 0, max: 60, step: 5, format: asDayMinutes } },
       { key: 'pictureParts.rain', label: msg('settings-improvements:rain.label'), description: msg('settings-improvements:rain.description'), keywords: 'rain storm' },
       { key: 'pictureParts.fog', label: msg('settings-improvements:fog.label'), description: msg('settings-improvements:fog.description'), keywords: 'fog mist woods' },
       { key: 'pictureParts.treetops', label: msg('settings-improvements:treetops.label'), description: msg('settings-improvements:treetops.description'), keywords: 'treetops forest woods crowns shade canopy' },
@@ -108,6 +109,7 @@ const sections: SectionDef[] = [
     title: msg('settings-graphics:seasons.label'),
     items: [
       { key: 'seasons', label: msg('settings-graphics:seasons.label'), description: msg('settings-graphics:seasons.description'), keywords: 'season seasons summer autumn fall winter spring leaves blossom year calendar trees grass colors', control: { kind: 'choice', options: SEASON_CHOICES } },
+      { key: 'seasonDays', label: msg('settings-graphics:season-days.label'), description: msg('settings-graphics:season-days.description'), keywords: 'season seasons length days year long short duration calendar', control: { kind: 'range', min: 1, max: 30, step: 1 } },
       { key: 'pictureParts.leaves', label: msg('settings-improvements:leaves.label'), description: msg('settings-improvements:leaves.description'), keywords: 'leaves leaf petals blossom autumn fall spring ground' },
       { key: 'pictureParts.winter', label: msg('settings-improvements:winter.label'), description: msg('settings-improvements:winter.description'), keywords: 'winter snow footprints flakes cold' },
       { key: 'pictureParts.darkWinter', label: msg('settings-improvements:dark-winter.label'), description: msg('settings-improvements:dark-winter.description'), keywords: 'winter ash cinder dark world' },

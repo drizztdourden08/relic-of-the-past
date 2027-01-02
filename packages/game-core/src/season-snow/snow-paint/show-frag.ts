@@ -29,9 +29,24 @@ Laid tuftLaid(ivec2 at, float foot) {
   return snowLaid(ink + 1, toneColor(ink + 1));
 }
 
+Laid capLaid(ivec2 at, vec2 world, uint number, vec4 body) {
+  if (body.z < 0.3 || float(at.y) > body.w) return bare();
+  float deep = body.z + (drift(vec2(world.x, 9.0), 3.0, 62) - 0.5) * 1.3;
+  for (int up = 1; float(up) - 0.5 <= deep && up < 9; up += 1) {
+    uvec2 above = texelFetch(u_mask, clamp(at - ivec2(0, up), ivec2(0), textureSize(u_mask, 0) - 1), 0).rg;
+    if (above.r == BODY && above.g == number) continue;
+    bool isRim = float(up) + 0.5 > deep;
+    int tone = isRim ? 4 : min(3, up / 2 + (chance(ivec2(world), 63) > 0.72 ? 1 : 0));
+    return snowLaid(tone, toneColor(tone));
+  }
+  return bare();
+}
+
 Laid bodyLaid(ivec2 at, vec2 world, int number, vec3 color) {
   vec4 body = u_bodies[clamp(number, 0, 63)];
   if (body.x < NOWHERE) return bare();
+  Laid cap = capLaid(at, world, uint(number), body);
+  if (cap.isLaid) return cap;
   Laid tuft = tuftLaid(at, body.x);
   if (tuft.isLaid) return tuft;
   Laid sunk = sunkLaid(float(at.y) + 1.0, body.y + (drift(vec2(world.x, 3.0), 3.0, 61) - 0.5) * 1.1);
@@ -39,9 +54,19 @@ Laid bodyLaid(ivec2 at, vec2 world, int number, vec3 color) {
   return coverLaid(at, world, snowAt(at), true, body.x, color);
 }
 
+Laid looseLaid(vec2 world, uint layer, vec3 color, uint row) {
+  bool isCrown = row == CROWN_ROW, isGreen = color.g > max(color.r, color.b) * (row == GROUND_ROW || row == PLANT_ROW ? 1.08 : 1.5);
+  if (layer > 2u || u_amount < 0.3 || !(isCrown || isGreen || (u_isSnow < 0.5 && row == GROUND_ROW))) return bare();
+  if (u_isSnow < 0.5) return Laid(toneColor(2), 0.62, 5.0, true);
+  if (isCrown && drift(world, 9.0, 81) * 0.7 + drift(world, 4.0, 82) * 0.3 < 0.4) return bare();
+  int tone = int(clamp(floor(1.5 + (hill(world) - 0.5) * 3.2 + (isCrown ? 0.8 : 0.0)), 0.0, 4.0));
+  return snowLaid(tone, toneColor(tone));
+}
+
 Laid laidAt(ivec2 at, uvec2 mask, vec3 color) {
   vec2 world = vec2(at) + u_origin + u_home;
   bool isBody = mask.r == BODY;
+  if (u_isBare > 0.5 && !isBody) return looseLaid(world, mask.r, color, texelFetch(u_entries, at, 0).r / 16u);
   if (u_isSnow < 0.5 && isBody) return bare();
   if (u_isSnow < 0.5) return ashLaid(at, world);
   if (isBody && mask.g == ${AIR_CAST}) return bare();

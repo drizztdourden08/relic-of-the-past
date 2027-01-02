@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { castKeys } from './cast-keys';
 import { nextMover } from './next-mover';
 import { placeOfCast } from './place-of-cast';
 import { readBlowFacts } from './read-blow-facts';
@@ -24,8 +25,9 @@ const createStir = (): ((frame: StirFrame) => Stir) => {
   return ({ casts, left, top, ticks }) => {
     const facts = readBlowFacts();
     now.picture += 1;
-    const movers = casts.filter(({ kind, left: from, right }) => BODY_KINDS.has(kind) && right >= from).map((cast) => {
-      const known = now.known.get(`${cast.kind}-${cast.id}-${cast.slot}`), mover = nextMover(cast, placeOfCast(cast, { left, top }, facts), { known, picture: now.picture, ticks });
+    const bodies = casts.filter(({ kind, left: from, right }) => BODY_KINDS.has(kind) && right >= from), keys = castKeys(bodies);
+    const movers = bodies.map((cast, at) => {
+      const key = keys[at] ?? '', mover = nextMover(cast, { key, ...placeOfCast(cast, { left, top }, facts) }, { known: now.known.get(key), picture: now.picture, ticks });
       now.known.set(mover.key, mover);
       return mover;
     });

@@ -8,8 +8,8 @@ import { joinedTiles } from './joined-tiles';
 import { SECOND_PICTURE } from './joined-water.constants';
 import type { JoinedTiles, WaterArea } from './joined-water.type';
 
-const joinedNatures = (): Uint8Array => {
-  const natures = outdoorNatures();
+const joinedNatures = (attributes: Uint8Array): Uint8Array => {
+  const natures = outdoorNatures(attributes);
   natures.copyWithin(SECOND_PICTURE, 0, SECOND_PICTURE);
   return natures;
 };
@@ -27,7 +27,7 @@ const joinedWaterGround = (areas: readonly WaterArea[], window: Rect): (() => Wa
     }
     const { words, atlas } = now.tiles;
     if (!now.facts) {
-      now.facts = cellFacts(words, attributes, joinedNatures(), cols);
+      now.facts = cellFacts(words, attributes, joinedNatures(attributes), cols);
       return null;
     }
     return { cols, rows, words, atlas, kinds, plane: 'ground', isRoom: false, flow: [0, 0], open: openWater(wetCells(words, attributes), cols), ...now.facts, heights: joinedHeights(areas, window), parts };

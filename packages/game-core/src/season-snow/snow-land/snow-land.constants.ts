@@ -3,6 +3,7 @@ import { KIND } from '../../hd-ground/ground-kinds/ground-kinds.constants';
 
 const SORT = { none: 0, ground: 1, raised: 2, leaves: 3, standing: 4 } as const;
 const SOIL = { meadow: 0, dirt: 1, paved: 2, tall: 3, free: 9 } as const;
+const ROAD_SOILS: ReadonlySet<number> = new Set([SOIL.dirt, SOIL.paved]);
 const SURFACE = { channels: 4, rise: 0, height: 1, across: 2, down: 3 } as const;
 const HOLD = { channels: 4, depth: 0, order: 1, late: 2, sort: 3 } as const;
 const LOOK = { channels: 4, soil: 0, joint: 1, wall: 2, shade: 3 } as const;
@@ -40,6 +41,8 @@ const AROUND = [-1, 0, 1] as const;
 
 const PAVED_KINDS: ReadonlySet<number> = new Set([KIND.solid, KIND.none, KIND.shade]);
 
+const LOOSE_KINDS: ReadonlySet<number> = new Set([KIND.shade, KIND.detail]);
+
 const EARTH_KINDS: ReadonlySet<number> = new Set([KIND.grass, KIND.dirt]);
 
 const WINDOW_CHANNELS = 4;
@@ -47,6 +50,6 @@ const WINDOW_CHANNELS = 4;
 const THING_KINDS: ReadonlySet<number> = new Set([KIND.solid, KIND.bush, KIND.ledge]);
 
 export {
-  AIR, AROUND, BLUER, CLOUD_INKS, CLUMP, CREST_ROWS, CROWN, CROWN_BREAK, EARTH_KINDS, EDGE, FLAT_UP, FLOOR, GAP_RISE, GORGE, GRASS_INK, HOLD, HOLE, LADDER, LEAF_UP, LEAST_UP, LIGHT_SHARES, LOOK, MARKS,
-  NEIGHBOURS, PAVED_KINDS, PLAN, RISE_EDGE, SOIL, SOLID_ATTRIBUTES, SORT, SURFACE, THING_KINDS, WALL, WATER_ATTRIBUTES, WILD, WINDOW_CHANNELS, WINDOW_SEEN, WOODS_INKS, WOODS_SHARE,
+  AIR, AROUND, BLUER, CLOUD_INKS, CLUMP, CREST_ROWS, CROWN, CROWN_BREAK, EARTH_KINDS, EDGE, FLAT_UP, FLOOR, GAP_RISE, GORGE, GRASS_INK, HOLD, HOLE, LADDER, LEAF_UP, LEAST_UP, LIGHT_SHARES, LOOK, LOOSE_KINDS, MARKS,
+  NEIGHBOURS, PAVED_KINDS, PLAN, RISE_EDGE, ROAD_SOILS, SOIL, SOLID_ATTRIBUTES, SORT, SURFACE, THING_KINDS, WALL, WATER_ATTRIBUTES, WILD, WINDOW_CHANNELS, WINDOW_SEEN, WOODS_INKS, WOODS_SHARE,
 };

@@ -4,7 +4,7 @@ import { readCoreWeather } from '../core-weather';
 import { CALM_AIR } from '../wind';
 import { createFrameMark } from './create-frame-mark';
 import { nextWeather } from './next-weather';
-import { ALL_PARTS, NO_WEATHER } from './weather-now.constants';
+import { ALL_PARTS, MINUTE_MS, NO_WEATHER } from './weather-now.constants';
 import type { WeatherNow, WeatherState, WeatherWish } from './weather-now.type';
 
 const createWeatherNow = (): WeatherNow => {
@@ -24,7 +24,7 @@ const createWeatherNow = (): WeatherNow => {
     setGentle: (isGentle) => { now.wish.isGentle = isGentle; },
     setHour: (hour) => { now.wish.hour = hour; },
     setFlame: (flame) => { now.wish.flame = flame; },
-    setShowers: (chance) => { now.wish.chance = chance; },
+    setShowers: (chance, gapMinutes) => { Object.assign(now.wish, { chance, gapMs: gapMinutes * MINUTE_MS }); },
     setCold: (share) => { now.wish.cold = share; },
     setParts: (parts) => { now.wish.parts = { ...now.wish.parts, ...parts }; },
     setAir: (air) => { now.wish.air = air; },

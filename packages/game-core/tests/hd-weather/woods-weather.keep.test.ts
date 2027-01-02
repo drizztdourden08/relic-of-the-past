@@ -1,7 +1,7 @@
 /* @layer test @kind test */
 import { expect, it } from 'vitest';
 import { nextWeather } from '../../src/hd-weather/weather-now/next-weather';
-import { ALL_PARTS, NO_WEATHER } from '../../src/hd-weather/weather-now/weather-now.constants';
+import { ALL_PARTS, NO_WEATHER, WOODS_MIST } from '../../src/hd-weather/weather-now/weather-now.constants';
 import type { CoreWeather, WeatherKind } from '../../src/hd-weather/core-weather';
 import { CALM_AIR } from '../../src/hd-weather/wind';
 import { NO_FLAME } from '../../src/shadow-casting/flame-sway';
@@ -25,7 +25,7 @@ it.each([null, 'mist', 'canopy'] as const)('fades forest weather with native ove
     expect(state.canopy).toBeLessThan(1);
     for (let frame = 0; frame < 60; frame++) advance(0);
     expect(state.canopy).toBe(canopy ? 1 : 0);
-    expect(state.mist).toBe(mist ? 0.35 : 0);
+    expect(state.mist).toBe(mist ? WOODS_MIST : 0);
     for (let frame = 0; frame < 60; frame++) advance(0x10);
     expect(state.canopy).toBe(0);
     expect(state.mist).toBe(0);

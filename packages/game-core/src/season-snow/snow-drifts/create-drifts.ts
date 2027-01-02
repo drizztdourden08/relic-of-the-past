@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { createDice, isOpenAt, openField } from '../snow-field';
-import type { FieldStep } from '../snow-field';
+import type { Body, FieldStep } from '../snow-field';
+import { SHAKE } from '../snow-cap';
 import type { SnowLand } from '../snow-land';
 import { blowLoose } from './blow-loose';
 import { movePowder } from './move-powder';
@@ -43,6 +44,7 @@ const createDrifts = (land: SnowLand) => {
       blowLoose(state, step);
       movePowder(state, step);
     },
+    shake: ({ x, y }: Body) => throwPowder(state, { x, y, ...SHAKE }),
     depthAt: (x: number, y: number) => {
       if (!isOpenAt(state.land, x, y)) return 0;
       const cell = y * state.land.width + x, mass = massAt(state, cell);

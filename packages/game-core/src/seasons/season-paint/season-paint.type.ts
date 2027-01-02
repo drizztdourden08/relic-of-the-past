@@ -4,6 +4,7 @@ import type { GlPass } from '../../shadow-casting/gl-passes';
 import type { CoreCast } from '../../shadow-casting/core-frame';
 import type { FrameMask } from '../../shadow-casting/renderer';
 import type { WindUniforms } from '../../wind-now';
+import type { CarriedPlant } from '../carried-plants';
 import type { LeafFrame, LeafPass, LeafPatch } from '../leaf-paint';
 import type { SeasonShares } from '../season-calendar';
 import type { SeasonLand } from '../season-land';
@@ -20,6 +21,7 @@ interface SeasonScene {
   left: number;
   top: number;
   casts: readonly CoreCast[];
+  plants: readonly CarriedPlant[];
   patches: readonly LeafPatch[];
   lying: number;
   sun: LeafFrame['sun'];

@@ -20,10 +20,20 @@ float hill(vec2 world) {
   return drift(world / vec2(2.6, 1.0), 11.0, 21) * 0.62 + drift(world / vec2(2.4, 1.0), 4.6, 22) * 0.38;
 }
 
+ivec2 sunStep() { return ivec2(floor(u_sun.xy + 0.5)); }
+
 int printTone(ivec2 at) {
-  if (snowAt(at - ivec2(0, 1)).a < 0.6) return 5;
-  if (snowAt(at - ivec2(1, 0)).a < 0.6) return 4;
-  return snowAt(at + ivec2(0, 1)).a < 0.6 ? 3 : 4;
+  ivec2 sun = sunStep();
+  if (snowAt(at + sun).a < 0.6) return 5;
+  if (snowAt(at - sun).a < 0.6) return 2;
+  return snowAt(at + sun * 2).a < 0.6 ? 4 : 3;
+}
+
+float recessTone(ivec2 at, vec4 own) {
+  ivec2 sun = sunStep();
+  float wall = topOf(at + sun, own) - own.r, rim = own.r - topOf(at + sun, own);
+  if (snowAt(at + sun).a > 0.6) return -0.9;
+  return wall > 0.45 ? 0.8 : rim > 0.45 ? -0.5 : 0.0;
 }
 
 float groundTone(float tone, vec2 world, vec4 look) {
@@ -48,9 +58,9 @@ int toneOf(ivec2 at, vec4 own, vec2 world) {
     if (moved < 3.55 && moved > 0.3) {
       float upper = topOf(at - ivec2(1, 2), own), lower = topOf(at + ivec2(1, 2), own), slope = (lower - upper) * 0.5 + (east - west) * 0.25, crest = own.r - (north + south + upper + lower) * 0.25;
       tone = mix(tone, 1.0 - slope - clamp(crest, -0.5, 0.9) * 0.9 + shade * 0.8, smoothstep(0.3, 0.9, moved));
-      return int(clamp(floor(tone + 0.5), 0.0, 5.0));
+      return int(clamp(floor(tone + recessTone(at, own) + 0.5), 0.0, 5.0));
     }
-    tone = groundTone(tone, world, look);
+    tone = groundTone(tone, world, look) + (snowAt(at + sunStep()).a > 0.6 ? -0.9 : 0.0);
   } else if (own.b < 2.5) {
     tone += (hill(world * 1.2 + vec2(2.0, 3.0)) - hill(world * 1.2 - vec2(2.0, 3.0))) * 1.3 - 0.3 + (look.a - 128.0) / 40.0;
   } else {

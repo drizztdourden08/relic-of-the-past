@@ -35,6 +35,7 @@ interface FieldMoment {
   casts: readonly CoreCast[];
   view: { left: number; top: number; width: number; height: number };
   amount: number;
+  fall: number;
   ticks: number;
   isWet: boolean;
 }

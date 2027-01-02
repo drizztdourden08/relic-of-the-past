@@ -102,7 +102,6 @@ interface GroundAhead {
 
 interface LiveGround {
   coming: () => readonly GroundPlace[];
-  isLeftAlone: () => boolean;
   follow: (look: GroundLook) => GroundScene | null;
   rest: () => void;
 }

@@ -3,6 +3,7 @@ import type { CoreColors } from '../../hd-water/live-water/live-water.type';
 import type { GlPass, Layer } from '../../shadow-casting/gl-passes';
 import type { FrameMask } from '../../shadow-casting/renderer';
 import type { SeasonShares } from '../../seasons/season-calendar';
+import type { Topping } from '../snow-cap';
 import type { CoverField } from '../snow-field';
 import type { CoverKind, SnowLand } from '../snow-land';
 
@@ -23,6 +24,7 @@ interface SnowScene {
   isMarked: boolean;
   feet: readonly number[];
   sinks: readonly number[];
+  toppings: readonly Topping[];
   mask: FrameMask;
   colors: CoreColors;
   left: number;

@@ -5,13 +5,14 @@ import { NEW_STORM, NO_FLASH } from '../storm';
 import { STILL } from '../wind';
 import type { WeatherParts, WeatherState } from './weather-now.type';
 
-const FADE_PER_MS = 1 / 700;
+const FADE_PER_MS = 1 / 400;
 const CLOUD_FADE_PER_MS = 1 / 2600;
 const LOST_WOODS = 0;
-const WOODS_MIST = 0.35;
+const WOODS_MIST = 0.6;
 const SWORD_GROVE = 0x80;
 const LONGEST_STEP_MS = 100;
 const DARK_WORLD_BIT = 0x40;
+const MINUTE_MS = 60_000;
 const NO_AREA = -1;
 const FRAMES_PER_MS = 60 / 1000;
 const TIME_ROUND_MS = 3_600_000;
@@ -22,4 +23,4 @@ const NO_WEATHER: WeatherState = {
   shower: NO_SHOWER, place: 'elsewhere', hasOwnBed: false,
 };
 
-export { ALL_PARTS, CLOUD_FADE_PER_MS, DARK_WORLD_BIT, FADE_PER_MS, FRAMES_PER_MS, LONGEST_STEP_MS, LOST_WOODS, WOODS_MIST, NO_AREA, NO_WEATHER, SWORD_GROVE, TIME_ROUND_MS };
+export { ALL_PARTS, CLOUD_FADE_PER_MS, DARK_WORLD_BIT, FADE_PER_MS, FRAMES_PER_MS, LONGEST_STEP_MS, LOST_WOODS, MINUTE_MS, WOODS_MIST, NO_AREA, NO_WEATHER, SWORD_GROVE, TIME_ROUND_MS };

@@ -22,11 +22,13 @@ interface GraphicsSettings {
   postProcessingShadows: boolean;
   hdWeather: boolean;
   rainShowers: 'off' | 'rare' | 'normal' | 'often';
+  showerGapMinutes: number;
   flameStyle: 'pixel' | 'modern';
   lightTime: 'moves' | 'story' | 'fixed';
   lightHour: number;
   lightDayMinutes: number;
   seasons: 'off' | 'changing' | 'summer' | 'autumn' | 'winter' | 'spring';
+  seasonDays: number;
   hdGround: boolean;
   hdWater: boolean;
   pictureParts: Partial<PictureParts>;

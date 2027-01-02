@@ -3291,11 +3291,13 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.post-processing-shadows': Record<never, never>;
     'data-manager:settings-sections.label.hd-weather': Record<never, never>;
     'data-manager:settings-sections.label.rain-showers': Record<never, never>;
+    'data-manager:settings-sections.label.shower-gap-minutes': Record<never, never>;
     'data-manager:settings-sections.label.flame-style': Record<never, never>;
     'data-manager:settings-sections.label.light-time': Record<never, never>;
     'data-manager:settings-sections.label.light-day-minutes': Record<never, never>;
     'data-manager:settings-sections.label.light-hour': Record<never, never>;
     'data-manager:settings-sections.label.seasons': Record<never, never>;
+    'data-manager:settings-sections.label.season-days': Record<never, never>;
     'data-manager:settings-sections.label.hd-ground': Record<never, never>;
     'data-manager:settings-sections.label.hd-water': Record<never, never>;
     'data-manager:settings-sections.label.prefill-file-name': Record<never, never>;
@@ -13223,6 +13225,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:rain-showers.rare': Record<never, never>;
     'settings-graphics:rain-showers.normal': Record<never, never>;
     'settings-graphics:rain-showers.often': Record<never, never>;
+    'settings-graphics:shower-gap-minutes.label': Record<never, never>;
+    'settings-graphics:shower-gap-minutes.description': Record<never, never>;
     'settings-graphics:light-time.label': Record<never, never>;
     'settings-graphics:light-time.description': Record<never, never>;
     'settings-graphics:light-time.moves': Record<never, never>;
@@ -13240,6 +13244,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:seasons.autumn': Record<never, never>;
     'settings-graphics:seasons.winter': Record<never, never>;
     'settings-graphics:seasons.spring': Record<never, never>;
+    'settings-graphics:season-days.label': Record<never, never>;
+    'settings-graphics:season-days.description': Record<never, never>;
     'settings-graphics:hd-ground.label': Record<never, never>;
     'settings-graphics:hd-ground.description': Record<never, never>;
     'settings-graphics:hd-water.label': Record<never, never>;

@@ -36,6 +36,12 @@ vec3 throughWater(vec3 color, vec2 frame, uint number, float sunk) {
   return mix(color, thing * vec3(0.62, 0.78, 0.92) + tone(2) * 0.14, 0.42 * inSteps(1.0 - sunk / 13.0, 0.0));
 }
 
+float shoreFade(vec2 at, float far, float high) {
+  if (high < 0.5) return 1.0;
+  float torn = noise(vec2(at.x / 10.0, at.y / 2.2 - u_time * 0.7)) * 0.65 + noise(vec2(at.x / 3.6 + u_time * 0.5, at.y / 1.4)) * 0.35;
+  return 1.0 - smoothstep(0.3, 0.95, far / (high * 2.0) + (torn - 0.5) * 0.7);
+}
+
 vec3 mirrored(vec3 color, vec2 area, vec2 frame, vec4 field) {
   vec2 at = area + u_home - u_flow * u_time;
   Swell wave = g_wave;
@@ -51,8 +57,8 @@ vec3 mirrored(vec3 color, vec2 area, vec2 frame, vec4 field) {
   float far = round(found.r * 128.0);
   if (far > 0.5) {
     uint entry = uint(round(texelFetch(u_mirror, ivec2(near) - ivec2(0, int(far)), 0).b * 255.0));
-    float fade = (1.0 - smoothstep(0.25, 1.0, far / 104.0)) * found.a;
-    if (entry > 0u) color = inWater(color, texelFetch(u_palette, ivec2(int(entry), 0), 0).rgb, striped(at, calm * fade));
+    float fade = (1.0 - smoothstep(0.25, 1.0, far / 104.0)) * found.a * shoreFade(at, far, found.g * 255.0);
+    if (entry > 0u) color = inWater(color, mirroredThing(entry, frame + near - area, far), striped(at, calm * fade));
   }
   vec4 body = bodyAt(frame, sway);
   return body.a > 0.0 ? inWater(color, body.rgb, striped(at, min(calm * 1.1, 0.9) * body.a)) : color;

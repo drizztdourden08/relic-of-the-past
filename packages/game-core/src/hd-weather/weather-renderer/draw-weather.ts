@@ -34,6 +34,7 @@ const drawWeather = (drawing: WeatherGl, frame: WeatherFrame): void => {
     vectors: { ...shared.vectors, ...wet.vectors, ...standing.vectors }, floats: { ...shared.floats, ...wet.floats },
   });
   drawMist(passes.mist, state, { gl, world, drawnBox, goesOn, shores, size: frame.mask, share, mask, lit: lit.texture, own, feet });
+  if (state.canopy > 0) drawing.crowns.draw(state, { world, drawnBox, goesOn, shores, size: frame.mask, share, mask, lit: lit.texture });
   if (state.rain <= 0) return;
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
