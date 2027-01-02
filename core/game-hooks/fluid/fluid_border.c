@@ -10,6 +10,7 @@ enum { kGridCells = 256, kUnknownGround = 0xffff, kStickPixels = 4, kStrange = 6
 typedef struct {
   uint16 x, y;
   uint8 x_vel, y_vel, facing, direction, last_direction, running, speed, sword, sword_frames, handler;
+  uint8 dash_wait, dash_speed, dash_side, keeps_facing;
 } BorderPose;
 
 static bool s_crossing;
@@ -35,7 +36,16 @@ static void KeepPose(void) {
   s_pose = (BorderPose){ .x = link_x_coord, .y = link_y_coord, .x_vel = link_x_vel, .y_vel = link_y_vel,
                         .facing = link_direction_facing, .direction = link_direction, .last_direction = link_direction_last,
                         .running = link_is_running, .speed = link_speed_setting, .sword = button_mask_b_y,
-                        .sword_frames = button_b_frames, .handler = link_player_handler_state };
+                        .sword_frames = button_b_frames, .handler = link_player_handler_state,
+                        .dash_wait = link_countdown_for_dash, .dash_speed = link_dash_ctr,
+                        .dash_side = link_some_direction_bits, .keeps_facing = link_cant_change_direction };
+}
+
+// The hidden frames run without a button. With turning in a dash on, the game takes that for the end of the dash.
+static void RestoreDash(void) {
+  link_is_running = s_pose.running, link_player_handler_state = s_pose.handler;
+  link_countdown_for_dash = s_pose.dash_wait, link_dash_ctr = s_pose.dash_speed;
+  link_some_direction_bits = s_pose.dash_side, link_cant_change_direction = s_pose.keeps_facing;
 }
 
 static void RestorePose(void) {
@@ -43,7 +53,7 @@ static void RestorePose(void) {
   link_x_vel = s_pose.x_vel, link_y_vel = s_pose.y_vel;
   link_direction_facing = s_pose.facing, link_direction = s_pose.direction, link_direction_last = s_pose.last_direction;
   link_speed_setting = s_pose.speed;
-  if (s_pose.running) link_is_running = s_pose.running, link_player_handler_state = s_pose.handler;
+  if (s_pose.running) RestoreDash();
   button_mask_b_y = s_pose.sword, button_b_frames = s_pose.sword_frames;
 }
 
