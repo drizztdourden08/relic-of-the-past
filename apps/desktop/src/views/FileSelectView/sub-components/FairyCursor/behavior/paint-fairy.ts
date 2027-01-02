@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind logic */
-import type { FairyFrame, FairyProps } from './FairyCursor.type';
+import type { FairyFrame, FairyProps } from '../FairyCursor.type';
 import { drawOrb } from './draw-orb';
 
 const paintFairy = (ctx: CanvasRenderingContext2D, frame: FairyFrame | undefined, box: FairyProps['rect'], state: { glowing: boolean; age: number }): void => {

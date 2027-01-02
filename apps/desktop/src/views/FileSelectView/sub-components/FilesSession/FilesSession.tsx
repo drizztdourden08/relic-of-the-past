@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind component */
-import { FairyCursor } from './FairyCursor';
+import { FairyCursor } from '../FairyCursor';
 import { useMemo } from 'react';
 import { useNavigationStore } from '@drizztdourden08/brock-react';
 import { useFedCoreStore } from '@app/stores/fed-core-store';

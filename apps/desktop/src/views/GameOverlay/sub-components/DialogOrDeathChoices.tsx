@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind component */
 import { useFilesLayout } from '../../FileSelectView/behavior/useFilesLayout';
-import { GameOverChoices } from '../../GameOverChoices/GameOverChoices';
+import { GameOverChoices } from '../../GameOverChoices';
 import { useDialogSettingsStore } from '@app/stores/dialog-settings-store';
 import { DialogView } from '../../DialogView';
 
