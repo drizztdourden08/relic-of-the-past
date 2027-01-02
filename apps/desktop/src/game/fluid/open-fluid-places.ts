@@ -16,8 +16,6 @@ const trueCoreOf = (module: EmscriptenModule): TrueCore => ({
 const spotsOf = (isDarkWorld: boolean): { x: number; y: number; width: number; height: number }[] =>
   borderSpots(isDarkWorld).map(({ rect: [x, y, width, height] }) => ({ x, y, width, height }));
 
-const isOpen = (from: number, to: number): boolean => !CLOSED_BORDERS.has((Math.min(from, to) << 8) | Math.max(from, to));
-
 const opening: { of: EmscriptenModule | null } = { of: null };
 
 const openFluidPlaces = async (module: EmscriptenModule, parts: number): Promise<void> => {
@@ -35,7 +33,7 @@ const openFluidPlaces = async (module: EmscriptenModule, parts: number): Promise
     const pictures = createLandPictures({ core, second: painter, flags, mostScreens });
     const below = createFloorBelow({ core, second: painter, flags });
     const flight = createFlight({ core, spots: spotsOf });
-    module.fluidHost = createPlaces({ core, seconds, pictures, below, isOpen, flags, flight });
+    module.fluidHost = createPlaces({ core, seconds, pictures, below, isOpen: () => true, flags, flight });
     log.wasm(`Fluid world: ${live} sleeping copies of the core stand by`);
   } catch (err) {
     opening.of = null;

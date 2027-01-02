@@ -49,6 +49,9 @@ void Fluid_Arrived(void);                              // tells the host that an
 uint32 Fluid_ShownFrames(void);  // frames of the game a player has seen
 void Fluid_PassFrames(int frames);  // the sleeping copy's part of them
 
+// fluid_bounds.c
+void Fluid_KeepInBounds(int feet_x, int feet_y, int *x, int *y);  // moves the view off what must not be seen from there
+
 // fluid_view.c
 bool Fluid_BorderIsOpen(int from, int to);
 void Fluid_ViewPlace(int *x, int *y);  // top left corner of the 256 x 224 picture in the world: the player's own view, or the game's
