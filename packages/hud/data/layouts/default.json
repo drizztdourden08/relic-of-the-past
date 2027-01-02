@@ -8279,15 +8279,15 @@
         "title": {
           "words": {
             "en": "Quest complete",
-            "de": "Geschafft!",
-            "es": "¡Completado!",
+            "de": "Geschafft",
+            "es": "Completado",
             "fr": "Aventure finie",
             "it": "Avventura finita",
             "ja": "冒険クリア",
-            "nl": "Voltooid!",
-            "pl": "Ukończono!",
-            "pt": "Concluído!",
-            "sv": "Avklarat!"
+            "nl": "Voltooid",
+            "pl": "Ukończono",
+            "pt": "Concluído",
+            "sv": "Avklarat"
           }
         },
         "root": {
