@@ -136,14 +136,11 @@ static void Scrape(int k) {
   sprite_delay_aux4[k] = kScrapeFrames;
 }
 
-// Link steps along with his hands on the statue, except when he draws it back towards him.
-static bool StepsAlong(int dx, int dy) {
-  switch (link_direction_facing) {
-    case 0: return dy <= 0;
-    case 2: return dy >= 0;
-    case 4: return dx <= 0;
-    default: return dx >= 0;
-  }
+// Link steps along with his hands on the statue, except when he draws it back towards him. The pad
+// says which: on a diagonal a frame can move one axis only.
+static bool StepsAlong(void) {
+  static const uint8 kBack[4] = {kDown, kUp, kRight, kLeft};
+  return !(joypad1H_last & kBack[link_direction_facing >> 1]);
 }
 
 // sprite_main.c Sprite_1C_Statue, before its own move: true when the hold moves it this frame
@@ -168,7 +165,7 @@ bool GameHook_StatueFollows(int k) {
   if (!(gone_x | gone_y))
     return true;
   Scrape(k);
-  if (StepsAlong(gone_x, gone_y))
+  if (StepsAlong())
     sprite_delay_main[k] = kPushFrames;
   return true;
 }
