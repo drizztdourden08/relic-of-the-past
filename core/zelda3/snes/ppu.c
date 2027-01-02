@@ -1241,6 +1241,7 @@ static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool other
 
   // Render main screen
   PpuDrawBackgrounds(ppu, y, false);
+  GameHook_FluidFront(ppu->bgBuffers[0].data, (int)y);
   const uint32 *under = PpuUnderRow(ppu, y);
   uint8 *plain = GameHook_LightScenePlainRow(ppu, y);
   if (plain != NULL) {

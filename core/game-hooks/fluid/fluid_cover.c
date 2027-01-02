@@ -177,6 +177,7 @@ void GameHook_FluidCoverLine(uint32 *line, const uint16 *shown, int row) {
   for (int i = 0; shares != NULL && i < s_width; i++) shares[i] = AboveWord(shown[first + i]);
   if (Fluid_VeilIsOn()) Fluid_VeilLine(line, shown + first, owner, row, shares);
   CoverLine(line, shown + first, owner, row);
+  Fluid_MarkFront(line, shown + first);
 }
 
 void Fluid_CoverForget(void) { s_open = true; }

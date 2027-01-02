@@ -143,6 +143,9 @@ typedef struct {
 void Fluid_CoverStart(const FluidCover *cover);
 bool Fluid_IsCovered(void);
 
+// fluid_under.c
+void Fluid_MarkFront(uint32 *line, const uint16 *shown);  // in a sleeping copy, for GameHook_FluidFront
+
 // fluid_door.c
 bool Fluid_DoorBegins(void);
 bool Fluid_RunDoor(int *shift_x, int *shift_y);
