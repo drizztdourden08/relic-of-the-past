@@ -19,7 +19,7 @@ const NEVER_CALLS: readonly string[] = [
   'WasmFluidBelowShift', 'WasmFluidClimb', 'WasmFluidClimbSize', 'WasmFluidCloseBorder', 'WasmFluidCover', 'WasmFluidFrame', 'WasmFluidGroundBuffer', 'WasmFluidHiddenFrames', 'WasmFluidInfo', 'WasmFluidLightBegin',
   'WasmFluidLightPlace', 'WasmFluidLightPlane', 'WasmFluidLightRoom', 'WasmFluidMemoryEnd', 'WasmFluidOwnFigures', 'WasmFluidParts', 'WasmFluidSleepBudget',
   'WasmFluidSleepFrame', 'WasmFluidSleepGround', 'WasmFluidSleepHere', 'WasmFluidRoomBelow', 'WasmFluidSleepBelow', 'WasmFluidSleepInArea', 'WasmFluidSleepInRoom', 'WasmFluidSleepPart', 'WasmFluidSides', 'WasmFluidSleepUnder', 'WasmFluidUncover', 'WasmFluidUncovered', 'WasmFluidCoverShares', 'WasmFluidCoverBright', 'WasmFluidUnder', 'WasmFluidUnderReady',
-  'WasmFluidWayBuffer', 'WasmFluidGrowView', 'WasmFluidLandDrawn', 'WasmFluidPlaceDrawn',
+  'WasmFluidWayBuffer', 'WasmFluidGrowView', 'WasmFluidLandDrawn', 'WasmFluidPlaceDrawn', 'WasmFluidGoalDrawn',
 ];
 
 export { NEVER_CALLS };

@@ -20,7 +20,7 @@
 
 enum { kState_Choose = 5, kState_LoadLand = 7, kState_FadeIn = 9, kSubmodule_BirdMap = 10, kButton_Cancel = 0x40, kInTheAir = 0x20, kMountainPlace = 0,
        kMostEntries = 480, kFullLight = 15, kHurry = 4, kLandingCap = 400, kHudLayer = 4, kBirdKind = 0x27,
-       kCallFrames = 40, kCall = 0x1e, kWhole = 256, kAncillas = 10, kMostWait = 40 };
+       kCallFrames = 40, kCall = 0x1e, kWhole = 256, kAncillas = 10, kMostWait = 40, kMostHover = 45 };
 
 typedef enum { kBird_Rests,
                kBird_Asks,
@@ -29,7 +29,8 @@ typedef enum { kBird_Rests,
 
 static FluidWayEntry s_way[kMostEntries];
 static BirdState s_state;
-static int s_count, s_at, s_place, s_frames, s_waited;
+static int s_count, s_at, s_place, s_frames, s_waited, s_hovered;
+static int s_ready_at;  // the entry for which the host last had all land in sight ready
 static int s_shown_place;  // the place under the cursor the host knows, -1 for none
 static bool s_land_is_drawn;
 
@@ -49,6 +50,16 @@ int WasmFluidWayBuffer(void) { return (int)(uintptr_t)s_way; }
 // The host has drawn all land the first picture shows. Until then the screen stays dark after the map.
 EMSCRIPTEN_KEEPALIVE
 void WasmFluidLandDrawn(void) { s_land_is_drawn = true; }
+
+// All layers of the land now in sight are ready. The bird waits for this over the landing place.
+EMSCRIPTEN_KEEPALIVE
+void WasmFluidGoalDrawn(void) { s_ready_at = s_at; }
+
+static void NextEntry(void) {
+  const int last = s_count - 1, step = (filtered_joypad_H | filtered_joypad_L | joypad1H_last | joypad1L_last) & 0xc0 ? kHurry : 1;
+  if (s_at < last) s_at = FluidMin(s_at + step, last);
+  else if (s_ready_at == s_at || ++s_hovered > kMostHover) s_at = s_count;
+}
 
 static bool IsMountain(int area) {
   area &= 0x3f;
@@ -113,7 +124,7 @@ static void FlyOn(void) {
   OamBySprite_Set(false);
   BirdDraw_Frame();
   s_frames++;
-  s_at += (filtered_joypad_H | filtered_joypad_L | joypad1H_last | joypad1L_last) & 0xc0 ? kHurry : 1;
+  NextEntry();
 }
 
 // A state that was saved in the air knows the chosen place and where he stood: the flight begins once more there.
@@ -175,7 +186,8 @@ static void Begin(void) {
   Fluid_RunHidden(&LandIsBack, kLandingCap);
   GameHook_MapClosed();
   s_way[0] = (FluidWayEntry){ .shown = kWhole };
-  s_count = 1, s_at = s_frames = s_waited = 0;
+  s_count = 1, s_at = s_frames = s_waited = s_hovered = 0;
+  s_ready_at = -1;
   s_land_is_drawn = false;
   BirdDraw_Begin();
   s_state = kBird_Flies;

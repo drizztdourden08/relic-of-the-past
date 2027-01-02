@@ -14,6 +14,7 @@ const prepareFlight = ({ core, pictures, flight }: PlacesParts, picture: Picture
   pictures.want(flight.ahead(picture), flight.lands().filter((place) => place !== picture.place));
   const isAtWork = pictures.step(picture.story);
   if (picture.flightAt === 0 && areasIn(shownPart(picture), picture.place).every((place) => pictures.of(place)) && areLandsReady()) core.call('WasmFluidLandDrawn');
+  if (picture.flightAt > 0 && areLandsReady()) core.call('WasmFluidGoalDrawn');
   return isAtWork;
 };
 
