@@ -17,7 +17,7 @@ void main() {
   uint layer = texelFetch(u_mask, cell, 0).r;
   if (layer == 4u || layer == 5u) { o_color = vec4(0.0); return; }
   vec4 over = texelFetch(u_over, cell, 0);
-  o_color = vec4(over.rgb * sqrt(clamp(0.16 + 0.84 * litAt(vec2(cell) + 0.5), 0.0, 1.0)), over.a) * u_share;
+  o_color = vec4(over.rgb * sqrt(clamp(litAt(vec2(cell) + 0.5) * 2.0, 0.0, 1.0)), over.a) * u_share;
 }
 `;
 

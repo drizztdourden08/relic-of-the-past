@@ -5,10 +5,10 @@ import { NEW_STORM, NO_FLASH } from '../storm';
 import { STILL } from '../wind';
 import type { WeatherParts, WeatherState } from './weather-now.type';
 
-const FADE_PER_MS = 1 / 700;
+const FADE_PER_MS = 1 / 400;
 const CLOUD_FADE_PER_MS = 1 / 2600;
 const LOST_WOODS = 0;
-const WOODS_MIST = 0.35;
+const WOODS_MIST = 0.6;
 const SWORD_GROVE = 0x80;
 const LONGEST_STEP_MS = 100;
 const DARK_WORLD_BIT = 0x40;
