@@ -5,7 +5,7 @@ import { createTexture } from '../../webgl/gl-helpers';
 import { createBakeKeeper, createGroundPasses } from '../ground-bake';
 import { SHOW_FRAG, SPIKE_FRAG } from '../ground-shaders';
 import type { GroundGl } from './ground-renderer.type';
-import { createJoinedBake } from '../joined-ground';
+import { createSteadyBake } from '../joined-ground';
 import { openBlades } from './open-blades';
 import { openLiving } from './open-living';
 
@@ -15,7 +15,7 @@ const openGroundGl = (canvas: HTMLCanvasElement): GroundGl | null => {
   const quad = screenQuad(gl), passes = createGroundPasses(gl, quad), show = createPass(gl, quad, SHOW_FRAG), spikes = createPass(gl, quad, SPIKE_FRAG), blades = openBlades(gl, quad);
   if (!passes || !show || !spikes || !blades) return null;
   const plain = (): WebGLTexture => createTexture(gl, gl.NEAREST);
-  return { gl, quad, show, spikes, blades, keeper: createBakeKeeper(gl, passes), joined: createJoinedBake(gl, passes), joinedRooms: createJoinedBake(gl, passes), living: openLiving(gl, quad), textures: { picture: plain(), mask: plain(), entries: plain(), palette: plain(), tones: plain() } };
+  return { gl, quad, show, spikes, blades, keeper: createBakeKeeper(gl, passes), joined: createSteadyBake(gl, passes), joinedRooms: createSteadyBake(gl, passes), living: openLiving(gl, quad), textures: { picture: plain(), mask: plain(), entries: plain(), palette: plain(), tones: plain() } };
 };
 
 export { openGroundGl };

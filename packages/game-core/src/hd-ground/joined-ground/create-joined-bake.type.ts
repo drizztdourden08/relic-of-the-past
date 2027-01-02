@@ -40,10 +40,16 @@ interface ShownBakeNow {
   window: Rect;
 }
 
-interface JoinedBake {
+interface SteadyBake {
   follow: (joined: JoinedGround) => ShownBakeNow | null;
   rest: (keepsFirst: boolean) => void;
   dispose: () => void;
 }
 
-export type { BakeJob, BakeMove, JoinedBake, JoinedState, KnownPlace, LaidParts, ShownBakeNow };
+interface JoinedBake extends SteadyBake {
+  isOutgrown: (joined: JoinedGround) => boolean;
+  now: () => ShownBakeNow | null;
+  drop: () => void;
+}
+
+export type { BakeJob, BakeMove, JoinedBake, JoinedState, KnownPlace, LaidParts, ShownBakeNow, SteadyBake };

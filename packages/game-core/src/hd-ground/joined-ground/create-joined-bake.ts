@@ -50,15 +50,20 @@ const createJoinedBake = (gl: WebGL2RenderingContext, passes: GroundPasses): Joi
     for (const part of patches) now.jobs.push(...jobsOver(bake, part));
   };
 
-  const open = ({ window, parts, isRoom = false }: JoinedGround): void => {
-    const [first] = parts;
-    if (!first || (now.bake && fits(now.bake, now.window, window))) return;
+  const isOutgrown = ({ window, parts }: JoinedGround): boolean => parts.length > 0 && !(now.bake && fits(now.bake, now.window, window));
+
+  const open = (joined: JoinedGround): void => {
+    const { window, parts: [first], isRoom = false } = joined;
+    if (!first || !isOutgrown(joined)) return;
     drop(false);
     now.bake = openJoinedBake(gl, window, first.ground.surface.parts, isRoom);
     now.window = window;
   };
 
   return {
+    isOutgrown,
+    now: () => (now.isWhole && now.bake && now.window ? { bake: now.bake, window: now.window } : null),
+    drop: () => { drop(false); },
     rest: (keepsFirst) => {
       now.idle += 1;
       if (now.idle !== IDLE_PICTURES) return;
