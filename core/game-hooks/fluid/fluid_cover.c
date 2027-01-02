@@ -75,6 +75,18 @@ static uint32 ShareWord(int share, int across, int down) {
   return (uint32)(share | kMost << 8 | (kSamePixel + clampi(across, -kSamePixel, 127)) << 16) | (uint32)(kSamePixel + clampi(down, -kSamePixel, 127)) << 24;
 }
 
+static bool IsPlayer(uint8 owner) {
+  int slot = owner - 1, first = sort_sprites_offset_into_oam_buffer >> 2;
+  return owner != 0 && slot < 128 && (g_oam_player[slot] || (slot >= first && slot < first + kLinkSlots));
+}
+
+// A figure notes its pixels before the ground in front of it is drawn. The layer says what shows in the end: 0, 7, 8,
+// 11 and 12 are ground (LayerOf in light_scene_mask.c).
+static bool IsPlayerSeen(uint16 shown, const uint8 *owner) {
+  const int layer = shown >> 12;
+  return owner != NULL && layer != 0 && layer != 7 && layer != 8 && layer != 11 && layer != 12 && IsPlayer(*owner);
+}
+
 // Where the new picture stays on top. The HUD is marked, so the host does not show a second one from the old picture,
 // and so is the player, whom it keeps lit until the new place has its light.
 static uint32 AboveWord(uint16 shown, bool is_player) {
@@ -105,11 +117,6 @@ static float Smooth(float t) {
   return t * t * (3 - 2 * t);
 }
 
-static bool IsPlayer(uint8 owner) {
-  int slot = owner - 1, first = sort_sprites_offset_into_oam_buffer >> 2;
-  return owner != 0 && slot < 128 && (g_oam_player[slot] || (slot >= first && slot < first + kLinkSlots));
-}
-
 // While the cover lies there, every line notes which figure painted a pixel, so the player stays above it.
 void GameHook_FluidCoverBegin(void) {
   if ((Fluid_IsCovered() || Fluid_VeilIsOn()) && g_light_owner_line == NULL) g_light_owner_line = s_owner;
@@ -123,7 +130,7 @@ void GameHook_FluidCoverEnd(void) {
   if (g_light_owner_line == s_owner) g_light_owner_line = NULL;
 }
 
-bool Fluid_StandsAbove(uint16 shown, const uint8 *owner) { return IsHud(shown) || (owner != NULL && IsPlayer(*owner)); }
+bool Fluid_StandsAbove(uint16 shown, const uint8 *owner) { return IsHud(shown) || IsPlayerSeen(shown, owner); }
 
 static uint32 Mix(uint32 own, uint32 old, int share, int dark) {
   uint32 out = 0;
@@ -154,7 +161,8 @@ static void WaveLine(uint32 *line, const uint16 *shown, const uint8 *owner, int 
   }
 }
 
-// An area beside the map is a small picture with nothing around it. There the old place stays until it is dark.
+// An area beside the map is a small picture with nothing around it. There the old place stays until it is dark, and
+// then gives way to what the host lays around it.
 static bool IsNothing(uint32 pixel) { return !player_is_indoors && overworld_screen_index >= kFirstBesideMap && (pixel & 0xffffff) == 0; }
 
 static void CoverLine(uint32 *line, const uint16 *shown, const uint8 *owner, int row) {
@@ -183,7 +191,7 @@ static void CoverLine(uint32 *line, const uint16 *shown, const uint8 *owner, int
     if (Fluid_StandsAbove(shown[i], owner != NULL ? &owner[i] : NULL)) continue;
     float dx = (float)(i - middle_x);
     int from = middle_x + (int)(dx / scale);
-    int share = IsNothing(line[i]) ? 0 : (int)(kFull * Smooth((radius - sqrtf(dx * dx + dy * dy)) / kSoftEdge + 0.5f));
+    int share = IsNothing(line[i]) ? (int)(kFull * Smooth((t * 100 - kDarkShare) / (100 - kDarkShare))) : (int)(kFull * Smooth((radius - sqrtf(dx * dx + dy * dy)) / kSoftEdge + 0.5f));
     if (share >= kFull) continue;
     from = clampi(from, 0, s_width - 1);
     shares[i] = (shares[i] & kMost << 8) | (ShareWord((kFull - share) * kMost / kFull, from - i, old_row - row) & ~(uint32)(kMost << 8));
@@ -197,7 +205,7 @@ void GameHook_FluidCoverLine(uint32 *line, const uint16 *shown, int row) {
   const uint8 *owner = g_light_owner_line != NULL ? g_light_owner_line + first : NULL;
   if (row == 0) s_dark = kFull;
   uint32 *shares = Fluid_HostCovers() && row >= 0 && row < s_height ? s_shares + (size_t)row * s_width : NULL;
-  for (int i = 0; shares != NULL && i < s_width; i++) shares[i] = AboveWord(shown[first + i], owner != NULL && IsPlayer(owner[i]));
+  for (int i = 0; shares != NULL && i < s_width; i++) shares[i] = AboveWord(shown[first + i], IsPlayerSeen(shown[first + i], owner != NULL ? &owner[i] : NULL));
   if (Fluid_VeilIsOn()) Fluid_VeilLine(line, shown + first, owner, row, shares);
   CoverLine(line, shown + first, owner, row);
 }

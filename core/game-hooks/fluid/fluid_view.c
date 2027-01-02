@@ -23,6 +23,7 @@ enum { kRestLeft = 127,
        kDarkPair = 0x4000,
        kEdgePoints = 4,
        kSettleShare = 7,
+       kQuickShare = 4,
        kMostShift = 1024,
        kRowsOf240 = 16,
        kModule_SpecialArea = 11,
@@ -165,7 +166,7 @@ static void FollowOverLand(void) {
 // Slowly at first: behind a door the old place still lies there, and it was drawn for the view it was left in.
 static int Settle(int at, int goal) {
   const int passed = (int)(Fluid_ShownFrames() - s_moved_at);
-  int way = goal - at, step = FluidMin(FluidMax(1, abs(way) / kSettleShare), 1 + passed / 3);
+  int way = goal - at, step = FluidMin(FluidMax(1, abs(way) / (IsBesideMap(Fluid_PlaceNow()) ? kQuickShare : kSettleShare)), 1 + passed / 3);
   if (player_is_indoors) step = FluidMin(step, kGlidePixels);
   return clampi(goal, at - step, at + step);
 }
@@ -259,6 +260,11 @@ void GameHook_FluidView(int module, int *left, int *right, int *top, int *bottom
   *left = *right = g_zenv.ppu->extraLeftRight;
   *top = *bottom = g_zenv.ppu->extraTopBottom;
   if (*top == 0 && (g_zenv.ppu->renderFlags & kPpuRenderFlags_Height240)) *bottom = kRowsOf240;
+  // On its way into an area beside the map the picture ends where the area does, as it will at rest.
+  if (player_is_indoors || overworld_screen_index < kFirstPacked) return;
+  *left = clampi(x - ow_scroll_vars0.xstart, 0, *left), *right = clampi(ow_scroll_vars0.xend - x, 0, *right);
+  if (Fluid_IsCovered()) return;  // the old place needs every row
+  *top = clampi(y - ow_scroll_vars0.ystart, 0, *top), *bottom = clampi(ow_scroll_vars0.yend - y, 0, *bottom);
 }
 
 void Fluid_ViewForget(void) { s_known = s_glided = false; }
