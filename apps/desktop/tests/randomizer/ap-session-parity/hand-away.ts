@@ -15,7 +15,7 @@ const handAway = (placement: Placement, room: FakeRoom, spots: readonly Location
   room.players.push({ team: 0, slot: OTHER_SLOT, alias: 'Zelda', name: 'Zelda' });
   const ownGame = required(room.slotInfo[1], 'own slot info').game;
   room.slotInfo[OTHER_SLOT] = { name: 'Zelda', game: ownGame, type: 1, group_members: [] };
-  return { ...placement, locations };
+  return { ...placement, locations, ownItems: Object.values(placement.locations) };
 };
 
 export { handAway };

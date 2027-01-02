@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind logic */
-import type { FairyFrame } from './FairyCursor.type';
+import type { FairyFrame } from '../FairyCursor.type';
 import { fairyFoot } from './fairy-foot';
 
 const fairyFrame = (src: string): FairyFrame => {

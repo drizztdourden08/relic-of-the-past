@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind logic */
-import { ORB_COLORS } from './draw-orb.constants';
+import { ORB_COLORS } from '../FairyCursor.constants';
 import { orbRadius } from './orb-radius';
 
 const drawOrb = (ctx: CanvasRenderingContext2D, width: number, age: number) => {
